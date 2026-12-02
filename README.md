@@ -7,21 +7,13 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 **Goal.** Run up to eight concurrent coding agents from one desktop box with 64 GB of host RAM and asymmetric GPU memory (`3 × 80 GiB` plus `1 × 64 GiB`). Four-way tensor parallelism distributes the model across all four GPUs with unpadded per-card expert shards, prefix caching reuses shared repository context, fair prefill schedules long appends alongside ongoing generation, and NVMe holds the 203 GB Engram lookup tables outside host RAM.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - **Base:** Official [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) everywhere (all non-routed weights, DSpark, Engram, plus 24 MXFP4 routed expert layers).
-  - **Except 16 routed expert layers:** Swapped with Matt Belli’s A4NX INT8-TC shards from [`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) (`2.5d3.0` on `10–21`, `23`; `3.0` on `22`, `27`, `36`).
+  - Official [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) everywhere, except 16 middle routed-expert layers from Matt Belli’s A4NX INT8-TC shards ([`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB)).
 - **Engine** ([Serving plan](config/served.json))
-  - **Runtime:** Patched vLLM 0.34.0 with unpadded asymmetric TP4 capmap (`384`/`512`/`640` columns across all 40 layers).
-  - **MoE kernels:** Unpadded stock Marlin for MXFP4 layers and INT8 tensor-core kernels for A4NX layers.
-  - **CUDA graphs:** Full decode graphs (`1–48` tokens) plus piecewise mixed graphs (`64`, `128`, `256`, `512`, `1024`).
-  - **Collectives and safety:** PCIe Gen3 true-ring all-reduce and mode-3 GPU majority-vote rank checking.
+  - Patched vLLM 0.34.0 (TP4), unpadded stock Marlin + A4NX INT8-TC kernels, mixed CUDA graphs, and NVMe-backed Engram.
 - **Window and KV pool** ([Production receipt](bench/results/2026-12-02-front-tail/production.json))
-  - **Session cap:** `524,288` prompt-plus-output tokens target (`1,048,576` engine ceiling on the measured boot) across `8` active sequence slots.
-  - **Shared KV pool:** `2,983,123` FP8 MLA KV slots on the production boot.
-  - **Capacity:** Fits eight `256K` sessions, or three `524K` plus five `256K` sessions with `99,539` slots to spare.
+  - `524K` session cap across `8` concurrent slots sharing `2.98M` FP8 MLA KV tokens (fits eight `256K` sessions, or three `524K` plus five `256K`).
 - **Enabled features** ([Served configuration](#served-configuration))
-  - **Inference:** DSpark speculative decoding, prefix caching and fair prefill.
-  - **Capabilities:** Vision inputs, reasoning (`drop_thinking=false`) and tool calls.
-  - **API aliases:** Base model name plus separate names for a rank-one adapter and opt-in sampling aliases.
+  - DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning (`drop_thinking=false`), tool calls, and LoRA/sampling API aliases.
 
 ## Numbers
 
@@ -65,7 +57,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 ## How the configuration fits and scales
 
 - **Front-and-tail MXFP4 placement**
-  - Early layers (`0–9`) and sensitive late layers (`24–26`, `28–35`, `37–39`) stay in official MXFP4 to prevent early residual-stream drift from amplifying through downstream routers.
+  - Early layers (`0–9`) and sensitive late layers (`24–26`, `28–35`, `37–39`) stay in official MXFP4 while 16 middle layers use A4NX INT8-TC (`2.5d3.0` on `10–21`, `23`; `3.0` on `22`, `27`, `36`), preventing early residual-stream drift from amplifying through downstream routers.
   - Cuts KL by `6.1%` versus placing A4NX on layers `0–8` at the same 24-layer MXFP4 budget.
 - **Unpadded asymmetric TP4 capmap (`384`/`512`/`640`)**
   - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
