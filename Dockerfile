@@ -74,3 +74,7 @@ COPY LICENSE NOTICE THIRD_PARTY.md /opt/dsv41/notices/
 COPY licenses/ /opt/dsv41/notices/licenses/
 WORKDIR /
 ENTRYPOINT ["vllm", "serve"]
+ARG IMAGE_REVISION=unknown
+LABEL org.opencontainers.image.source="https://github.com/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx" \
+      org.opencontainers.image.licenses="MIT AND Apache-2.0 AND AGPL-3.0-only" \
+      org.opencontainers.image.revision="${IMAGE_REVISION}"
