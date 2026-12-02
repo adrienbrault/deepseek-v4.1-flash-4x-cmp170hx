@@ -1,0 +1,281 @@
+{
+ "evidence": {
+  "10": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 31.475326802470896,
+   "speedup": 2.021420494166447,
+   "stock_us": 63.62487065910113
+  },
+  "12": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 57.8205136969538,
+   "speedup": 1.4804489618316958,
+   "stock_us": 85.6003194752306
+  },
+  "14": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 41.79643640423765,
+   "speedup": 1.6580957881911578,
+   "stock_us": 69.30249516326603
+  },
+  "15": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 52.59405976474875,
+   "speedup": 1.5965300581778132,
+   "stock_us": 83.96799729602171
+  },
+  "16": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 92.47429536120727,
+   "speedup": 1.1574937364701168,
+   "stock_us": 107.03841766508499
+  },
+  "18": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 51.43318790020329,
+   "speedup": 1.9285433434691692,
+   "stock_us": 99.19113215833607
+  },
+  "20": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 97.56388050494807,
+   "speedup": 1.3306661163059605,
+   "stock_us": 129.82494996325806
+  },
+  "21": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 64.90233629056723,
+   "speedup": 1.4680934725474972,
+   "stock_us": 95.2826962612643
+  },
+  "25": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 72.99295038279921,
+   "speedup": 1.4390583131535455,
+   "stock_us": 105.04111204997147
+  },
+  "28": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 82.54859471085048,
+   "speedup": 1.3138664001648974,
+   "stock_us": 108.45782497141622
+  },
+  "3": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 21.387405324690413,
+   "speedup": 1.8302916208034712,
+   "stock_us": 39.145188756508404
+  },
+  "30": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 86.7257023801898,
+   "speedup": 1.3289104946630503,
+   "stock_us": 115.25069605005851
+  },
+  "32": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 164.43817214210435,
+   "speedup": 1.170725749465203,
+   "stock_us": 192.5120023217532
+  },
+  "35": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 96.0735047217643,
+   "speedup": 1.31748625461343,
+   "stock_us": 126.57552190346293
+  },
+  "36": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 106.8609870306336,
+   "speedup": 1.2585389536502214,
+   "stock_us": 134.48871480356348
+  },
+  "4": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 22.78146531322215,
+   "speedup": 2.115264742793376,
+   "stock_us": 48.18883036622907
+  },
+  "40": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 198.59516974722985,
+   "speedup": 1.1339595876943513,
+   "stock_us": 225.1988968046585
+  },
+  "42": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 113.99857360537689,
+   "speedup": 1.277703678566817,
+   "stock_us": 145.6563968469601
+  },
+  "5": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 19.13663361332204,
+   "speedup": 2.590728474043685,
+   "stock_us": 49.5778215993749
+  },
+  "8": {
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 39.06914975383494,
+   "speedup": 1.8350849757807195,
+   "stock_us": 71.6952097297895
+  },
+  "9": {
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 28.317148142521923,
+   "speedup": 2.155388489354667,
+   "stock_us": 61.03445515774264
+  }
+ },
+ "excluded": {
+  "2": {
+   "reason": "speedup below 1.03",
+   "receipt": "ring-rows-r2-20261112t044359z.jsonl",
+   "ring_us": 30.395563286129793,
+   "speedup": 0.991661160107846,
+   "stock_us": 30.142099550454923
+  },
+  "24": {
+   "reason": "legacy table is authoritative",
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 119.38217842932974,
+   "speedup": 1.223057332296685,
+   "stock_us": 146.01124867354287
+  },
+  "48": {
+   "reason": "legacy table is authoritative",
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 237.09655044102433,
+   "speedup": 1.137905994303701,
+   "stock_us": 269.79358597557143
+  },
+  "6": {
+   "reason": "legacy table is authoritative",
+   "receipt": "ring-gate-r2-20261110t070254z.jsonl",
+   "ring_us": 31.02922793662194,
+   "speedup": 2.582421153392258,
+   "stock_us": 80.1305345969625
+  }
+ },
+ "min_speedup": 1.03,
+ "native_library_sha256": "0a69390478b36c6ccacfdae41f371baf891846c717434e389c9fc0b228bada8a",
+ "receipts": [
+  {
+   "name": "ring-gate-r2-20261110t070254z.jsonl",
+   "sha256": "be68bf50857ecb2123e4e9bbe5e773fcbb5034f82ca1973e2283909cc9615ed5"
+  },
+  {
+   "name": "ring-rows-r2-20261112t044359z.jsonl",
+   "sha256": "f435403823f24b3dc24ec052d3ae58c735bf2196ede3e447f6c616d671cf62a9"
+  }
+ ],
+ "ring_configs": {
+  "10": {
+   "blocks": 1,
+   "threads": 1024,
+   "variant": 7
+  },
+  "12": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "14": {
+   "blocks": 4,
+   "threads": 512,
+   "variant": 7
+  },
+  "15": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "16": {
+   "blocks": 1,
+   "threads": 1024,
+   "variant": 7
+  },
+  "18": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "20": {
+   "blocks": 2,
+   "threads": 256,
+   "variant": 7
+  },
+  "21": {
+   "blocks": 8,
+   "threads": 256,
+   "variant": 7
+  },
+  "25": {
+   "blocks": 1,
+   "threads": 512,
+   "variant": 7
+  },
+  "28": {
+   "blocks": 2,
+   "threads": 256,
+   "variant": 7
+  },
+  "3": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "30": {
+   "blocks": 4,
+   "threads": 256,
+   "variant": 7
+  },
+  "32": {
+   "blocks": 4,
+   "threads": 256,
+   "variant": 7
+  },
+  "35": {
+   "blocks": 8,
+   "threads": 256,
+   "variant": 7
+  },
+  "36": {
+   "blocks": 4,
+   "threads": 512,
+   "variant": 7
+  },
+  "4": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "40": {
+   "blocks": 8,
+   "threads": 256,
+   "variant": 7
+  },
+  "42": {
+   "blocks": 16,
+   "threads": 128,
+   "variant": 7
+  },
+  "5": {
+   "blocks": 8,
+   "threads": 256,
+   "variant": 7
+  },
+  "8": {
+   "blocks": 4,
+   "threads": 512,
+   "variant": 7
+  },
+  "9": {
+   "blocks": 1,
+   "threads": 512,
+   "variant": 7
+  }
+ },
+ "version": 1,
+ "workspace_max_numel": 245760
+}

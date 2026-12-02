@@ -77,6 +77,7 @@ serving/0002-r7f-memory-cap.patch
 ../docker/r18/patches/overlay-packages/0004-moe-stack.patch
 ../docker/r18/patches/overlay-packages/0005-prefill-qv.patch
 ../docker/r18/patches/overlay-packages/0006-fly.patch
+../docker/native/rowstore/0027-engram-batched-row-reads.patch
 ../docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch
 ../docker/r18g/01-ctx-combined/patches/overlay-packages/0009-ctx-workspace.patch
 ../docker/r18g/02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch

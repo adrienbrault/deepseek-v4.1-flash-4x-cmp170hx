@@ -1,0 +1,19 @@
+{
+  "candidate": "0027-engram-batched-row-reads.patch",
+  "flag": "DSV41_ENGRAM_BATCH_READS=1",
+  "default": "off",
+  "base_source_repo": "vllm-project/vllm with existing dsv41 accepted series",
+  "base_file": "vllm/models/deepseek_v41/ssd/row_store.cpp",
+  "base_sha256": "4724dd7d50a3feb503f1a64768e4eab056cdc6f73b092e64c0af3ccc7868255b",
+  "patched_sha256": "b882545de14f50c71476b563acc7b32875b8a008615e17822476607e0f05529d",
+  "patch_sha256": "06602581f7770cb3278562d2a1f175a9a5796a0bf010e237cb53ac5bb5d54e1b",
+  "origin_repo": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+  "origin_commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a",
+  "origin_file": "patches/patch_row_store_overlap.py",
+  "origin_license": "MIT",
+  "new_whole_scale_prefetch": false,
+  "new_threads": 0,
+  "batch_rows": 64,
+  "max_miss_descriptors_per_job": 128,
+  "qualified_base_image": "sha256:e63668debfbd2bb656a2fee114e16f1b8862ba862d78cce2edece67f46e7da1c"
+}

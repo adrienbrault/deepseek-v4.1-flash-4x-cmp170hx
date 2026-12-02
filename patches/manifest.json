@@ -966,6 +966,16 @@
     "sha256": "4b80df9ab9f857b2f007a8a86d27abbfa06235f3abc344b0327ac5c73367ddce"
   },
   {
+    "file": "docker/native/rowstore/0027-engram-batched-row-reads.patch",
+    "purpose": "Batch Engram cache reads against the pinned row-store source.",
+    "targets": [
+      "vllm/models/deepseek_v41/ssd/row_store.cpp"
+    ],
+    "license": "Apache-2.0 and MIT",
+    "base": "4724dd7d50a3feb503f1a64768e4eab056cdc6f73b092e64c0af3ccc7868255b (row_store.cpp)",
+    "sha256": "06602581f7770cb3278562d2a1f175a9a5796a0bf010e237cb53ac5bb5d54e1b"
+  },
+  {
     "file": "docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch",
     "purpose": "Enable the r18b short indexer bucket for FULL graphs and preserve eager width (opt-in DSV41_CTX_BUCKET=1)",
     "targets": [
