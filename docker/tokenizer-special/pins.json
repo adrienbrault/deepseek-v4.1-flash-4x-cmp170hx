@@ -1,0 +1,14 @@
+{
+  "vllm/renderers/deepseek_v4.py": {
+    "before": "69d318f888a9305633def8736fd8ee9d3809f21a99296b853021760fdde27345",
+    "after": "9e52251c3108be3c48e68036b506304812f61b4e145f24ca67f357b47560ad7b"
+  },
+  "vllm/tokenizers/deepseek_v41.py": {
+    "before": "f2dc81e0b8487972917f30a4a6b6550703bcb6b09500cd8fff7181348b547b76",
+    "after": "a86087e9c5e5d1a8b51c346dedb3965d1107ab65826cae479fe89bb84c561c8a"
+  },
+  "vllm/tokenizers/deepseek_v41_encoding.py": {
+    "before": "b03b1efc604b8263eff2624a94820fc00a235b9aad4a8bc7118f8ae4979f6f81",
+    "after": "2875653dbfdf7d9ea547e6a34de4d80253edd224b95c33abda57687a0884b42d"
+  }
+}

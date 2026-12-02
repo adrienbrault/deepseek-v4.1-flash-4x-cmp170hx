@@ -1081,5 +1081,19 @@
     "license": "Apache-2.0",
     "base": "Layer 04 tc_moe_hook.py bfd718f9d64dfd7d09215c4af4f411c64f6979376ae36e8489df5a75183b07f7",
     "sha256": "d447434c9a7d07530a9501a3aa8a02efb0d5ed43484c8959a68a89aa682a7549"
+  },
+  {
+    "file": "patches/vllm/0027-tokenize-client-content-as-text.patch",
+    "purpose": "Preserve literal chat text, structured tool calls and typed image placeholders in the optional tokenizer child.",
+    "targets": [
+      "vllm/renderers/deepseek_v4.py",
+      "vllm/tokenizers/deepseek_v41.py",
+      "vllm/tokenizers/deepseek_v41_encoding.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "upstream": "https://github.com/vllm-project/vllm",
+    "upstream_commit": "6cddaa4dd48c6494433765f318ff6efcbc5e9be0",
+    "sha256": "774c40407358a0c186b04683513f5eefb74182e4c8b28ba331d48c150cfe579b"
   }
 ]

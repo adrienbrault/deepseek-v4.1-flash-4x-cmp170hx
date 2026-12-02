@@ -14,6 +14,10 @@
 
 vLLM runtime files retain Apache-2.0, vllm-exl3 retains AGPL-3.0-only, and original recipe scripts retain MIT. Local port changes specialize widths 384, 512 and 640, select INT8 activation variants, integrate layer-specific A4NX loading and use rank-specific unpadded Marlin banks. Runtime overlays add breakable mixed graph replay and preserve Engram, collectives, row statistics, LoRA and rank voting. [Source inventory](docs/SOURCE-INVENTORY.json) · [vllm-exl3 notice](licenses/vllm-exl3-NOTICE.txt).
 
+## Optional tokenizer child
+
+vLLM contributors authored the V4.1 tokenizer and renderer correction in commit `6cddaa4dd48c6494433765f318ff6efcbc5e9be0` under Apache-2.0. The optional backport adapts this change to the earlier tool listing and renderer API used by the promoted parent. [Upstream change](https://github.com/vllm-project/vllm/commit/6cddaa4dd48c6494433765f318ff6efcbc5e9be0), [Apache-2.0 licence](licenses/Apache-2.0.txt), [source and build](docker/tokenizer-special/README.md).
+
 ## Historical record
 
 Original recipe documentation and scripts use [MIT](LICENSE). Modified runtime files retain their own licences. This repository does not redistribute model weights, adapters or native binaries. Local source notices establish the pins below; no upstream site was contacted during this preparation. Missing model and overlay provenance is explicit and blocks a standalone rebuild.
