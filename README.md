@@ -103,7 +103,7 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 
 ## Quick start
 
-Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md).
+Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md). [Public image GPU measurements](bench/results/2026-12-02-public-image/NOTES.md).
 
 ```sh
 python3 -m pip install huggingface_hub
