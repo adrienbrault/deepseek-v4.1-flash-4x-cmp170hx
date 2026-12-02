@@ -88,3 +88,5 @@ serving/0002-r7f-memory-cap.patch
 ../docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch
 ../docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch
 vllm/0027-tokenize-client-content-as-text.patch
+vllm/0028-solo-prefill.patch
+vllm/0029-api-context-budget.patch

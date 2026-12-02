@@ -142,7 +142,8 @@ def history(current, previous, earlier):
 
 def headline(summary):
     """Only allowlisted headline summaries; incomplete cells remain gaps."""
-    assert summary["schema"] == "headline-summary/1"
+    assert summary["schema"] in ("headline-summary/1","headline-summary/2")
+    streamlined = summary["schema"] == "headline-summary/2"
     cells = summary["cells"]
     xs = [1, 4, 8]
     title = f'{summary["configuration"]} · {summary["date_utc"]} UTC · base name · TP4, {summary["hardware"]["pcie"]}, {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU'
@@ -151,7 +152,7 @@ def headline(summary):
     def values(keys, field):
         return [cells.get(k, {}).get(field, float("nan")) for k in keys]
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.3))
-    keys = [f"specbench-subset-c{c}" for c in xs]
+    keys = ["specbench-c1_36-c1" if c == 1 and streamlined else f"specbench-subset-c{c}" for c in xs]
     for ax, field, label, color in zip(axes[:2], ("output_tok_s", "per_stream_tok_s"),
             ("Wall output tok/s", "Per-stream tok/s (1000 / TPOT p50)"), (AGG, DECODE)):
         ys = values(keys, field)
@@ -161,14 +162,19 @@ def headline(summary):
         axes[2].plot(xs, values(keys, field), marker="o", color=color, label=label)
     axes[2].set(title="TTFT, ms", xlabel="concurrent agents", ylim=(0, None))
     axes[2].set_xticks(xs); axes[2].legend(frameon=False); style(axes[2])
-    fig.suptitle(title + "\nSpec-Bench · stratified 120 prompts · 256 forced tokens · T=0 · client wall includes prefill", fontsize=10)
+    geometry = "36 / 120 / 120 stratified prompts" if streamlined else "stratified 120 prompts"
+    fig.suptitle(title + f"\nSpec-Bench · {geometry} · 256 forced tokens · T=0 · client wall includes prefill", fontsize=10)
     save(fig, "headline-agent.svg", title + "; Spec-Bench wall output, per-stream rate and TTFT")
     fig, axes = plt.subplots(1, 3, figsize=(12, 4.3))
-    for p, a, color in ((1024, 2048, DECODE), (32768, 2048, AGG), (65536, 8192, PREFILL)):
+    contexts = ((65536,8192,PREFILL),) if streamlined else ((1024,2048,DECODE),(32768,2048,AGG),(65536,8192,PREFILL))
+    for p, a, color in contexts:
         keys = [f"code-shared-t{p}-a{a}-c{c}" for c in xs]
         for ax, field in zip(axes, ("aggregate_tok_s", "per_stream_tok_s", "ttft_p50_ms")):
             ax.plot(xs, values(keys, field), marker="o", color=color, label=f"{p//1024}K + {a//1024}K")
-    for ax, label in zip(axes, ("Common-window aggregate tok/s", "Mean stream decode tok/s", "Append TTFT p50, ms")):
+    if streamlined:
+        axes[2].plot(xs, values(keys,"ttft_p99_ms"), marker="s", linestyle="--", color=AGG,label="p99")
+        axes[2].lines[0].set_label("p50")
+    for ax, label in zip(axes, ("Common-window aggregate tok/s", "Mean stream decode tok/s", "Append TTFT, ms" if streamlined else "Append TTFT p50, ms")):
         ax.set(title=label, xlabel="concurrent agents", ylim=(0, None)); ax.set_xticks(xs)
         ax.legend(frameon=False, fontsize=8); style(ax)
     fig.suptitle(title + "\nCached code · 400 forced tokens · T=0, seed15 · shared context · one batch/cell", fontsize=10)

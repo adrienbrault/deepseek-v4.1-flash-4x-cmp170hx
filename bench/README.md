@@ -43,4 +43,6 @@ python3 bench/cpu-clock-screen.py --check-only
 
 ## Headline figures
 
+The current protocol runs 36 stratified Spec-Bench requests at c1 and 120 each at c4 and c8. A single cold 64K warmup feeds three cached coding cells with an 8K append. Qualification adds a 300,000-token input with a 64-token decode. The export accepts complete clean receipts from the served image and retains allowlisted numerical fields. Generate the public summary with `python3 bench/export_headline_v3.py RAW_REPORT summary.json` and the figures with `uv run bench/plot.py --headline summary.json`.
+
 The [2026-11-24 cached-code and Spec-Bench summary](results/2026-11-24-current-r18b-headline/) uses the published x16 ledger values. The detailed x16 report is unavailable locally. Regenerate its SVGs with `python3 bench/plot.py --headline bench/results/2026-11-24-current-r18b-headline/summary.json` from the repository root with Matplotlib installed. `fill_headline.py` is the r7f/r7g exporter for a full `headline-report/2` and the historical README marker layout.

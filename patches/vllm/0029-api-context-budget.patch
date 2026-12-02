@@ -1,0 +1,233 @@
+--- a/vllm/entrypoints/launchers/api_server/app_state.py
++++ b/vllm/entrypoints/launchers/api_server/app_state.py
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++from vllm.entrypoints.serve.utils.context_budget import api_limit
+ import warnings
+ from argparse import Namespace
+ from typing import cast
+@@ -60,6 +61,8 @@
+         BaseModelPath(name=name, model_path=args.model) for name in served_model_names
+     ]
+ 
++    # This input processor lives in the API process. The scheduler retains its native context.
++    engine_client.input_processor.frontend_context_limit = api_limit(vllm_config.model_config.max_model_len)
+     state.engine_client = engine_client
+     state.log_stats = not args.disable_log_stats
+     state.vllm_config = vllm_config
+--- a/vllm/entrypoints/openai/chat_completion/protocol.py
++++ b/vllm/entrypoints/openai/chat_completion/protocol.py
+@@ -3,6 +3,7 @@
+ 
+ # Adapted from
+ # https://github.com/lm-sys/FastChat/blob/168ccc29d3f7edc50823016105c024fe2282732a/fastchat/protocol/openai_api_protocol.py
++from vllm.entrypoints.serve.utils.context_budget import api_limit
+ import time
+ from typing import TYPE_CHECKING, Annotated, Any, ClassVar, Literal
+ 
+@@ -692,7 +693,7 @@
+             max_output_tokens_param = "max_tokens"
+ 
+         return TokenizeParams(
+-            max_total_tokens=model_config.max_model_len,
++            max_total_tokens=api_limit(model_config.max_model_len),
+             max_output_tokens=max_output_tokens,
+             truncate_prompt_tokens=self.truncate_prompt_tokens,
+             truncation_side=self.truncation_side,
+--- a/vllm/entrypoints/openai/completion/protocol.py
++++ b/vllm/entrypoints/openai/completion/protocol.py
+@@ -3,6 +3,7 @@
+ 
+ # Adapted from
+ # https://github.com/lm-sys/FastChat/blob/168ccc29d3f7edc50823016105c024fe2282732a/fastchat/protocol/openai_api_protocol.py
++from vllm.entrypoints.serve.utils.context_budget import api_limit
+ import time
+ from typing import Annotated, Any, Literal
+ 
+@@ -298,7 +299,7 @@
+ 
+     def build_tok_params(self, model_config: ModelConfig) -> TokenizeParams:
+         return TokenizeParams(
+-            max_total_tokens=model_config.max_model_len,
++            max_total_tokens=api_limit(model_config.max_model_len),
+             max_output_tokens=self.max_tokens or 0,
+             truncate_prompt_tokens=self.truncate_prompt_tokens,
+             truncation_side=self.truncation_side,
+--- a/vllm/entrypoints/openai/completion/serving.py
++++ b/vllm/entrypoints/openai/completion/serving.py
+@@ -213,6 +213,7 @@
+                 self.default_sampling_params,
+                 self.override_max_tokens,
+                 truncate_prompt_tokens=request.truncate_prompt_tokens,
++                max_tokens_is_default="max_tokens" not in request.model_fields_set,
+             )
+ 
+             sampling_params: SamplingParams | BeamSearchParams
+--- a/vllm/entrypoints/openai/models/api_router.py
++++ b/vllm/entrypoints/openai/models/api_router.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ 
++from vllm.entrypoints.serve.utils.context_budget import model_cards
+ from fastapi import APIRouter, FastAPI, Request
+ from fastapi.responses import JSONResponse
+ 
+@@ -22,7 +23,7 @@
+     handler = models(raw_request)
+ 
+     models_ = await handler.show_available_models()
+-    return JSONResponse(content=models_.model_dump())
++    return JSONResponse(content=model_cards(models_.model_dump()))
+ 
+ 
+ def attach_router(app: FastAPI):
+--- a/vllm/entrypoints/openai/responses/protocol.py
++++ b/vllm/entrypoints/openai/responses/protocol.py
+@@ -3,6 +3,7 @@
+ 
+ # Adapted from
+ # https://github.com/lm-sys/FastChat/blob/168ccc29d3f7edc50823016105c024fe2282732a/fastchat/protocol/openai_api_protocol.py
++from vllm.entrypoints.serve.utils.context_budget import api_limit
+ import time
+ from typing import Annotated, Any, Literal, TypeAlias
+ 
+@@ -526,7 +527,7 @@
+ 
+     def build_tok_params(self, model_config: ModelConfig) -> TokenizeParams:
+         return TokenizeParams(
+-            max_total_tokens=model_config.max_model_len,
++            max_total_tokens=api_limit(model_config.max_model_len),
+             max_output_tokens=self.max_output_tokens,
+             truncate_prompt_tokens=-1 if self.truncation != "disabled" else None,
+             max_total_tokens_param="max_model_len",
+--- a/vllm/entrypoints/scale_out/token_in_token_out/serving.py
++++ b/vllm/entrypoints/scale_out/token_in_token_out/serving.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
+ 
++from vllm.entrypoints.serve.utils.context_budget import api_limit, remaining
+ import asyncio
+ import itertools
+ import math
+@@ -396,6 +397,9 @@
+                 override_max_tokens=self.override_max_tokens,
+             )
+ 
++        if request.is_sampling_param_provided("max_tokens"):
++            remaining(api_limit(self.model_config.max_model_len),
++                      self._extract_prompt_len(engine_input), sampling_params.max_tokens)
+         if self.force_no_detokenize:
+             sampling_params.detokenize = False
+         sampling_params.output_kind = (
+--- a/vllm/entrypoints/serve/tokenize/serving.py
++++ b/vllm/entrypoints/serve/tokenize/serving.py
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++from vllm.entrypoints.serve.utils.context_budget import api_limit
+ from dataclasses import dataclass
+ from typing import Any, Final
+ 
+@@ -131,7 +132,7 @@
+             tokens=input_ids,
+             token_strs=token_strs,
+             count=len(input_ids),
+-            max_model_len=self.model_config.max_model_len,
++            max_model_len=api_limit(self.model_config.max_model_len),
+         )
+ 
+     async def create_detokenize(
+--- a/vllm/entrypoints/serve/utils/api_utils.py
++++ b/vllm/entrypoints/serve/utils/api_utils.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++from vllm.entrypoints.serve.utils.context_budget import api_limit, remaining
+ import asyncio
+ import functools
+ from collections.abc import Sequence
+@@ -238,19 +239,11 @@
+     default_sampling_params: dict,
+     override_max_tokens: int | None = None,
+     truncate_prompt_tokens: int | None = None,
++    max_tokens_is_default: bool = False,
+ ) -> int:
+-    if truncate_prompt_tokens is not None:
+-        limit = truncate_prompt_tokens
+-        input_length = min(
+-            input_length,
+-            max_model_len if limit == -1 else limit,
+-        )
+-    if max_model_len < input_length:
+-        raise ValueError(
+-            f"Input length ({input_length}) exceeds model's maximum "
+-            f"context length ({max_model_len})."
+-        )
+-    model_max_tokens = max_model_len - input_length
++    # All callers pass the rendered EngineInput. Its length includes actual truncation and media.
++    model_max_tokens = remaining(api_limit(max_model_len), input_length,
++                                 None if max_tokens_is_default else max_tokens)
+     platform_max_tokens = current_platform.get_max_output_tokens(input_length)
+     fallback_max_tokens = (
+         max_tokens
+--- /dev/null
++++ b/vllm/entrypoints/serve/utils/context_budget.py
+@@ -0,0 +1,30 @@
++"""Public HTTP generation context, measured after rendering and media expansion."""
++from vllm.exceptions import VLLMValidationError
++
++API_MAX_TOKENS = 524288
++
++
++def api_limit(engine_limit):
++    return min(engine_limit, API_MAX_TOKENS)
++
++
++def remaining(limit, prompt_len, explicit_output):
++    room = limit - prompt_len
++    if room < 1:
++        raise VLLMValidationError(
++            f"API context limit is {limit} tokens. A prompt of {prompt_len} tokens "
++            "leaves no room for generation.", parameter="input_tokens", value=prompt_len,
++        )
++    if explicit_output is not None and explicit_output > room:
++        raise VLLMValidationError(
++            f"API context limit is {limit} tokens. A prompt of {prompt_len} tokens "
++            f"and requested output of {explicit_output} total {prompt_len + explicit_output}.",
++            parameter="max_tokens", value=explicit_output,
++        )
++    return room
++
++
++def model_cards(payload):
++    for model in payload["data"]:
++        model["max_model_len"] = api_limit(model.get("max_model_len") or API_MAX_TOKENS)
++    return payload
+--- a/vllm/v1/engine/input_processor.py
++++ b/vllm/v1/engine/input_processor.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ 
++from vllm.entrypoints.serve.utils.context_budget import remaining
+ import time
+ from collections.abc import Callable, Mapping
+ from typing import Any, Literal
+@@ -442,6 +443,13 @@
+             prompt_len = length_from_prompt_token_ids_or_embeds(
+                 prompt_token_ids, prompt_embeds
+             )
++            frontend_limit = getattr(self, 'frontend_context_limit', None)
++            if frontend_limit is not None:
++                room = remaining(frontend_limit, prompt_len, sampling_params.max_tokens)
++                if sampling_params.max_tokens is None:
++                    sampling_params.max_tokens = room
++                    if sampling_params.min_tokens > room:
++                        raise VLLMValidationError(f'min_tokens exceeds remaining API output budget {room}')
+             if not 0 <= sampling_params.routed_experts_prompt_start <= prompt_len:
+                 raise VLLMValidationError(
+                     f"routed_experts_prompt_start must be between 0 and "

@@ -1,0 +1,169 @@
+{
+  "sm_count": 108,
+  "layer": 24,
+  "route_sha256": "349def784dee68531c7fcf2234ce01fcfe85e72ee29ffdb6b78559008a2c669e",
+  "library_sha256": "f4a2c726866ccb773921a6082a98fe293bfa35443f71c413989cc5af820d3057",
+  "complete": true,
+  "speed_geomean": 0.7146231450552463,
+  "numeric_pass": false,
+  "geomean_gate_pass": false,
+  "all_shapes_meet_gate": false,
+  "cells": [
+    {
+      "rows": 65,
+      "width": 384,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 441.8559869130453,
+      "w4a8_us": 573.7813313802084,
+      "ratio": 0.7700773147327364
+    },
+    {
+      "rows": 128,
+      "width": 384,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 608.5973183314006,
+      "w4a8_us": 741.376002629598,
+      "ratio": 0.8209023709598873
+    },
+    {
+      "rows": 512,
+      "width": 384,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": false,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": false,
+      "marlin_us": 948.3786424001058,
+      "w4a8_us": 1281.0239791870117,
+      "ratio": 0.7403285635620843
+    },
+    {
+      "rows": 2048,
+      "width": 384,
+      "primary_mode": "eager",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 2358.1013679504395,
+      "w4a8_us": 4010.1545651753745,
+      "ratio": 0.5880325383037482
+    },
+    {
+      "rows": 65,
+      "width": 512,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 486.9120121002197,
+      "w4a8_us": 613.3759816487631,
+      "ratio": 0.793823081874503
+    },
+    {
+      "rows": 128,
+      "width": 512,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 678.9120038350424,
+      "w4a8_us": 817.8346951802571,
+      "ratio": 0.8301335316734207
+    },
+    {
+      "rows": 512,
+      "width": 512,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 1176.5759785970054,
+      "w4a8_us": 1758.549372355143,
+      "ratio": 0.669060531989086
+    },
+    {
+      "rows": 2048,
+      "width": 512,
+      "primary_mode": "eager",
+      "exact_control": {
+        "marlin": false,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": false,
+      "marlin_us": 2937.3440742492676,
+      "w4a8_us": 5255.1679611206055,
+      "ratio": 0.5589438997917228
+    },
+    {
+      "rows": 65,
+      "width": 640,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 589.4826650619507,
+      "w4a8_us": 736.5972995758057,
+      "ratio": 0.8002780697151946
+    },
+    {
+      "rows": 128,
+      "width": 640,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 837.3973369598389,
+      "w4a8_us": 1015.2960220972698,
+      "ratio": 0.8247814614993267
+    },
+    {
+      "rows": 512,
+      "width": 640,
+      "primary_mode": "graph",
+      "exact_control": {
+        "marlin": true,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": true,
+      "marlin_us": 1697.1093018849692,
+      "w4a8_us": 2346.6666539510093,
+      "ratio": 0.7231999905174429
+    },
+    {
+      "rows": 2048,
+      "width": 640,
+      "primary_mode": "eager",
+      "exact_control": {
+        "marlin": false,
+        "w4a8": true
+      },
+      "timing_eligible_for_gate": false,
+      "marlin_us": 3556.3519795735674,
+      "w4a8_us": 6490.453402201334,
+      "ratio": 0.5479358311651044
+    }
+  ]
+}

@@ -2770,5 +2770,88 @@
     "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
     "license": "MIT",
     "sha256": "ff1c92c698b56a8e610f0e68b99d0149e949769bb67d491d352f2163a88c39d3"
+  },
+  {
+    "file": "docker/front-tail/solo-prefill/runner.py",
+    "origin": "vllm/v1/worker/gpu/model_runner.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "134af8fb394e88e10e6b16e87107ed8060fe37af4ffa377eef089d247472f9a3"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/launchers/api_server/app_state.py",
+    "origin": "vllm/entrypoints/launchers/api_server/app_state.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "6ab9f39041692614e4f8a5429ba0f402a99af76ad6c9bacb6d9e8d1590dea411"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/openai/chat_completion/protocol.py",
+    "origin": "vllm/entrypoints/openai/chat_completion/protocol.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "1744039194f66edb6c4505172ada5cd292141a46c8b2b0d8b154e8ff80864a5f"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/openai/completion/protocol.py",
+    "origin": "vllm/entrypoints/openai/completion/protocol.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "2a15b890bf1307257aa774cb5ee5a50c9f38705b6389492be00bdb42cdc604d3"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/openai/completion/serving.py",
+    "origin": "vllm/entrypoints/openai/completion/serving.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "07d37dc188f59ea6ae83abec64a9f226a300c101cdd6ac2f9436fe37ef5d4d4f"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/openai/models/api_router.py",
+    "origin": "vllm/entrypoints/openai/models/api_router.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "dc1a04c573f3dca2120dbe98ce37b99ec377ae35a3dc74e42dbf09c0113001b3"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/openai/responses/protocol.py",
+    "origin": "vllm/entrypoints/openai/responses/protocol.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "ca8636ea6f88fdcbeade21ab0297ac9f3d7f67f686b8cd0e4752985a707d8ce6"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/scale_out/token_in_token_out/serving.py",
+    "origin": "vllm/entrypoints/scale_out/token_in_token_out/serving.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "595a86f595e770053f5a180720953910411a29bb9619626fd85a6c27e6a68038"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/serve/tokenize/serving.py",
+    "origin": "vllm/entrypoints/serve/tokenize/serving.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "9c3ca8d69cd442bdeb3491990a0bc74723a50afb766005cfb44a10b215ffd9bd"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/serve/utils/api_utils.py",
+    "origin": "vllm/entrypoints/serve/utils/api_utils.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "87c78e34d7e2a6150de43c5b7eb81f5aa883a48f6527e76afa3d2cb3709c1b18"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/entrypoints/serve/utils/context_budget.py",
+    "origin": "vllm/entrypoints/serve/utils/context_budget.py",
+    "license": "MIT",
+    "sha256": "d2939d99912a6511c63702e41b34a5e2e9a5c5ac4cac75785ff8a7efadbcadb5"
+  },
+  {
+    "file": "docker/front-tail/admission/vllm/v1/engine/input_processor.py",
+    "origin": "vllm/v1/engine/input_processor.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "c74226c4bbef7a1138f9686f997486f3b9ae8298fa8020aefe5c51e0c0e53505"
   }
 ]
