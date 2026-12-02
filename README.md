@@ -29,10 +29,36 @@ Measured 2026-12-02 UTC on one qualification boot using the base model name (`de
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
+<details>
+<summary>Spec-Bench full table (2026-12-02 UTC)</summary>
+
+120 stratified prompts, 256 forced output tokens, temperature zero, base model name (`deepseek-v4.1-flash-1017`). [Summary][summary]
+
+| Streams | Wall output tok/s | Per-stream tok/s | Verify step, ms | TTFT p50 / p99 | Acceptance length |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 152.3 | 187.3 | 16.17 | 326.7 / 473.8 ms | 3.03 |
+| 4 | 330.8 | 90.4 | 30.60 | 252.0 / 964.0 ms | 2.77 |
+| 8 | 422.8 | 57.0 | 41.44 | 262.1 / 1,022.3 ms | 2.36 |
+
+</details>
+
 ![Cached coding decode and append time to first token](docs/img/headline-code.svg)
 
+<details>
+<summary>Cached code 64K + 8K full table (2026-12-02 UTC)</summary>
+
+Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced output tokens, temperature zero, seed 15, one batch per cell. Decode rates and step times cover the common decode-only window; append TTFT is reported separately. [Summary][summary]
+
+| Streams | Aggregate decode tok/s | Mean per-stream tok/s | Step, ms | Append TTFT p50 / p99 | Accepted / step |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 323.1 | 323.1 | 17.08 | 1.95 / 1.95 s | 5.39 |
+| 4 | 604.1 | 151.0 | 31.28 | 6.04 / 8.77 s | 4.69 |
+| 8 | 709.7 | 88.7 | 38.41 | 10.62 / 21.82 s | 3.35 |
+
+</details>
+
 - **Offline quality** ([Quality receipt][quality])
-  - **Scope:** `102,400` jointly finite teacher-forced positions against official DeepSeek-V4.1-Flash logits.
+  - **Scope:** `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.65%`).
 
@@ -51,37 +77,7 @@ Measured 2026-12-02 UTC on one qualification boot using the base model name (`de
   - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
   - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through `17,084` qualification steps).
 
-## Full results
-
-### Spec-Bench (2026-12-02 UTC)
-
-120 stratified prompts, 256 forced output tokens, temperature zero, base model name (`deepseek-v4.1-flash-1017`). [Summary][summary]
-
-| Streams | Wall output tok/s | Per-stream tok/s | Verify step, ms | TTFT p50 / p99 | Acceptance length |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 152.3 | 187.3 | 16.17 | 326.7 / 473.8 ms | 3.03 |
-| 4 | 330.8 | 90.4 | 30.60 | 252.0 / 964.0 ms | 2.77 |
-| 8 | 422.8 | 57.0 | 41.44 | 262.1 / 1,022.3 ms | 2.36 |
-
-### Cached code `64K + 8K` (2026-12-02 UTC)
-
-Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced output tokens, temperature zero, seed 15, one batch per cell. Decode rates and step times cover the common decode-only window; append TTFT is reported separately. [Summary][summary]
-
-| Streams | Aggregate decode tok/s | Mean per-stream tok/s | Step, ms | Append TTFT p50 / p99 | Accepted / step |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 323.1 | 323.1 | 17.08 | 1.95 / 1.95 s | 5.39 |
-| 4 | 604.1 | 151.0 | 31.28 | 6.04 / 8.77 s | 4.69 |
-| 8 | 709.7 | 88.7 | 38.41 | 10.62 / 21.82 s | 3.35 |
-
-### Offline quality (2026-12-02 UTC)
-
-Teacher-forced comparison against the official checkpoint on 50 frozen rows of 2,048 tokens (102,400 positions). [Quality receipt][quality]
-
-| Configuration | Finite positions | KL(candidate ∥ official), nats | Top-1 agreement | Next-token accuracy |
-| --- | ---: | ---: | ---: | ---: |
-| `24× MXFP4 + 16× A4NX` front-and-tail, INT8 | 102,400 | 0.029885 | 93.6748% | 63.55% |
-
-### Progression across served configurations
+## Progression across served configurations
 
 Earlier measurements come from their dated qualification boots on the same 4× CMP 170HX box. [Serving history](docs/HISTORY.md)
 
