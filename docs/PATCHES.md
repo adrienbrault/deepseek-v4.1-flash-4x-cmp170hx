@@ -2,6 +2,14 @@
 
 Apply each component group in its listed order to its stated base. `patches/series` is the package index and `patches/manifest.json` records targets and SHA256 digests. The groups have different source roots and are not one stream to apply blindly with `git am`. Optional features present in base patches are enabled only by the served configuration. Format-patch assistant trailers have been removed from mail metadata; copyright and licence text and diff bodies are retained.
 
+The current runtime adds three ordered patches after the native parent. The tokenizer backport builds into the child image. The selector and admission patches are mounted as hash-pinned modules from the serving plan.
+
+| Patch | Purpose | Base and licence |
+| --- | --- | --- |
+| [0027](../patches/vllm/0027-tokenize-client-content-as-text.patch) | Encode message literals with ordinary tokenization and retain template-owned structure. | Native hybrid parent, vLLM Apache-2.0. |
+| [0028](../patches/vllm/0028-solo-prefill.patch) | Use eager execution for solo prefill between mixed graph sizes. | Published full-and-piecewise runner, vLLM Apache-2.0. |
+| [0029](../patches/vllm/0029-api-context-budget.patch) | Enforce the combined 524,288-token admission budget on generation requests and advertise it to clients. | Tokenizer child, vLLM Apache-2.0 and original MIT budget helper. |
+
 | order | patch | one-line purpose | target files | base and licence |
 | ---: | --- | --- | --- | --- |
 | 01 | [patches/vllm/0001-Support-software-FP8-cache-conversions-on-Ampere.patch](../patches/vllm/0001-Support-software-FP8-cache-conversions-on-Ampere.patch) | Support software FP8 cache conversions on Ampere | `vllm/models/deepseek_v4/common/ops/cache_utils.py`, `vllm/models/deepseek_v4/common/ops/fused_indexer_q.py`, `vllm/models/deepseek_v41/common/ops/cache_utils.py`, `vllm/models/deepseek_v41/common/ops/fused_compress_quant_cache.py`, `vllm/models/deepseek_v41/common/ops/indexer_k_store.py`, `vllm/v1/attention/ops/fp8_sm80.py`, `vllm/v1/attention/ops/rocm_aiter_mla_sparse.py` | `df3bd094aeea829f27baa0a5282830464f601d9f`; Apache-2.0 |

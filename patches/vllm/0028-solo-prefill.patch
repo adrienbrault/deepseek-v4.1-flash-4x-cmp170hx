@@ -1,0 +1,32 @@
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -1969,6 +1969,10 @@
+                     batch_req_state.num_scheduled_tokens,
+                 )
+ 
++        solo_eager = use_solo_prefill_eager(num_reqs, num_toks, batch_req_state, dummy_run)
++        if solo_eager and not getattr(self, "_solo_prefill_logged", False):
++            logger.info("SOLO_PREFILL_EAGER rank=%s live=%s", torch.distributed.get_rank(), num_toks)
++            self._solo_prefill_logged = True
+         batch_desc, dp_sync_state = dispatch_cg_and_sync_dp(
+             self.cudagraph_manager,
+             num_reqs,
+@@ -1977,7 +1981,7 @@
+             self.dp_size,
+             self.dp_rank,
+             max_query_len=max_query_len,
+-            need_eager=is_profile or skip_compiled or wide_decode,
++            need_eager=is_profile or skip_compiled or wide_decode or solo_eager,
+             num_active_loras=num_active_loras,
+             parallel_config=self.parallel_config,
+             allow_ubatching=(
+@@ -2833,3 +2837,9 @@
+         elif step % (every * 40) == 0:
+             logger.info("DSV41_RANK_VOTE ok steps=%d corrected=%d", step, vals[0])
+     return num_sampled, num_rejected
++
++
++def use_solo_prefill_eager(requests, tokens, state, dummy):
++    return (not dummy and requests == 1 and 64 < tokens < 1024
++            and tokens not in (128, 256, 512) and state is not None
++            and state.has_prefill and not state.decode_graph_eligible)

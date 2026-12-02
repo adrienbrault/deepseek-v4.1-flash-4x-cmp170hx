@@ -1,0 +1,112 @@
+{
+  "active_utc": "2026-12-02T10:38:35Z",
+  "verified_utc": "2026-12-02T10:38:48Z",
+  "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+  "http_health": 200,
+  "engine_max_model_len": 1048576,
+  "kv_tokens": 2983123,
+  "solo_eager_rows_by_rank": {
+    "1": "129",
+    "2": "129",
+    "3": "129",
+    "0": "129"
+  },
+  "mixed_replay_buckets_all_ranks": [
+    128,
+    256,
+    512,
+    1024
+  ],
+  "captures": 20,
+  "votes": {
+    "2": {
+      "corrections": 0,
+      "steps": 232
+    },
+    "0": {
+      "corrections": 0,
+      "steps": 232
+    },
+    "1": {
+      "corrections": 0,
+      "steps": 232
+    },
+    "3": {
+      "corrections": 0,
+      "steps": 232
+    }
+  },
+  "pcie": [
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16"
+  ],
+  "power_limit_w_by_card": [
+    225,
+    225,
+    225,
+    225
+  ],
+  "volatile_ecc_corrected": 0,
+  "volatile_ecc_uncorrected": 0,
+  "boot_xids": 0,
+  "admission": {
+    "api_limit": 524288,
+    "aliases": [
+      "deepseek-v4.1-flash-1017",
+      "deepseek-v4.1-flash-1017-abliterated",
+      "deepseek-v4.1-flash-1017-abliterated-fast",
+      "deepseek-v4.1-flash-1017-fast"
+    ],
+    "rejected_cases": [
+      "explicit combined",
+      "chat stream",
+      "prompt IDs alone"
+    ],
+    "accepted_prompt_tokens": 1,
+    "accepted_output_budget": 524287,
+    "generated_before_stop": 1
+  },
+  "greedy_identity": {
+    "matching_prompt_lengths": [
+      61,
+      111,
+      181,
+      311
+    ],
+    "completion_token_counts": [
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "restored_snapshot": {
+    "verified_utc": "2026-12-02T10:46:55Z",
+    "gpu_used_mib_by_rank": [
+      79609,
+      63765,
+      79447,
+      79621
+    ],
+    "gpu_total_mib_by_rank": [
+      81920,
+      65536,
+      81920,
+      81920
+    ],
+    "model_load_gib_by_rank": [
+      68.48,
+      53.08,
+      68.45,
+      68.56
+    ],
+    "graph_pool_gib_by_rank": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ]
+  }
+}

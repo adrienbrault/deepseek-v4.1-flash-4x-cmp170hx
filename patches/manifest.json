@@ -1084,7 +1084,7 @@
   },
   {
     "file": "patches/vllm/0027-tokenize-client-content-as-text.patch",
-    "purpose": "Preserve literal chat text, structured tool calls and typed image placeholders in the optional tokenizer child.",
+    "purpose": "Preserve literal chat text, structured tool calls and typed image placeholders in the tokenizer child.",
     "targets": [
       "vllm/renderers/deepseek_v4.py",
       "vllm/tokenizers/deepseek_v41.py",
@@ -1095,5 +1095,35 @@
     "upstream": "https://github.com/vllm-project/vllm",
     "upstream_commit": "6cddaa4dd48c6494433765f318ff6efcbc5e9be0",
     "sha256": "774c40407358a0c186b04683513f5eefb74182e4c8b28ba331d48c150cfe579b"
+  },
+  {
+    "file": "patches/vllm/0028-solo-prefill.patch",
+    "purpose": "Use eager execution for a solo prefill between piecewise capture sizes.",
+    "targets": [
+      "vllm/v1/worker/gpu/model_runner.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Published mixed-piecewise runner b9670034113b9a51bd267d7ddc00b73b2cc2d58d3d25afe189f742ad10c709b4",
+    "sha256": "78173eb752b6a3c7bf89030aa541f6ae13d8c01239f015bfea9e3295fc87044e"
+  },
+  {
+    "file": "patches/vllm/0029-api-context-budget.patch",
+    "purpose": "Enforce a 524,288-token rendered input plus output budget on generation requests.",
+    "targets": [
+      "vllm/entrypoints/launchers/api_server/app_state.py",
+      "vllm/entrypoints/openai/chat_completion/protocol.py",
+      "vllm/entrypoints/openai/completion/protocol.py",
+      "vllm/entrypoints/openai/completion/serving.py",
+      "vllm/entrypoints/openai/models/api_router.py",
+      "vllm/entrypoints/openai/responses/protocol.py",
+      "vllm/entrypoints/scale_out/token_in_token_out/serving.py",
+      "vllm/entrypoints/serve/tokenize/serving.py",
+      "vllm/entrypoints/serve/utils/api_utils.py",
+      "vllm/entrypoints/serve/utils/context_budget.py",
+      "vllm/v1/engine/input_processor.py"
+    ],
+    "license": "Apache-2.0 and MIT",
+    "base": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+    "sha256": "14573f946ad3d1181847b625300cee2f8276efaca4eabeb779efb9f25da056f4"
   }
 ]
