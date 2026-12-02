@@ -1,0 +1,34 @@
+{
+  "ranks": [
+    {
+      "rank": 0,
+      "nominal_gib": 64,
+      "model_load_gib": 53.08,
+      "reported_kv_budget_gib": 5.24,
+      "graph_bytes": 870318080
+    },
+    {
+      "rank": 1,
+      "nominal_gib": 80,
+      "model_load_gib": 68.48,
+      "reported_kv_budget_gib": 5.26,
+      "graph_bytes": 870318080
+    },
+    {
+      "rank": 2,
+      "nominal_gib": 80,
+      "model_load_gib": 68.45,
+      "reported_kv_budget_gib": 5.29,
+      "graph_bytes": 870318080
+    },
+    {
+      "rank": 3,
+      "nominal_gib": 80,
+      "model_load_gib": 68.56,
+      "reported_kv_budget_gib": 5.18,
+      "graph_bytes": 870318080
+    }
+  ],
+  "shared_kv_budget_gib_per_rank": 5.18,
+  "description": "The KV estimate uses four times the smallest rank budget. The balance of nominal capacity includes other allocations, device reservations and unused memory."
+}

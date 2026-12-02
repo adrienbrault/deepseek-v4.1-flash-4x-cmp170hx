@@ -28,3 +28,14 @@ Each cold prompt ran once. At 300K, all four ranks replayed the six-row FULL gra
 | Public base-only | 2,898,876 | 4 × Gen3 x16 | 0 | 0 | 0 |
 
 The public run completed 8,283 vote steps per rank and allocated 79,800 fewer KV slots (2.68%). The four-equal-card configuration and the optional adapter on the published image retain CPU validation only.
+
+## GPU memory and chart sources
+
+The four workers loaded 258.57 GiB of model weights and buffers and allocated 3.24 GiB of CUDA graphs. The rounded worker KV budgets ranged from 5.18 to 5.29 GiB. Using the smallest budget on all four ranks gives about 20.72 GiB for shared KV. The remaining 21.47 GiB of nominal capacity includes other allocations, device reservations and free memory. [Per-rank counters](memory.json).
+
+Rebuild the rounded throughput, latency and VRAM charts from the repository root.
+
+```sh
+run=bench/results/2026-12-02-public-image
+uv run bench/plot.py --headline "$run/summary.json" --vram "$run/memory.json"
+```

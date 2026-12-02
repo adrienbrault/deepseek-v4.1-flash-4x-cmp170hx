@@ -1,0 +1,145 @@
+{
+  "schema": "headline-summary/2",
+  "configuration": "GHCR base-only, front-tail 24 MXFP4 + 16 A4NX, dual FULL graphs",
+  "image": "sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f",
+  "source_sha256": "20269ddd85798bf4dcfc9bcb8cbf8397809364ebc1e80d657d6f91ad452fd31a",
+  "date_utc": "2026-12-02",
+  "start_utc": "2026-12-02T17:43:33+00:00",
+  "served_name": "deepseek-v4.1-flash-1017",
+  "publication_ready": true,
+  "hardware": {
+    "pcie": "Gen3 x16 per GPU",
+    "power_cap_w_per_gpu": 225,
+    "gpus": 4,
+    "tp": 4
+  },
+  "kv_pool_tokens": 2898876,
+  "health": {
+    "http_200": true,
+    "xids": 0,
+    "volatile_ecc": 0,
+    "rank_votes": [
+      {
+        "rank": 0,
+        "steps": 8283,
+        "corrected": 0
+      },
+      {
+        "rank": 1,
+        "steps": 8283,
+        "corrected": 0
+      },
+      {
+        "rank": 2,
+        "steps": 8283,
+        "corrected": 0
+      },
+      {
+        "rank": 3,
+        "steps": 8283,
+        "corrected": 0
+      }
+    ]
+  },
+  "protocols": {
+    "specbench": {
+      "requests_by_concurrency": [
+        36,
+        120,
+        120
+      ],
+      "strata": 6,
+      "output_tokens": 256,
+      "temperature": 0,
+      "c1_ids_sha256": "c4dc45359c43a7a8ee14794b13c9295e43579e031b52aa4186bbd71f34b645c3",
+      "parent_ids_sha256": "a0561700b57c2bac68fbdcc6c4cc4bbe9b74c94235f31d096db88984fa75b4b6"
+    },
+    "cached_code": {
+      "shared_prefix_tokens": 65536,
+      "append_tokens": 8192,
+      "output_tokens": 400,
+      "temperature": 0,
+      "seed": 15,
+      "tasks_sha256": "19546008de5db5c50ebf28542ac5da4e240f7d9da7d01af7d08508711dc1698a",
+      "corpus_sha256": "354df35349a56e3ea59d2d7744250c23e9e5926a6c34e4401fef9031fc0dfdc8"
+    }
+  },
+  "cells": {
+    "specbench-c1_36-c1": {
+      "output_tok_s": 159.95371610650176,
+      "per_stream_tok_s": 205.76074348760395,
+      "verify_step_ms": 15.16107568326572,
+      "acceptance_length": 3.1195542046605875,
+      "ttft_p50_ms": 336.33271750295535,
+      "ttft_p99_ms": 834.0170826493696,
+      "duration_s": 57.616667023001355,
+      "requests": 36,
+      "output_tokens": 9216
+    },
+    "code-shared-t65536-a8192-c1": {
+      "aggregate_tok_s": 341.0516111598174,
+      "per_stream_tok_s": 341.0516111598174,
+      "step_ms": 16.23746007680893,
+      "accepted_per_step": 5.354166666666667,
+      "ttft_p50_ms": 1923.7399101257324,
+      "ttft_p99_ms": 1923.7399101257324,
+      "requests": 1
+    },
+    "specbench-subset-c4": {
+      "output_tok_s": 355.14829508510456,
+      "per_stream_tok_s": 98.04475632691612,
+      "verify_step_ms": 27.942407316297672,
+      "acceptance_length": 2.7396065165138435,
+      "ttft_p50_ms": 228.28105599910486,
+      "ttft_p99_ms": 1731.8132795122801,
+      "duration_s": 86.4990777799976,
+      "requests": 120,
+      "output_tokens": 30720
+    },
+    "code-shared-t65536-a8192-c4": {
+      "aggregate_tok_s": 662.990448083711,
+      "per_stream_tok_s": 165.74761202092776,
+      "step_ms": 29.34189957957114,
+      "accepted_per_step": 4.709677419354838,
+      "ttft_p50_ms": 5648.906230926514,
+      "ttft_p99_ms": 7959.304711818695,
+      "requests": 4
+    },
+    "specbench-subset-c8": {
+      "output_tok_s": 484.65491128270276,
+      "per_stream_tok_s": 65.45141367103088,
+      "verify_step_ms": 36.182779447587656,
+      "acceptance_length": 2.3682140653917334,
+      "ttft_p50_ms": 236.06464250042336,
+      "ttft_p99_ms": 653.5548464294698,
+      "duration_s": 63.38530629700108,
+      "requests": 120,
+      "output_tokens": 30720
+    },
+    "code-shared-t65536-a8192-c8": {
+      "aggregate_tok_s": 730.8176326730821,
+      "per_stream_tok_s": 91.35220408413527,
+      "step_ms": 37.163747208459036,
+      "accepted_per_step": 3.357142857142857,
+      "ttft_p50_ms": 9742.403745651245,
+      "ttft_p99_ms": 20262.391777038574,
+      "requests": 8
+    }
+  },
+  "cold_64k": {
+    "prompt_tokens": 65536,
+    "ttft_ms": 11701.959609985352,
+    "input_tok_s": 5600.429516444216
+  },
+  "long_300k": {
+    "prompt_tokens": 300000,
+    "output_tokens": 64,
+    "input_tok_s": 5177.502027854961,
+    "ttft_s": 57.943,
+    "decode_tok_s": 710.08,
+    "client_inter_chunk_tok_s": 710.08,
+    "server_after_first_tok_s": 276.7145496954469,
+    "server_decode_seconds": 0.22767144000681583
+  },
+  "profile_label": "Base only"
+}
