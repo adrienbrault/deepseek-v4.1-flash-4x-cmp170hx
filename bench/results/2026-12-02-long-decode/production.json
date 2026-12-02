@@ -1,0 +1,104 @@
+{
+  "active_utc": "2026-12-02T13:14:42Z",
+  "verified_utc": "2026-12-02T13:15:47Z",
+  "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+  "service_active": true,
+  "http_health": 200,
+  "aliases": [
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1017-fast",
+    "deepseek-v4.1-flash-1017-abliterated",
+    "deepseek-v4.1-flash-1017-abliterated-fast"
+  ],
+  "api_context_budget_tokens": 524288,
+  "engine_max_model_len": 1048576,
+  "kv_tokens": 2978676,
+  "greedy_controls": {
+    "count": 4,
+    "replies": [
+      "42",
+      "42",
+      "42",
+      "42"
+    ]
+  },
+  "pcie": [
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16"
+  ],
+  "power_limit_w_by_rank": [
+    225,
+    225,
+    225,
+    225
+  ],
+  "volatile_ecc": 0,
+  "kernel_xids": 0,
+  "ranks": [
+    {
+      "rank": 0,
+      "new_full_captures": 8,
+      "all_graph_bytes": 968884224,
+      "long_replay": {
+        "context_tokens": 300000,
+        "rows": 6,
+        "scheduled_bound": 300006
+      },
+      "vote_steps": 237,
+      "vote_corrections": 0
+    },
+    {
+      "rank": 1,
+      "new_full_captures": 8,
+      "all_graph_bytes": 968884224,
+      "long_replay": {
+        "context_tokens": 300000,
+        "rows": 6,
+        "scheduled_bound": 300006
+      },
+      "vote_steps": 237,
+      "vote_corrections": 0
+    },
+    {
+      "rank": 2,
+      "new_full_captures": 8,
+      "all_graph_bytes": 968884224,
+      "long_replay": {
+        "context_tokens": 300000,
+        "rows": 6,
+        "scheduled_bound": 300006
+      },
+      "vote_steps": 237,
+      "vote_corrections": 0
+    },
+    {
+      "rank": 3,
+      "new_full_captures": 8,
+      "all_graph_bytes": 968884224,
+      "long_replay": {
+        "context_tokens": 300000,
+        "rows": 6,
+        "scheduled_bound": 300006
+      },
+      "vote_steps": 237,
+      "vote_corrections": 0
+    }
+  ],
+  "long_check": {
+    "prompt_tokens": 300000,
+    "completion_tokens": 64,
+    "ttft_s": 59.051,
+    "output_ids_sha256": "c0b815eb36319c759b8a7da3b7d6793c5ceb06e41bfe38e1bc4f4c6c678463c1",
+    "matched_frozen_ids": true
+  },
+  "rank_vote_monitor_active": true,
+  "pcie_logger_active": true,
+  "bound_overlay_sha256": {
+    "vllm/v1/worker/gpu/cudagraph_utils.py": "f097b376759420762de5ddc7bed61d627d6784940547ca73fc548b6f79d2aed3",
+    "vllm/v1/worker/gpu/model_runner.py": "0db9cd5646ce7523ae7148db4bfa692a528d75869b7318e7269e3b078c2a5d32",
+    "vllm/v1/worker/gpu/dsv41_ctx_bucket.py": "a42312a1e199581571737f8c679c4d8c0ffc7566121c8cce9ae8ecaecf391623",
+    "vllm/v1/attention/backends/mla/indexer.py": "1d71deb8147ea3ad19a8fa079a459b9d7afabcdbc5c4299b6de5a0d1ed99fa37"
+  }
+}

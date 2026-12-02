@@ -4,6 +4,8 @@ The front+tail 24-layer MXFP4 hybrid with INT8 A4NX and full plus piecewise grap
 
 At 10:38:35 UTC on December 2 the base moved to the tokenizer child, with an eager path for solo prefill between piecewise sizes and a 524,288-token API admission limit. The serving check at 10:38:48 UTC verified the advertised limit on all four aliases, the combined-budget boundary, mixed graph replay and rank voting. [Production checks](../bench/results/2026-12-02-512k-api/production.json).
 
+At 13:14:42 UTC on December 2 the service enabled eight additional FULL graphs per rank for one or two decode sessions above 262,144 tokens. The new boot allocated 2,978,676 KV slots. The 300K qualification recorded 273.28 server decode tok/s and 707.79 tok/s between streamed chunks. [Qualification](../bench/results/2026-12-02-long-decode/NOTES.md) · [Cutover](../bench/results/2026-12-02-long-decode/production.json).
+
 ## Historical record
 
 The table records changes of the daily definition. A selected definition can remain stopped. The numeric history figure uses only the dated summaries available in this repository; earlier entries without November suite summaries are omitted.

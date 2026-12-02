@@ -16,7 +16,7 @@ INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'SERVING_CONFIG_ROOT',
 
 def validate_plan(plan):
     """Keep the front+tail launch settings and adaptive verification receipt aligned."""
-    if plan['definition'] != 'front-tail-24-solo-prefill-512k-api':
+    if plan['definition'] != 'front-tail-24-long-decode-512k-api':
         raise ValueError('unsupported serving export definition')
     for mount in plan['bind_inputs'].values():
         if 'sha256' in mount:
@@ -28,6 +28,8 @@ def validate_plan(plan):
         if options[options.index(flag) + 1] != '55834574848':
             raise ValueError('selected definition requires the exact 52 GiB memory pair')
     env = plan['environment']
+    if env.get('DSV41_CTX_BUCKET_WIDE') != '1' or env.get('DSV41_CTX_BUCKET') != '1':
+        raise ValueError('selected definition requires both decode context buckets')
     if env.get('VLLM_DSV41_PREFILL_SHARE') != plan['policy']['prefill_share'] or env['VLLM_DSV41_PREFILL_SHARE'] != 'half':
         raise ValueError('selected definition requires half-share prefill')
     if env.get('DSV41_TRUE_RING') != '1' or env.get('VLLM_DSV41_ADAPTIVE_VERIFY_POLICY') != '/configs-hav/policy.json':

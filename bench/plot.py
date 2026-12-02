@@ -169,7 +169,10 @@ def headline(summary):
     xs = [1, 4, 8]
     x_pos = [0, 1, 2]
     x_labels = ["c1", "c4", "c8"]
-    hw = f'{summary["date_utc"]} UTC · TP4 · {summary["hardware"]["pcie"]} · {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU · T=0'
+    hw = f'{summary["date_utc"]} UTC · TP4'
+    if summary.get("hardware"):
+        hw += f' · {summary["hardware"]["pcie"]} · {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU'
+    hw += " · T=0"
     if not summary["publication_ready"]:
         hw += " · INCOMPLETE DRAFT"
 

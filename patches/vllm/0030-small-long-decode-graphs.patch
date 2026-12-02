@@ -1,0 +1,268 @@
+--- a/vllm/v1/worker/gpu/dsv41_ctx_bucket.py
++++ b/vllm/v1/worker/gpu/dsv41_ctx_bucket.py
+@@ -1,19 +1,63 @@
+ # SPDX-License-Identifier: Apache-2.0
+ """Decode-context selection for the r18b Ampere target."""
+ import os
++from dataclasses import replace
+ from enum import Enum, auto
+
+
+ SHORT_DECODE_CONTEXT = 262_144
++WIDE_DECODE_CONTEXT = 524_288
+
+
+ class DecodeContextBucket(Enum):
+     SHORT = auto()
+     EAGER = auto()
++    WIDE = auto()
+
+
+ def enabled() -> bool:
+     return os.environ.get("DSV41_CTX_BUCKET", "0") == "1"
++
++
++
++def wide_enabled(short_enabled, max_model_len):
++    switch = os.environ.get("DSV41_CTX_BUCKET_WIDE", "0")
++    if switch not in ("0", "1"):
++        raise ValueError(f"invalid DSV41_CTX_BUCKET_WIDE={switch!r}")
++    if switch == "1" and (not short_enabled or max_model_len != 1_048_576):
++        raise ValueError("small FULL twins require the active short bucket on the pinned 1M engine")
++    return switch == "1"
++
++
++def small_short(desc):
++    return (desc.cg_mode.name == "FULL"
++            and desc.indexer_context_bucket is DecodeContextBucket.SHORT
++            and desc.num_reqs in (1, 2) and 0 < desc.num_tokens <= 12
++            and desc.uniform_token_count is not None and desc.num_ubatches == 1)
++
++
++def small_wide(desc):
++    return replace(desc, indexer_context_bucket=DecodeContextBucket.WIDE)
++
++
++def captured_twins(planned, graphs):
++    short = {desc for desc in planned if small_short(desc)}
++    wanted = {small_wide(desc) for desc in short}
++    actual = {desc for desc in graphs if desc.indexer_context_bucket is DecodeContextBucket.WIDE}
++    if not wanted or not short.issubset(graphs) or actual != wanted:
++        raise RuntimeError(f"incomplete small FULL captures: {len(actual)} wide vs {len(wanted)} planned")
++    return len(actual)
++
++
++def select_small_twin(desc, graphs, num_reqs, num_tokens, num_active_loras):
++    if small_short(desc):
++        twin = small_wide(desc)
++        if twin in graphs:
++            return twin
++    # Match dispatch_cg_and_sync_dp(need_eager=True), including unpadded live
++    # geometry and actual (not capture-specialized) LoRA count.
++    return type(desc)(cg_mode=type(desc.cg_mode).NONE, num_reqs=num_reqs,
++                      num_tokens=num_tokens, num_active_loras=num_active_loras)
+
+
+ def disabled_reason(config, device, platform, full_decode_only) -> str | None:
+@@ -55,6 +99,8 @@
+ def decode_max_seq_len(
+     bucket: DecodeContextBucket, batch_max: int, seq_lens_cpu_upper_bound, num_decodes: int
+ ) -> int:
++    if bucket is DecodeContextBucket.WIDE:
++        return WIDE_DECODE_CONTEXT
+     if bucket is DecodeContextBucket.SHORT:
+         return SHORT_DECODE_CONTEXT
+     # Match the daily's active batch bound, including prefills, whenever it fits.
+--- a/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -51,7 +51,7 @@
+ from vllm.v1.worker.gpu.attn_utils import build_slot_mappings_by_layer
+ from vllm.v1.worker.gpu.block_table import BlockTables
+ from vllm.v1.worker.gpu.cp_utils import prepare_dcp_local_seq_lens
+-from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket
++from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket, small_short, small_wide
+ from vllm.v1.worker.gpu.input_batch import (
+     InputBatch,
+     InputBuffers,
+@@ -184,10 +184,12 @@
+         ubatch_runner: "UBatchRunner | None" = None,
+         decode_request_sizes: Sequence[int] | None = None,
+         indexer_context_bucket: DecodeContextBucket | None = None,
++        wide_twins: bool = False,
+     ):
+         self.vllm_config = vllm_config
+         self.decode_request_sizes = decode_request_sizes
+         self.indexer_context_bucket = indexer_context_bucket
++        self.wide_twins = wide_twins
+         self.device = device
+         self.max_num_reqs = vllm_config.scheduler_config.max_num_seqs
+         self.compilation_config = vllm_config.compilation_config
+@@ -425,6 +427,10 @@
+             self._init_tbo_candidates(decode_mode, descs_by_mode)
+         for mode, descs in descs_by_mode.items():
+             descs.sort(key=lambda d: d.num_tokens, reverse=True)
++            if self.wide_twins and mode == CUDAGraphMode.FULL:
++                # The profile samples the first two largest incumbent FULL graphs.
++                # Preserve their order and the request-keyed dispatch tables below.
++                descs += [small_wide(d) for d in descs if small_short(d)]
+             self._capture_descs[mode] = descs
+
+         # A uniform decode batch looks up its request count among the graphs of
+@@ -700,6 +706,7 @@
+         varlen_decode: bool = False,
+         ubatch_runner: "UBatchRunner | None" = None,
+         indexer_context_bucket: DecodeContextBucket | None = None,
++        wide_twins: bool = False,
+     ):
+         super().__init__(
+             vllm_config,
+@@ -710,6 +717,7 @@
+             varlen_decode=varlen_decode,
+             ubatch_runner=ubatch_runner,
+             indexer_context_bucket=indexer_context_bucket,
++            wide_twins=wide_twins,
+         )
+         self.hidden_states: torch.Tensor | None = None
+         self.aux_hidden_states: list[torch.Tensor] = []
+@@ -1138,6 +1146,12 @@
+             # double-counted.
+             num_full_graphs = len(manager._capture_descs.get(CUDAGraphMode.FULL, []))
+             full_estimate = _extrapolate_full_graph_memory(mem_samples, num_full_graphs)
++            if manager.wide_twins:
++                captures = manager._capture_descs[CUDAGraphMode.FULL]
++                shorts = sum(d.indexer_context_bucket is not DecodeContextBucket.WIDE for d in captures)
++                short_estimate = _extrapolate_full_graph_memory(mem_samples, shorts)
++                logger.info("HEADLINE_LONG_PROFILE added_graph_budget_bytes=%s",
++                            full_estimate - short_estimate)
+             return max(measured - sum(mem_samples) + full_estimate, 0)
+         finally:
+             compilation_counter.num_cudagraph_captured = saved_num_cudagraph_captured
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -131,6 +131,7 @@
+     DecodeContextBucket,
+     disabled_reason as ctx_bucket_disabled_reason,
+     exceeds_short_context,
++    WIDE_DECODE_CONTEXT, captured_twins, select_small_twin, wide_enabled,
+ )
+ from vllm.v1.worker.gpu.ec_connector import get_ec_connector
+ from vllm.v1.worker.gpu.eplb_utils import EPLBController, step_eplb_after
+@@ -250,6 +251,7 @@
+             vllm_config, self.device, current_platform, CUDAGraphMode.FULL_DECODE_ONLY
+         )
+         self.ctx_bucket = reason is None
++        self.ctx_wide = wide_enabled(self.ctx_bucket, self.max_model_len)
+         if self.ctx_bucket:
+             logger.info(
+                 "DSV41 ctx bucket enabled (short decode width %d)",
+@@ -831,6 +833,7 @@
+             indexer_context_bucket=(
+                 DecodeContextBucket.SHORT if self.ctx_bucket else None
+             ),
++            wide_twins=self.ctx_wide,
+         )
+         if self.cache_config.kv_sharing_fast_prefill and self.pcp_manager is None:
+             self.fast_prefill = FastPrefillHelper(
+@@ -1236,6 +1239,11 @@
+         end_time = time.perf_counter()
+         elapsed_time = end_time - start_time
+         cuda_graph_size = start_free_gpu_memory - end_free_gpu_memory
++        if self.ctx_wide and not profile_only and capture_decoder:
++            manager = self.cudagraph_manager
++            count = captured_twins(manager._capture_descs[CUDAGraphMode.FULL], manager.graphs)
++            logger.info("HEADLINE_LONG_FULL_CAPTURE rank=%s twins=%s graph_bytes=%s",
++                        torch.distributed.get_rank(), count, cuda_graph_size)
+         # This usually takes 5~20 seconds.
+         logger.info(
+             "Graph capturing finished in %.0f secs, took %.2f GiB",
+@@ -1956,6 +1964,7 @@
+             skip_compiled = True
+
+         wide_decode = False
++        long_bound = 0
+         if self.ctx_bucket:
+             if batch_req_state is None:
+                 # Explicit long-context dummy runs also need the eager lane.
+@@ -1964,10 +1973,17 @@
+                     > SHORT_DECODE_CONTEXT
+                 )
+             elif batch_req_state.decode_graph_eligible:
+-                wide_decode = exceeds_short_context(
+-                    self.req_states.num_computed_tokens_np[batch_req_state.idx_mapping_np],
+-                    batch_req_state.num_scheduled_tokens,
+-                )
++                computed = self.req_states.num_computed_tokens_np[batch_req_state.idx_mapping_np]
++                scheduled = batch_req_state.num_scheduled_tokens
++                if (self.ctx_wide and not dummy_run and not is_profile and not skip_compiled
++                        and not batch_req_state.has_prefill and 1 <= num_reqs <= 2 and num_toks <= 12):
++                    # An optimistic CPU bound includes all scheduled drafts and only active slots.
++                    bound = int((computed + scheduled).max())
++                    wide_decode = bound > SHORT_DECODE_CONTEXT
++                    if wide_decode and bound <= WIDE_DECODE_CONTEXT:
++                        long_bound = bound
++                else:
++                    wide_decode = exceeds_short_context(computed, scheduled)
+
+         solo_eager = use_solo_prefill_eager(num_reqs, num_toks, batch_req_state, dummy_run)
+         if solo_eager and not getattr(self, "_solo_prefill_logged", False):
+@@ -1981,7 +1997,7 @@
+             self.dp_size,
+             self.dp_rank,
+             max_query_len=max_query_len,
+-            need_eager=is_profile or skip_compiled or wide_decode or solo_eager,
++            need_eager=is_profile or skip_compiled or (wide_decode and not long_bound) or solo_eager,
+             num_active_loras=num_active_loras,
+             parallel_config=self.parallel_config,
+             allow_ubatching=(
+@@ -1991,6 +2007,9 @@
+             allow_skip_drafts=scheduler_output.skip_drafts,
+         )
+
++        if long_bound:
++            batch_desc = select_small_twin(batch_desc, self.cudagraph_manager.graphs, num_reqs,
++                                           num_toks, num_active_loras)
+         if batch_desc.num_tokens == 0:
+             # All DP ranks have zero tokens to run.
+             empty_output = self.kv_connector.no_forward(scheduler_output)
+@@ -2220,6 +2239,15 @@
+                 scheduler_output, input_batch, attn_metadata=attn_metadata
+             )
+             model_output = self.cudagraph_manager.run_fullgraph(batch_desc)
++            if batch_desc.indexer_context_bucket is DecodeContextBucket.WIDE:
++                seen = getattr(self, "_long_full_receipts", set())
++                if batch_desc not in seen:
++                    # Emit only after device completion. The qualification pays this once per twin.
++                    torch.cuda.current_stream(self.device).synchronize()
++                    logger.info("HEADLINE_LONG_FULL_REPLAY rank=%s context=%s rows=%s bound=%s",
++                                torch.distributed.get_rank(), int(computed.max()), num_toks, long_bound)
++                    seen.add(batch_desc)
++                    self._long_full_receipts = seen
+         else:
+             # For piecewise and eager mode, just call model().
+             batch_descriptor = BatchDescriptor(
+--- a/vllm/v1/attention/backends/mla/indexer.py
++++ b/vllm/v1/attention/backends/mla/indexer.py
+@@ -61,7 +61,7 @@
+ )
+ from vllm.v1.utils import CpuGpuBuffer
+ from vllm.v1.worker.gpu.dsv41_ctx_bucket import (
+-    SHORT_DECODE_CONTEXT,
++    DecodeContextBucket, SHORT_DECODE_CONTEXT, WIDE_DECODE_CONTEXT,
+     decode_max_seq_len,
+ )
+
+@@ -1845,11 +1845,12 @@
+                     common_attn_metadata.seq_lens_cpu_upper_bound,
+                     num_decodes,
+                 )
+-                if max_decode_seq_len <= SHORT_DECODE_CONTEXT:
++                if max_decode_seq_len <= SHORT_DECODE_CONTEXT or bucket is DecodeContextBucket.WIDE:
++                    pack_width = WIDE_DECODE_CONTEXT if bucket is DecodeContextBucket.WIDE else SHORT_DECODE_CONTEXT
+                     # Pack at r18b's row stride for both ratios. The wide
+                     # backing is restaged on the same stream before any replay.
+                     cols = triton.cdiv(
+-                        SHORT_DECODE_CONTEXT, self.kv_cache_spec.block_size
++                        pack_width, self.kv_cache_spec.block_size
+                     )
+                     block_table = block_table[:, :cols]
+                     rows = expanded_block_table.shape[0]

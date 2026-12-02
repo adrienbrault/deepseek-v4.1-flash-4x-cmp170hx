@@ -2853,5 +2853,33 @@
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
     "sha256": "c74226c4bbef7a1138f9686f997486f3b9ae8298fa8020aefe5c51e0c0e53505"
+  },
+  {
+    "file": "docker/front-tail/long-decode/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+    "origin": "vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "a42312a1e199581571737f8c679c4d8c0ffc7566121c8cce9ae8ecaecf391623"
+  },
+  {
+    "file": "docker/front-tail/long-decode/vllm/v1/worker/gpu/cudagraph_utils.py",
+    "origin": "vllm/v1/worker/gpu/cudagraph_utils.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "f097b376759420762de5ddc7bed61d627d6784940547ca73fc548b6f79d2aed3"
+  },
+  {
+    "file": "docker/front-tail/long-decode/vllm/v1/worker/gpu/model_runner.py",
+    "origin": "vllm/v1/worker/gpu/model_runner.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "0db9cd5646ce7523ae7148db4bfa692a528d75869b7318e7269e3b078c2a5d32"
+  },
+  {
+    "file": "docker/front-tail/long-decode/vllm/v1/attention/backends/mla/indexer.py",
+    "origin": "vllm/v1/attention/backends/mla/indexer.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "1d71deb8147ea3ad19a8fa079a459b9d7afabcdbc5c4299b6de5a0d1ed99fa37"
   }
 ]

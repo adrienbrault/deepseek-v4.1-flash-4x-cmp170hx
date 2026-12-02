@@ -1,7 +1,7 @@
 {
   "schema": "deepseek-serving-export/1",
-  "definition": "front-tail-24-solo-prefill-512k-api",
-  "promoted_utc": "2026-12-02T10:38:35Z",
+  "definition": "front-tail-24-long-decode-512k-api",
+  "promoted_utc": "2026-12-02T13:14:42Z",
   "served_as_of": "2026-12-02",
   "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
   "engine": {
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 2983123
+    "tokens": 2978676
   },
   "served_names": [
     "deepseek-v4.1-flash-1017",
@@ -181,7 +181,8 @@
     "DSV41_EG_WKV_REPLICA": "0",
     "VLLM_SM80_SPARSE_CONFIG": "/dsv41-sparse-sku/p2-sm{sm_count}.json",
     "VLLM_EXL3_MOE_TP_SMALL_CARD": "${SMALL_CARD_SERIAL}",
-    "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS": "16"
+    "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS": "16",
+    "DSV41_CTX_BUCKET_WIDE": "1"
   },
   "command": [
     "/model-view",
@@ -319,9 +320,9 @@
       "sha256": "af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/cudagraph_utils.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/v1/worker/gpu/cudagraph_utils.py",
+      "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/cudagraph_utils.py",
       "mode": "ro",
-      "sha256": "cf3d6fbd0791b331ab598b87236319e28b1fb13b8687ee03c00fc33d93318ec9"
+      "sha256": "f097b376759420762de5ddc7bed61d627d6784940547ca73fc548b6f79d2aed3"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/models/deepseek_v41/nvidia/model.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/models/deepseek_v41/nvidia/model.py",
@@ -339,14 +340,14 @@
       "sha256": "224b43a7ac090eb8b945446790d5ea33df6946884449dbf3d8e24398ede5bfc1"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/solo-prefill/runner.py",
+      "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/model_runner.py",
       "mode": "ro",
-      "sha256": "134af8fb394e88e10e6b16e87107ed8060fe37af4ffa377eef089d247472f9a3"
+      "sha256": "0db9cd5646ce7523ae7148db4bfa692a528d75869b7318e7269e3b078c2a5d32"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/dsv41_ctx_bucket.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+      "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
       "mode": "ro",
-      "sha256": "79f86ce648767fea2d68a9f67c2aac0aba22cd4da7970513369d82b28e112506"
+      "sha256": "a42312a1e199581571737f8c679c4d8c0ffc7566121c8cce9ae8ecaecf391623"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/compilation/breakable_cudagraph.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/compilation/breakable_cudagraph.py",
@@ -432,6 +433,11 @@
       "source": "${RECIPE_ROOT}/docker/front-tail/admission/vllm/entrypoints/serve/utils/context_budget.py",
       "mode": "ro",
       "sha256": "d2939d99912a6511c63702e41b34a5e2e9a5c5ac4cac75785ff8a7efadbcadb5"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/attention/backends/mla/indexer.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/attention/backends/mla/indexer.py",
+      "mode": "ro",
+      "sha256": "1d71deb8147ea3ad19a8fa079a459b9d7afabcdbc5c4299b6de5a0d1ed99fa37"
     }
   },
   "docker_options": [
