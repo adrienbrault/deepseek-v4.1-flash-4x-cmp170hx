@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-39789f32.png)
+![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-979695ad.png)
 
 Serving configuration and measurements for DeepSeek-V4.1-Flash-1017 on four Ampere GPUs.
 
@@ -8,7 +8,7 @@ Serving configuration and measurements for DeepSeek-V4.1-Flash-1017 on four Ampe
 
 - **Model.** Official MXFP4 routed experts in 24 layers and Matt Belli’s A4NX routed experts in 16 middle layers. The original weights supply attention, shared experts, MTP and Engram. [Sources and licences](THIRD_PARTY.md)
 - **Serving.** vLLM 0.34.0, four-way tensor parallelism, unpadded stock Marlin, INT8 A4NX, DSpark and rank voting. The engine captures full decode graphs through 48 tokens and mixed graphs at 64, 128, 256, 512 and 1024. [Serving plan](config/served.json)
-- **Capacity.** Eight sequence slots, 1,048,576 tokens per request and 2,983,123 shared KV slots on the production boot. Four Gen3 x16 cards have 80/64/80/80 GiB in worker order and a 225 W cap each. [Production receipt](bench/results/2026-12-02-front-tail/production.json)
+- **Capacity.** The workload target is up to 524,288 tokens per session with eight sequence slots sharing 2,983,123 KV slots. Eight 256K sessions fit. The measured engine was configured with a 1,048,576-token request ceiling. Four Gen3 x16 cards have 80/64/80/80 GiB in worker order and a 225 W cap each. [Production receipt](bench/results/2026-12-02-front-tail/production.json)
 
 ## Numbers
 
