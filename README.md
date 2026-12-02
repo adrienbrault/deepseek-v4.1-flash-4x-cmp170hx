@@ -25,22 +25,16 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 
 ## Numbers
 
-Measured 2026-12-02 UTC on one qualification boot using the base model name (`deepseek-v4.1-flash-1017`), temperature zero, all four cards at PCIe Gen3 x16 and 225 W. Spec-Bench runs 120 stratified prompts with 256 forced output tokens per request. Cached code runs 400 forced output tokens per stream with seed 15 over a verified shared cached prefix. Verify-step milliseconds are `1,000 × acceptance_length / per_stream_tok_s` for Spec-Bench and engine counter deltas over the common decode window for cached code. [Qualification notes][notes] · [Machine-readable summary][summary]
+Measured 2026-12-02 UTC on one qualification boot using the base model name (`deepseek-v4.1-flash-1017`), temperature zero, all four cards at PCIe Gen3 x16 and 225 W. Wall output tok/s includes prompt prefill; per-stream tok/s (`1,000 / TPOT p50`) measures decode speed after the first token. [Qualification notes][notes] · [Machine-readable summary][summary]
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
-- **Spec-Bench (mixed prefill and decode)** ([Summary][summary])
-  - **1 stream:** `152.3` wall output tok/s (`187.3` per stream, `16.17 ms` verify step, `326.7 ms` median TTFT).
-  - **4 streams:** `330.8` tok/s (`90.4` per stream, `30.60 ms` verify step, `252.0 ms` median TTFT, `+15.3%` over the previous 3.5 bpw EXL3 daily).
-  - **8 streams:** `422.8` tok/s (`57.0` per stream, `41.44 ms` verify step, `262.1 ms` median TTFT, `+18.5%` over the previous daily).
+Versus the previous 3.5 bpw EXL3 daily, Spec-Bench wall output is `+15.3%` at c4 and `+18.5%` at c8.
 
 ![Cached coding decode and append time to first token](docs/img/headline-code.svg)
 
-- **Cached code at `64K + 8K`** ([Summary][summary])
-  - **1 stream:** `323.1` tok/s (`17.08 ms` step, `1.95 s` append TTFT).
-  - **4 streams:** `604.1` tok/s (`151.0` per stream, `31.28 ms` step, `6.04 s` p50 append TTFT).
-  - **8 streams:** `709.7` tok/s (`88.7` per stream, `38.41 ms` step, `10.62 s` p50 / `21.82 s` p99 append TTFT, `+16.0%` decode over the previous daily; append p99 rose from `17.22 s`).
-  - Shorter `1K + 2K` and `32K + 2K` cells are archived in [summary.json][summary].
+Versus the previous daily at `64K + 8K` c8, aggregate decode is `+16.0%` while p99 append TTFT rose from `17.22 s` to `21.82 s`.
+
 - **Offline quality** ([Quality receipt][quality])
   - **Scope:** `102,400` jointly finite teacher-forced positions against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats (`−20.1%` vs the previous 3.5 bpw EXL3 daily).
