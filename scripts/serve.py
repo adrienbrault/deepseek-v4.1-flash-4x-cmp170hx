@@ -92,6 +92,23 @@ def topology(inventory, sys_root=Path('/sys')):
     return (small[0] if small else None), (nodes if multiple else [])
 
 
+def model_profile(plan, adapter_enabled):
+    cmd = plan['command'].copy()
+    env = plan['environment'].copy()
+    if not adapter_enabled:
+        # The four-name plugin shares a LoRA request between its two adapter names.
+        # The portable base-only profile does not install its sampler wrappers.
+        del cmd[cmd.index('-cc.cudagraph_specialize_lora=false'):cmd.index('--block-size')]
+        cmd.remove(json.loads(env.pop('DSV41_FLY_NAMES'))['raw'] + '-fast')
+        env.update(DSV41_DENSE_LORA='0', DSV41_ABLIT_R7='0', DSV41_FLY_SERVING='0')
+        plugins = env['VLLM_PLUGINS'].split(',')
+        plugins.remove('dsv41_fly_names')
+        # With an adapter, ablit_r7 registers draft_argmax on its behalf.
+        plugins[plugins.index('dsv41_ablit_r7')] = 'dsv41_draft_argmax'
+        env['VLLM_PLUGINS'] = ','.join(plugins)
+    return cmd, env
+
+
 def launch(plan, settings, small, nodes, *, run=False):
     paths = {'RECIPE_ROOT': str(ROOT), 'SERVING_CONFIG_ROOT': str(ROOT / 'config')}
     for key in ('MODEL_ROOT', 'OFFICIAL_ROOT', 'CACHE_ROOT', 'ADAPTER_ROOT'):
@@ -135,28 +152,17 @@ def launch(plan, settings, small, nodes, *, run=False):
         else:
             del opts[idx:idx + 2]
     args = ['docker', 'run', '--rm', '--init', '--network', 'host', *opts]
-    env = dict(plan['environment'], CUDA_DEVICE_ORDER='PCI_BUS_ID')
+    cmd, env = model_profile(plan, bool(adapter))
+    env['CUDA_DEVICE_ORDER'] = 'PCI_BUS_ID'
     if small:
         env['VLLM_EXL3_MOE_TP_SMALL_CARD'] = small
     else:
         env.pop('VLLM_EXL3_MOE_TP_SMALL_CARD')
         env.pop('VLLM_EXL3_MOE_TP_SMALL_384_LAYERS')
         env['VLLM_MXFP4_MOE_CAPMAP'] = '0'
-    cmd = plan['command'].copy()
     idx = cmd.index('--numa-bind-nodes')
     cmd[idx:idx + 5] = ['--numa-bind-nodes', *map(str, nodes)] if nodes else []
     cmd[cmd.index('--port') + 1] = str(port)
-    if not adapter:
-        # The four-name plugin shares a LoRA request between its two adapter names.
-        # The portable base-only profile does not install its sampler wrappers.
-        del cmd[cmd.index('-cc.cudagraph_specialize_lora=false'):cmd.index('--block-size')]
-        cmd.remove(json.loads(env.pop('DSV41_FLY_NAMES'))['raw'] + '-fast')
-        env.update(DSV41_DENSE_LORA='0', DSV41_ABLIT_R7='0', DSV41_FLY_SERVING='0')
-        plugins = env['VLLM_PLUGINS'].split(',')
-        plugins.remove('dsv41_fly_names')
-        # With an adapter, ablit_r7 registers draft_argmax on its behalf.
-        plugins[plugins.index('dsv41_ablit_r7')] = 'dsv41_draft_argmax'
-        env['VLLM_PLUGINS'] = ','.join(plugins)
     for dest, mount in plan['bind_inputs'].items():
         if mount['source'] == '${ADAPTER_ROOT}' and not adapter:
             continue
