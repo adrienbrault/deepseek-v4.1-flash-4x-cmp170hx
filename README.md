@@ -104,10 +104,23 @@ The [parameterized launch plan](config/served.json) pins image `sha256:29a2de2d0
 
 | Part | Details |
 | --- | --- |
-| GPUs | Four NVIDIA CMP 170HX (GA100): `80 / 64 / 80 / 80 GiB` HBM2e in worker order (`1 × 126 SM` plus `3 × 108 SM`), PCIe Gen3 x16, 225 W cap per card. |
-| Host and storage | AMD EPYC 7371 (16 cores), 64 GB DDR4-2667, two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and the 203 GB Engram tables. |
-| Production VRAM (304 GiB total) | Model load 258.6 GiB (`68.48 / 53.08 / 68.45 / 68.56 GiB` by TP rank), KV pool 21.3 GiB, CUDA graph pools 3.2 GiB (`0.80 GiB`/rank), other runtime allocations 12.3 GiB, 8.6 GiB free. [Production receipt](bench/results/2026-12-02-front-tail/production.json) |
-| Stability checks | Production boot verified HTTP 200, all four links at Gen3 x16, 225 W cap, 0 boot Xids, 0 volatile ECC errors across all four cards, and 0 rank-vote corrections. |
+| GPUs | Four NVIDIA CMP 170HX (GA100), unlocked via `cmpunlocker` + BAR1 P2P driver + `170tune` boot profile (`304 GiB` total HBM2e, PCIe Gen3 x16, `225 W` cap per card). Per-card specs and clocks below. |
+| Host and storage | AMD EPYC 7371 (16 cores, 4 NUMA dies), 64 GB DDR4-2667 (8 × 8 GB RDIMM), two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and the 203 GB Engram tables. |
+| Production VRAM (`304 GiB` total) | Model load `258.6 GiB`, KV pool `21.3 GiB`, CUDA graph pools `3.2 GiB` (`0.80 GiB`/rank), other runtime allocations `12.3 GiB`, `8.6 GiB` free. [Production receipt](bench/results/2026-12-02-front-tail/production.json) |
+| Stability checks | Production boot verified HTTP 200, all four links at Gen3 x16, `225 W` cap, 0 boot Xids, 0 volatile ECC errors across all four cards, and 0 rank-vote corrections. |
+
+### Per-GPU specs, clocks and TP4 allocation
+
+CUDA enumerates heterogeneous cards fastest-first, so the `126 SM` card is always `tp0` and each worker is pinned to its local EPYC NUMA node (`[2, 0, 1, 3]`). Stock CMP 170HX clocks are `1728 MHz` HBM2e (`NDIV 64`), `REFRESH 6`, and `0 MHz` SM offset (`250 W` stock cap).
+
+| TP Rank | SMs | VRAM (HBM2e) | HBM2e Clock (`170tune`) | HBM Refresh | SM Offset | Power Cap | PCIe Link | MoE TP4 Width | Model / KV Budget |
+| --- | ---: | ---: | --- | --- | ---: | ---: | --- | --- | --- |
+| `tp0` | `126` | `80 GiB` | `1836 MHz` (`NDIV 68`, `+108 MHz`) | `REFRESH 6` (stock) | `+105 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.48` / `5.41 GiB` |
+| `tp1` | `108` | `64 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `384` cols | `53.08` / `5.39 GiB` |
+| `tp2` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.45` / `5.44 GiB` |
+| `tp3` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.56` / `5.33 GiB` |
+
+`tp0` runs backed off to `NDIV 68`, stock `REFRESH 6`, and `+105 MHz` SM offset for stability (alongside `DSV41_RANK_CHECK=3`). `tp1` has factory-disabled FBPAs and stays at `64 GiB`, so `moe_capmap` assigns it `384` expert columns on every layer while the three `80 GiB` cards rotate `640 / 640 / 512`, keeping all four ranks within `5.33–5.44 GiB` of KV budget.
 
 ## Method, caveats and repository map
 
