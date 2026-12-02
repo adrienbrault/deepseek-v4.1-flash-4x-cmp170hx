@@ -125,7 +125,6 @@ The [parameterized launch plan](config/served.json) pins image `sha256:29a2de2d0
 | Host and storage | <ul><li>AMD EPYC 7371 (16 cores, 4 NUMA dies)</li><li>64 GB DDR4-2667 (8 × 8 GB RDIMM)</li><li>Two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and 203 GB Engram tables</li></ul> |
 | Host and OS tuning | <ul><li>SMT (Hyper-Threading) disabled (16 physical cores online), <code>performance</code> CPU governor, C2 idle state disabled</li><li>Kernel cmdline: <code>mitigations=off</code> (dedicated inference host) and <code>iomem=relaxed</code> (for <code>170tune</code> HBM PLL access)</li><li>BIOS: UEFI-only (CSM off), Above 4G Decoding on (64 GiB BAR1 per card), Determinism Slider set to Performance, cTDP <code>170 W</code></li><li>Strict per-rank NUMA CPU and memory binding (one TP worker per EPYC die) and PCIe Gen3 boot walk</li></ul> |
 | Production VRAM (<code>304 GiB</code> total) | <img src="docs/img/vram-breakdown.svg" alt="Production VRAM breakdown across four CMP 170HX cards (304 GiB total)" /><br><a href="bench/results/2026-12-02-front-tail/production.json">Production receipt</a> |
-| Stability checks | <ul><li>Production boot verified HTTP 200</li><li>All four links at Gen3 x16 and <code>225 W</code> cap</li><li><code>0</code> boot Xids, <code>0</code> volatile ECC errors across all four cards, <code>0</code> rank-vote corrections</li></ul> |
 
 ### Per-GPU specs, clocks and TP4 allocation
 
