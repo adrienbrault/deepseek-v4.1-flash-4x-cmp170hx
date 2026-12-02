@@ -1125,5 +1125,24 @@
     "license": "Apache-2.0 and MIT",
     "base": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
     "sha256": "14573f946ad3d1181847b625300cee2f8276efaca4eabeb779efb9f25da056f4"
+  },
+  {
+    "file": "patches/vllm/0030-small-long-decode-graphs.patch",
+    "purpose": "Capture and select separate 524,288-token FULL graphs for one or two decode sessions.",
+    "targets": [
+      "vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+      "vllm/v1/worker/gpu/cudagraph_utils.py",
+      "vllm/v1/worker/gpu/model_runner.py",
+      "vllm/v1/attention/backends/mla/indexer.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Serving tokenizer child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db with per-file preimages from the 512K API launch",
+    "base_sha256": {
+      "vllm/v1/worker/gpu/dsv41_ctx_bucket.py": "79f86ce648767fea2d68a9f67c2aac0aba22cd4da7970513369d82b28e112506",
+      "vllm/v1/worker/gpu/cudagraph_utils.py": "cf3d6fbd0791b331ab598b87236319e28b1fb13b8687ee03c00fc33d93318ec9",
+      "vllm/v1/worker/gpu/model_runner.py": "134af8fb394e88e10e6b16e87107ed8060fe37af4ffa377eef089d247472f9a3",
+      "vllm/v1/attention/backends/mla/indexer.py": "0e32a34828e49772e8b3736346ff4dc4419f166eae7844c15a80fa69e05de4f6"
+    },
+    "sha256": "9575ca913428da7f0200508cfe668a486a8b9d1894b36f6e4046edbfb16a6f62"
   }
 ]

@@ -9,6 +9,7 @@ The current runtime adds three ordered patches after the native parent. The toke
 | [0027](../patches/vllm/0027-tokenize-client-content-as-text.patch) | Encode message literals with ordinary tokenization and retain template-owned structure. | Native hybrid parent, vLLM Apache-2.0. |
 | [0028](../patches/vllm/0028-solo-prefill.patch) | Use eager execution for solo prefill between mixed graph sizes. | Published full-and-piecewise runner, vLLM Apache-2.0. |
 | [0029](../patches/vllm/0029-api-context-budget.patch) | Enforce the combined 524,288-token admission budget on generation requests and advertise it to clients. | Tokenizer child, vLLM Apache-2.0 and original MIT budget helper. |
+| [0030](../patches/vllm/0030-small-long-decode-graphs.patch) | Capture eight FULL graphs per rank for small decode batches over 262,144 tokens, with a 524,288-token indexer bound. | Prior serving mounts plus the image indexer, Apache-2.0. [File hashes](../patches/manifest.json) |
 
 | order | patch | one-line purpose | target files | base and licence |
 | ---: | --- | --- | --- | --- |

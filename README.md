@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-bbaabe65.png)
+![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-1f911dc3.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
@@ -10,14 +10,14 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
   - Official [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) everywhere, except 16 middle routed-expert layers from Matt Belli’s A4NX INT8-TC shards ([`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB)).
 - **Engine** ([Serving plan](config/served.json))
   - Patched vLLM 0.34.0 (TP4), unpadded stock Marlin + A4NX INT8-TC kernels, mixed CUDA graphs, and NVMe-backed Engram.
-- **Window and KV pool** ([Production receipt](bench/results/2026-12-02-512k-api/production.json))
+- **Window and KV pool** ([Production receipt](bench/results/2026-12-02-long-decode/production.json))
   - `524,288` rendered input plus requested output tokens per API request, across `8` concurrent slots sharing `2.98M` FP8 MLA KV tokens (fits eight `256K` sessions, or three `524K` plus five `256K`).
 - **Enabled features** ([Served configuration](#served-configuration))
   - DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning (`drop_thinking=false`), tool calls, and LoRA/sampling API aliases.
 
 ## Numbers
 
-Measured 2026-12-02 UTC on one qualification boot using the base model name (`deepseek-v4.1-flash-1017`), temperature zero, all four cards at PCIe Gen3 x16 and 225 W. The boot held 2,983,123 KV tokens. All four ranks recorded zero vote corrections through at least 8,434 steps, with zero kernel Xids and zero volatile ECC errors. Wall output tok/s includes prompt prefill; per-stream tok/s (`1,000 / TPOT p50`) measures decode speed after the first token. [Qualification notes][notes] · [Machine-readable summary][summary]
+Measured 2026-12-02 UTC on one qualification boot using the base model name (`deepseek-v4.1-flash-1017`), temperature zero, all four cards at PCIe Gen3 x16 and 225 W. The boot held 2,978,676 KV tokens. All four ranks recorded zero vote corrections through 8,442 steps, with zero kernel Xids and zero volatile ECC errors. Wall output tok/s includes prompt prefill; per-stream tok/s (`1,000 / TPOT p50`) measures decode speed after the first token. [Qualification notes][notes] · [Machine-readable summary][summary]
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
@@ -28,9 +28,9 @@ Measured 2026-12-02 UTC on one qualification boot using the base model name (`de
 
 | Streams | Requests | Wall output tok/s | Per-stream tok/s | Verify step, ms | TTFT p50 / p99, ms | Acceptance length |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 36 | 161.9 | 207.9 | 14.92 | 325.9 / 439.2 | 3.102 |
-| 4 | 120 | 339.1 | 94.2 | 29.05 | 248.6 / 612.7 | 2.737 |
-| 8 | 120 | 438.2 | 58.9 | 40.23 | 269.8 / 922.1 | 2.369 |
+| 1 | 36 | 160.9 | 211.6 | 14.77 | 344.4 / 444.8 | 3.125 |
+| 4 | 120 | 339.9 | 95.0 | 28.87 | 252.5 / 795.9 | 2.742 |
+| 8 | 120 | 441.5 | 59.7 | 39.59 | 292.4 / 707.3 | 2.364 |
 
 </details>
 
@@ -43,14 +43,14 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 
 | Streams | Aggregate decode tok/s | Mean per-stream tok/s | Step, ms | Append TTFT p50 / p99 | Accepted / step |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 289.7 | 289.7 | 16.35 | 2.00 / 2.00 s | 4.828 |
-| 4 | 571.5 | 142.9 | 30.54 | 5.95 / 8.63 s | 4.154 |
-| 8 | 752.2 | 94.0 | 37.67 | 10.33 / 21.49 s | 3.542 |
+| 1 | 336.8 | 336.8 | 16.05 | 1.98 / 1.98 s | 5.323 |
+| 4 | 693.6 | 173.4 | 29.59 | 6.14 / 8.90 s | 4.994 |
+| 8 | 708.5 | 88.6 | 37.27 | 10.60 / 22.04 s | 3.307 |
 
-| Cold input | First-token latency | Input tok/s | Decode tok/s |
-| --- | ---: | ---: | ---: |
-| 65,536 tokens, one-token shared-cache warmup | 12.097 s | 5,417.5 | — |
-| 300,000 tokens, 64 generated | 60.105 s | 4,991.3 | 29.03 |
+| Cold input | First-token latency | Input tok/s | Server decode tok/s | Streamed-chunk tok/s |
+| --- | ---: | ---: | ---: | ---: |
+| 65,536 tokens, one-token shared-cache warmup | 11.778 s | 5,564.0 | — | — |
+| 300,000 tokens, 64 generated | 58.355 s | 5,140.9 | 273.28 | 707.79 |
 
 </details>
 
@@ -68,11 +68,11 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
   - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
 - **Full decode plus piecewise mixed CUDA graphs**
-  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution.
+  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution. Eight additional FULL graphs per rank cover one or two decode sessions at up to 12 rows when context exceeds 262,144 tokens. At 300K, the server produced 63 tokens after its first in 0.231 s (273.28 tok/s), versus 2.317 s (27.19 tok/s) with the previous profile. Client-arrival timing on the short, buffered stream gave 707.79 tok/s. [Server timings](bench/results/2026-12-02-long-decode/server-300k.json).
   - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
 - **PCIe Gen3 true-ring, NVMe Engram and rank voting**
   - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
-  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through 232 steps per rank at the December 2 cutover).
+  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through 237 steps per rank at the 13:15 UTC December 2 check).
 
 ## Progression across served configurations
 
@@ -92,6 +92,7 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 | <code>2026&#8209;11&#8209;30</code> | `r18g-vote` (`LibertAI` 3.5 bpw EXL3) | Upgraded routed experts to 3.5 bpw, K4 TC kernels, mode-3 GPU rank voting, `tp0` OC backoff | 286.9 / 356.8 | 650.4 | 0.0374 | 3,321,071 |
 | <code>2026&#8209;12&#8209;02</code> | **`24× MXFP4 + 16× A4NX` + piecewise** | Front-and-tail official MXFP4 (unpadded Marlin), 16× A4NX INT8-TC, full + piecewise CUDA graphs | **330.8 / 422.8** | **709.7** | **0.0299** | 2,983,123 |
 | <code>2026&#8209;12&#8209;02</code> | **Solo prefill + 512K API budget** | Eager solo prefill between mixed graph sizes, tokenizer child and combined API admission | **339.1 / 438.2** | **752.2** | 0.0299 (same weights) | 2,983,123 |
+| <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5** | 0.0299 (same weights) | 2,978,676 |
 
 - **Earlier front+tail qualification vs `LibertAI` 3.5 bpw EXL3 (`2026-11-30`):**
   - **Gains:** Spec-Bench wall output `+15.3%` at c4 / `+18.5%` at c8, cached `64K + 8K` c8 decode `+16.0%`, forward KL `−20.1%`, top-1 agreement `+0.51 pp`.
@@ -116,7 +117,7 @@ The [parameterized launch plan](config/served.json) pins image `sha256:4f22494bb
 | Item | Setting |
 | --- | --- |
 | Parallelism | <ul><li>TP4 / PP1</li><li>Strict per-rank NUMA CPU and memory binding (<code>2 0 1 3</code> in worker order)</li></ul> |
-| Request and cache | <ul><li>Enforced <code>524,288</code>-token API budget for input plus requested output (<code>1,048,576</code> engine ceiling), <code>8</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.97</code>, <code>2,983,123</code> KV slots</li></ul> |
+| Request and cache | <ul><li>Enforced <code>524,288</code>-token API budget for input plus requested output (<code>1,048,576</code> engine ceiling), <code>8</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.97</code>, <code>2,978,676</code> KV slots</li></ul> |
 | Scheduling | <ul><li>Async scheduling</li><li>Prefix caching and fair prefill</li><li><code>2,048</code>-token batch budget</li></ul> |
 | Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width (<code>c8</code> capped at <code>3</code>)</li></ul> |
 | Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
@@ -130,7 +131,7 @@ The [parameterized launch plan](config/served.json) pins image `sha256:4f22494bb
 | GPUs | <ul><li>Four NVIDIA CMP 170HX (GA100), <code>304 GiB</code> total HBM2e</li><li>Unlocked via <code>cmpunlocker</code> + BAR1 P2P driver + <code>170tune</code> boot profile</li><li>PCIe Gen3 x16 and <code>225 W</code> cap per card (per-card specs and clocks below)</li></ul> |
 | Host and storage | <ul><li>AMD EPYC 7371 (16 cores, 4 NUMA dies)</li><li>64 GB DDR4-2667 (8 × 8 GB RDIMM)</li><li>Two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and 203 GB Engram tables</li></ul> |
 | Host and OS tuning | <ul><li>SMT (Hyper-Threading) disabled (16 physical cores online), <code>performance</code> CPU governor, C2 idle state disabled</li><li>Kernel cmdline: <code>mitigations=off</code> (dedicated inference host) and <code>iomem=relaxed</code> (for <code>170tune</code> HBM PLL access)</li><li>BIOS: UEFI-only (CSM off), Above 4G Decoding on (64 GiB BAR1 per card), Determinism Slider set to Performance, cTDP <code>170 W</code></li><li>Strict per-rank NUMA CPU and memory binding (one TP worker per EPYC die) and PCIe Gen3 boot walk</li></ul> |
-| Production VRAM (<code>304 GiB</code> total) | <img src="docs/img/vram-breakdown.svg" alt="Production VRAM breakdown across four CMP 170HX cards (304 GiB total)" /><br><a href="bench/results/2026-12-02-front-tail/production.json">Earlier December 2 allocation snapshot</a> · <a href="bench/results/2026-12-02-512k-api/production.json">Current idle usage by rank</a> |
+| Production VRAM (<code>304 GiB</code> total) | <img src="docs/img/vram-breakdown.svg" alt="Production VRAM breakdown across four CMP 170HX cards (304 GiB total)" /><br><a href="bench/results/2026-12-02-front-tail/production.json">Earlier December 2 allocation snapshot</a> · <a href="bench/results/2026-12-02-512k-api/production.json">Earlier 512K API idle usage by rank</a> |
 
 ### Per-GPU specs, clocks and TP4 allocation
 
@@ -149,7 +150,7 @@ CUDA enumerates heterogeneous cards fastest-first, so the **126 SM** card is alw
 
 - **One qualification boot** ([Notes][notes])
   - Headline numbers come from one 2026-12-02 UTC qualification boot; repeated runs of this harness typically vary `1–3%`.
-  - The c1 Spec-Bench cell ran for `56.93 s` against a 60-second target. Historical 36-request TTFT can be compared on the same IDs. Historical subset wall throughput and verify time are unavailable. [Historical projection](bench/results/2026-12-02-512k-api/historical-36.json)
+  - The c1 Spec-Bench cell ran for `57.26 s` against a 60-second target. Historical 36-request TTFT can be compared on the same IDs. Historical subset wall throughput and verify time are unavailable. [Historical projection](bench/results/2026-12-02-512k-api/historical-36.json)
 - **Repository map**
   - **Config and launch:** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Model config](config/front-tail-model/quantization_config.json)
   - **Image and overlays:** [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Build guide](docs/REPRODUCING.md)
@@ -157,6 +158,6 @@ CUDA enumerates heterogeneous cards fastest-first, so the **126 SM** card is alw
 
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
-[notes]: bench/results/2026-12-02-512k-api/NOTES.md
-[summary]: bench/results/2026-12-02-512k-api/summary.json
+[notes]: bench/results/2026-12-02-long-decode/NOTES.md
+[summary]: bench/results/2026-12-02-long-decode/summary.json
 [quality]: bench/results/2026-12-02-front-tail/quality.json

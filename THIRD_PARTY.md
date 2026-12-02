@@ -16,6 +16,8 @@ vLLM runtime files retain Apache-2.0, vllm-exl3 retains AGPL-3.0-only, and origi
 
 The solo-prefill runner and ten modified API modules carry forward vLLM 0.34.0 at revision `62d4bc3c7e33b1b6c906e233e6af2d3506c482ca` under Apache-2.0. The API budget helper is original MIT code. The protocol modules retain their upstream FastChat attribution. [vLLM source](https://github.com/vllm-project/vllm/tree/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca) · [Apache-2.0 licence](licenses/Apache-2.0.txt) · [Source hashes](docs/SOURCE-INVENTORY.json) · [Numbered patches](docs/PATCHES.md).
 
+The four small-batch long-decode runtime files extend the Apache-2.0 vLLM graph manager, target runner, context selector and sparse indexer from the same revision. The ordered patch records the exact preimage hashes for the parent image and serving mounts. [Numbered patch](patches/vllm/0030-small-long-decode-graphs.patch) · [Source hashes](docs/SOURCE-INVENTORY.json) · [Apache-2.0 licence](licenses/Apache-2.0.txt).
+
 ## Serving tokenizer child
 
 vLLM contributors authored the V4.1 tokenizer and renderer correction in commit `6cddaa4dd48c6494433765f318ff6efcbc5e9be0` under Apache-2.0. The backport adapts this change to the earlier tool listing and renderer API used by the promoted parent. [Upstream change](https://github.com/vllm-project/vllm/commit/6cddaa4dd48c6494433765f318ff6efcbc5e9be0), [Apache-2.0 licence](licenses/Apache-2.0.txt), [source and build](docker/tokenizer-special/README.md).

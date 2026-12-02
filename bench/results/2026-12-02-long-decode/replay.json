@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "identity": {
+    "prompt_sha256": true,
+    "prompt_tokens": true,
+    "completion_tokens": true,
+    "token_ids_sha256": true
+  },
+  "ranks": {
+    "0": {
+      "capture": [
+        [
+          8,
+          968884224
+        ]
+      ],
+      "replay": [
+        [
+          300000,
+          6,
+          300006
+        ]
+      ]
+    },
+    "1": {
+      "capture": [
+        [
+          8,
+          968884224
+        ]
+      ],
+      "replay": [
+        [
+          300000,
+          6,
+          300006
+        ]
+      ]
+    },
+    "2": {
+      "capture": [
+        [
+          8,
+          968884224
+        ]
+      ],
+      "replay": [
+        [
+          300000,
+          6,
+          300006
+        ]
+      ]
+    },
+    "3": {
+      "capture": [
+        [
+          8,
+          968884224
+        ]
+      ],
+      "replay": [
+        [
+          300000,
+          6,
+          300006
+        ]
+      ]
+    }
+  }
+}

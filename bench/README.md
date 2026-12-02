@@ -1,6 +1,6 @@
 # Agent workload instruments
 
-The December 2 front+tail deployment uses the [12-cell headline and separate quality and production receipts](results/2026-12-02-front-tail/NOTES.md).
+The December 2 serving qualification recorded three Spec-Bench cells, three cached coding cells and a separate 300,000-token input with a 64-token output. The 64K one-token cache warmup also measures cold prefill. The 300K qualification records both server first-token-to-completion and client inter-chunk decode timing. [Serving measurements and health](results/2026-12-02-long-decode/NOTES.md) · [Earlier 12-cell qualification and quality evaluation](results/2026-12-02-front-tail/NOTES.md).
 
 ## Historical record
 

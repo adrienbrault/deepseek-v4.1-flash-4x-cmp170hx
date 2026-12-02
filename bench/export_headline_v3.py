@@ -65,10 +65,27 @@ def summary(report, plan, report_hash):
                                **metrics(long,('ttft_s','decode_tok_s'))))
 
 
+def include_server_timing(result, counters):
+    current = counters["current"]
+    long = result["long_300k"]
+    need(current["request_decode_time_seconds_count"] == 1
+         and current["request_generation_tokens_sum"] == long["output_tokens"] == 64,
+         "server counter delta must isolate the same 64-token request")
+    duration = number(current["request_decode_time_seconds_sum"], "server decode seconds")
+    rate = (long["output_tokens"] - 1) / duration
+    need(math.isclose(current["decode_tokens_after_first_per_second"], rate), "server decode rate differs")
+    long.update(client_inter_chunk_tok_s=long["decode_tok_s"], server_after_first_tok_s=rate,
+                server_decode_seconds=duration)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('report',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--plan',type=Path,default=ROOT/'config/served.json')
+    parser.add_argument('--server-300k',type=Path,help='isolated public 300K server counter deltas')
     args=parser.parse_args()
-    args.output.write_text(encoded(summary(read(args.report),read(args.plan),sha(args.report))))
+    result=summary(read(args.report),read(args.plan),sha(args.report))
+    if args.server_300k is not None:
+        include_server_timing(result,read(args.server_300k))
+    args.output.write_text(encoded(result))

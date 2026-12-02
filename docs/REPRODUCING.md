@@ -16,7 +16,7 @@ bash docker/tokenizer-special/build.sh
 python3 scripts/check-source-package.py
 ```
 
-The tokenizer build uses that native image and produced child `sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db`. Mount the verified selector and API overlays at the destinations in the serving plan alongside the remaining piecewise modules, sparse tables and policies. The API caps rendered input plus requested output at 524,288 tokens. The engine is configured for 1,048,576 tokens. The parameterized plan records the full model-server command, internal loopback port, graph settings, NVIDIA caps and NUMA layout. The production host also supplies its supervisor, access proxy and boot-time hardware checks. [Tokenizer build](../docker/tokenizer-special/README.md) · [Runtime overlays](../config/served.json) · [Production receipt](../bench/results/2026-12-02-512k-api/production.json).
+The tokenizer build uses that native image and produced child `sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db`. Mount the verified long-decode graph modules and API overlays at the destinations in the serving plan alongside the remaining piecewise modules, sparse tables and policies. The API caps rendered input plus requested output at 524,288 tokens. The engine is configured for 1,048,576 tokens. The parameterized plan records the full model-server command, internal loopback port, graph settings, NVIDIA caps and NUMA layout. The production host also supplies its supervisor, access proxy and boot-time hardware checks. [Tokenizer build](../docker/tokenizer-special/README.md) · [Runtime overlays](../config/served.json) · [Production receipt](../bench/results/2026-12-02-long-decode/production.json).
 
 ## Historical record
 

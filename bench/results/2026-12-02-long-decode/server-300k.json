@@ -1,0 +1,16 @@
+{
+  "previous": {
+    "request_decode_time_seconds_count": 1.0,
+    "request_decode_time_seconds_sum": 2.3174259970037383,
+    "request_generation_tokens_sum": 64.0,
+    "time_to_first_token_seconds_sum": 59.90339970588684,
+    "decode_tokens_after_first_per_second": 27.18533410838334
+  },
+  "current": {
+    "request_decode_time_seconds_count": 1.0,
+    "request_decode_time_seconds_sum": 0.2305304809997324,
+    "request_generation_tokens_sum": 64.0,
+    "time_to_first_token_seconds_sum": 58.15422439575195,
+    "decode_tokens_after_first_per_second": 273.28273348838906
+  }
+}
