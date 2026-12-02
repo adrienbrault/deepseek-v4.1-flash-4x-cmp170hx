@@ -29,16 +29,12 @@ Measured 2026-12-02 UTC on one qualification boot using the base model name (`de
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
-Versus the previous 3.5 bpw EXL3 daily, Spec-Bench wall output is `+15.3%` at c4 and `+18.5%` at c8.
-
 ![Cached coding decode and append time to first token](docs/img/headline-code.svg)
-
-Versus the previous daily at `64K + 8K` c8, aggregate decode is `+16.0%` while p99 append TTFT rose from `17.22 s` to `21.82 s`.
 
 - **Offline quality** ([Quality receipt][quality])
   - **Scope:** `102,400` jointly finite teacher-forced positions against official DeepSeek-V4.1-Flash logits.
-  - **Forward KL:** `0.029885` nats (`−20.1%` vs the previous 3.5 bpw EXL3 daily).
-  - **Agreement and accuracy:** `93.6748%` top-1 agreement (`+0.51 pp`) and `63.55%` next-token accuracy (official reference: `63.65%`).
+  - **Forward KL:** `0.029885` nats.
+  - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.65%`).
 
 ## How the configuration fits and scales
 
@@ -83,8 +79,7 @@ Teacher-forced comparison against the official checkpoint on 50 frozen rows of 2
 
 | Configuration | Finite positions | KL(candidate ∥ official), nats | Top-1 agreement | Next-token accuracy |
 | --- | ---: | ---: | ---: | ---: |
-| Previous daily (`LibertAI` 3.5 bpw EXL3) | 102,399 | 0.037392 | 93.1630% | 63.54% |
-| Current daily (`24× MXFP4 + 16× A4NX` front-and-tail, INT8) | 102,400 | 0.029885 | 93.6748% | 63.55% |
+| `24× MXFP4 + 16× A4NX` front-and-tail, INT8 | 102,400 | 0.029885 | 93.6748% | 63.55% |
 
 ### Progression across served configurations
 
@@ -95,6 +90,10 @@ Earlier measurements come from their dated qualification boots on the same 4× C
 | `EAQ` 2.9 bpw EXL3 (2026-11-24) | 240.0 | 291.8 | — | 0.0626 | 8,509,990 |
 | `LibertAI` 3.5 bpw EXL3 (2026-11-29 / 11-30) | 286.9 (34.40) | 356.8 (49.75) | 650.4 | 0.0374 | 3,321,071 |
 | `24× MXFP4 + 16× A4NX` + piecewise (2026-12-02) | 330.8 (30.60) | 422.8 (41.44) | 709.7 | 0.0299 | 2,983,123 |
+
+- **Deltas vs `LibertAI` 3.5 bpw EXL3 (`2026-11-29 / 11-30`):**
+  - **Gains:** Spec-Bench wall output `+15.3%` at c4 / `+18.5%` at c8, cached `64K + 8K` c8 decode `+16.0%`, forward KL `−20.1%`, top-1 agreement `+0.51 pp`.
+  - **Tradeoffs:** KV pool `−10.4%` (`2.98M` vs `3.32M` slots), Spec-Bench c1 median TTFT `204 → 327 ms`, `64K + 8K` c8 p99 append TTFT `17.22 → 21.82 s`.
 
 ## Quick start
 
@@ -150,10 +149,6 @@ CUDA enumerates heterogeneous cards fastest-first, so the `126 SM` card is alway
 
 - **One qualification boot** ([Notes][notes])
   - Headline numbers come from one 2026-12-02 UTC qualification boot; repeated runs of this harness typically vary `1–3%`.
-- **Tradeoffs vs previous 3.5 bpw EXL3 daily**
-  - **KV pool:** `10.4%` lower (`2.98M` vs `3.32M` slots).
-  - **Spec-Bench c1 median TTFT:** Rose from `204 ms` to `327 ms`.
-  - **Cached code `64K + 8K` c8 p99 append TTFT:** Rose from `17.22 s` to `21.82 s`.
 - **Repository map**
   - **Config and launch:** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Model config](config/front-tail-model/quantization_config.json)
   - **Image and overlays:** [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Build guide](docs/REPRODUCING.md)
