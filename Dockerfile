@@ -61,7 +61,8 @@ COPY docker/front-tail/a4nx-hybrid-r1/a4nx_tp4_hook.py /opt/a4nx-tp4/
 RUN bash tools/with_cuda_link_stub.sh python3 /opt/a4nx-src/build_libs.py --jobs 1 --out /tmp/a4nx-out --build-root /tmp/a4nx-build \
  && mkdir -p /opt/a4nx-tp4/lib && cp /tmp/a4nx-out/_a4nx_tp4_i[356]*_C.so /opt/a4nx-tp4/lib/ \
  && rm -rf /tmp/a4nx-out /tmp/a4nx-build
-COPY docker/tokenizer-special/ tokenizer-special/
+COPY docker/tokenizer-special/apply.py docker/tokenizer-special/pins.json tokenizer-special/
+COPY patches/vllm/0027-tokenize-client-content-as-text.patch tokenizer-special/0001-tokenize-client-content-as-text.patch
 RUN python3 tokenizer-special/apply.py && python3 tokenizer-special/apply.py --verify
 COPY docker/install_profile.py /tmp/serving-profile/
 COPY config/served.json config/adaptive-verify.json config/calibrated-depth.json config/p2-sm108.json config/p2-sm126.json /tmp/serving-profile/config/

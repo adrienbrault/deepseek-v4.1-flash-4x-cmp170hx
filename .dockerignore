@@ -13,6 +13,8 @@
 !docker
 !docker/**
 !patches
+!patches/vllm
+!patches/vllm/0027-tokenize-client-content-as-text.patch
 !patches/vllm-exl3
 !patches/vllm-exl3/**
 **/__pycache__
