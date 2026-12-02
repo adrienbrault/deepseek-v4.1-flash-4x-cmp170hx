@@ -1,0 +1,492 @@
+Subject: Enable the r18b short indexer bucket for FULL graphs and preserve eager width.
+
+diff --git a/vllm/model_executor/layers/sparse_attn_indexer.py b/vllm/model_executor/layers/sparse_attn_indexer.py
+--- a/vllm/model_executor/layers/sparse_attn_indexer.py
++++ b/vllm/model_executor/layers/sparse_attn_indexer.py
+@@ -1217,6 +1217,11 @@
+     if has_decode:
+         decode_metadata = attn_metadata_narrowed.decode
+         assert decode_metadata is not None
++        decode_max_seq_len = (
++            attn_metadata_narrowed.max_seq_len
++            if decode_metadata.max_seq_len is None
++            else decode_metadata.max_seq_len
++        )
+         kv_cache = kv_cache_as_quant_view(kv_cache, head_dim, use_fp4_cache)
+         decode_lens = decode_metadata.decode_lens
+         # requires_padding can be computed False for ragged warmup/mixed
+@@ -1341,7 +1346,7 @@
+             logits = fp8_paged_mqa_logits_triton(
+                 padded_q_quant_cast, kv_cache, weights[:num_padded_tokens],
+                 seq_lens[:, -1].contiguous(), decode_metadata.block_table,
+-                max_model_len=max(topk_tokens, attn_metadata_narrowed.max_seq_len),
++                max_model_len=max(topk_tokens, decode_max_seq_len),
+             )
+         else:
+             padded_q_scale, decode_weights = mqa_logits_mx_inputs(
+@@ -1411,7 +1416,7 @@
+             next_n,
+             topk_indices,
+             topk_tokens,
+-            attn_metadata_narrowed.max_seq_len,
++            decode_max_seq_len,
+         )
+ 
+         if decode_metadata.global_seq_lens is not None:
+diff --git a/vllm/v1/attention/backend.py b/vllm/v1/attention/backend.py
+--- a/vllm/v1/attention/backend.py
++++ b/vllm/v1/attention/backend.py
+@@ -17,6 +17,7 @@
+ )
+ 
+ if TYPE_CHECKING:
++    from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket
+     from vllm.config import VllmConfig
+     from vllm.config.cache import CacheDType
+     from vllm.model_executor.layers.linear import ColumnParallelLinear
+@@ -471,6 +472,8 @@
+     fixed sliding window. None disables R-SWA. The attention backend copies this
+     into its own persistent buffer and reads ``rswa_window`` from model config."""
+ 
++    indexer_context_bucket: "DecodeContextBucket | None" = None
++
+     _num_computed_tokens_cache: torch.Tensor | None = None
+     _token_to_req_indices_cache: torch.Tensor | None = None
+ 
+diff --git a/vllm/v1/attention/backends/mla/indexer.py b/vllm/v1/attention/backends/mla/indexer.py
+--- a/vllm/v1/attention/backends/mla/indexer.py
++++ b/vllm/v1/attention/backends/mla/indexer.py
+@@ -56,6 +56,10 @@
+     MLAAttentionSpec,
+ )
+ from vllm.v1.utils import CpuGpuBuffer
++from vllm.v1.worker.gpu.dsv41_ctx_bucket import (
++    SHORT_DECODE_CONTEXT,
++    decode_max_seq_len,
++)
+ 
+ logger = init_logger(__name__)
+ 
+@@ -767,6 +771,7 @@
+     decode_is_uniform: bool = True
+     write_max_decode_len: int = 0
+     indices: torch.Tensor | None = None
++    max_seq_len: int | None = None
+ 
+ 
+ @dataclass
+@@ -1290,6 +1295,7 @@
+         self,
+         seq_lens: torch.Tensor,
+         block_table: torch.Tensor,
++        expanded_block_table: torch.Tensor,
+         decode_lens: torch.Tensor,
+         decode_lens_cpu: torch.Tensor,
+         query_start_loc: torch.Tensor,
+@@ -1316,14 +1322,14 @@
+                     seq_lens,
+                     self.decode_seq_lens_buffer,
+                     block_table,
+-                    self.expanded_block_table_buffer,
++                    expanded_block_table,
+                     self.decode_lens_buffer,
+                     num_decode_tokens,
+                     max_decode_len,
+                 )
+                 self.decode_seq_lens_buffer[num_decode_tokens:] = 0
+                 seq_lens = self.decode_seq_lens_buffer[:num_decode_tokens]
+-                block_table = self.expanded_block_table_buffer[:num_decode_tokens]
++                block_table = expanded_block_table[:num_decode_tokens]
+                 decode_lens = self.decode_lens_buffer[:num_decode_tokens]
+                 return seq_lens, block_table, decode_lens, num_decode_tokens, False
+             else:
+@@ -1358,16 +1364,16 @@
+ 
+                 # Give each of the flattened entries the same block table row as the
+                 # original request.
+-                self.expanded_block_table_buffer[:actual_expanded] = (
++                expanded_block_table[:actual_expanded] = (
+                     torch.repeat_interleave(
+                         block_table, decode_lens, dim=0, output_size=actual_expanded
+                     )
+                 )
+                 if actual_expanded < num_decode_tokens:
+-                    self.expanded_block_table_buffer[
++                    expanded_block_table[
+                         actual_expanded:num_decode_tokens, 0
+                     ] = 0
+-                block_table = self.expanded_block_table_buffer[:num_decode_tokens]
++                block_table = expanded_block_table[:num_decode_tokens]
+ 
+                 # All reqs now have decode_len=1
+                 self.decode_lens_buffer[:num_decode_tokens] = 1
+@@ -1812,6 +1818,26 @@
+                 global_seq_lens_for_decode = common_attn_metadata.seq_lens[:num_decodes]
+             seq_lens = common_attn_metadata.seq_lens[:num_decodes]
+             block_table = common_attn_metadata.block_table_tensor[:num_decodes, ...]
++            expanded_block_table = self.expanded_block_table_buffer
++            bucket = common_attn_metadata.indexer_context_bucket
++            max_decode_seq_len = None
++            if bucket is not None:
++                max_decode_seq_len = decode_max_seq_len(
++                    bucket,
++                    common_attn_metadata.max_seq_len,
++                    common_attn_metadata.seq_lens_cpu_upper_bound,
++                    num_decodes,
++                )
++                if max_decode_seq_len <= SHORT_DECODE_CONTEXT:
++                    # Pack at r18b's row stride for both ratios. The wide
++                    # backing is restaged on the same stream before any replay.
++                    cols = triton.cdiv(
++                        SHORT_DECODE_CONTEXT, self.kv_cache_spec.block_size
++                    )
++                    block_table = block_table[:, :cols]
++                    rows = expanded_block_table.shape[0]
++                    expanded_block_table = expanded_block_table.view(-1)[: rows * cols]
++                    expanded_block_table = expanded_block_table.view(rows, cols)
+ 
+             max_decode_len = int(decode_lens_cpu.max().item())
+             min_decode_len = int(decode_lens_cpu.min().item())
+@@ -1866,7 +1892,7 @@
+                     seq_lens,
+                     block_table,
+                     self.decode_seq_lens_buffer,
+-                    self.expanded_block_table_buffer,
++                    expanded_block_table,
+                     self.decode_lens_buffer,
+                     self.decode_indices_buffer,
+                     self.per_req_decode_lens_buffer,
+@@ -1874,12 +1900,12 @@
+                     num_decode_tokens,
+                     capacity,
+                     block_table.stride(0),
+-                    self.expanded_block_table_buffer.stride(0),
++                    expanded_block_table.stride(0),
+                     BLOCK_COLS=block_table.shape[1],
+                     num_warps=4,
+                 )
+                 seq_lens = self.decode_seq_lens_buffer[:num_decode_tokens]
+-                block_table = self.expanded_block_table_buffer[:num_decode_tokens]
++                block_table = expanded_block_table[:num_decode_tokens]
+                 decode_lens = self.decode_lens_buffer[:num_decode_tokens]
+                 decode_indices = self.decode_indices_buffer[:num_decode_tokens]
+                 requires_padding = False
+@@ -1895,6 +1921,7 @@
+                     self._prepare_decode_tensors(
+                         seq_lens=seq_lens,
+                         block_table=block_table,
++                        expanded_block_table=expanded_block_table,
+                         decode_lens=decode_lens,
+                         decode_lens_cpu=decode_lens_cpu,
+                         query_start_loc=common_attn_metadata.query_start_loc[
+@@ -1962,6 +1989,7 @@
+                 per_req_decode_lens=self.per_req_decode_lens_buffer[:num_decodes],
+                 decode_is_uniform=write_is_uniform,
+                 write_max_decode_len=max_decode_len,
++                max_seq_len=max_decode_seq_len,
+             )
+ 
+         attn_metadata = DeepseekV32IndexerMetadata(
+diff --git a/vllm/v1/worker/gpu/attn_utils.py b/vllm/v1/worker/gpu/attn_utils.py
+--- a/vllm/v1/worker/gpu/attn_utils.py
++++ b/vllm/v1/worker/gpu/attn_utils.py
+@@ -49,6 +49,7 @@
+ logger = init_logger(__name__)
+ 
+ if TYPE_CHECKING:
++    from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket
+     from vllm.v1.worker.gpu.block_table import BlockTables
+     from vllm.v1.worker.gpu.cudagraph_utils import (
+         BatchExecutionDescriptor,
+@@ -494,6 +495,7 @@
+     ubatch_idx: int = 0,
+     fast_prefill: FastPrefillBatchMetadata | None = None,
+     req_idx: np.ndarray | None = None,
++    indexer_context_bucket: "DecodeContextBucket | None" = None,
+ ) -> dict[str, Any]:
+     seq_lens = seq_lens[:num_reqs]
+     if rswa_prefix_lens is not None and rswa_prefix_lens.shape[0] < num_reqs:
+@@ -563,6 +565,7 @@
+             mm_req_doc_ranges=mm_req_doc_ranges,
+             rswa_prefix_lens=rswa_prefix_lens,
+             req_idx=req_idx,
++            indexer_context_bucket=indexer_context_bucket,
+             _token_to_req_indices_cache=token_to_req_indices,
+             **common_attn_metadata_extra_kwargs,
+         )
+diff --git a/vllm/v1/worker/gpu/cudagraph_utils.py b/vllm/v1/worker/gpu/cudagraph_utils.py
+--- a/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -51,6 +51,7 @@
+ from vllm.v1.worker.gpu.attn_utils import build_slot_mappings_by_layer
+ from vllm.v1.worker.gpu.block_table import BlockTables
+ from vllm.v1.worker.gpu.cp_utils import prepare_dcp_local_seq_lens
++from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket
+ from vllm.v1.worker.gpu.input_batch import (
+     InputBatch,
+     InputBuffers,
+@@ -89,6 +90,8 @@
+     num_active_loras: int = 0
+     # Number of microbatches the batch is split into (DBO). 1 means no splitting.
+     num_ubatches: int = 1
++    # Fixed indexer context bound for this target FULL decode graph.
++    indexer_context_bucket: DecodeContextBucket | None = None
+ 
+ 
+ def make_cudagraph_stats(
+@@ -176,9 +179,11 @@
+         varlen_decode: bool = False,
+         ubatch_runner: "UBatchRunner | None" = None,
+         decode_request_sizes: Sequence[int] | None = None,
++        indexer_context_bucket: DecodeContextBucket | None = None,
+     ):
+         self.vllm_config = vllm_config
+         self.decode_request_sizes = decode_request_sizes
++        self.indexer_context_bucket = indexer_context_bucket
+         self.device = device
+         self.max_num_reqs = vllm_config.scheduler_config.max_num_seqs
+         self.compilation_config = vllm_config.compilation_config
+@@ -349,6 +354,7 @@
+                         num_reqs=min(num_tokens, self.max_num_reqs),
+                         max_query_len=self.decode_query_len,
+                         num_active_loras=num_active_loras,
++                        indexer_context_bucket=self.indexer_context_bucket,
+                     )
+                 )
+         elif capture_decode:
+@@ -371,6 +377,7 @@
+                     num_reqs=n,
+                     uniform_token_count=q,
+                     num_active_loras=num_active_loras,
++                    indexer_context_bucket=self.indexer_context_bucket,
+                 )
+                 decode_descs.append(desc)
+                 ubatch_desc = self._maybe_ubatch_twin(desc)
+@@ -688,6 +695,7 @@
+         lora_capture_cases: list[int] | None = None,
+         varlen_decode: bool = False,
+         ubatch_runner: "UBatchRunner | None" = None,
++        indexer_context_bucket: DecodeContextBucket | None = None,
+     ):
+         super().__init__(
+             vllm_config,
+@@ -697,6 +705,7 @@
+             lora_capture_cases=lora_capture_cases,
+             varlen_decode=varlen_decode,
+             ubatch_runner=ubatch_runner,
++            indexer_context_bucket=indexer_context_bucket,
+         )
+         self.hidden_states: torch.Tensor | None = None
+         self.aux_hidden_states: list[torch.Tensor] = []
+@@ -852,6 +861,7 @@
+                 full_cudagraph=desc.cg_mode == CUDAGraphMode.FULL,
+                 max_query_len=desc.max_query_len or desc.uniform_token_count,
+                 pcp_manager=pcp_manager,
++                indexer_context_bucket=desc.indexer_context_bucket,
+             )
+ 
+             # Capture with dummy rows marked as padding.
+@@ -945,6 +955,7 @@
+     max_query_len: int | None = None,
+     pcp_manager: "PCPManager | None" = None,
+     slot_mappings_buffer: torch.Tensor | None = None,
++    indexer_context_bucket: DecodeContextBucket | None = None,
+ ) -> AttentionState:
+     if full_cudagraph and max_query_len is None:
+         # Mixed graphs can replay a single prefill spanning the entire batch,
+@@ -953,6 +964,7 @@
+     input_batch = InputBatch.make_dummy(
+         num_reqs, num_tokens, input_buffers, max_query_len=max_query_len
+     )
++    input_batch.indexer_context_bucket = indexer_context_bucket
+     if pcp_manager is not None:
+         input_batch = pcp_manager.prepare_inputs_for_capture_or_profile(input_batch)
+ 
+diff --git a/vllm/v1/worker/gpu/dsv41_ctx_bucket.py b/vllm/v1/worker/gpu/dsv41_ctx_bucket.py
+new file mode 100644
+--- /dev/null
++++ b/vllm/v1/worker/gpu/dsv41_ctx_bucket.py
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Decode-context selection for the r18b Ampere target."""
++import os
++from enum import Enum, auto
++
++
++SHORT_DECODE_CONTEXT = 262_144
++
++
++class DecodeContextBucket(Enum):
++    SHORT = auto()
++    EAGER = auto()
++
++
++def enabled() -> bool:
++    return os.environ.get("DSV41_CTX_BUCKET", "0") == "1"
++
++
++def disabled_reason(config, device, platform, full_decode_only) -> str | None:
++    if not enabled():
++        return "DSV41_CTX_BUCKET is unset or not 1"
++    model = config.model_config
++    if model.max_model_len <= SHORT_DECODE_CONTEXT:
++        return f"max_model_len={model.max_model_len} already fits the short bucket"
++    if model.hf_config.model_type != "deepseek_v41":
++        return f"model_type={model.hf_config.model_type}, requires deepseek_v41"
++    mode = config.compilation_config.cudagraph_mode
++    if mode != full_decode_only:
++        return f"cudagraph_mode={mode}, requires FULL_DECODE_ONLY"
++    parallel = config.parallel_config
++    for name in (
++        "data_parallel_size",
++        "pipeline_parallel_size",
++        "decode_context_parallel_size",
++        "prefill_context_parallel_size",
++    ):
++        size = getattr(parallel, name)
++        if size != 1:
++            return f"{name}={size}, requires 1"
++    # The default ubatch_size is zero. use_ubatching also accounts for DBO
++    # and the DeepSeek two-batch-overlap switch.
++    if parallel.use_ubatching:
++        return "microbatching is enabled"
++    if not platform.is_cuda() or not platform.is_device_capability(80, device.index or 0):
++        return "requires CUDA SM80"
++    return None
++
++
++def exceeds_short_context(computed_tokens, scheduled_tokens) -> bool:
++    # Active rows only. Use optimistic CPU progress and the scheduled upper
++    # bound before adaptive verification compacts or redistributes drafts.
++    return bool(((computed_tokens + scheduled_tokens) > SHORT_DECODE_CONTEXT).any())
++
++
++def decode_max_seq_len(
++    bucket: DecodeContextBucket, batch_max: int, seq_lens_cpu_upper_bound, num_decodes: int
++) -> int:
++    if bucket is DecodeContextBucket.SHORT:
++        return SHORT_DECODE_CONTEXT
++    # Match the daily's active batch bound, including prefills, whenever it fits.
++    if batch_max <= SHORT_DECODE_CONTEXT:
++        return batch_max
++    # Cap the contribution from longer prefills while covering every decode.
++    decode_max = int(seq_lens_cpu_upper_bound[:num_decodes].max().item())
++    return max(SHORT_DECODE_CONTEXT, decode_max)
+diff --git a/vllm/v1/worker/gpu/input_batch.py b/vllm/v1/worker/gpu/input_batch.py
+--- a/vllm/v1/worker/gpu/input_batch.py
++++ b/vllm/v1/worker/gpu/input_batch.py
+@@ -12,6 +12,7 @@
+ from vllm.utils.math_utils import cdiv
+ 
+ if TYPE_CHECKING:
++    from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket
+     from vllm.v1.worker.gpu.attn_utils import FastPrefillBatchMetadata
+     from vllm.v1.worker.gpu.block_table import BlockTables
+     from vllm.v1.worker.gpu.pcp_manager import PCPBatchMetadata
+@@ -106,6 +107,9 @@
+ 
+     # [num_reqs] per-request prompt length, only populated for R-SWA.
+     prompt_lens: torch.Tensor | None
++
++    # Target DSV4.1 indexer mode; unset uses the incumbent metadata.
++    indexer_context_bucket: "DecodeContextBucket | None" = None
+ 
+     # [num_reqs] only populated for non-dummy pipeline-parallel batches.
+     max_seq_len_np: np.ndarray | None = None
+diff --git a/vllm/v1/worker/gpu/model_runner.py b/vllm/v1/worker/gpu/model_runner.py
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -126,6 +126,12 @@
+     profile_cudagraph_memory as _profile_cudagraph_memory,
+ )
+ from vllm.v1.worker.gpu.dp_utils import DPSyncState, dispatch_cg_and_sync_dp
++from vllm.v1.worker.gpu.dsv41_ctx_bucket import (
++    SHORT_DECODE_CONTEXT,
++    DecodeContextBucket,
++    disabled_reason as ctx_bucket_disabled_reason,
++    exceeds_short_context,
++)
+ from vllm.v1.worker.gpu.ec_connector import get_ec_connector
+ from vllm.v1.worker.gpu.eplb_utils import EPLBController, step_eplb_after
+ from vllm.v1.worker.gpu.input_batch import (
+@@ -240,6 +246,17 @@
+         self.max_num_tokens = self.scheduler_config.max_num_batched_tokens
+         self.max_num_reqs = self.scheduler_config.max_num_seqs
+         self.is_encoder_decoder = self.model_config.is_encoder_decoder
++        reason = ctx_bucket_disabled_reason(
++            vllm_config, self.device, current_platform, CUDAGraphMode.FULL_DECODE_ONLY
++        )
++        self.ctx_bucket = reason is None
++        if self.ctx_bucket:
++            logger.info(
++                "DSV41 ctx bucket enabled (short decode width %d)",
++                SHORT_DECODE_CONTEXT,
++            )
++        else:
++            logger.info("DSV41 ctx bucket disabled: %s", reason)
+ 
+         self.output_copy_stream = new_d2h_stream(self.device)
+         if current_platform.is_confidential_compute():
+@@ -811,6 +828,9 @@
+             lora_capture_cases=self.lora_capture_cases,
+             varlen_decode=self.adaptive_verification is not None,
+             ubatch_runner=self.ubatch_runner,
++            indexer_context_bucket=(
++                DecodeContextBucket.SHORT if self.ctx_bucket else None
++            ),
+         )
+         if self.cache_config.kv_sharing_fast_prefill and self.pcp_manager is None:
+             self.fast_prefill = FastPrefillHelper(
+@@ -1930,6 +1950,20 @@
+             # cross-attention cache with dynamic encoder outputs.
+             skip_compiled = True
+ 
++        wide_decode = False
++        if self.ctx_bucket:
++            if batch_req_state is None:
++                # Explicit long-context dummy runs also need the eager lane.
++                wide_decode = (
++                    context_len + max(self.decode_query_len, max_query_len or 0)
++                    > SHORT_DECODE_CONTEXT
++                )
++            elif batch_req_state.decode_graph_eligible:
++                wide_decode = exceeds_short_context(
++                    self.req_states.num_computed_tokens_np[batch_req_state.idx_mapping_np],
++                    batch_req_state.num_scheduled_tokens,
++                )
++
+         batch_desc, dp_sync_state = dispatch_cg_and_sync_dp(
+             self.cudagraph_manager,
+             num_reqs,
+@@ -1938,7 +1972,7 @@
+             self.dp_size,
+             self.dp_rank,
+             max_query_len=max_query_len,
+-            need_eager=is_profile or skip_compiled,
++            need_eager=is_profile or skip_compiled or wide_decode,
+             num_active_loras=num_active_loras,
+             parallel_config=self.parallel_config,
+             allow_ubatching=(
+@@ -2026,6 +2060,11 @@
+                         self.max_model_len,
+                         input_block_tables=block_tables,
+                     )
++
++        if self.ctx_bucket:
++            input_batch.indexer_context_bucket = (
++                batch_desc.indexer_context_bucket or DecodeContextBucket.EAGER
++            )
+ 
+         if self.dcp_size > 1 and not (dummy_run and skip_attn_for_dummy_run):
+             input_buffers = self.input_buffers
+diff --git a/vllm/v1/worker/gpu/model_states/default.py b/vllm/v1/worker/gpu/model_states/default.py
+--- a/vllm/v1/worker/gpu/model_states/default.py
++++ b/vllm/v1/worker/gpu/model_states/default.py
+@@ -239,6 +239,7 @@
+             for_cudagraph_capture=for_capture,
+             rswa_prefix_lens=input_batch.prompt_lens,
+             req_idx=input_batch.idx_mapping_np,
++            indexer_context_bucket=input_batch.indexer_context_bucket,
+             ubatch_idx=ubatch_idx,
+             fast_prefill=input_batch.fast_prefill,
+             model_specific_attn_metadata=model_specific_attn_metadata,

@@ -964,5 +964,122 @@
     "license": "MIT",
     "base": "Pre-port runtime overlays at the r18 source revision with preceding package patches",
     "sha256": "4b80df9ab9f857b2f007a8a86d27abbfa06235f3abc344b0327ac5c73367ddce"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch",
+    "purpose": "Enable the r18b short indexer bucket for FULL graphs and preserve eager width (opt-in DSV41_CTX_BUCKET=1)",
+    "targets": [
+      "vllm/model_executor/layers/sparse_attn_indexer.py",
+      "vllm/v1/attention/backend.py",
+      "vllm/v1/attention/backends/mla/indexer.py",
+      "vllm/v1/worker/gpu/attn_utils.py",
+      "vllm/v1/worker/gpu/cudagraph_utils.py",
+      "vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+      "vllm/v1/worker/gpu/input_batch.py",
+      "vllm/v1/worker/gpu/model_runner.py",
+      "vllm/v1/worker/gpu/model_states/default.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Installed r18b vLLM package (sha256:f3027769...) at the pins of tools/build_ctx_bucket.py",
+    "sha256": "90a5845ea1b076f61145749b426b6b50d09b1f5f3f2dacc8f8a2708200ddf1a2"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/patches/overlay-packages/0009-ctx-workspace.patch",
+    "purpose": "Fix the MLA prefill gather and indexer key workspace geometry for the 1,048,576-token window (opt-in DSV41_CTX_WORKSPACE=1)",
+    "targets": [
+      "vllm/models/deepseek_v41/amd/rocm.py",
+      "vllm/models/deepseek_v41/ampere/ampere_sparse.py",
+      "vllm/models/deepseek_v41/attention.py",
+      "vllm/v1/attention/backends/mla/ctx_workspace.py",
+      "vllm/v1/attention/backends/mla/indexer.py",
+      "vllm/v1/attention/backends/mla/sparse_swa.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "r18b vLLM package after 0010; combined input pins in patches/ctx/series.json",
+    "sha256": "7ad36bc6d6f2a8bc11714ee224662593d5baffd6260850fca43811945fd7d4f3"
+  },
+  {
+    "file": "docker/r18g/02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+    "purpose": "Opt-in capacity-aware routed-MoE chunk map keyed on a card serial or UUID (VLLM_EXL3_MOE_TP_SMALL_CARD)",
+    "targets": [
+      "src/vllm_exl3/exl3.py",
+      "src/vllm_exl3/moe_capmap.py"
+    ],
+    "license": "AGPL-3.0-only",
+    "base": "Installed vllm_exl3/exl3.py 0266eb56cdfc78c4e529332000157ddbf060d4853d94124abd565f56f2a617cf (vcruz305/vllm-exl3 3c60e6b45b5ec9e845b07aa70b4f974819010ffe after inherited patches 0001-0011 and overlay 0003-moe-gap-r2)",
+    "sha256": "ac8cb1fa334da7fab449512a02a57c13e6e1c073c6159f75813da2f5578c70b7"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/plugin.patch",
+    "purpose": "Capacity map 1b: 384-column small-card slice on the first N backbone layers and I=384 TC prefill admission",
+    "targets": [
+      "vllm_exl3/exl3.py",
+      "vllm_exl3/mixed_k_guard.py",
+      "vllm_exl3/tc_moe_hook.py",
+      "opt/prefill-bitwise/layers.py"
+    ],
+    "license": "Apache-2.0 and AGPL-3.0-only",
+    "base": "Layer 02 output: exl3.py e738e66c..., mixed_k_guard.py 30580235..., tc_moe_hook.py 41f58945..., layers.py 728c820e... (install.py PINS)",
+    "sha256": "1a7c52df158adc5e4a12f2fe8ad6b03c784ce1dbfe551c42ebe329dcdc7b4262"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/01-moe_prefill.cu.patch",
+    "purpose": "Add K4 (bits_x2 8) instantiations to the TC prefill kernel; reviewed delta of the src/ overlay, which the build installs whole",
+    "targets": [
+      "opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu"
+    ],
+    "license": "Apache-2.0",
+    "base": "Layer 03 moe_prefill.cu 9d93698c38e36cbf7063d16704e5c540af72d1c49d920cda009d3ec65e74d186",
+    "sha256": "8722467c939751a8ec963d85a4b95aa01a5bfbab57cd6e58cffae12e503db590"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/02-moe_prefill_try.cu.patch",
+    "purpose": "Add K4 instantiations to the 7b prefill kernel; reviewed delta of the src/ overlay, which the build installs whole",
+    "targets": [
+      "opt/dsv41/native/runtime/prefill/moe_prefill_try.cu"
+    ],
+    "license": "Apache-2.0",
+    "base": "Layer 03 moe_prefill_try.cu cda73642ceaefa065cc50f9ebd4ec32cadd768dfeb6f4dc16d9036fbf2ce9251",
+    "sha256": "b77df73f91bd491bc18bdcb57b23b5a5706a36eaed75f978668310f64af489f1"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/03-tc_moe_hook.py.patch",
+    "purpose": "Admit K4 in the TC prefill hook; reviewed delta of the src/ overlay, which the build installs whole",
+    "targets": [
+      "usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Layer 03 tc_moe_hook.py 0df07496dbc473463bbe9dad1bcfb79528ba2ab305bc0c874bea4a7155e6ad37",
+    "sha256": "baa55a4a10a218f2648750109f87995df3f9c3869e8ac1e3a5e46a30f3a8ea7b"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/04-layers.py.patch",
+    "purpose": "Admit K4 in the 7b prefill layer selection; reviewed delta of the src/ overlay, which the build installs whole",
+    "targets": [
+      "opt/prefill-bitwise/layers.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Layer 03 layers.py ec84f04bdf38dde52da2f9d5f460da448fc4c0f8f0a65ff372b80be2da13afe8",
+    "sha256": "84f93029835edf53cd62a924b178dc212c32972d01f242b0912c556cc7002fe5"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch",
+    "purpose": "Add K4 TC-v2 decode instantiations at I = 640/512/384; reviewed delta of the pr3/src overlay, which the build installs whole",
+    "targets": [
+      "opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu"
+    ],
+    "license": "Apache-2.0",
+    "base": "Served moe_v2.cu b3b041cea133a9ec5f87536891a715b78c2cfe7e5053e561b960d9b65a1761b8 (unchanged since r18b)",
+    "sha256": "bd227158b9885e80ed2fb3dda67286ad15baee80c78a5bf4797eba31ce141a18"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch",
+    "purpose": "Admit K4 in the TC-v2 decode hook; reviewed delta of the pr3/src overlay, which the build installs whole",
+    "targets": [
+      "usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Layer 04 tc_moe_hook.py bfd718f9d64dfd7d09215c4af4f411c64f6979376ae36e8489df5a75183b07f7",
+    "sha256": "d447434c9a7d07530a9501a3aa8a02efb0d5ed43484c8959a68a89aa682a7549"
   }
 ]

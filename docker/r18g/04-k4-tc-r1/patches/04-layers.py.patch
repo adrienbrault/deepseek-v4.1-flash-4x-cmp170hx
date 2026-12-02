@@ -1,0 +1,11 @@
+--- a/opt/prefill-bitwise/layers.py
++++ b/opt/prefill-bitwise/layers.py
+@@ -70,7 +70,7 @@
+               and tuple(weights.shape) == tuple(ids.shape) and ids.dtype in (t.int32, t.int64)
+               and (tc['intermediate'] in (512, 640)
+                    or (tc['intermediate'] == 384 and self.item != 6))
+-              and tc['bits_x2'] in (4, 6)
++              and tc['bits_x2'] in (4, 6, 8)
+               and emap.dim() == 1 and emap.numel() == 384 and emap.dtype in (t.int32, t.int64)
+               and all(v.device == x.device for v in (ids, weights, emap, tc['ptrs'], tc['meta']))
+               and (limit is None or math.isfinite(float(limit))))

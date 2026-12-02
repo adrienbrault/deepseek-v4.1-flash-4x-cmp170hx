@@ -1,5 +1,9 @@
 # Serving history
 
+The front+tail 24-layer MXFP4 hybrid with INT8 A4NX and full plus piecewise graphs entered production on December 2, 2026 at 09:25:30 UTC. Its base-model Spec-Bench and cached coding measurements, quality comparison and the independent production check are in the [December 2 results](../bench/results/2026-12-02-front-tail/NOTES.md).
+
+## Historical record
+
 The table records changes of the daily definition. A selected definition can remain stopped. The numeric history figure uses only the dated summaries available in this repository; earlier entries without November suite summaries are omitted.
 
 ![Daily promotion history: c1, c4 and c8 decode aggregates from the r7b, r7c and r7d qualifications, measured 2026-11-14 and 2026-11-15](img/history.svg)

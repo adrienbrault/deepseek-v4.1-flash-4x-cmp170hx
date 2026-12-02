@@ -1,0 +1,82 @@
+{
+  "active_utc": "2026-12-02T09:25:30Z",
+  "verified_utc": "2026-12-02T09:25:35Z",
+  "kv_tokens": 2983123,
+  "http_health": 200,
+  "aliases": [
+    "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1017-fast",
+    "deepseek-v4.1-flash-1017-abliterated",
+    "deepseek-v4.1-flash-1017-abliterated-fast"
+  ],
+  "coherence_42": {
+    "prompt_repeats": [
+      72,
+      160,
+      280,
+      540
+    ],
+    "correct": 8
+  },
+  "mixed_captures": 20,
+  "replayed_buckets": [
+    256,
+    512,
+    1024
+  ],
+  "numa_rank_nodes": [
+    2,
+    0,
+    1,
+    3
+  ],
+  "corrected_votes_by_rank": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "checked_steps_per_rank": 222,
+  "links": [
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16",
+    "Gen3 x16"
+  ],
+  "power_limits_w": [
+    225,
+    225,
+    225,
+    225
+  ],
+  "boot_xids": 0,
+  "volatile_ecc_corrected": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "volatile_ecc_uncorrected": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "memory_snapshot": {
+    "date_utc": "2026-12-02",
+    "gpu_used_mib_in_inventory_order": [
+      63771,
+      79457,
+      79621,
+      79631
+    ],
+    "gpu_total_mib_in_inventory_order": [
+      65536,
+      81920,
+      81920,
+      81920
+    ],
+    "host_used_mib": 22121,
+    "host_os_visible_mib": 61967
+  }
+}

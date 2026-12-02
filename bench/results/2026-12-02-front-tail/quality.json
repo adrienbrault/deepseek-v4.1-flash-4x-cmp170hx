@@ -1,0 +1,16 @@
+{
+  "date_utc": "2026-12-02",
+  "metric": "teacher-forced KL(candidate || official) in nats",
+  "front_tail_i8": {
+    "positions": 102400,
+    "kl": 0.02988499,
+    "agreement_pct": 93.6748,
+    "next_token_accuracy_pct": 63.55
+  },
+  "previous": {
+    "positions": 102399,
+    "kl": 0.03739242,
+    "agreement_pct": 93.163,
+    "next_token_accuracy_pct": 63.54
+  }
+}

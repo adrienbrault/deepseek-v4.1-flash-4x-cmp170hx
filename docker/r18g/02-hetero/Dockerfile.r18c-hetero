@@ -1,0 +1,12 @@
+# Child of the r18c serving image for the post-burn cards (2026-11-27): tools/apply_hetero.py (per-SKU split-K table
+# via "{sm_count}" in VLLM_SM80_SPARSE_CONFIG; DSV41_WKV_REPLICA_MIXED_SM=1 for the Engram replica) and plugin patch
+# 0012 (capacity-aware MoE map, opt-in VLLM_EXL3_MOE_TP_SMALL_CARD). With none of the three envs set the behaviour is
+# r18c's, except that the dispatch-fuse exl3 pin moves to the patched file (apply_moe_capmap.py checks the fused path).
+#   docker tag sha256:541bfa445f10334bf3c6e3c11dc6288218eecd15765e78f688f92d42e8e0d1db dsv41:r18c-hetero-base
+#   docker build -f Dockerfile.r18c-hetero -t dsv41:r18c-hetero .     (context: this directory)
+ARG R18C_BASE=sha256:541bfa445f10334bf3c6e3c11dc6288218eecd15765e78f688f92d42e8e0d1db
+FROM ${R18C_BASE}
+COPY tools/apply_hetero.py tools/apply_moe_capmap.py /opt/dsv41/tools/
+COPY patches/moe-capmap/0012-capacity-aware-moe-rotation.patch /opt/dsv41/patches/vllm-exl3/
+RUN CUDA_VISIBLE_DEVICES= NVIDIA_VISIBLE_DEVICES=void python3 -B /opt/dsv41/tools/apply_hetero.py \
+ && CUDA_VISIBLE_DEVICES= NVIDIA_VISIBLE_DEVICES=void python3 -B /opt/dsv41/tools/apply_moe_capmap.py

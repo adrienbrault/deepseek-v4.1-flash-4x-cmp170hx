@@ -1,5 +1,9 @@
 # Agent workload instruments
 
+The December 2 front+tail deployment uses the [12-cell headline and separate quality and production receipts](results/2026-12-02-front-tail/NOTES.md).
+
+## Historical record
+
 These clients measure serial coding requests and concurrent growing sessions through an OpenAI-compatible local API. They use Python standard-library modules and run without GPU access.
 
 The serial client reads code files from a source directory, uses high reasoning effort and server-default sampling, and requests up to 1,500 output tokens per question. The long input limit is 270,000 characters; the short limit is 9,000 characters. Actual token counts are reported by the server. `DEPTH_PROBE_SEED` sets the request seed, and `DEPTH_PROBE_DOC` selects a frozen document for a matched comparison.

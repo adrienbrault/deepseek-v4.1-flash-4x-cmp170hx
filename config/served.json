@@ -1,10 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
-  "definition": "current-r18b",
-  "promoted_utc": "2026-11-20T18:20:00Z",
-  "served_as_of": "2026-11-23",
-  "seal": "seal-nORCnYLm",
-  "image": "sha256:f3027769f90387db0c6f6d0cbd2f05348a8e74023094f9c0d4ec4946d1ea206c",
+  "definition": "front-tail-24-piecewise",
+  "promoted_utc": "2026-12-02T09:25:30Z",
+  "served_as_of": "2026-12-02",
+  "image": "sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -12,25 +11,37 @@
     "release_image": "vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484"
   },
   "reproduction_complete": false,
-  "plan_scope": "Parameterized reconstruction from the redacted parent argv, v0.34 serve arguments and r18b policy. The authenticated sealed argv, native build inputs and private lifecycle are external.",
+  "plan_scope": "Model-server configuration, excluding the host supervisor and public API proxy.",
   "hardware": {
     "gpus": 4,
     "tp": 4,
-    "pcie": "Gen2 x16 per GPU",
-    "power_cap_w_per_gpu": 175,
+    "pcie": "Gen3 x16 per GPU",
+    "power_cap_w_per_gpu": 225,
     "cpu": "EPYC 7371 (16 cores, SMT off; replaced the EPYC 7401P on 2026-11-02)",
     "host_ram_gb": 64,
     "host_ram_note": "8 x 8 GB DDR4-2667 RDIMM, recorded 2026-11-23 (bench/results/2026-11-23-hardware).",
-    "model_storage": "2 x Samsung 970 EVO Plus 2 TB, RAID0, ext4; checkpoint and Engram tables; fio sequential read 6.5 GB/s on 2026-11-23"
+    "model_storage": "2 x Samsung 970 EVO Plus 2 TB, RAID0, ext4; checkpoint and Engram tables; fio sequential read 6.5 GB/s on 2026-11-23",
+    "hbm_gib_by_rank": [
+      80,
+      64,
+      80,
+      80
+    ],
+    "numa_node_by_rank": [
+      2,
+      0,
+      1,
+      3
+    ]
   },
   "kv_pool": {
-    "tokens": 2483207,
-    "source": "vLLM startup log of the current-r18b served boot, 2026-11-23 07:44 UTC, all four cards x16 (bench/results/2026-11-23-hardware); the 2026-11-20 acceptance with one card at x8 reported the same count."
+    "tokens": 2983123,
+    "qualification_tokens": 2976513
   },
   "served_names": [
     "deepseek-v4.1-flash-1017",
-    "deepseek-v4.1-flash-1017-abliterated",
     "deepseek-v4.1-flash-1017-fast",
+    "deepseek-v4.1-flash-1017-abliterated",
     "deepseek-v4.1-flash-1017-abliterated-fast"
   ],
   "environment": {
@@ -51,15 +62,15 @@
     "DSV41_PREFILL_MOE_CHUNK": "0",
     "VLLM_DEBUG_WORKSPACE": "1",
     "DSV41_PREFILL_OVERLAP_CHECK": "0",
-    "VLLM_EXL3_COOP": "1",
+    "VLLM_EXL3_COOP": "0",
     "VLLM_EXL3_COOP_EARLY": "0",
     "VLLM_EXL3_ARENA_PRESCAN": "1",
     "HF_HUB_OFFLINE": "1",
     "VLLM_DSV4_DSPARK_FILTER_SHARDS": "1",
     "DSV41_SKIP_WEIGHT_RE": "layers\\.(1|14)\\.engram\\.embed\\.",
-    "VLLM_EXL3_TC_MOE_PREFILL": "1",
+    "VLLM_EXL3_TC_MOE_PREFILL": "0",
     "VLLM_DSV41_INT8_PREFILL_BLOCK": "128",
-    "VLLM_EXL3_COOP_KERNEL": "1",
+    "VLLM_EXL3_COOP_KERNEL": "0",
     "EXL3_FUSED_MOE": "1",
     "DSV41_DEBUG_SPEC": "0",
     "DSV4_LOGITS_ROW_CHUNK": "64",
@@ -84,7 +95,7 @@
     "VLLM_ALLREDUCE_USE_FLASHINFER_PCIE_IPC": "1",
     "VLLM_EXL3_PREFETCH_LOOKAHEAD_MB": "128",
     "VLLM_DSV41_ADAPTIVE_VERIFY_POLICY": "/configs-hav/policy.json",
-    "DSV41_TC_MOE": "1",
+    "DSV41_TC_MOE": "0",
     "VLLM_EXL3_TRELLIS_ARENA": "1",
     "DSV41_PREFILL_OVERLAP": "0",
     "NCCL_P2P_LEVEL": "SYS",
@@ -96,7 +107,7 @@
     "VLLM_EXL3_MODEL_DIR": "/model-view",
     "DSV41_ENGRAM_SSD_ASYNC": "0",
     "VLLM_EXL3_MOE_TP_ALIGN": "128",
-    "VLLM_EXL3_TC_MOE_V2": "1",
+    "VLLM_EXL3_TC_MOE_V2": "0",
     "VLLM_DSV41_TBO_MIN_ROWS": "12",
     "DSV41_R9_GUARD": "0",
     "VLLM_EXL3_LOAD_RECLAIM_FAST": "1",
@@ -110,6 +121,7 @@
     "DSV41_DEBUG_PROFILE_STEPS": "40,41",
     "DSV41_INDEXER_SHARD_CANDIDATES": "0",
     "NCCL_CUMEM_ENABLE": "0",
+    "TORCH_CUDA_ARCH_LIST": "8.0",
     "VLLM_USE_SPINLOOP_EXT": "0",
     "DSV41_ENGRAM_THREADS": "8",
     "DSV41_ENGRAM_BATCH_PREFILL_ONLY": "0",
@@ -118,6 +130,7 @@
     "DSV41_CALLBACK_PROFILE_UNSCORED": "0",
     "FLASHINFER_AUTOTUNE_DIR": "/root/.cache/flashinfer-pcie-tune",
     "DSV41_ENGRAM_MODEL_DIR": "/official",
+    "VLLM_ENABLE_CUDA_COMPATIBILITY": "0",
     "DSV41_TARGET_ARGMAX": "1",
     "VLLM_TP_DISTRIBUTED_SAMPLING": "0",
     "PYTHONDONTWRITEBYTECODE": "1",
@@ -126,7 +139,6 @@
     "DSV41_EG_ROW_CACHE_MB": "16",
     "DSV41_ROW_STORE_SO": "/opt/dsv41-engram-gap/librow_store.so",
     "VLLM_SM80_SPARSE_DECODE": "1",
-    "VLLM_SM80_SPARSE_CONFIG": "/dsv41-sparse/sparse.json",
     "VLLM_DSV41_MOE_ROW_MASK": "/opt/dsv41-calibrated-depth.json",
     "DSV41_DEPTH_HOST": "0",
     "DSV41_DEPTH_ROW_MAX_BATCH": "1",
@@ -134,14 +146,13 @@
     "DSV41_ATTN_TOPK_GLUE": "1",
     "DSV41_DRAFT_SHARD_ARGMAX": "1",
     "DSV41_ROWSTATS_LEAN": "1",
-    "DSV41_EG_WKV_REPLICA": "1",
-    "DSV41_DISPATCH_FUSE": "1",
-    "VLLM_PLUGINS": "vllm_exl3,dsv41_lora_argmax,dsv41_attn_port,dsv41_attn_audit,dsv41_rowstats,dsv41_wkv_replica,dsv41_dispatch_fuse,dsv41_ablit_r7,dsv41_indexer_bounded,dsv41_moe_stack,dsv41_prefill_7b,dsv41_fly_names",
+    "DSV41_DISPATCH_FUSE": "0",
+    "VLLM_PLUGINS": "vllm_exl3,dsv41_lora_argmax,dsv41_attn_port,dsv41_attn_audit,dsv41_rowstats,dsv41_wkv_replica,dsv41_ablit_r7,dsv41_indexer_bounded,dsv41_fly_names",
     "DSV41_DENSE_LORA": "1",
     "DSV41_ABLIT_R7": "1",
     "DSV41_INDEXER_BOUNDED": "1",
-    "DSV41_MOE_STACK": "1",
-    "DSV41_PREFILL_7B_R7D": "1",
+    "DSV41_MOE_STACK": "0",
+    "DSV41_PREFILL_7B_R7D": "0",
     "DSV41_FLY_SERVING": "1",
     "DSV41_FLY_NAMES": "{\"adapted\": \"deepseek-v4.1-flash-1017-abliterated\", \"control_each_step\": false, \"lora\": \"vllm.v1.worker.gpu.lora_utils\", \"raw\": \"deepseek-v4.1-flash-1017\", \"rejection\": \"vllm.v1.worker.gpu.spec_decode.rejection_sampler\", \"runner\": \"vllm.v1.worker.gpu.model_runner\", \"sampler\": \"vllm.v1.worker.gpu.sample.sampler\"}",
     "VLLM_DSV41_FAIR_PREFILL": "1024",
@@ -152,7 +163,26 @@
     "TORCHINDUCTOR_CACHE_DIR": "/root/.cache/torchinductor",
     "CUDA_CACHE_PATH": "/root/.cache/cuda",
     "DSV41_TRUE_RING_SHAPES": "3,4,5,6,8,9,10,12,14,15,16,18,20,21,24,25,28,30,32,35,36,40,42,48",
-    "VLLM_DSV41_PREFILL_SHARE": "half"
+    "VLLM_DSV41_PREFILL_SHARE": "half",
+    "DSV41_CTX_BUCKET": "1",
+    "DSV41_CTX_WORKSPACE": "1",
+    "DSV41_RANK_CHECK": "3",
+    "DSV41_RANK_CHECK_EVERY": "500",
+    "A4NX_HOOK": "/opt/a4nx-tp4/a4nx_tp4_hook.py",
+    "A4NX_LIB_DIR": "/opt/a4nx-tp4/lib",
+    "A4NX_ACT": "i8",
+    "A4NX_I640_VARIANT": "t1c4",
+    "A4NX_I512_VARIANT": "t2c4",
+    "A4NX_I384_VARIANT": "t1c4",
+    "A4NX_DECODE_MAX_ROWS": "64",
+    "A4NX_PREFILL_ROWS": "2048",
+    "VLLM_MXFP4_MOE_CAPMAP": "1",
+    "VLLM_DSV41_MXFP4_V2": "0",
+    "VLLM_USE_BREAKABLE_CUDAGRAPH": "1",
+    "DSV41_EG_WKV_REPLICA": "0",
+    "VLLM_SM80_SPARSE_CONFIG": "/dsv41-sparse-sku/p2-sm{sm_count}.json",
+    "VLLM_EXL3_MOE_TP_SMALL_CARD": "${SMALL_CARD_SERIAL}",
+    "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS": "16"
   },
   "command": [
     "/model-view",
@@ -170,21 +200,17 @@
     "--served-model-name",
     "deepseek-v4.1-flash-1017",
     "deepseek-v4.1-flash-1017-fast",
-    "--host",
-    "0.0.0.0",
-    "--port",
-    "8001",
     "--limit-mm-per-prompt",
     "{\"image\": 999}",
     "--enable-prompt-tokens-details",
     "--max-model-len",
-    "262144",
+    "1048576",
     "--max-num-seqs",
     "8",
     "--max-num-batched-tokens",
     "2048",
     "--gpu-memory-utilization",
-    "0.98",
+    "0.97",
     "--attention-backend",
     "TRITON_MLA_SPARSE_DSV41",
     "--kv-cache-dtype",
@@ -193,8 +219,6 @@
     "{\"indexer_kv_dtype\":\"fp8\",\"indexer_tp_shard_min_rows\":65536,\"sparse_mla_shard_q\":false,\"indexer_logits_dtype\":\"float32\",\"indexer_sparse_logits\":false}",
     "--engram-config",
     "{\"cpu_offload\":false,\"dp_shared_memory\":false}",
-    "-cc.cudagraph_mode=FULL_DECODE_ONLY",
-    "-cc.cudagraph_capture_sizes=[1,2,3,4,5,6,7,8,9,10,12,14,15,16,18,20,21,24,25,28,30,32,35,36,40,42,48]",
     "--speculative-config",
     "{\"method\":\"dspark\",\"num_speculative_tokens\":5,\"enable_adaptive_verification\":false}",
     "--async-scheduling",
@@ -227,7 +251,20 @@
     "--no-enable-extensible-kv-cache",
     "--enable-per-request-metrics",
     "--per-request-spec-decode-metrics",
-    "summary"
+    "summary",
+    "--numa-bind-nodes",
+    "2",
+    "0",
+    "1",
+    "3",
+    "-cc.decode_cudagraph_capture_request_sizes=[1,2,3,4,5,6,7,8]",
+    "-cc.max_decode_cudagraph_capture_tokens=48",
+    "-cc.cudagraph_mode=FULL_AND_PIECEWISE",
+    "-cc.prefill_cudagraph_capture_token_sizes=[64,128,256,512,1024]",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18001"
   ],
   "bind_inputs": {
     "/model-view": {
@@ -248,15 +285,13 @@
     },
     "/configs-hav/policy.json": {
       "source": "${RECIPE_ROOT}/config/adaptive-verify.json",
-      "mode": "ro"
-    },
-    "/dsv41-sparse/sparse.json": {
-      "source": "${RUNTIME_ASSETS_ROOT}/sparse.json",
-      "mode": "ro"
+      "mode": "ro",
+      "sha256": "ee385684bf4d941a470b0aa95027c5f2133e72bdf2499393dc3836bd17649209"
     },
     "/opt/dsv41-calibrated-depth.json": {
       "source": "${RECIPE_ROOT}/config/calibrated-depth.json",
-      "mode": "ro"
+      "mode": "ro",
+      "sha256": "ca870638c4d333e1d6350e3a5b9f06aa1c0427c47feed020728f7faa9e5197ab"
     },
     "/root/.cache": {
       "source": "${CACHE_ROOT}/cache",
@@ -273,17 +308,85 @@
     "/results": {
       "source": "${CACHE_ROOT}/results",
       "mode": "rw"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_engram_gap/prefetch.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/dsv41_engram_gap/prefetch.py",
+      "mode": "ro",
+      "sha256": "ea6165ada99f1dda24dc0e192ad00cb679e92fe5f45a57e42896189e76ca3fed"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/utils/dsv41_row_mask.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/utils/dsv41_row_mask.py",
+      "mode": "ro",
+      "sha256": "af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/cudagraph_utils.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/v1/worker/gpu/cudagraph_utils.py",
+      "mode": "ro",
+      "sha256": "cf3d6fbd0791b331ab598b87236319e28b1fb13b8687ee03c00fc33d93318ec9"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/models/deepseek_v41/nvidia/model.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/models/deepseek_v41/nvidia/model.py",
+      "mode": "ro",
+      "sha256": "bb3d2fa154db963d0cb2aa1ff14937a950686758f8368de08c31193fdbcad48e"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/dsv41_int8_prefill.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/distributed/device_communicators/dsv41_int8_prefill.py",
+      "mode": "ro",
+      "sha256": "2b98cff400d220ff4367ecbd35098b261bcb339f487af5b001df9e5a0262e689"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/distributed/device_communicators/cuda_communicator.py",
+      "mode": "ro",
+      "sha256": "224b43a7ac090eb8b945446790d5ea33df6946884449dbf3d8e24398ede5bfc1"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/runner.py",
+      "mode": "ro",
+      "sha256": "b9670034113b9a51bd267d7ddc00b73b2cc2d58d3d25afe189f742ad10c709b4"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/dsv41_ctx_bucket.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+      "mode": "ro",
+      "sha256": "79f86ce648767fea2d68a9f67c2aac0aba22cd4da7970513369d82b28e112506"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/compilation/breakable_cudagraph.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/compilation/breakable_cudagraph.py",
+      "mode": "ro",
+      "sha256": "a838e4b480342183ab6dfecfdb0f1da0ff4b3bd89b5ca5978675ce52b9b77b9b"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py",
+      "mode": "ro",
+      "sha256": "01ff2659fa794ea1410f7096e8d69da811b7f149f570418f5837313492037e45"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_draft_argmax/hooks.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/dsv41_draft_argmax/hooks.py",
+      "mode": "ro",
+      "sha256": "446fc146b0cdad8a5da81b11cdb68316efc27cd3cf4cf17aebda41fcd32320fa"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_rowstats/hooks.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/dsv41_rowstats/hooks.py",
+      "mode": "ro",
+      "sha256": "cb97d4d6785727131608065ac074d847ae4fd7614b1b7a2372b74c92df776a46"
+    },
+    "/dsv41-sparse-sku/p2-sm108.json": {
+      "source": "${RECIPE_ROOT}/config/p2-sm108.json",
+      "mode": "ro",
+      "sha256": "3e90349375d0dda4a0630c558d60048d46bde8e8de2d1e937cf9054f2d4dbcca"
+    },
+    "/dsv41-sparse-sku/p2-sm126.json": {
+      "source": "${RECIPE_ROOT}/config/p2-sm126.json",
+      "mode": "ro",
+      "sha256": "f6ea7398e54a0e448119226f07ec6998a846d928b4baeb8f3ef673f3179ca207"
     }
   },
   "docker_options": [
-    "--pull=never",
-    "-d",
-    "--network",
-    "host",
     "--ipc",
     "private",
     "--shm-size",
     "4294967296",
+    "--gpus",
+    "all",
     "--cap-add",
     "CAP_SYS_NICE",
     "--ulimit",
@@ -308,20 +411,28 @@
     "verify_width_cap": {
       "uniform_decode_batch_min": 7,
       "width": 3
-    },
-    "native_seals": "Read the rebuilt indexer and measured MoE stack seals from the image."
+    }
   },
   "required_assets": [
-    "authenticated-final-argv-and-lifecycle",
-    "r18-offline-vendor-context-and-build-receipt",
-    "r18-ring-cooperative-and-indexer-native-inputs",
-    "measured-moe-stack-native-bundle-and-authenticated-seal",
-    "measured-prefill-native-source-and-build-receipt",
-    "p2-sparse-table-and-serving-config",
-    "official-model-revision-and-adapter-receipt"
+    "qualified local image or equivalent parent and native build inputs",
+    "verified hybrid model view, original Engram and external adapter",
+    "host-specific cache, topology and rank ordering"
   ],
   "local_launch_inputs": {
     "container_name": "Select a local name for the service.",
-    "gpu_devices": "Select the four locally identified GPUs in worker rank order."
+    "gpu_devices": "Select the four locally identified GPUs in worker rank order.",
+    "small_card_serial": "Supply the locally identified 64 GiB card serial."
+  },
+  "ring_gate_pins": {
+    "sha256": {
+      "qualify.py": "b66bd763f4de841c5e064a5787bf48fcc2e55c03eb00f943f9c7071e30369194",
+      "reference.py": "4bfb0a10291a54c84f1d8ebc0a387f3e5b371c417d73b2b0f89e576900037419",
+      "ring_gate.py": "322303b066c4599d744266225a8182cbc04a17496e9ed705325c4469022ec2d7",
+      "storage_barrier.py": "e0a2e71c6f0b42407942f756e025ebffec1953d7468002b5c4eafa7058d03b57",
+      "batch_gate.py": "b0325709bc1ec859b988b85a60bcf80b92fab5955148148acc2ba3ee6d8cfcf1",
+      "boot_gate.py": "eb4b36cef57a4e40b463bd348e98b58c228e762bdc01d6529ef812532651af48"
+    },
+    "dual": false,
+    "skip": true
   }
 }

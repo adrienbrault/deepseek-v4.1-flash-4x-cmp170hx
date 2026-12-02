@@ -1,0 +1,20 @@
+--- a/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu
++++ b/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu
+@@ -1,6 +1,6 @@
+ // dsv41 port: Morrowmake/vllm-cmp170hx@a0c57b52376efd67c57735bc949d4bafa22ae29e csrc/exl3/moe_prefill_try.cu
+ // (Apache-2.0). Changes: instantiated for the tensor-parallel expert shapes (hidden 5120, intermediate 640 / 512 / 384,
+-// bits_x2 6 / 4) instead of 2304; the gate/up GEMM keeps one n16 tile per warp when the intermediate is not a
++// bits_x2 8 / 6 / 4) instead of 2304; the gate/up GEMM keeps one n16 tile per warp when the intermediate is not a
+ // multiple of 256 (640 or 384); registered as its own library _dsv41_mm_try. Output bitwise equal to moe_out_prefill.
+ // EXL3 routed-expert MoE on the tensor cores for prefill-sized calls of the DeepSeek-V4.1-Flash routed
+ // experts, second schedule: the kernels of moe_prefill_v2.cu with one launch sequence per call of up to 2048
+@@ -1164,7 +1164,8 @@
+ #define EXL3_MOE_PREFILL_CONFIGS(X) \
+   X(5120, 640, 6) X(5120, 640, 4)   \
+   X(5120, 512, 6) X(5120, 512, 4)   \
+-  X(5120, 384, 6) X(5120, 384, 4)
++  X(5120, 384, 6) X(5120, 384, 4)   \
++  X(5120, 640, 8) X(5120, 512, 8) X(5120, 384, 8)
+ 
+ bool covered(int64_t hidden, int64_t intermediate, int64_t bits_x2) {
+ #define EXL3_COVERED(H, I, B) if (hidden == H && intermediate == I && bits_x2 == B) return true;

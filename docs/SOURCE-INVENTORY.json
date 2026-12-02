@@ -2103,5 +2103,630 @@
     "source_commit": "698723db6b76b5983fee38aa19c577e40c5c8186",
     "license": "MIT",
     "sha256": "6c21fa0b2a5ccff2c4e53f9fced7fa307645f404d13c890e1ceda52b5488f9c9"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/Dockerfile.ctx-combined",
+    "origin": "r18/kit/Dockerfile.ctx-combined",
+    "source_commit": "8d53d8343ec120a009a7e0074c788a40db863cfd",
+    "license": "MIT",
+    "sha256": "27ba8efa11811872db4801d3be17cae6e6c6449b899de5f9b6e181c8153fd559"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch",
+    "origin": "r18/kit/patches/overlay-packages/0010-ctx-bucket-r2.patch",
+    "source_commit": "8d53d8343ec120a009a7e0074c788a40db863cfd",
+    "license": "Apache-2.0",
+    "sha256": "90a5845ea1b076f61145749b426b6b50d09b1f5f3f2dacc8f8a2708200ddf1a2"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/patches/overlay-packages/0009-ctx-workspace.patch",
+    "origin": "r18/kit/patches/overlay-packages/0009-ctx-workspace.patch",
+    "source_commit": "03e22f5ef973bd02bd4d0b836f9458d52cc789d3",
+    "license": "Apache-2.0",
+    "sha256": "7ad36bc6d6f2a8bc11714ee224662593d5baffd6260850fca43811945fd7d4f3"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/patches/ctx/series.json",
+    "origin": "r18/kit/patches/ctx/series.json",
+    "source_commit": "8d53d8343ec120a009a7e0074c788a40db863cfd",
+    "license": "MIT",
+    "sha256": "0a29d9e6ca91c8c8316147ca6ce4f6523c2f6afee105140c1882ad3577c4031a"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tools/build_ctx_bucket.py",
+    "origin": "r18/kit/tools/build_ctx_bucket.py",
+    "source_commit": "8d53d8343ec120a009a7e0074c788a40db863cfd",
+    "license": "MIT",
+    "sha256": "b3721d473ce4208bec97b2fe5452564d45224a1dd673554228974e19aefe2f68"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tools/build_ctx_workspace.py",
+    "origin": "r18/kit/tools/build_ctx_workspace.py",
+    "source_commit": "b02e79c9a1b2fc1e8649d37fff94537671e4a52b",
+    "license": "MIT",
+    "sha256": "4393abadc914f2edff2c3dcfbb912c02457b1054fa41b5b5dad098e54e166dff"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tools/build_ctx_combined.py",
+    "origin": "r18/kit/tools/build_ctx_combined.py",
+    "source_commit": "b02e79c9a1b2fc1e8649d37fff94537671e4a52b",
+    "license": "MIT",
+    "sha256": "d8f828098844eea4c7063af30d7755e90452cf6a63539a2fc033ccc44c4b00f5"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tools/ctx_receipts.py",
+    "origin": "r18/kit/tools/ctx_receipts.py",
+    "source_commit": "b02e79c9a1b2fc1e8649d37fff94537671e4a52b",
+    "license": "MIT",
+    "sha256": "8f4504ec022acb0e1bf8813712e86640a84a521c5bfbe942cbc27db2892df1f4"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tests/check_image_cpu.py",
+    "origin": "r18/kit/tests/check_image_cpu.py",
+    "source_commit": "b02e79c9a1b2fc1e8649d37fff94537671e4a52b",
+    "license": "MIT",
+    "sha256": "af1af59a56798939ff33da9b0c201c61a490cec247926161975afdd6213dfb9d"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tests/test_ctx_integration.py",
+    "origin": "r18/kit/tests/test_ctx_integration.py",
+    "source_commit": "95cab171a28d94330ac49546d750aa6a696f6c3e",
+    "license": "MIT",
+    "sha256": "748511646acf108623cc2b12ee350130da8157dc20c049422d0ba71c3fcc66dd"
+  },
+  {
+    "file": "docker/r18g/01-ctx-combined/tests/ctx_test_helpers.py",
+    "origin": "r18/kit/tests/ctx_test_helpers.py",
+    "source_commit": "3918e0cd610546b6e22c151c3275e827ea02330c",
+    "license": "MIT",
+    "sha256": "8bc9b5d8af6b2fcacd9fa7284e9796a0c7f11beecfcb7f18fc784cdfe6ffc2e5"
+  },
+  {
+    "file": "docker/r18g/02-hetero/Dockerfile.r18c-hetero",
+    "origin": "r18/kit/Dockerfile.r18c-hetero",
+    "source_commit": "3372011c2a0c4335d0ab48ad86e7a09343b53144",
+    "license": "MIT",
+    "sha256": "4fd6ff2586550e2287384ddb97e51ac5dbfc1a0725b6ab2817d39e829281072c"
+  },
+  {
+    "file": "docker/r18g/02-hetero/tools/apply_hetero.py",
+    "origin": "r18/kit/tools/apply_hetero.py",
+    "source_commit": "e5865ab80d09f2c4132cd8df1dd603f56a4e5fe4",
+    "license": "Apache-2.0 and MIT",
+    "sha256": "a1b2f59c74f3f0f50e56c221bfeacdd1461c6316d10e7774fc9848d232ecaf16"
+  },
+  {
+    "file": "docker/r18g/02-hetero/tools/apply_moe_capmap.py",
+    "origin": "r18/kit/tools/apply_moe_capmap.py",
+    "source_commit": "6d4a824d9898284856dd3a8b551896949578f232",
+    "license": "AGPL-3.0-only",
+    "sha256": "573901071bf36104cb0f0b4794ae16c72fbfbe9bbbecfd56d30e791987106cf2"
+  },
+  {
+    "file": "docker/r18g/02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+    "origin": "r18/kit/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+    "source_commit": "6d4a824d9898284856dd3a8b551896949578f232",
+    "license": "AGPL-3.0-only",
+    "sha256": "ac8cb1fa334da7fab449512a02a57c13e6e1c073c6159f75813da2f5578c70b7"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/Dockerfile",
+    "origin": "rounds/moe-capmap-1b-r1/Dockerfile",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "MIT",
+    "sha256": "4120b36e1aac0cba939a58866d68a7b6da76db1383d79f107ed6f0bb9e343333"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/build.sh",
+    "origin": "rounds/moe-capmap-1b-r1/build.sh",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "MIT",
+    "sha256": "4d4b4f556d94bc87de29bd855cf7c739f06d8edefd49830d788777ff17637e55"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/install.py",
+    "origin": "rounds/moe-capmap-1b-r1/install.py",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "MIT",
+    "sha256": "725890690a826e916465d88d85074e56db2e845a2ebc72fb38a51776beba2ff2"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/plugin.patch",
+    "origin": "rounds/moe-capmap-1b-r1/plugin.patch",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "Apache-2.0 and AGPL-3.0-only",
+    "sha256": "1a7c52df158adc5e4a12f2fe8ad6b03c784ce1dbfe551c42ebe329dcdc7b4262"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/src/moe_capmap.py",
+    "origin": "rounds/moe-capmap-1b-r1/src/moe_capmap.py",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "AGPL-3.0-only",
+    "sha256": "13467fa69f8f9e6b96081bece4688714987e840769e169e681630cbd6874b2be"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/src/moe_prefill.cu",
+    "origin": "rounds/moe-capmap-1b-r1/src/moe_prefill.cu",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "Apache-2.0",
+    "sha256": "9d93698c38e36cbf7063d16704e5c540af72d1c49d920cda009d3ec65e74d186"
+  },
+  {
+    "file": "docker/r18g/03-moe-capmap-1b/src/moe_prefill_try.cu",
+    "origin": "rounds/moe-capmap-1b-r1/src/moe_prefill_try.cu",
+    "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "license": "Apache-2.0",
+    "sha256": "cda73642ceaefa065cc50f9ebd4ec32cadd768dfeb6f4dc16d9036fbf2ce9251"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/Dockerfile",
+    "origin": "rounds/k4-tc-r0/Dockerfile",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "b6c142bb6bed01c5dabdf46d6185969c9c932ad778a02fba30e33078720d12ca"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/build.sh",
+    "origin": "rounds/k4-tc-r0/build.sh",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "d292db37a7d6d2c1388969a769d95c0cfdc78115d072fe16c19aa4a176a77019"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/.dockerignore",
+    "origin": "rounds/k4-tc-r0/.dockerignore",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "071469b4ed2afdff9369f69649c9e61208435113439341acea125ca6e2099a0e"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/install.py",
+    "origin": "rounds/k4-tc-r0/install.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "900f49eceddb3fe26035c6c8048649202c60aa066f531dd56489397d3129b8ef"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/gates.py",
+    "origin": "rounds/k4-tc-r0/gates.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "be9c6351666a93a31b01bc7768c9f9ed3d2c24a92c2b5dd96c6216c8bc927b5d"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/ptxas_report.py",
+    "origin": "rounds/k4-tc-r0/ptxas_report.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "6faf9171a4ac47260264e385531db1a56715558d8b4879ae20fa2987faf9d081"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/tile.py",
+    "origin": "rounds/k4-tc-r0/tile.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "ae7c73ed158dce76b520908f5da4d6c249db4da012cefa53e3a3b9895b1d1944"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu",
+    "origin": "rounds/k4-tc-r0/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "e770d8e0ba0eb53851c019bc3a0b97a8f9e9a87425bc0550cfade40af3032829"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
+    "origin": "rounds/k4-tc-r0/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "130275252491c5cde62a892498a826af77a8fa17b67472868d2c918616033adf"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "origin": "rounds/k4-tc-r0/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "bfd718f9d64dfd7d09215c4af4f411c64f6979376ae36e8489df5a75183b07f7"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/src/opt/prefill-bitwise/layers.py",
+    "origin": "rounds/k4-tc-r0/src/opt/prefill-bitwise/layers.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "0f90cb41187e7f8835e5b43e111ad0dabf60e6ee6f59477c831d03f959fd14d8"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/01-moe_prefill.cu.patch",
+    "origin": "rounds/k4-tc-r0/patches/01-moe_prefill.cu.patch",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "8722467c939751a8ec963d85a4b95aa01a5bfbab57cd6e58cffae12e503db590"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/02-moe_prefill_try.cu.patch",
+    "origin": "rounds/k4-tc-r0/patches/02-moe_prefill_try.cu.patch",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "b77df73f91bd491bc18bdcb57b23b5a5706a36eaed75f978668310f64af489f1"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/03-tc_moe_hook.py.patch",
+    "origin": "rounds/k4-tc-r0/patches/03-tc_moe_hook.py.patch",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "baa55a4a10a218f2648750109f87995df3f9c3869e8ac1e3a5e46a30f3a8ea7b"
+  },
+  {
+    "file": "docker/r18g/04-k4-tc-r1/patches/04-layers.py.patch",
+    "origin": "rounds/k4-tc-r0/patches/04-layers.py.patch",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "Apache-2.0",
+    "sha256": "84f93029835edf53cd62a924b178dc212c32972d01f242b0912c556cc7002fe5"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/Dockerfile",
+    "origin": "rounds/k4-tc-r0/pr3/Dockerfile",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "MIT",
+    "sha256": "64242d604668806105b825535b9d4d331b8a3f72ebd40af7e3c233fd6c617f68"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/install.py",
+    "origin": "rounds/k4-tc-r0/install.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "900f49eceddb3fe26035c6c8048649202c60aa066f531dd56489397d3129b8ef"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/gates.py",
+    "origin": "rounds/k4-tc-r0/gates.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "be9c6351666a93a31b01bc7768c9f9ed3d2c24a92c2b5dd96c6216c8bc927b5d"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/ptxas_report.py",
+    "origin": "rounds/k4-tc-r0/ptxas_report.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "6faf9171a4ac47260264e385531db1a56715558d8b4879ae20fa2987faf9d081"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/tile.py",
+    "origin": "rounds/k4-tc-r0/tile.py",
+    "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "license": "MIT",
+    "sha256": "ae7c73ed158dce76b520908f5da4d6c249db4da012cefa53e3a3b9895b1d1944"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/install.py",
+    "origin": "rounds/k4-tc-r0/pr3/install.py",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "MIT",
+    "sha256": "81a20a5de4c71dd3433e37fec38656c365792c1b832761d64ba035575b3e6151"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/lanes.py",
+    "origin": "rounds/k4-tc-r0/pr3/lanes.py",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "MIT",
+    "sha256": "7b43141c4e1c638e7cd87cf349aa5ff214f07b43f4e40c6f1c7bc334f2bd32dd"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/gates_v2.py",
+    "origin": "rounds/k4-tc-r0/pr3/gates_v2.py",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "MIT",
+    "sha256": "326743faac82862fead7aaa799442b84f3c5c454dade05558acb8b324cccf61b"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/ptxas_v2.py",
+    "origin": "rounds/k4-tc-r0/pr3/ptxas_v2.py",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "MIT",
+    "sha256": "ee12f73f71fe013abacdfc22cabb2daefa45ff987cfce5c1bb07dba691442fdf"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu",
+    "origin": "rounds/k4-tc-r0/pr3/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "Apache-2.0",
+    "sha256": "b62ff7733296b2e4e51940bc5c27cb2458d21b4e860882b19aa0a8e3514c421d"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/pr3/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "origin": "rounds/k4-tc-r0/pr3/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "Apache-2.0",
+    "sha256": "4d2109da21eab5ad53e1cf5750cc1b4c15aad3e15eb7b4b41ee2d61ad81e9100"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch",
+    "origin": "rounds/k4-tc-r0/pr3/patches/01-moe_v2.cu.patch",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "Apache-2.0",
+    "sha256": "bd227158b9885e80ed2fb3dda67286ad15baee80c78a5bf4797eba31ce141a18"
+  },
+  {
+    "file": "docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch",
+    "origin": "rounds/k4-tc-r0/pr3/patches/02-tc_moe_hook.py.patch",
+    "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "license": "Apache-2.0",
+    "sha256": "d447434c9a7d07530a9501a3aa8a02efb0d5ed43484c8959a68a89aa682a7549"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/build.sh",
+    "origin": "a4nx-rung1-r1/build.sh",
+    "license": "MIT",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "cfeb30ffbbf6e926c6219b75526cd561cc14de3736aafc57bfbf16f3c38b83f1"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/build_libs.py",
+    "origin": "a4nx-rung1-r1/build_libs.py",
+    "license": "MIT",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "be7647c57866332a26858536a034df84d90ad67bd51059427c87cb5754742f72"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/patch_a4nx.py",
+    "origin": "a4nx-rung1-r1/patch_a4nx.py",
+    "license": "MIT",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "7021b40a0f929fb7da3979645a8ef93232f5d9afbe65cb7dfbcae1f9e08acad6"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/LICENSE",
+    "origin": "a4nx-rung1-r1/vendor/LICENSE",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/NOTICE.upstream",
+    "origin": "a4nx-rung1-r1/vendor/NOTICE.upstream",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "d0d45ddd8b5c1600a7d58ce10a8a9253e20586772f20998feb50d253315443ba"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/build_a4nx.py",
+    "origin": "a4nx-rung1-r1/vendor/build_a4nx.py",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "a4ebdd6053c3fa527bde00048ff4ceb8d721de878863c0d2998ff026bee3d35c"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/a4nx_hook.py",
+    "origin": "a4nx-rung1-r1/vendor/a4nx_hook.py",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "5aaa651bc009f18e7e85802d78695c3b533a12246879c78ddf2fe195e6e3e3a7"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/moe_prefill.cu",
+    "origin": "a4nx-rung1-r1/vendor/csrc/moe_prefill.cu",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "501ba562ed6a57c3888b1677cc949ce3467dffb097a778b5c20323a1863fbaea"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/module_a4nx.cpp",
+    "origin": "a4nx-rung1-r1/vendor/csrc/module_a4nx.cpp",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "062b140a1b2585a0b0f24fc438b69b2287ca275188d3934519dac50442d5af0d"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/common.h",
+    "origin": "a4nx-rung1-r1/vendor/csrc/common.h",
+    "license": "MIT (ExLlamaV3) and accompanying notices",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "f5986c42a0ca786c57897347d4ff7291959ceae0564220a6a6b880430ee31831"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/codec_q4n.cuh",
+    "origin": "a4nx-rung1-r1/vendor/csrc/codec_q4n.cuh",
+    "license": "MIT (ExLlamaV3) and accompanying notices",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "49a88a62eb4443768d7730885cb29589d104cbc5363e2094ca96ae18b9e285d3"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/codec.cuh",
+    "origin": "a4nx-rung1-r1/vendor/csrc/codec.cuh",
+    "license": "MIT (ExLlamaV3) and accompanying notices",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "dc535fc41db83c8b49c192ec3542b2445e4e2e00ebd8a1f1304a55b7585060a8"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/csrc/moe_prefill.h",
+    "origin": "a4nx-rung1-r1/vendor/csrc/moe_prefill.h",
+    "license": "Apache-2.0",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "6a698f2da520e7a3d992d1c57d943428febeffd62cada5d44ab347111eaaad5f"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/licenses/exl3/LICENSE",
+    "origin": "a4nx-rung1-r1/vendor/licenses/exl3/LICENSE",
+    "license": "MIT (ExLlamaV3) and accompanying notices",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "93ccc2f4c97c03bc767c611c75f3bb16b97e49606f5cd3ca05d7f6201ff8f8de"
+  },
+  {
+    "file": "docker/front-tail/a4nx-rung1-r1/vendor/licenses/exl3/NOTICE",
+    "origin": "a4nx-rung1-r1/vendor/licenses/exl3/NOTICE",
+    "license": "MIT (ExLlamaV3) and accompanying notices",
+    "source_commit": "a40dc448af75245a7a2cc813c37cb7b590baf067",
+    "sha256": "eb57688c0bb491d84c0ea0e7b59317241e1c8d9b040c1ea2e166c89a682519b4"
+  },
+  {
+    "file": "docker/front-tail/a4nx-hybrid-r1/Dockerfile",
+    "origin": "a4nx-hybrid-r1/Dockerfile",
+    "license": "MIT",
+    "source_commit": "d3a079b6dede579a5ff44853f1df08171102d52e",
+    "sha256": "192ab2fcecd7a393b8c8a1199f675817842de72665311c558c1e1640f5323daa"
+  },
+  {
+    "file": "docker/front-tail/a4nx-hybrid-r1/build_image.sh",
+    "origin": "a4nx-hybrid-r1/build_image.sh",
+    "license": "MIT",
+    "source_commit": "d3a079b6dede579a5ff44853f1df08171102d52e",
+    "sha256": "19b0b1aadcd0a28ba3e9beb05d52fc17fcff06db0d9f9394415bc9cc8fc71e24"
+  },
+  {
+    "file": "docker/front-tail/a4nx-hybrid-r1/patch_vllm_a4nx.py",
+    "origin": "a4nx-hybrid-r1/patch_vllm_a4nx.py",
+    "license": "MIT patch generator with vllm-exl3 AGPL-3.0-only and vLLM Apache-2.0 targets",
+    "source_commit": "d3a079b6dede579a5ff44853f1df08171102d52e",
+    "sha256": "33b9e120c38ee3c66738557d944bac9b31668f26bf889fe5fbc7edbac3224eba"
+  },
+  {
+    "file": "docker/front-tail/a4nx-hybrid-r1/a4nx_tp4_hook.py",
+    "origin": "a4nx-hybrid-r1/a4nx_tp4_hook.py",
+    "license": "MIT",
+    "source_commit": "d3a079b6dede579a5ff44853f1df08171102d52e",
+    "sha256": "191af184c4995f08cb9cd8fe76caa409aec4ebcacdeae861448e299e12fd95ee"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-capmap-r1/Dockerfile",
+    "origin": "mxfp4-capmap-r1/Dockerfile",
+    "license": "MIT",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "63baa8c4f70c317a1176d3765c3eeb4c744dd7cc77cf81de5c5b93a29830362c"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-capmap-r1/patch_mxfp4_capmap.py",
+    "origin": "mxfp4-capmap-r1/patch_mxfp4_capmap.py",
+    "license": "MIT",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "1b25f9869c9731cd0fbc14ef280ffdd383ca832cbb0917d18eb78080087a65c1"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-capmap-r1/install_decode.py",
+    "origin": "mxfp4-capmap-r1/install_decode.py",
+    "license": "MIT",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "d2f00a1ab8e26082e47137f3c5e307362fb37b7e2e07acc950cbcc3c97d23272"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-capmap-r1/build.sh",
+    "origin": "mxfp4-capmap-r1/build.sh",
+    "license": "MIT",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "5ff9ebd1b7bca790133f28e656b0ba68bb47f97b5000da4460786e3619b3fc82"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-v2-r1/install.py",
+    "origin": "mxfp4-v2-r1/install.py",
+    "license": "Apache-2.0",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "9130fb40d142eb1b7fbdc4171c39b4325bf0fa6e7b6b95c86dbd03a10d34b55c"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-v2-r1/mxfp4_decode_v2.cu",
+    "origin": "mxfp4-v2-r1/mxfp4_decode_v2.cu",
+    "license": "Apache-2.0",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "dc05fb3cd756ffb41ea856916372e0915dd0922288b1f351dd68741095fed9ee"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-v2-r1/mxfp4_v2_runtime.py",
+    "origin": "mxfp4-v2-r1/mxfp4_v2_runtime.py",
+    "license": "Apache-2.0",
+    "source_commit": "a75cfc401a6efd66fa18accd9caa46c9de86b735",
+    "sha256": "60fb1dc9d0d45ec1132630b78c1d8ca47374814ffc1c69119eeb27be6973970c"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-v2-r1/LICENSE",
+    "origin": "mxfp4-v2-r1/LICENSE",
+    "license": "Apache-2.0",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "file": "docker/front-tail/mxfp4-v2-r1/NOTICE",
+    "origin": "mxfp4-v2-r1/NOTICE",
+    "license": "Apache-2.0",
+    "source_commit": "645601a4cb2666c9aa1f5f9c4f8d597f655f1de9",
+    "sha256": "3028c5cd9c74c0cd105e3b3a0bfd6b1d1b278c8becc69e5a0ac3a394a0cab0a6"
+  },
+  {
+    "file": "docker/front-tail/native-fp4-r1/native_contract.py",
+    "origin": "native-fp4-r1/native_contract.py",
+    "license": "MIT",
+    "source_commit": "ff7da92bcfd9e083ad2e1b7e5ea915daf617b4e5",
+    "sha256": "eecdbc6cfd8b30e29da4def612695e0758509b8eb7b5fd9cf113d6995399c6fd"
+  },
+  {
+    "file": "docker/front-tail/piecewise/dsv41_engram_gap/prefetch.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/dsv41_engram_gap/prefetch.py",
+    "license": "Apache-2.0",
+    "sha256": "ea6165ada99f1dda24dc0e192ad00cb679e92fe5f45a57e42896189e76ca3fed"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/utils/dsv41_row_mask.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/utils/dsv41_row_mask.py",
+    "license": "Apache-2.0",
+    "sha256": "af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/v1/worker/gpu/cudagraph_utils.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/cudagraph_utils.py",
+    "license": "Apache-2.0",
+    "sha256": "cf3d6fbd0791b331ab598b87236319e28b1fb13b8687ee03c00fc33d93318ec9"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/models/deepseek_v41/nvidia/model.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/models/deepseek_v41/nvidia/model.py",
+    "license": "Apache-2.0",
+    "sha256": "bb3d2fa154db963d0cb2aa1ff14937a950686758f8368de08c31193fdbcad48e"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/distributed/device_communicators/dsv41_int8_prefill.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/dsv41_int8_prefill.py",
+    "license": "Apache-2.0",
+    "sha256": "2b98cff400d220ff4367ecbd35098b261bcb339f487af5b001df9e5a0262e689"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/distributed/device_communicators/cuda_communicator.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/cuda_communicator.py",
+    "license": "Apache-2.0",
+    "sha256": "224b43a7ac090eb8b945446790d5ea33df6946884449dbf3d8e24398ede5bfc1"
+  },
+  {
+    "file": "docker/front-tail/piecewise/runner.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py",
+    "license": "Apache-2.0",
+    "sha256": "b9670034113b9a51bd267d7ddc00b73b2cc2d58d3d25afe189f742ad10c709b4"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+    "license": "Apache-2.0",
+    "sha256": "79f86ce648767fea2d68a9f67c2aac0aba22cd4da7970513369d82b28e112506"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/compilation/breakable_cudagraph.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/compilation/breakable_cudagraph.py",
+    "license": "Apache-2.0",
+    "sha256": "a838e4b480342183ab6dfecfdb0f1da0ff4b3bd89b5ca5978675ce52b9b77b9b"
+  },
+  {
+    "file": "docker/front-tail/piecewise/vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/vllm/distributed/device_communicators/flashinfer_pcie_ipc_all_reduce.py",
+    "license": "Apache-2.0",
+    "sha256": "01ff2659fa794ea1410f7096e8d69da811b7f149f570418f5837313492037e45"
+  },
+  {
+    "file": "docker/front-tail/piecewise/dsv41_draft_argmax/hooks.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/dsv41_draft_argmax/hooks.py",
+    "license": "MIT",
+    "sha256": "446fc146b0cdad8a5da81b11cdb68316efc27cd3cf4cf17aebda41fcd32320fa"
+  },
+  {
+    "file": "docker/front-tail/piecewise/dsv41_rowstats/hooks.py",
+    "origin": "/usr/local/lib/python3.12/dist-packages/dsv41_rowstats/hooks.py",
+    "license": "MIT",
+    "sha256": "cb97d4d6785727131608065ac074d847ae4fd7614b1b7a2372b74c92df776a46"
   }
 ]

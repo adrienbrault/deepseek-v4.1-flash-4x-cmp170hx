@@ -145,7 +145,7 @@ def headline(summary):
     assert summary["schema"] == "headline-summary/1"
     cells = summary["cells"]
     xs = [1, 4, 8]
-    title = f'{summary["configuration"]} · {summary["date_utc"]} UTC · base name · TP4, four Gen2 x16, 175 W/GPU'
+    title = f'{summary["configuration"]} · {summary["date_utc"]} UTC · base name · TP4, {summary["hardware"]["pcie"]}, {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU'
     if not summary["publication_ready"]:
         title += " · INCOMPLETE DRAFT"
     def values(keys, field):

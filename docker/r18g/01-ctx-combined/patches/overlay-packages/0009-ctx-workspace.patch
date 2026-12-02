@@ -1,0 +1,308 @@
+diff --git a/vllm/models/deepseek_v41/amd/rocm.py b/vllm/models/deepseek_v41/amd/rocm.py
+--- a/vllm/models/deepseek_v41/amd/rocm.py
++++ b/vllm/models/deepseek_v41/amd/rocm.py
+@@ -49,6 +49,7 @@
+     CommonAttentionMetadata,
+     MultipleOf,
+ )
++from vllm.v1.attention.backends.mla.ctx_workspace import MLA_GATHER_ROWS
+ from vllm.v1.attention.backends.mla.sparse_swa import (
+     DeepseekSparseSWABackend,
+     DeepseekSparseSWAMetadata,
+@@ -551,6 +552,7 @@
+ 
+     backend_cls = DeepseekV41ROCMAiterMLASparseBackend
+     swa_backend_cls = DeepseekV41ROCMAiterSparseSWABackend
++    _fixed_prefill_workspace = False
+ 
+     def _indexer_cls(
+         self, k_cache: DeepseekV4IndexerCache | None
+@@ -993,7 +995,12 @@
+             M = N + self.window_size + self.max_num_batched_tokens
+             if not self._use_aiter_sparse_mla:
+                 shapes = self._prefill_workspace_shapes(
+-                    M, self.max_num_batched_tokens, q
++                    M,
++                    self.max_num_batched_tokens,
++                    q,
++                    gather_rows=(
++                        MLA_GATHER_ROWS if self._fixed_prefill_workspace else None
++                    ),
+                 )
+                 current_workspace_manager().get_simultaneous(*shapes)
+             if mxfp8_out is None:
+@@ -1263,15 +1270,26 @@
+             N = 0
+ 
+         M = N + self.window_size + self.max_num_batched_tokens
++        workspace_rows = (
++            MLA_GATHER_ROWS if self._fixed_prefill_workspace and not swa_only else None
++        )
+         chunk_plan = swa_metadata.get_prefill_chunk_plan(
+             compress_ratio=self.compress_ratio,
+             prefill_chunk_size=self.PREFILL_CHUNK_SIZE,
+             has_compressed=not swa_only,
++            workspace_rows=workspace_rows,
+         )
+         assert chunk_plan, "prefill chunk plan must be non-empty when num_prefills > 0"
++        gather_rows = (
++            max((end - start) * width for start, end, _, width in chunk_plan)
++            if workspace_rows is not None
++            else None
++        )
+ 
+         workspace = current_workspace_manager().get_simultaneous(
+-            *self._prefill_workspace_shapes(M, num_prefill_tokens, q)
++            *self._prefill_workspace_shapes(
++                M, num_prefill_tokens, q, gather_rows=gather_rows
++            )
+         )
+         kv_rows = workspace[0].view(-1, q.shape[-1])
+         if mxfp8_out is not None:
+@@ -1353,14 +1371,24 @@
+             )
+ 
+     def _prefill_workspace_shapes(
+-        self, M: int, num_prefill_tokens: int, q: torch.Tensor
++        self,
++        M: int,
++        num_prefill_tokens: int,
++        q: torch.Tensor,
++        *,
++        gather_rows: int | None = None,
+     ) -> list[tuple[tuple[int, ...], torch.dtype]]:
+         """The prefill gather buffer, plus bf16 rows for the MXFP8 output.
+ 
+         One ``get_simultaneous`` call: separate calls alias the same memory.
+         """
++        gather_shape = (
++            (self.PREFILL_CHUNK_SIZE, M, q.shape[-1])
++            if gather_rows is None
++            else (gather_rows, q.shape[-1])
++        )
+         shapes: list[tuple[tuple[int, ...], torch.dtype]] = [
+-            ((self.PREFILL_CHUNK_SIZE, M, q.shape[-1]), torch.bfloat16)
++            (gather_shape, torch.bfloat16)
+         ]
+         if _ON_GFX950:
+             shapes.append(
+diff --git a/vllm/models/deepseek_v41/ampere/ampere_sparse.py b/vllm/models/deepseek_v41/ampere/ampere_sparse.py
+--- a/vllm/models/deepseek_v41/ampere/ampere_sparse.py
++++ b/vllm/models/deepseek_v41/ampere/ampere_sparse.py
+@@ -7,8 +7,10 @@
+     DeepseekV41ROCMAiterMLASparseBackend,
+     DeepseekV41ROCMAiterSparseSWABackend,
+ )
++from vllm.models.deepseek_v41.attention import DeepseekV4Indexer
++from vllm.platforms import current_platform
+ from vllm.platforms.interface import DeviceCapability
+-from vllm.models.deepseek_v41.attention import DeepseekV4Indexer
++from vllm.v1.attention.backends.mla.ctx_workspace import ctx_workspace_enabled
+ 
+ 
+ class DeepseekV41AmpereMLASparseBackend(DeepseekV41ROCMAiterMLASparseBackend):
+@@ -40,6 +42,10 @@
+ 
+     def __init__(self, *args, **kwargs):
+         super().__init__(*args, **kwargs)
++        vllm_config = args[0] if args else kwargs["vllm_config"]
++        self._fixed_prefill_workspace = self.compress_ratio != 0 and (
++            ctx_workspace_enabled(vllm_config, current_platform)
++        )
+         # Preserve the grouped-BMM weight layout. The MXFP8 selector falls
+         # back to load-time BF16 emulation for BMM on devices below SM90.
+         self.wo_a.is_bmm = True
+diff --git a/vllm/models/deepseek_v41/attention.py b/vllm/models/deepseek_v41/attention.py
+--- a/vllm/models/deepseek_v41/attention.py
++++ b/vllm/models/deepseek_v41/attention.py
+@@ -77,6 +77,10 @@
+     maybe_execute_in_parallel,
+ )
+ from vllm.v1.attention.backend import AttentionBackend, AttentionMetadata
++from vllm.v1.attention.backends.mla.ctx_workspace import (
++    INDEXER_KEY_ROWS,
++    ctx_workspace_enabled,
++)
+ from vllm.v1.attention.backends.mla.indexer import (
+     DeepseekV41IndexerBackend,
+     dsa_indexer_uses_fp4,
+@@ -1474,7 +1478,9 @@
+         self.prefix = prefix
+ 
+         self.max_total_seq_len = (
+-            get_max_prefill_buffer_size(vllm_config) // self.compress_ratio
++            INDEXER_KEY_ROWS
++            if ctx_workspace_enabled(vllm_config, current_platform)
++            else get_max_prefill_buffer_size(vllm_config) // self.compress_ratio
+         )
+ 
+         assert cache_config is not None, "Deepseek V4 indexer requires cache_config"
+diff --git a/vllm/v1/attention/backends/mla/ctx_workspace.py b/vllm/v1/attention/backends/mla/ctx_workspace.py
+new file mode 100644
+--- /dev/null
++++ b/vllm/v1/attention/backends/mla/ctx_workspace.py
+@@ -0,0 +1,44 @@
++# SPDX-License-Identifier: Apache-2.0
++# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++"""Fixed prefill workspace geometry for the DeepSeek V4.1 SM8x target."""
++
++import os
++
++SHORT_CONTEXT = 262_144
++MAX_CONTEXT = 1_048_576
++MAX_REQUESTS = 8
++WINDOW = 128
++MAX_QUERY_ROWS = 2048
++# Keep the full r18b ratio-1 short rectangle. It also fits one 1M prefix
++# together with the window and query append.
++MLA_GATHER_ROWS = 4 * (SHORT_CONTEXT + WINDOW + MAX_QUERY_ROWS)
++INDEXER_KEY_ROWS = MAX_REQUESTS * MAX_CONTEXT
++
++
++def ctx_workspace_enabled(config, platform) -> bool:
++    if os.environ.get("DSV41_CTX_WORKSPACE") != "1":
++        return False
++    model = config.model_config
++    if (
++        model is None
++        or model.hf_config.model_type != "deepseek_v41"
++        or not platform.is_cuda()
++        or not platform.is_device_capability_family(80)
++    ):
++        return False
++
++    scheduler = config.scheduler_config
++    parallel = config.parallel_config
++    text = model.hf_text_config
++    if (
++        model.max_model_len > MAX_CONTEXT
++        or scheduler.max_num_seqs > MAX_REQUESTS
++        or scheduler.max_num_batched_tokens > MAX_QUERY_ROWS
++        or text.sliding_window > WINDOW
++        or text.head_dim != 512
++        or text.index_head_dim != 128
++        or parallel.prefill_context_parallel_size != 1
++        or parallel.decode_context_parallel_size != 1
++    ):
++        raise ValueError("DSV41_CTX_WORKSPACE requires r18b prefill workspace geometry")
++    return True
+diff --git a/vllm/v1/attention/backends/mla/indexer.py b/vllm/v1/attention/backends/mla/indexer.py
+--- a/vllm/v1/attention/backends/mla/indexer.py
++++ b/vllm/v1/attention/backends/mla/indexer.py
+@@ -43,6 +43,10 @@
+     MultipleOf,
+ )
+ from vllm.v1.attention.backends.mla.compressor_utils import get_compressed_slot_mapping
++from vllm.v1.attention.backends.mla.ctx_workspace import (
++    INDEXER_KEY_ROWS,
++    ctx_workspace_enabled,
++)
+ from vllm.v1.attention.backends.mla.sparse_utils import request_row_bounds
+ from vllm.v1.attention.backends.utils import (
+     get_dcp_local_seq_lens,
+@@ -1100,8 +1104,13 @@
+         # NOTE(Chen):an estimated max size of flattened_kv. Need to double check.
+         # Counted in compressed rows, like the chunker's seq_lens and the
+         # workspace.
++        self._fixed_prefill_workspace = ctx_workspace_enabled(
++            self.vllm_config, current_platform
++        )
+         self.max_prefill_buffer_size = (
+-            get_max_prefill_buffer_size(self.vllm_config) // self.compress_ratio
++            INDEXER_KEY_ROWS
++            if self._fixed_prefill_workspace
++            else get_max_prefill_buffer_size(self.vllm_config) // self.compress_ratio
+         )
+         self.num_speculative_tokens = (
+             self.vllm_config.speculative_config.num_speculative_tokens
+@@ -1484,6 +1493,8 @@
+         max_logits_bytes: int,
+         request_offset: int = 0,
+         fused_mqa_topk_eligible: bool = False,
++        *,
++        strict_workspace: bool = False,
+     ) -> list[tuple[slice, slice]]:
+         """Split this step's prefill requests into chunks, respecting:
+         - N constraint: total_seq_lens <= workspace_size (existing O(N)
+@@ -1537,6 +1548,11 @@
+                     prefill_query_lens_cpu[end].item(),
+                     compressed_seq_lens_cpu[end].item(),
+                 )
++                # Splitting the queries still gathers all the keys.
++                if strict_workspace and chunk_n > workspace_size:
++                    raise ValueError(
++                        "A prefill request exceeds the indexer key workspace"
++                    )
+                 end += 1
+ 
+             req_slice = slice(start + request_offset, end + request_offset)
+@@ -1722,6 +1738,7 @@
+                     max_logits_bytes,
+                     request_offset=num_decodes,
+                     fused_mqa_topk_eligible=self.fused_mqa_topk_eligible,
++                    strict_workspace=self._fixed_prefill_workspace,
+                 )
+ 
+             chunks = []
+diff --git a/vllm/v1/attention/backends/mla/sparse_swa.py b/vllm/v1/attention/backends/mla/sparse_swa.py
+--- a/vllm/v1/attention/backends/mla/sparse_swa.py
++++ b/vllm/v1/attention/backends/mla/sparse_swa.py
+@@ -33,6 +33,7 @@
+ from vllm.v1.attention.backends.mla.compressor_utils import (
+     get_dspark_swa_index_width,
+ )
++from vllm.v1.attention.backends.mla.ctx_workspace import SHORT_CONTEXT
+ from vllm.v1.attention.backends.utils import split_decodes_and_prefills
+ from vllm.v1.attention.ops.flashmla import FlashMLASchedMeta, get_mla_metadata
+ from vllm.v1.attention.ops.metadata import compute_token_to_req_indices
+@@ -268,6 +269,8 @@
+         compress_ratio: int,
+         prefill_chunk_size: int,
+         has_compressed: bool | None = None,
++        *,
++        workspace_rows: int | None = None,
+     ) -> list[tuple[int, int, int, int]]:
+         if self.num_prefills == 0:
+             return []
+@@ -289,11 +292,24 @@
+         # prefix pool is bounded by ceil(max_model_len / compress_ratio). The
+         # CPU gather lengths below are this upper bound, for chunk planning
+         # only; the kernels use the exact per-request values.
+-        max_workspace_area = prefill_chunk_size * (
+-            (cdiv(self.prefill_max_model_len, compress_ratio) if has_compressed else 0)
+-            + self.prefill_window_size
+-            + self.prefill_max_num_batched_tokens
+-        )
++        if (
++            workspace_rows is not None
++            and int(self.prefill_seq_lens_cpu.max()) > SHORT_CONTEXT
++        ):
++            max_workspace_area = workspace_rows
++        else:
++            # Preserve the r18b 262K grouping for short batches, even when
++            # the configured limit is larger. Small requests can pack past four.
++            plan_limit = self.prefill_max_model_len
++            if workspace_rows is not None:
++                plan_limit = min(plan_limit, SHORT_CONTEXT)
++            max_workspace_area = prefill_chunk_size * (
++                (cdiv(plan_limit, compress_ratio) if has_compressed else 0)
++                + self.prefill_window_size
++                + self.prefill_max_num_batched_tokens
++            )
++            if workspace_rows is not None:
++                max_workspace_area = min(max_workspace_area, workspace_rows)
+         prefix_lens_cpu = self.prefill_seq_lens_cpu - self.prefill_query_lens_cpu
+         gather_lens_cpu = self.prefill_query_lens_cpu + torch.clamp(
+             prefix_lens_cpu, min=0, max=self.prefill_window_size - 1
+@@ -313,6 +329,11 @@
+         while chunk_start < self.num_prefills:
+             chunk_max_compressed = int(compressed_lens_cpu[chunk_start].item())
+             chunk_max_gather = int(gather_lens_cpu[chunk_start].item())
++            if (
++                workspace_rows is not None
++                and chunk_max_compressed + chunk_max_gather > max_workspace_area
++            ):
++                raise ValueError("A prefill request exceeds the MLA gather workspace")
+             chunk_end = chunk_start + 1
+ 
+             while chunk_end < self.num_prefills:

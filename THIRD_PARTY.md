@@ -1,5 +1,21 @@
 # Third-party attribution and pins
 
+## December 2 model and native code
+
+| Input | Revision and role | Licence |
+|---|---|---|
+| [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/tree/1bae0e1088993b9b82de08f59de5be5a34e42170) | Official reference, non-routed weights and 24 MXFP4 expert layers. The deployment pins its assembled bytes separately. | [DeepSeek MIT](licenses/DeepSeek-MIT.txt) |
+| [Matt Belli’s A4NX checkpoint](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB/tree/c58b32dc33dbc7051b3cfd2080f8cc7802c46603) | Thirteen 2.5d3.0 expert shards and three 3.0 shards. | [Matt Belli MIT](licenses/Matt-Belli-MIT.txt) and [upstream notices](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB/blob/c58b32dc33dbc7051b3cfd2080f8cc7802c46603/NOTICE.md) |
+| [LibertAI EXL3 3.5 bpw](https://huggingface.co/LibertAIDAI/DeepSeek-V4.1-Flash-1017-EXL3-3.5bpw/tree/04a492fc3b4d25ddbab8f2d2f07f235ec77c9010) | Hybrid base metadata. Assembly replaces all 40 routed expert layers. | DeepSeek MIT in the upstream model snapshot |
+| [Matt Belli’s TP3 A4NX integration](https://github.com/mattbelli/ds41-flash-3x80gb/tree/a97a277b04b29b7d5ba1735e06602b8d9beb8ce9) | Kernel integration, build helpers and notices used for the uneven TP4 port. | Repo MIT, kernel subtree Apache-2.0 with MIT codec portions. [Vendored licences and notices](docker/front-tail/a4nx-rung1-r1/vendor) |
+| [Alex Brandes’s vLLM plugin kernel](https://github.com/AlexBrandes/vllm/tree/8fcc3cfa3be5b58c50899c6ee26b54a1aae0bee7) | Source of the routed Tensor Core kernel. The upstream notice also cites the separate plugin branch at `0342f80c51`. | Apache-2.0 |
+| [Alex Brandes’s A4NX ExLlamaV3 fork](https://github.com/AlexBrandes/exllamav3/tree/6cfd44b2fca93bf5420f416a0c05e3563af2f4a0) | Codec reference derived from Turboderp’s ExLlamaV3. | [ExLlamaV3 MIT](docker/front-tail/a4nx-rung1-r1/vendor/licenses/exl3/LICENSE) |
+| [canoziia’s SM80 implementation](https://github.com/canoziia/vllm-sm80/tree/14049d333576c1aeec232af3fc8111c295020d82) | Image includes its optional decode extension. Serving selects stock Marlin with the v2 switch set to zero. | [Apache-2.0 and source revision](docker/front-tail/mxfp4-v2-r1/NOTICE) |
+
+vLLM runtime files retain Apache-2.0, vllm-exl3 retains AGPL-3.0-only, and original recipe scripts retain MIT. Local port changes specialize widths 384, 512 and 640, select INT8 activation variants, integrate layer-specific A4NX loading and use rank-specific unpadded Marlin banks. Runtime overlays add breakable mixed graph replay and preserve Engram, collectives, row statistics, LoRA and rank voting. [Source inventory](docs/SOURCE-INVENTORY.json) · [vllm-exl3 notice](licenses/vllm-exl3-NOTICE.txt).
+
+## Historical record
+
 Original recipe documentation and scripts use [MIT](LICENSE). Modified runtime files retain their own licences. This repository does not redistribute model weights, adapters or native binaries. Local source notices establish the pins below; no upstream site was contacted during this preparation. Missing model and overlay provenance is explicit and blocks a standalone rebuild.
 
 | project | repository and exact pin | licence | role |
