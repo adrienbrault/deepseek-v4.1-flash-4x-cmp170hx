@@ -109,22 +109,22 @@ The [parameterized launch plan](config/served.json) pins image `sha256:29a2de2d0
 
 | Item | Setting |
 | --- | --- |
-| Parallelism | TP4 / PP1 with strict per-rank NUMA CPU and memory binding (`2 0 1 3` in worker order). |
-| Request and cache | Target 524,288 tokens per session (engine ceiling 1,048,576 on measured boot), 8 sequence slots, `fp8_ds_mla` KV cache (128-token blocks), FP8 sparse indexer, `gpu_memory_utilization=0.97`, 2,983,123 KV slots. |
-| Scheduling | Async scheduling, prefix caching, 2,048-token batch budget, fair prefill. |
-| Speculative decode | DSpark drafting up to 5 tokens with adaptive host verification width (`c8` capped at 3). |
-| Routed experts | 24 official MXFP4 layers on unpadded stock Marlin; 16 A4NX layers (`2.5d3.0` on `10–21`, `23`; `3.0` on `22`, `27`, `36`) on INT8 tensor-core kernels (`t1c4` at `384`/`640`, `t2c4` at `512`). |
-| GPU execution | Full decode CUDA graphs (`1–48`), piecewise mixed graphs (`64`, `128`, `256`, `512`, `1024`), LoRA graph specialization off, per-SKU sparse attention tables (`108` and `126` SMs), PCIe Gen3 true-ring all-reduce, mode-3 GPU rank voting. |
-| Engram and API | NVMe-backed Engram row reads inside a 52 GiB container RAM cap (swap disabled). OpenAI-compatible API with DeepSeek tokenizer, reasoning and tool parsers, base name plus `-abliterated` and `-fast` aliases. |
+| Parallelism | <ul><li>TP4 / PP1</li><li>Strict per-rank NUMA CPU and memory binding (<code>2 0 1 3</code> in worker order)</li></ul> |
+| Request and cache | <ul><li>Target <code>524,288</code> tokens per session (<code>1,048,576</code> engine ceiling on measured boot), <code>8</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.97</code>, <code>2,983,123</code> KV slots</li></ul> |
+| Scheduling | <ul><li>Async scheduling</li><li>Prefix caching and fair prefill</li><li><code>2,048</code>-token batch budget</li></ul> |
+| Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width (<code>c8</code> capped at <code>3</code>)</li></ul> |
+| Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
+| GPU execution | <ul><li>Full decode CUDA graphs (<code>1–48</code>) and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>LoRA graph specialization off; per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs)</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
+| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek tokenizer, reasoning and tool parsers</li><li>Base name plus <code>-abliterated</code> and <code>-fast</code> aliases</li></ul> |
 
 ## Hardware
 
 | Part | Details |
 | --- | --- |
-| GPUs | Four NVIDIA CMP 170HX (GA100), unlocked via `cmpunlocker` + BAR1 P2P driver + `170tune` boot profile (`304 GiB` total HBM2e, PCIe Gen3 x16, `225 W` cap per card). Per-card specs and clocks below. |
-| Host and storage | AMD EPYC 7371 (16 cores, 4 NUMA dies), 64 GB DDR4-2667 (8 × 8 GB RDIMM), two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and the 203 GB Engram tables. |
-| Production VRAM (`304 GiB` total) | Model load `258.6 GiB`, KV pool `21.3 GiB`, CUDA graph pools `3.2 GiB` (`0.80 GiB`/rank), other runtime allocations `12.3 GiB`, `8.6 GiB` free. [Production receipt](bench/results/2026-12-02-front-tail/production.json) |
-| Stability checks | Production boot verified HTTP 200, all four links at Gen3 x16, `225 W` cap, 0 boot Xids, 0 volatile ECC errors across all four cards, and 0 rank-vote corrections. |
+| GPUs | <ul><li>Four NVIDIA CMP 170HX (GA100), <code>304 GiB</code> total HBM2e</li><li>Unlocked via <code>cmpunlocker</code> + BAR1 P2P driver + <code>170tune</code> boot profile</li><li>PCIe Gen3 x16 and <code>225 W</code> cap per card (per-card specs and clocks below)</li></ul> |
+| Host and storage | <ul><li>AMD EPYC 7371 (16 cores, 4 NUMA dies)</li><li>64 GB DDR4-2667 (8 × 8 GB RDIMM)</li><li>Two Samsung 970 EVO Plus 2 TB NVMe drives in RAID0 for model shards and 203 GB Engram tables</li></ul> |
+| Production VRAM (<code>304 GiB</code> total) | <ul><li>Model load: <code>258.6 GiB</code></li><li>KV pool: <code>21.3 GiB</code></li><li>CUDA graph pools: <code>3.2 GiB</code> (<code>0.80 GiB</code>/rank)</li><li>Other runtime allocations: <code>12.3 GiB</code></li><li>Free: <code>8.6 GiB</code> (<a href="bench/results/2026-12-02-front-tail/production.json">Production receipt</a>)</li></ul> |
+| Stability checks | <ul><li>Production boot verified HTTP 200</li><li>All four links at Gen3 x16 and <code>225 W</code> cap</li><li><code>0</code> boot Xids, <code>0</code> volatile ECC errors across all four cards, <code>0</code> rank-vote corrections</li></ul> |
 
 ### Per-GPU specs, clocks and TP4 allocation
 
