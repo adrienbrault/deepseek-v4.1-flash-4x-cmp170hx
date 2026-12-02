@@ -13,7 +13,8 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 - **Window and KV pool** ([Production receipt](bench/results/2026-12-02-long-decode/production.json))
   - `524,288` rendered input plus requested output tokens per API request, across `8` concurrent slots sharing `2.98M` FP8 MLA KV tokens (fits eight `256K` sessions, or three `524K` plus five `256K`).
 - **Enabled features** ([Served configuration](#served-configuration))
-  - DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning (`drop_thinking=false`), tool calls, and LoRA/sampling API aliases.
+  - DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning (`drop_thinking=false`), and tool calls.
+  - **Opt-in `-abliterated` model ID:** Mount an optional rank-1 LoRA (`ADAPTER_ROOT`) to serve both the untouched base model and `-abliterated` simultaneously per request from one server with negligible VRAM overhead.
 
 ## Numbers
 
@@ -126,7 +127,7 @@ The [parameterized launch plan](config/served.json) pins image `sha256:4f22494bb
 | Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width (<code>c8</code> capped at <code>3</code>)</li></ul> |
 | Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
 | GPU execution | <ul><li>Full decode CUDA graphs (<code>1–48</code>) and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>LoRA graph specialization off; per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs)</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
-| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Base name plus <code>-abliterated</code> and <code>-fast</code> aliases</li></ul> |
+| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Serves the untouched base model by default, plus optional per-request <code>-abliterated</code> (rank-1 LoRA via <code>ADAPTER_ROOT</code>, negligible VRAM) and <code>-fast</code> aliases</li></ul> |
 
 ## Hardware
 
