@@ -2881,5 +2881,131 @@
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
     "sha256": "1d71deb8147ea3ad19a8fa079a459b9d7afabcdbc5c4299b6de5a0d1ed99fa37"
+  },
+  {
+    "file": "docker/native/ring/LICENSE.FlashInfer-Apache-2.0",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "Apache-2.0",
+    "sha256": "cb67c224f503e0a063908950b12f89a7280c6e527dcffac972aa114e4bf3c5de"
+  },
+  {
+    "file": "docker/native/ring/LICENSE.GNmac-MIT",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "6c21fa0b2a5ccff2c4e53f9fced7fa307645f404d13c890e1ceda52b5488f9c9"
+  },
+  {
+    "file": "docker/native/ring/extra/extra-rows.json",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "001826e1de7a12998d8d6a720a1d8f74301def232a837ec5ec35b417f26cfc12"
+  },
+  {
+    "file": "docker/native/ring/extra/receipts/ring-gate-r2-20261110t070254z.jsonl",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "be68bf50857ecb2123e4e9bbe5e773fcbb5034f82ca1973e2283909cc9615ed5"
+  },
+  {
+    "file": "docker/native/ring/extra/receipts/ring-rows-r2-20261112t044359z.jsonl",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "f435403823f24b3dc24ec052d3ae58c735bf2196ede3e447f6c616d671cf62a9"
+  },
+  {
+    "file": "docker/native/ring/incumbent-manifest.json",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "532b8abe5bee446cc6b2945e80788bae741bd642f58fbabaec1b8a8cd2a4dd35"
+  },
+  {
+    "file": "docker/native/ring/policy.json",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "2559f883240793ec8d870ce196b838aff3011a4698b3f02ca7011fcfe45068ac"
+  },
+  {
+    "file": "docker/native/ring/served/opera_true_ring.py",
+    "origin": "FlashInfer 0.7.3, GNmac-lab bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 ring qualification",
+    "license": "MIT",
+    "sha256": "014d8e0dd2b981ec0afcd78a2b4a194f1cf4ec37bfc0f90500e7d8cdf7520b48"
+  },
+  {
+    "file": "docker/native/rowstore/0027-engram-batched-row-reads.patch",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT and Apache-2.0",
+    "sha256": "06602581f7770cb3278562d2a1f175a9a5796a0bf010e237cb53ac5bb5d54e1b"
+  },
+  {
+    "file": "docker/native/rowstore/LICENSE.GNmac-MIT",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT",
+    "sha256": "6c21fa0b2a5ccff2c4e53f9fced7fa307645f404d13c890e1ceda52b5488f9c9"
+  },
+  {
+    "file": "docker/native/rowstore/LICENSE.vLLM-Apache-2.0",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "Apache-2.0",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "file": "docker/native/rowstore/MANIFEST.json",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT",
+    "sha256": "0125e9aafce44c9ee9b1d645b3616c40ccc610df1fa33e60ffc5785aad468c26"
+  },
+  {
+    "file": "docker/native/rowstore/apply.py",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT",
+    "sha256": "4925b7d6f7baef1f6220f84a520681e116173dadf658bb8dabc2b9df618c2dcf"
+  },
+  {
+    "file": "docker/native/runtime/indexer/PYTORCH-LICENSE",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "BSD-3-Clause",
+    "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+  },
+  {
+    "file": "docker/native/runtime/indexer/bounded.cpp",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "MIT",
+    "sha256": "1117396564d6ef42ffb69d6dfcd454a9053bccdc233b69ee629b8d2b54a7c048"
+  },
+  {
+    "file": "docker/native/runtime/indexer/bounded.cu",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "BSD-3-Clause",
+    "sha256": "510e6dee3b55229163e296a88e8c0f73b674743e362d819315c2554f67c0452b"
+  },
+  {
+    "file": "docker/native/runtime/indexer/incumbent-build.json",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "MIT",
+    "sha256": "fdedb4bbfe799b693714b1269579b23080cc6bf9218000c880bf768bb4805dbe"
+  },
+  {
+    "file": "docker/native/runtime/indexer/incumbent-seal.json",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "MIT",
+    "sha256": "6dc13dd3b21adeafa745b73218782616426110c770cfd92256344c0af0f9674e"
+  },
+  {
+    "file": "docker/native/runtime/indexer/sort.inc",
+    "origin": "Bounded indexer and PyTorch 08187d9e0fba026dc8217405802ab5381dc88d90",
+    "license": "BSD-3-Clause",
+    "sha256": "3905259c9817335b04287724b1b38e7f0891c9c5f214a129a588d44dac35187d"
+  },
+  {
+    "file": "docker/native/runtime/row-store-NOTICE.md",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT and Apache-2.0",
+    "sha256": "8e04e94c47e189a574832ec7a73d6815558f28c6fe2ff2617128b6fc0e779cb0"
+  },
+  {
+    "file": "docker/native/runtime/row_store.cpp",
+    "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
+    "license": "MIT and Apache-2.0",
+    "sha256": "cefe170e78273dedeec778f37f263b300ae67c757ba55f787b3842f5db477585"
   }
 ]

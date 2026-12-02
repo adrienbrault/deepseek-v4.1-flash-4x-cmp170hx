@@ -1,0 +1,14 @@
+{
+  "binary": "indexer_bounded_k1b.so",
+  "binary_sha256": "7e7478f8fd46087663a747f43858196f84f8b71f2fbb29e789a3346edecbb0f7",
+  "glue_sha256": "2063eeb5002124efb92263b0eba47828ff845fb01a2febd516e25c93d5e46353",
+  "image": "sha256:f760136967d6c4cac9f4de317e2b9a19a170d27519ddeb0ba9aad3e420ec3c27",
+  "receipt_sha256": "fdedb4bbfe799b693714b1269579b23080cc6bf9218000c880bf768bb4805dbe",
+  "schema": "indexer-live2-native/1",
+  "source_sha256": {
+    "bounded.cpp": "1117396564d6ef42ffb69d6dfcd454a9053bccdc233b69ee629b8d2b54a7c048",
+    "bounded.cu": "510e6dee3b55229163e296a88e8c0f73b674743e362d819315c2554f67c0452b",
+    "sort.inc": "3905259c9817335b04287724b1b38e7f0891c9c5f214a129a588d44dac35187d"
+  },
+  "torch_git": "08187d9e0fba026dc8217405802ab5381dc88d90"
+}

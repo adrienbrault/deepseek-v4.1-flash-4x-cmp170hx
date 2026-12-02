@@ -1,53 +1,40 @@
-# Reproducing the recorded serving definition
+# Serve the December 2 front+tail model
 
-## December 2 front+tail serving profile with a 512K API budget
+## Host prerequisites
 
-Use Python 3.10+ and `bash scripts/serve.sh --print` to validate all serving-overlay and policy hashes and print the portable profile. Each container mount names its local input. Obtain the external original model, the A4NX pack, the hybrid base’s original non-routed shards and rank-one adapter separately. Resolve the 64 GiB GPU serial locally. [Sources](../THIRD_PARTY.md) · [88 indexed shard digests](../config/front-tail-model/shards.json).
+- Use Linux x86-64, Docker with the NVIDIA Container Toolkit, and four memory-unlocked CMP 170HX cards. The launcher supports three 80 GiB cards plus one 64 GiB card, or four 80 GiB cards. The published measurements used the mixed-capacity host.
+- Enable the CMP mailbox unlock and BAR1 peer access. Check all six GPU pairs for read/write P2P with `nvidia-smi topo -p2p r` and `nvidia-smi topo -p2p w`. The reference host used four Gen3 ×16 links, its tested per-card 170tune settings, and a 225 W power limit per card. [Hardware details](../README.md#hardware) · [cmpunlocker](https://github.com/amoghmunikote/cmpunlocker) · [170tune](https://github.com/cachenetics/170tune).
+- Use local NVMe for model storage. Allow at least 700 GB of free space on one filesystem for the selected downloads and assembled view, plus space for Docker and compiler caches. The two official Engram shards account for 203 GB. Install Python 3.10+ and `huggingface_hub` in your Python environment.
 
-Run `python3 scripts/assemble_front_tail.py --base-dir BASE --official-dir OFFICIAL --a4nx-dir A4NX --out-dir EMPTY_VIEW`. BASE is the existing hybrid input with official non-routed and MTP weights, EXL3 quantization metadata and tokenizer. The assembler replaces every routed layer and retains the model licences. Compare each output shard with the published SHA-256 before use. [Target model configuration](../config/front-tail-model/config.json).
+## 1. Prepare the model
 
-The final native image extends parent `sha256:60f8da4c1a0c0333f62ba1dbdba38a7a766eaf259156b762ce407f4775e48ceb`. With that parent available locally as `dsv41:k4-tc-r2`, run the four builds below in order. The first builds the native libraries, the second checks their binary digests, and the third adds capacity-aware stock Marlin. The fourth builds the tokenizer child. The native parent image ID was `sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3`. Docker image IDs refer to local builds. External parent build inputs and the adapter remain prerequisites for independent reproduction.
-
-```sh
-sh docker/front-tail/a4nx-rung1-r1/build.sh
-bash docker/front-tail/a4nx-hybrid-r1/build_image.sh
-bash docker/front-tail/mxfp4-capmap-r1/build.sh
-bash docker/tokenizer-special/build.sh
-python3 scripts/check-source-package.py
-```
-
-The tokenizer build uses that native image and produced child `sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db`. Mount the verified long-decode graph modules and API overlays at the destinations in the serving plan alongside the remaining piecewise modules, sparse tables and policies. The API caps rendered input plus requested output at 524,288 tokens. The engine is configured for 1,048,576 tokens. The parameterized plan records the full model-server command, internal loopback port, graph settings, NVIDIA caps and NUMA layout. The production host also supplies its supervisor, access proxy and boot-time hardware checks. [Tokenizer build](../docker/tokenizer-special/README.md) · [Runtime overlays](../config/served.json) · [Production receipt](../bench/results/2026-12-02-long-decode/production.json).
-
-## Historical record
-
-The November 24 archived export records current-r18b. [Historical headline and configuration](../bench/results/2026-11-24-current-r18b-headline/NOTES.md). It contains the arguments reconstructed from the redacted incumbent, the vLLM 0.34.0 derivation and the sealed r18b policy. The recorded installed image ID and the pinned release manifest digest are distinct. The release image is the first layer of the [Dockerfile](../docker/r18/Dockerfile). The rest of the image depends on the inputs below.
-
-## Inspect the plan
-
-Use a Linux x86-64 machine with four memory-unlocked CMP 170HX GPUs and the NVIDIA container runtime for serving. Use four Gen2 x16 links and a 175 W cap per card to compare to the headline boot. Keep the checkpoint, adapter, two Engram tables and writable compiler caches outside the repository. Copy [`scripts/host.env.example`](../scripts/host.env.example) to ignored `scripts/host.env` for local input paths.
+From the repository root, choose an empty output location on your model drive. The script reuses completed downloads and verifies SHA-256 for all 88 output shards, both original Engram shards and the tokenizer before publishing the view.
 
 ```sh
-bash scripts/serve.sh --print
-bash scripts/serve.sh --check
-python3 scripts/check-source-package.py
-python3 bench/plot.py --headline bench/results/2026-11-24-current-r18b-headline/summary.json
+python3 -m pip install huggingface_hub
+scripts/prepare-model.sh /data/deepseek
 ```
 
-`--print` emits the parameterized settings. `--check` verifies the policy hash and checks local directories, then reports missing export inputs. `--run` refuses while the authenticated lifecycle and required inputs are pending. The original lifecycle acquires the exclusive GPU lock, pins workers to their local CPUs, warms the server, checks ring activation and both adapter states, and owns cleanup. The portable launcher has no executor for that lifecycle.
+The two inputs are the pinned official DeepSeek checkpoint and Matt Belli’s A4NX pack. Sixteen official shard files mix discarded expert weights with required tensors. The script fetches only the headers and retained byte ranges from those files. It downloads the other 32 official files and exactly 16 A4NX expert shards. The model metadata comes from this checkout. All 72 reconstructed headers and their tensor mappings were checked against the served view. The 16 packed shard hashes were checked against the pinned model repository. Keep the two original Engram shards and the official index available to the running server. [Model configuration and shard hashes](../config/front-tail-model) · [Checkpoint revisions and licences](../THIRD_PARTY.md).
 
-## External build and launch inputs
+## 2. Build the image and set host paths
 
-| Required input | Available in this export | Remaining evidence or asset |
-| --- | --- | --- |
-| vLLM 0.34.0 for Linux amd64 | vLLM commit and registry digest in `config/served.json`, core source patches and checked source hashes | Base image and exact final build-context receipt for the installed image |
-| EXL3 and build dependencies | vllm-exl3 and ExLlamaV3 revisions and licences, inherited and r18 integration patches, verified source-file hashes | Staged `vendor/vllm-exl3`, `vendor/exllamav3` and offline wheel set with original pins and notices |
-| Native row store, cooperative MoE and bounded indexer | Integration and source selectors, native build scripts, digest checks and fixed640 delta | Qualified source snapshots, source receipts and rebuilt native seals |
-| True-ring implementation | FlashInfer 0.7.3 base file hashes, CUDA delta, loader delta and gate harness | Pinned loader base, policy and extra geometry, native input bundles and original build receipt |
-| Measured decode and eager prefill MoE | Runtime packages, graph guards and selectors | Measured stack libraries and authenticated seal, eager-prefill build source and original native receipt |
-| Engine data and policy | SHA-verified adaptive verification and calibrated row setting | Complete launch configuration mount and tuned sparse-attention shape table |
-| Model and adapter | EAQ revision, reference code and direction revision in [third-party pins](../THIRD_PARTY.md) | Full official weight revision, adapter build receipt and revision-specific terms for the unresolved model inputs |
-| Host lifecycle | Sanitized bind targets, reconstructed environment and server arguments | Authenticated final argv and private lifecycle receipt for the seal |
+```sh
+docker build --platform linux/amd64 --build-arg MAX_JOBS=2 -t deepseek-cmp170hx:local .
+cp scripts/host.env.example scripts/host.env
+```
 
-The Dockerfile is for an assembled offline build context. It expects the [`docker/r18/`](../docker/r18/) source files, inherited [vllm-exl3 patches 0001–0009](../patches/vllm-exl3/) staged before 0010–0011, and the external `vendor/`, `offline/`, `native/` and `adaptive-verify/` inputs listed above. The pinned image default and true-ring build default reflect the recorded r18b recipe. An image built from this checkout alone would lack those external inputs. [Provenance and source inventory](PROVENANCE.md)
+Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. The Dockerfile starts from the digest-pinned public vLLM 0.34.0 release and builds the SM80 native libraries without a GPU. Set `SERVE_IMAGE` if you tagged your image differently. [Dockerfile](../Dockerfile).
 
-The local checks cover source bytes, Python syntax, the launch plan and archived measurements. Image build, native compilation, hardware acceptance and server execution require the external environment.
+The default exposes the base model. Set `ADAPTER_ROOT` only if you have the rank-one `wo_b` adapter and want the four published aliases. The optional adapter is external to this distribution. The default `HOST_RAM_CAP_GIB=52` bounds memory and swap for NVMe-backed Engram. Set it to `0` for an unbounded container on a larger host. Engram still reads from the official files, with host memory available for the page cache.
+
+## 3. Check and start serving
+
+```sh
+scripts/serve.sh --check
+scripts/serve.sh --run
+```
+
+The launcher orders GPUs by PCI bus, selects the 64 GiB card’s serial when present, and binds workers to the corresponding NUMA nodes on multi-node hosts. Four equal cards use normal rotated A4NX sharding and stock Marlin. A single NUMA node needs no binding flag. The server runs in the foreground on loopback port 8001 by default. From another terminal, use `curl -fsS http://127.0.0.1:8001/health` and `curl -fsS http://127.0.0.1:8001/v1/models`. Each request can use 524,288 tokens across prompt and output. Use `scripts/serve.sh --print` to inspect the measured reference profile on any machine.
+
+The published GPU measurements use the December 2 deployment. The portable launcher passed Linux tests for both supported memory layouts, single-node NUMA, RAM limits, and adapter selection. With GPUs hidden, the measured image registered eight vLLM plugins for the base configuration and nine with the adapter. A separate GPU qualification of the public image is outstanding.

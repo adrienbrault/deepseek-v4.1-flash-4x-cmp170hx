@@ -1,0 +1,24 @@
+{
+  "files": {
+    "include/flashinfer/comm/pcie_ipc_all_reduce.cuh": "8a56e40e47bd79488d935c398cad5f99076bc9db01d73396913b12aa829c2ad2",
+    "csrc/pcie_ipc_all_reduce.cu": "bbaf5e265b97219c8b379e2db1c88fd2639c628930bf491a7f76af5da2c40cce",
+    "policy.json": "2559f883240793ec8d870ce196b838aff3011a4698b3f02ca7011fcfe45068ac"
+  },
+  "stock_fi_sources": {
+    "data/include/flashinfer/comm/pcie_ipc_all_reduce.cuh": "e10fd94b87b874557753b74716a014332cd23bba376177a8c406c4a179be9c81",
+    "data/csrc/pcie_ipc_all_reduce.cu": "bc30ea39fc2d1a67db08937f914656169cfa5b52081b575978871b95eebfeb21",
+    "comm/pcie_ipc_policy.py": "492ef6e365b39ceaa130234c54b15b0a94bcb6d4ec16091066c05b6a59e20fc5",
+    "comm/pcie_ipc_tuning.py": "b4cf7b60bbab369dea83e7fe23ceaffa37268ef565c08b210746dee407778ba4",
+    "comm/pcie_ipc_ar.py": "0472646c3be483ef5f8850f9326873a77fa657bddf2b200db258705f495cfd3c"
+  },
+  "qualified_base_image": "sha256:e63668debfbd2bb656a2fee114e16f1b8862ba862d78cce2edece67f46e7da1c",
+  "native_library_sha256": "0a69390478b36c6ccacfdae41f371baf891846c717434e389c9fc0b228bada8a",
+  "torch_version": "2.14.0+cu130",
+  "gate_native_sources": {
+    "data/include/flashinfer/comm/pcie_ipc_all_reduce.cuh": "8a56e40e47bd79488d935c398cad5f99076bc9db01d73396913b12aa829c2ad2",
+    "data/csrc/pcie_ipc_all_reduce.cu": "310bcc22514da1e3eb2c68b3e148feba42c72e7e5ac20dd9e3bd31ed08abee23",
+    "comm/pcie_ipc_policy.py": "7f16cfbc629e86577f06559b9e8ddd4bfa4170325286ba839525e4b374232fde",
+    "comm/pcie_ipc_tuning.py": "3ad1c0adeeff845be750329c215107e7118a75145b1f4eab6c9e2668086d5dd7"
+  },
+  "gate_jit_uri": "pcie_ipc_comm_opera_ring_60a8e2ed6ed2eaae18d972fa"
+}

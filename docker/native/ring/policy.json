@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "world_size": 4,
+  "hidden_dim": 5120,
+  "dtype": "torch.bfloat16",
+  "max_numel": 245760,
+  "ring_configs": {
+    "6": {
+      "variant": 7,
+      "blocks": 2,
+      "threads": 256
+    },
+    "24": {
+      "variant": 7,
+      "blocks": 8,
+      "threads": 256
+    },
+    "48": {
+      "variant": 7,
+      "blocks": 8,
+      "threads": 256
+    }
+  },
+  "gate_sha256": "14f3c891c6379232c820c5b8b013ac0184a3a238b897b6d02f5a2518e01894f2",
+  "gate_pass_utc": "2026-10-21T16:48:40.008068+00:00",
+  "header_sha256": "8a56e40e47bd79488d935c398cad5f99076bc9db01d73396913b12aa829c2ad2"
+}

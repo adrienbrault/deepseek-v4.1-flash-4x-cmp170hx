@@ -92,7 +92,9 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 | <code>2026&#8209;11&#8209;30</code> | `r18g-vote` (`LibertAI` 3.5 bpw EXL3) | Upgraded routed experts to 3.5 bpw, K4 TC kernels, mode-3 GPU rank voting, `tp0` OC backoff | 286.9 / 356.8 | 650.4 | KL cut 0.0626 → 0.0374 (3.32M KV) |
 | <code>2026&#8209;12&#8209;02</code> | **`24× MXFP4 + 16× A4NX` + piecewise** | Front-and-tail official MXFP4 (unpadded Marlin), 16× A4NX INT8-TC, full + piecewise CUDA graphs | **330.8 / 422.8** | **709.7** | KL cut to **0.0299** (2.98M KV) |
 | <code>2026&#8209;12&#8209;02</code> | **Solo prefill + 512K API budget** | Eager solo prefill between mixed graph sizes, tokenizer child and combined 512K API admission | **339.1 / 438.2** | **752.2** | 5.4k cold prefill, enforced 512K cap |
-| <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5** | 300K decode **27 → 273 tok/s** (2.98M KV) |
+| <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5**¹ | 300K decode **27 → 273 tok/s** (2.98M KV) |
+
+¹ Cached Code 64K + 8K at c8 took 37.27 ms per verify step, down from 37.67 ms. The previous profile delivered 752.2 tok/s on its first control and 722.0 tok/s on the repeat. [December 2 workload and repeated control](bench/results/2026-12-02-long-decode/NOTES.md#repeated-short-workload-control).
 
 - **Earlier front+tail qualification vs `LibertAI` 3.5 bpw EXL3 (`2026-11-30`):**
   - **Gains:** Spec-Bench wall output `+15.3%` at c4 / `+18.5%` at c8, cached `64K + 8K` c8 decode `+16.0%`, forward KL `−20.1%`, top-1 agreement `+0.51 pp`.
@@ -100,13 +102,16 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 
 ## Quick start
 
-Inspect the exported launch plan with Python 3.10 or later without starting Docker:
+Prepare the model, build the image from the repository root, and set your storage paths in `scripts/host.env`. The default serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md).
 
 ```sh
-bash scripts/serve.sh --print
+python3 -m pip install huggingface_hub
+scripts/prepare-model.sh /data/deepseek
+docker build --platform linux/amd64 -t deepseek-cmp170hx:local .
+cp scripts/host.env.example scripts/host.env
+scripts/serve.sh --check
+scripts/serve.sh --run
 ```
-
-The source export requires external model assets (official DeepSeek-V4.1-Flash checkpoint, Matt Belli’s A4NX shards, and NVMe Engram tables) plus the locally built image. [Build inputs and assembly](docs/REPRODUCING.md)
 
 **Agent clients must send each assistant turn’s `reasoning_content` back alongside its content and tool calls.** The server sets `drop_thinking=false` by default to retain prior reasoning turns in multi-turn agent loops.
 

@@ -11,7 +11,7 @@
     "release_image": "vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484"
   },
   "reproduction_complete": false,
-  "plan_scope": "Model-server configuration, excluding the host supervisor and public API proxy.",
+  "plan_scope": "Measured production profile. The portable launcher derives local hardware and optional adapter settings from host.env.",
   "hardware": {
     "gpus": 4,
     "tp": 4,
@@ -474,14 +474,15 @@
     }
   },
   "required_assets": [
-    "qualified local image or equivalent parent and native build inputs",
-    "verified hybrid model view, original Engram and external adapter",
-    "host-specific cache, topology and rank ordering"
+    "local source-built serving image",
+    "verified front+tail model view, original Engram files and model index",
+    "writable cache directory"
   ],
   "local_launch_inputs": {
-    "container_name": "Select a local name for the service.",
-    "gpu_devices": "Select the four locally identified GPUs in worker rank order.",
-    "small_card_serial": "Supply the locally identified 64 GiB card serial."
+    "reference": "scripts/host.env.example",
+    "small_card_serial": "Detected from GPU memory capacity.",
+    "numa_nodes": "Read from PCI sysfs in CUDA PCI bus order.",
+    "optional_adapter": "ADAPTER_ROOT enables rank-one LoRA and its serving aliases."
   },
   "ring_gate_pins": {
     "sha256": {

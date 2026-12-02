@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Render the documented serving settings; refuse an incomplete runtime export."""
+"""Inspect or start the four-card DeepSeek serving profile."""
 import argparse
+import csv
+import re
+import subprocess
+from string import Template
 import hashlib
 import json
 import os
@@ -10,8 +14,8 @@ import shlex
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'SERVING_CONFIG_ROOT',
-          'CACHE_ROOT', 'RUNTIME_ASSETS_ROOT')
+INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'CACHE_ROOT',
+          'SERVE_IMAGE', 'HOST_RAM_CAP_GIB', 'PORT')
 
 
 def validate_plan(plan):
@@ -55,37 +59,141 @@ def local_inputs():
     return {key: os.environ.get(key, values.get(key, '')) for key in INPUTS}
 
 
+def topology(inventory, sys_root=Path('/sys')):
+    pci_root = sys_root / 'bus/pci/devices'
+    cards = []
+    for name, bus, serial, mib in csv.reader(inventory.splitlines(), skipinitialspace=True):
+        match = re.fullmatch(r'([0-9a-f]{4,8}):([0-9a-f]{2}:[0-9a-f]{2}\.[0-7])', bus.strip().lower())
+        if not match or 'CMP 170HX' not in name:
+            raise ValueError(f'expected CMP 170HX and PCI bus ID, found {name}, {bus}')
+        bdf = f'{int(match[1], 16):04x}:{match[2]}'
+        device = pci_root / bdf
+        if not device.is_dir():
+            raise ValueError(f'PCI device missing from sysfs: {bdf}')
+        numa = device / 'numa_node'
+        node = int(numa.read_text()) if numa.exists() else -1
+        cards.append((bdf, serial.strip(), int(mib), node))
+    # CUDA_DEVICE_ORDER=PCI_BUS_ID makes this the actual TP rank order.
+    cards.sort()
+    small = [s for _, s, size, _ in cards if 59 * 1024 <= size <= 66 * 1024]
+    large = sum(74 * 1024 <= size <= 82 * 1024 for _, _, size, _ in cards)
+    if (len(small), large) not in ((1, 3), (0, 4)) or len(cards) != 4 or len({c[0] for c in cards}) != 4:
+        raise ValueError('expected three 80 GiB and one 64 GiB CMP, or four 80 GiB CMPs')
+    if small and (not small[0].isdigit() or sum(c[1] == small[0] for c in cards) != 1):
+        raise ValueError('the 64 GiB card needs a unique nvidia-smi serial')
+    nodes = [node for *_, node in cards]
+    online = sys_root / 'devices/system/node/online'
+    # Linux also supports kernels without NUMA sysfs. Those report -1 per GPU.
+    domains = online.read_text().strip() if online.exists() else ''
+    ranges = [part.split('-') for part in domains.split(',') if part]
+    multiple = len(set(nodes)) > 1 or len(ranges) > 1 or any(r[0] != r[-1] for r in ranges)
+    if multiple and min(nodes) < 0:
+        raise ValueError('incomplete per-GPU NUMA map in sysfs')
+    return (small[0] if small else None), (nodes if multiple else [])
+
+
+def launch(plan, settings, small, nodes, *, run=False):
+    paths = {'RECIPE_ROOT': str(ROOT), 'SERVING_CONFIG_ROOT': str(ROOT / 'config')}
+    for key in ('MODEL_ROOT', 'OFFICIAL_ROOT', 'CACHE_ROOT', 'ADAPTER_ROOT'):
+        value = settings[key]
+        if key == 'ADAPTER_ROOT' and not value:
+            continue
+        path = Path(value).expanduser()
+        if not path.is_absolute() or not path.is_dir():
+            raise ValueError(f'{key} needs an existing absolute directory')
+        paths[key] = str(path.resolve())
+    model = Path(paths['MODEL_ROOT'])
+    official = Path(paths['OFFICIAL_ROOT'])
+    index = 'model.safetensors.index.json'
+    files = {r['path']: r['bytes'] for r in json.loads((ROOT / 'config/front-tail-model/shards.json').read_text())}
+    view = json.loads((model / index).read_text())['weight_map']
+    if set(view.values()) != files.keys() or any((model / f).stat().st_size != n for f, n in files.items()):
+        raise ValueError('model view differs from the verified front+tail shard inventory')
+    for f in ('quantization_config.json', 'config.json', 'tokenizer.json', 'tokenizer_config.json'):
+        if not (model / f).is_file():
+            raise ValueError(f'missing model input {f}')
+    weights = json.loads((official / index).read_text())['weight_map']
+    for layer in (1, 14):
+        for suffix in ('scale', 'weight'):
+            name = weights[f'layers.{layer}.engram.embed.{suffix}']
+            if Path(name).name != name or not (official / name).is_file():
+                raise ValueError(f'missing official Engram input {name}')
+    adapter = paths.get('ADAPTER_ROOT')
+    if adapter and not all((Path(adapter) / f).is_file() for f in ('adapter_config.json', 'adapter_model.safetensors')):
+        raise ValueError('adapter_config.json and adapter_model.safetensors are required in ADAPTER_ROOT')
+
+    port = int(settings['PORT'] or '8001')
+    cap = int(settings['HOST_RAM_CAP_GIB'] or '52')
+    image = settings['SERVE_IMAGE'] or 'deepseek-cmp170hx:local'
+    if not 1 <= port <= 65535 or cap < 0 or image.startswith('-'):
+        raise ValueError('invalid port, host RAM cap or image reference')
+    opts = plan['docker_options'].copy()
+    for flag in ('--memory', '--memory-swap'):
+        idx = opts.index(flag)
+        if cap:
+            opts[idx + 1] = str(cap << 30)
+        else:
+            del opts[idx:idx + 2]
+    args = ['docker', 'run', '--rm', '--init', '--network', 'host', *opts]
+    env = dict(plan['environment'], CUDA_DEVICE_ORDER='PCI_BUS_ID')
+    if small:
+        env['VLLM_EXL3_MOE_TP_SMALL_CARD'] = small
+    else:
+        env.pop('VLLM_EXL3_MOE_TP_SMALL_CARD')
+        env.pop('VLLM_EXL3_MOE_TP_SMALL_384_LAYERS')
+        env['VLLM_MXFP4_MOE_CAPMAP'] = '0'
+    cmd = plan['command'].copy()
+    idx = cmd.index('--numa-bind-nodes')
+    cmd[idx:idx + 5] = ['--numa-bind-nodes', *map(str, nodes)] if nodes else []
+    cmd[cmd.index('--port') + 1] = str(port)
+    if not adapter:
+        # The four-name plugin shares a LoRA request between its two adapter names.
+        # The portable base-only profile does not install its sampler wrappers.
+        del cmd[cmd.index('-cc.cudagraph_specialize_lora=false'):cmd.index('--block-size')]
+        cmd.remove(json.loads(env.pop('DSV41_FLY_NAMES'))['raw'] + '-fast')
+        env.update(DSV41_DENSE_LORA='0', DSV41_ABLIT_R7='0', DSV41_FLY_SERVING='0')
+        plugins = env['VLLM_PLUGINS'].split(',')
+        plugins.remove('dsv41_fly_names')
+        # With an adapter, ablit_r7 registers draft_argmax on its behalf.
+        plugins[plugins.index('dsv41_ablit_r7')] = 'dsv41_draft_argmax'
+        env['VLLM_PLUGINS'] = ','.join(plugins)
+    for dest, mount in plan['bind_inputs'].items():
+        if mount['source'] == '${ADAPTER_ROOT}' and not adapter:
+            continue
+        path = Path(Template(mount['source']).substitute(paths))
+        if mount['mode'] == 'rw' and run:
+            path.mkdir(parents=True, exist_ok=True)
+        if ',' in str(path):
+            raise ValueError('Docker bind paths must be free of commas')
+        args.extend(('--mount', f'type=bind,src={path},dst={dest}' + (',readonly' if mount['mode'] == 'ro' else '')))
+    for key, value in env.items():
+        args.extend(('--env', f'{key}={value}'))
+    return [*args, '--entrypoint', 'vllm', image, 'serve', *cmd]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--print', action='store_true', help='print a parameterized plan; default')
-    mode.add_argument('--check', action='store_true', help='check local prerequisites without Docker')
-    mode.add_argument('--run', action='store_true', help='refused while the export is incomplete')
+    mode.add_argument('--print', action='store_true', help='print the qualified reference settings (default)')
+    mode.add_argument('--check', action='store_true', help='validate inputs and print the resolved command')
+    mode.add_argument('--run', action='store_true', help='start the server on loopback')
     args = parser.parse_args()
     plan = json.loads((ROOT / 'config/served.json').read_text())
     validate_plan(plan)
-    if not args.check and not args.run:
+    if not (args.check or args.run):
         print(json.dumps(plan, indent=2))
         return 0
-    problems = []
-    for key, value in local_inputs().items():
-        if not value or not Path(value).is_absolute() or not Path(value).is_dir():
-            problems.append(key + ': supply an existing absolute directory')
-    if plan['reproduction_complete'] is not True:
-        problems += ['unresolved export input: ' + name for name in plan['required_assets']]
-    # No executor exists until the authenticated mount map and lifecycle are exported.
-    # Merely changing one JSON flag cannot start an unverified partial recipe.
+    inventory = subprocess.check_output(['nvidia-smi', '--query-gpu=name,pci.bus_id,serial,memory.total',
+                                         '--format=csv,noheader,nounits'], text=True)
+    command = launch(plan, local_inputs(), *topology(inventory), run=args.run)
     if args.run:
-        problems.append('serving executor unavailable: authenticated lifecycle export required')
-    if problems:
-        print('\n'.join(problems), file=sys.stderr)
-        return 2
-    print('Local input directories exist; no image, GPU or service check performed.')
+        os.execvp(command[0], command)
+    print(shlex.join(command))
     return 0
 
 
 if __name__ == '__main__':
     try:
         sys.exit(main())
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit('serve: ' + str(exc))

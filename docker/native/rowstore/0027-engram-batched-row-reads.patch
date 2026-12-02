@@ -1,0 +1,154 @@
+# Purpose: Batch bounded Engram cache misses with NOWAIT probes and exact blocking fallbacks.
+# Origin: GNmac-lab recipe bbaf3672914eb1bbbca11de685be5f0c150f577a, patch_row_store_overlap.py; adapted default off, no whole-scale prefetch.
+# License: Apache-2.0 surrounding vLLM code; MIT adaptation (GNmac notice included).
+# Enable: DSV41_ENGRAM_BATCH_READS=1; unset/0 retains the existing read path.
+--- a/vllm/models/deepseek_v41/ssd/row_store.cpp
++++ b/vllm/models/deepseek_v41/ssd/row_store.cpp
+@@ -21,11 +21,14 @@
+ #include <functional>
+ #include <mutex>
+ #include <sys/stat.h>
++#include <sys/uio.h>
+ #include <thread>
+ #include <unistd.h>
+ #include <vector>
+ 
+ namespace {
++
++constexpr uint64_t kBatchRows = 64;
+ 
+ struct Pool {
+   std::vector<std::thread> threads;
+@@ -73,6 +76,8 @@
+   int fd = -1;
+   uint64_t rows = 0, woff = 0, soff = 0, row_lo = 0, row_hi = 0;
+   Pool *pool = nullptr;
++  bool batch_reads = false;
++  std::atomic<bool> nowait_supported{true};
+   std::atomic<uint64_t> lookups{0}, batches{0};
+ };
+ 
+@@ -106,6 +111,58 @@
+   if (uint64_t(id) >= s->rows) fail("row id out of bounds");
+   pread_all(s->fd, w, 256, s->woff + uint64_t(id) * 256);
+   pread_all(s->fd, sc, 8, s->soff + uint64_t(id) * 8);
++}
++
++// Adapted from GNmac-lab's MIT-licensed patch_row_store_overlap.py.
++// Copyright (c) 2026 GNmac-lab; see NOTICE.row_store_batch.md.
++// Only a complete cache hit is consumed. A partial probe is overwritten by the
++// normal exact blocking read, never exposed as a completed/stale row.
++bool read_cached(Store *s, void *out, size_t len, uint64_t off) {
++  if (!s->nowait_supported.load(std::memory_order_relaxed)) return false;
++  struct iovec v{out, len};
++  for (;;) {
++    const ssize_t got = preadv2(s->fd, &v, 1, off_t(off), RWF_NOWAIT);
++    if (got == ssize_t(len)) return true;
++    if (got >= 0 || errno == EAGAIN) return false;
++    if (errno == EINTR) continue;
++    if (errno == EOPNOTSUPP || errno == ENOSYS || errno == EINVAL) {
++      s->nowait_supported.store(false, std::memory_order_relaxed);
++      return false;
++    }
++    fail("preadv2 failed");
++  }
++}
++
++struct Miss { uint8_t *dst; size_t len; uint64_t off; };
++
++void fetch_range(Store *s, const int64_t *ids, uint8_t *weights,
++                 uint8_t *scales, uint64_t lo, uint64_t hi) {
++  if (!s->batch_reads) {
++    for (uint64_t i = lo; i < hi; ++i)
++      fetch_one(s, ids[i], weights + i * 256, scales + i * 8);
++    return;
++  }
++  // At most two descriptors per row, independent of total prefill size.
++  Miss misses[2 * kBatchRows];
++  size_t count = 0;
++  for (uint64_t i = lo; i < hi; ++i) {
++    const int64_t id = ids[i];
++    uint8_t *w = weights + i * 256, *sc = scales + i * 8;
++    if (id < 0 || uint64_t(id) < s->row_lo || uint64_t(id) >= s->row_hi) {
++      std::memset(w, 0, 256); std::memset(sc, 0, 8); continue;
++    }
++    if (uint64_t(id) >= s->rows) fail("row id out of bounds");
++    const uint64_t woff = s->woff + uint64_t(id) * 256;
++    const uint64_t soff = s->soff + uint64_t(id) * 8;
++    if (!read_cached(s, w, 256, woff)) misses[count++] = {w, 256, woff};
++    if (!read_cached(s, sc, 8, soff)) misses[count++] = {sc, 8, soff};
++  }
++  // Advisory hints may fail or complete synchronously. Correctness depends
++  // only on the exact reads below; this is not guaranteed async disk I/O.
++  for (size_t k = 0; k < count; ++k)
++    posix_fadvise(s->fd, off_t(misses[k].off), off_t(misses[k].len), POSIX_FADV_WILLNEED);
++  for (size_t k = 0; k < count; ++k)
++    pread_all(s->fd, misses[k].dst, misses[k].len, misses[k].off);
+ }
+ 
+ }  // namespace
+@@ -119,6 +176,9 @@
+   if (fstat(s->fd, &st) || woff + rows * 256 > uint64_t(st.st_size) ||
+       soff + rows * 8 > uint64_t(st.st_size)) { close(s->fd); delete s; return nullptr; }
+   s->rows = rows; s->woff = woff; s->soff = soff; s->row_lo = 0; s->row_hi = rows;
++  const char *batch = std::getenv("DSV41_ENGRAM_BATCH_READS");
++  s->batch_reads = batch && std::strcmp(batch, "1") == 0;
++  if (s->batch_reads) posix_fadvise(s->fd, 0, 0, POSIX_FADV_RANDOM);
+   if (nthreads < 1) nthreads = 1;
+   s->pool = new Pool(nthreads);
+   return s;
+@@ -137,17 +197,15 @@
+   s->lookups.fetch_add(n, std::memory_order_relaxed);
+   s->batches.fetch_add(1, std::memory_order_relaxed);
+   if (n == 0) return;
+-  const uint64_t chunk = 64;  // rows per job
++  const uint64_t chunk = kBatchRows;
+   const uint64_t njobs = (n + chunk - 1) / chunk;
+   if (njobs == 1) {
+-    for (uint64_t i = 0; i < n; ++i)
+-      fetch_one(s, work->ids[i], work->weights + i * 256, work->scales + i * 8);
++    fetch_range(s, work->ids, work->weights, work->scales, 0, n);
+     return;
+   }
+   s->pool->run(njobs, [&](int j) {
+     const uint64_t lo = uint64_t(j) * chunk, hi = std::min<uint64_t>(n, lo + chunk);
+-    for (uint64_t i = lo; i < hi; ++i)
+-      fetch_one(s, work->ids[i], work->weights + i * 256, work->scales + i * 8);
++    fetch_range(s, work->ids, work->weights, work->scales, lo, hi);
+   });
+ }
+ 
+--- /dev/null
++++ b/vllm/models/deepseek_v41/ssd/NOTICE.row_store_batch.md
+@@ -0,0 +1,31 @@
++# Batched Engram row reads
++
++The cache-probe/read-hint algorithm in `row_store.cpp` is adapted from
++`GNmac-lab/deepseek-v41-flash-1017-cmp170hx`, commit
++`bbaf3672914eb1bbbca11de685be5f0c150f577a`,
++`patches/patch_row_store_overlap.py` (MIT).
++The port is default off, bounds hints to the current 64-row job, and omits the
++original whole-scale-region prefetch. The surrounding vLLM code retains its
++Apache-2.0 terms and the existing0xSero MIT attribution in the source header.
++
++MIT License
++
++Copyright (c) 2026 GNmac-lab
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
