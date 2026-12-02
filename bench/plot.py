@@ -161,6 +161,42 @@ def save_card(fig, name, caption):
     plt.close(fig)
 
 
+def vram(memory):
+    """Show the TP-limited KV upper bound alongside measured model and graph sizes."""
+    ranks = memory["ranks"]
+    capacities = [row["nominal_gib"] for row in ranks]
+    shared_kv = memory["shared_kv_budget_gib_per_rank"]
+    weights = [row["model_load_gib"] for row in ranks]
+    graphs = [row["graph_bytes"] / 2**30 for row in ranks]
+    remaining = [capacity - weight - shared_kv - graph
+                 for capacity, weight, graph in zip(capacities, weights, graphs)]
+    segments = (("Model + buffers", weights, BLUE),
+                ("Shared KV budget", [shared_kv] * len(ranks), TEAL),
+                ("CUDA graphs", graphs, AMBER),
+                ("Other + headroom", remaining, "#cbd5e1"))
+    fig, ax = plt.subplots(figsize=(11.6, 3.8))
+    fig.subplots_adjust(left=0.075, right=0.965, top=0.71, bottom=0.23)
+    xs = range(len(ranks))
+    left = [0.0] * len(ranks)
+    for label, widths, color in segments:
+        ax.barh(xs, widths, left=left, height=0.56, color=color,
+                label=f"{label}  {sum(widths):.1f} GiB")
+        left = [a + b for a, b in zip(left, widths)]
+    ax.set_yticks(xs, [f'tp{row["rank"]}' for row in ranks])
+    ax.invert_yaxis()
+    ax.set_xlim(0, max(capacities) + 2)
+    ax.set_xlabel("Nominal GPU capacity (GiB)")
+    ax.tick_params(length=0)
+    ax.spines["left"].set_visible(False)
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.03, -0.29), ncol=4,
+              frameon=False, fontsize=9, handlelength=1.1, columnspacing=1.5)
+    fig.text(0.032, 0.905, "GPU memory by tensor-parallel rank",
+             fontsize=13, fontweight="bold", color="#0f172a")
+    fig.text(0.032, 0.823, "Base-only public image · 304 GiB nominal HBM · KV budget limited by the smallest rank budget",
+             fontsize=9.2, color=SLATE)
+    save_card(fig, "vram-breakdown.svg", "Public base-only model, KV budget, graphs and remaining nominal capacity")
+
+
 def headline(summary):
     """Only allowlisted headline summaries; incomplete cells remain gaps."""
     assert summary["schema"] in ("headline-summary/1", "headline-summary/2")
@@ -173,6 +209,8 @@ def headline(summary):
     if summary.get("hardware"):
         hw += f' · {summary["hardware"]["pcie"]} · {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU'
     hw += " · T=0"
+    if summary.get("profile_label"):
+        hw += f' · {summary["profile_label"]}'
     if not summary["publication_ready"]:
         hw += " · INCOMPLETE DRAFT"
 
@@ -218,7 +256,8 @@ def headline(summary):
                 ax.annotate(fmt.format(y99), (x, y99), textcoords="offset points", xytext=(0, 9),
                             ha="center", va="bottom", fontsize=8.8, fontweight="bold", color=AMBER)
             if y50 == y50:
-                dy = -16 if (distinct_p99 and abs(y99 - y50) < ymax * 0.22) else 10
+                room_below = y50 > ymax * 0.16
+                dy = -16 if distinct_p99 and room_below and abs(y99 - y50) < ymax * 0.22 else 10
                 va = "top" if dy < 0 else "bottom"
                 ax.annotate(fmt.format(y50), (x, y50), textcoords="offset points", xytext=(0, dy),
                             ha="center", va=va, fontsize=8.8, fontweight="bold", color=TEAL)
@@ -273,13 +312,18 @@ def headline(summary):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--headline", type=Path, help="sanitized headline summary; otherwise draw dated suite history")
+    parser.add_argument("--vram", type=Path, help="per-rank GPU memory receipt to plot with the headline")
     parser.add_argument("--output-dir", type=Path, help="stage generated figures in a local directory")
     args = parser.parse_args()
     if args.output_dir:
         OUT = args.output_dir
     if args.headline:
         headline(json.loads(args.headline.read_text()))
+        if args.vram:
+            vram(json.loads(args.vram.read_text()))
         raise SystemExit(0)
+    if args.vram:
+        parser.error("--vram requires --headline")
     current, previous, earlier = read(CURRENT), read(PREVIOUS), read(EARLIER)
     decode(current, previous)
     # Retain the explicitly dated r7c historical figure; no absolute r7d prefill.
