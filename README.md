@@ -7,9 +7,8 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 **Goal.** Run up to eight concurrent coding agents from one desktop box with 64 GB of host RAM and asymmetric GPU memory (`3 × 80 GiB` plus `1 × 64 GiB`). Four-way tensor parallelism distributes the model across all four GPUs with unpadded per-card expert shards, prefix caching reuses shared repository context, fair prefill schedules long appends alongside ongoing generation, and NVMe holds the 203 GB Engram lookup tables outside host RAM.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - **24 MXFP4 layers (`0–9`, `24–26`, `28–35`, `37–39`):** Official lossless routed experts from [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017).
-  - **16 A4NX INT8-TC layers:** Matt Belli’s [`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) (`2.5d3.0` on `10–21` and `23`; `3.0` on `22`, `27`, `36`).
-  - **Non-routed weights:** Attention, shared experts, output head, DSpark and Engram come from the official checkpoint.
+  - **Base:** Official [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) everywhere (all non-routed weights, DSpark, Engram, plus 24 MXFP4 routed expert layers).
+  - **Except 16 routed expert layers:** Swapped with Matt Belli’s A4NX INT8-TC shards from [`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) (`2.5d3.0` on `10–21`, `23`; `3.0` on `22`, `27`, `36`).
 - **Engine** ([Serving plan](config/served.json))
   - **Runtime:** Patched vLLM 0.34.0 with unpadded asymmetric TP4 capmap (`384`/`512`/`640` columns across all 40 layers).
   - **MoE kernels:** Unpadded stock Marlin for MXFP4 layers and INT8 tensor-core kernels for A4NX layers.
