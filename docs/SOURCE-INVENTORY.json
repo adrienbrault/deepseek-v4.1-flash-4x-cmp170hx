@@ -2728,5 +2728,47 @@
     "origin": "/usr/local/lib/python3.12/dist-packages/dsv41_rowstats/hooks.py",
     "license": "MIT",
     "sha256": "cb97d4d6785727131608065ac074d847ae4fd7614b1b7a2372b74c92df776a46"
+  },
+  {
+    "file": "patches/vllm/0027-tokenize-client-content-as-text.patch",
+    "origin": "https://github.com/vllm-project/vllm/commit/6cddaa4dd48c6494433765f318ff6efcbc5e9be0",
+    "license": "Apache-2.0",
+    "sha256": "774c40407358a0c186b04683513f5eefb74182e4c8b28ba331d48c150cfe579b"
+  },
+  {
+    "file": "docker/tokenizer-special/apply.py",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "Apache-2.0",
+    "sha256": "bd40ba977f743e595437acad6da4f3547e131a9fdec06e14b135bec5f10baead"
+  },
+  {
+    "file": "docker/tokenizer-special/build.sh",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "MIT",
+    "sha256": "80bb1c83bbd507f441d9e15325c9554e1bc35030956559bb54624d38cc6c8005"
+  },
+  {
+    "file": "docker/tokenizer-special/check.py",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "Apache-2.0",
+    "sha256": "698f73e9705a85863f7a62f4b4544bf24908668c415eed8968fa5d21667e511b"
+  },
+  {
+    "file": "docker/tokenizer-special/check.sh",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "MIT",
+    "sha256": "d0c29f902456555c973802d155ba272246a077aff347c4ba0301595bfc93bbae"
+  },
+  {
+    "file": "docker/tokenizer-special/Dockerfile",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "MIT",
+    "sha256": "3525a650a9a720db43d5fce968fa0ec3b5a1852489c301246bec8563ae711406"
+  },
+  {
+    "file": "docker/tokenizer-special/pins.json",
+    "origin": "Recipe tokenizer backport on sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+    "license": "MIT",
+    "sha256": "ff1c92c698b56a8e610f0e68b99d0149e949769bb67d491d352f2163a88c39d3"
   }
 ]

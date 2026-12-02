@@ -1,0 +1,39 @@
+{
+  "schema": "tokenizer-offline-check/1",
+  "date_utc": "2026-12-02",
+  "configuration": "front-tail tokenizer child",
+  "parent": "sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3",
+  "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+  "status": "CPU qualified",
+  "check": {
+    "passing": [
+      "ordinary parent/child ID equality",
+      "code",
+      "text parts",
+      "tool result",
+      "historical reasoning",
+      "structured DSML",
+      "literal and structured image",
+      "sync and async renderer IDs"
+    ],
+    "tokenizer_sha256": "c90dfa01249db1be4245780a052ede752e1361c612ac6d08e2bdada7d599476b",
+    "clean_prompts": {
+      "normal": {
+        "length": 38,
+        "sha256": "9fd0854b36997f4e206fc71e22c42413156c57253e0b6b20cedd1b44ffebcf97"
+      },
+      "pasted_code": {
+        "length": 43,
+        "sha256": "6eec981ae3f0c9c9527a121682b7554e8c4b943f46f50875def7dac054fab08e"
+      },
+      "reasoning_history": {
+        "length": 53,
+        "sha256": "996ae6adfdd7a817c4733bab3452e4e4ba26b6e31c940abfd076d6a1c826b925"
+      },
+      "structured_tool_call": {
+        "length": 344,
+        "sha256": "a7660fbe880bc2aacddb952e295c814c24a009dae1066731523638bff81ce269"
+      }
+    }
+  }
+}
