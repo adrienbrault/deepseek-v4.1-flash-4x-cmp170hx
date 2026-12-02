@@ -77,6 +77,32 @@
       81920
     ],
     "host_used_mib": 22121,
-    "host_os_visible_mib": 61967
+    "host_os_visible_mib": 61967,
+    "model_load_gib_by_rank": [
+      68.48,
+      53.08,
+      68.45,
+      68.56
+    ],
+    "cache_budget_gib_by_rank": [
+      5.41,
+      5.39,
+      5.44,
+      5.33
+    ],
+    "graph_pool_gib_by_rank": [
+      0.8,
+      0.8,
+      0.8,
+      0.8
+    ],
+    "breakdown_gib": {
+      "model_load": 258.6,
+      "kv_approx": 21.3,
+      "graphs": 3.2,
+      "runtime_other_approx": 12.3,
+      "free": 8.6,
+      "total": 304
+    }
   }
 }
