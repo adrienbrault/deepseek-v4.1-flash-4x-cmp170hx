@@ -15,9 +15,14 @@ INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'SERVING_CONFIG_ROOT',
 
 
 def validate_plan(plan):
-    """Keep the r18b launch settings and adaptive verification receipt aligned."""
-    if plan['definition'] != 'current-r18b':
+    """Keep the front+tail launch settings and adaptive verification receipt aligned."""
+    if plan['definition'] != 'front-tail-24-piecewise':
         raise ValueError('unsupported serving export definition')
+    for mount in plan['bind_inputs'].values():
+        if 'sha256' in mount:
+            file = ROOT / mount['source'].removeprefix('${RECIPE_ROOT}/')
+            if hashlib.sha256(file.read_bytes()).hexdigest() != mount['sha256']:
+                raise ValueError('input digest mismatch: ' + str(file))
     options = plan['docker_options']
     for flag in ('--memory', '--memory-swap'):
         if options[options.index(flag) + 1] != '55834574848':

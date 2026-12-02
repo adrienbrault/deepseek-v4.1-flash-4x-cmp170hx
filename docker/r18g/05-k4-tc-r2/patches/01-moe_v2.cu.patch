@@ -1,0 +1,112 @@
+--- a/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu
++++ b/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu
+@@ -4,7 +4,8 @@
+ //
+ // EXL3 routed-expert MoE on the tensor cores for decode-sized calls.
+ // DS V4.1 Flash port of Morrowmake vllm-cmp170hx@18305948ac: hidden 5120,
+-// intermediate 640 or 512, bits_x2 6 (K3) or 4 (K2), mul1 codebook (id 2).
++// intermediate 640 or 512 at bits_x2 8 (K4), 6 (K3) or 4 (K2), and intermediate
++// 384 at bits_x2 8 only, mul1 codebook (id 2).
+ // The host switches on (intermediate, bits_x2); any other pair is a
+ // TORCH_CHECK failure. Arithmetic is the pinned kernel's: m16n8k16 FP16 MMAs
+ // on exactly decoded weights, a hi/lo FP16 split of the scaled activations,
+@@ -470,7 +471,7 @@
+ }
+ 
+ // ---------------------------------------------------------------------------
+-// Lane-tile expert GEMM (bits_x2 10, codebook 2).
++// Lane-tile expert GEMM (bits_x2 4, 6 or 8, codebook 2).
+ //
+ // An item is one warp's kNT output n16 tiles x one K slice of one route tile;
+ // no shared memory and no block barriers. The warp decodes its own 16x16
+@@ -820,8 +821,10 @@
+ // Short calls: 20-tile slices (16 slices) and one 2^e over the whole row
+ // (kSplit 16). Long calls, from 160 assignments: 40-tile slices (8 slices)
+ // and one 2^e per 1280 columns (kSplit 2). Down K is I/16 tiles. Short is 20
+-// tiles at I = 640 and 16 at I = 512 (two slices); long is the whole K (one
+-// slice). The 160-assignment switch is unchanged.
++// tiles at I = 640, 16 at I = 512 and 12 at I = 384 (two slices); long is the
++// whole K (one slice). The 160-assignment switch is unchanged. I = 384 (6
++// column groups, three H128 blocks per activation row) is a bits_x2 8 instance
++// only: K2/K3 I384 layers stay on the plain kernel.
+ template <int kIntermediate, int kBitsX2>
+ struct LaneShape {
+   static constexpr int64_t kHidden = 5120;
+@@ -832,7 +835,8 @@
+   static constexpr int kGateUpShortSliceTiles = 20;
+   static constexpr int kGateUpLongScaleK = 1280;
+   static constexpr int kGateUpLongSliceTiles = 40;
+-  static constexpr int kDownShortSliceTiles = kIntermediate == 640 ? 20 : 16;
++  static constexpr int kDownShortSliceTiles =
++      kIntermediate == 640 ? 20 : kIntermediate == 512 ? 16 : 12;
+   static constexpr int kDownLongSliceTiles = kIntermediate / 16;
+   static constexpr int64_t kLongSliceAssignments = 160;
+   static constexpr int64_t kLongDownAssignments = 160;
+@@ -844,8 +848,9 @@
+   static constexpr int kDownSlices = kDownShortSlices;
+   static constexpr int kActivateBlocks = kIntermediate / 128;
+   static constexpr int kActivateThreads = kIntermediate / 4;
+-  static_assert(kBits == 4 || kBits == 6, "bits_x2 instance");
+-  static_assert(kInter == 512 || kInter == 640, "intermediate instance");
++  static_assert(kBits == 4 || kBits == 6 || kBits == 8, "bits_x2 instance");
++  static_assert(kInter == 512 || kInter == 640 || (kInter == 384 && kBits == 8),
++                "intermediate instance");
+   static_assert(kGateUpShortSlices == 16 && kGateUpLongSlices == 8, "gate/up slice counts");
+   static_assert(kDownShortSlices == 2 && kDownLongSlices == 1, "down slice counts");
+   static_assert(kGateUpShortScaleK / (16 * kGateUpShortSliceTiles) == 16, "short kSplit");
+@@ -863,18 +868,20 @@
+   static_assert(kRouteInputThreads / 32 * 2 == kHidden / 128, "two H128 blocks per warp");
+ };
+ 
+-// Both intermediates use the same slice counts, so the workspace formula is
++// Every intermediate uses the same slice counts, so the workspace formula is
+ // shared. ipad still scales the gate/up partials.
+ constexpr int kGateUpSlices = LaneShape<640, 6>::kGateUpSlices;
+ constexpr int kDownSlices = LaneShape<640, 6>::kDownSlices;
+ static_assert(kGateUpSlices == LaneShape<512, 4>::kGateUpSlices, "shared gate/up workspace");
+ static_assert(kDownSlices == LaneShape<512, 4>::kDownSlices, "shared down workspace");
++static_assert(kGateUpSlices == LaneShape<384, 8>::kGateUpSlices, "shared gate/up workspace");
++static_assert(kDownSlices == LaneShape<384, 8>::kDownSlices, "shared down workspace");
+ 
+ template <int kI, int kBits>
+ void check_shape(int64_t hpad, int64_t ipad, int64_t assignments) {
+   using S = LaneShape<kI, kBits>;
+   TORCH_CHECK(hpad == S::kHidden && ipad == S::kInter,
+-              "EXL3 MoE v2 supports padded hidden 5120 and intermediate 640 or 512 only");
++              "EXL3 MoE v2 supports padded hidden 5120 and intermediate 640, 512 or 384 only");
+   TORCH_CHECK(assignments <= kLaneMaxAssignments,
+               "EXL3 MoE v2 supports at most 1024 routed assignments per call");
+ }
+@@ -925,8 +932,9 @@
+               "EXL3 rows/topk/local_experts must be nonnegative");
+   const int64_t hpad = padded_size(hidden_size);
+   const int64_t ipad = padded_size(intermediate_size);
+-  TORCH_CHECK(hpad == 5120 && (ipad == 640 || ipad == 512),
+-              "EXL3 MoE v2 supports hidden 5120 and intermediate 640 or 512 only");
++  // 384 is a bits_x2 8 instance only; moe_out_v2 refuses (384, 4) and (384, 6).
++  TORCH_CHECK(hpad == 5120 && (ipad == 640 || ipad == 512 || ipad == 384),
++              "EXL3 MoE v2 supports hidden 5120 and intermediate 640, 512 or 384 only");
+   if (local_experts == 0) return 0;
+   const int64_t assignments = checked_mul(max_rows, topk);
+   TORCH_CHECK(assignments <= kLaneMaxAssignments,
+@@ -1111,10 +1119,19 @@
+   } else if (intermediate_size == 512 && bits_x2 == 4) {
+     moe_out_v2_shaped<512, 4>(x, topk_ids, topk_weights, packed_ptrs, packed_meta, expert_map,
+                               limit, out, workspace);
++  } else if (intermediate_size == 640 && bits_x2 == 8) {
++    moe_out_v2_shaped<640, 8>(x, topk_ids, topk_weights, packed_ptrs, packed_meta, expert_map,
++                              limit, out, workspace);
++  } else if (intermediate_size == 512 && bits_x2 == 8) {
++    moe_out_v2_shaped<512, 8>(x, topk_ids, topk_weights, packed_ptrs, packed_meta, expert_map,
++                              limit, out, workspace);
++  } else if (intermediate_size == 384 && bits_x2 == 8) {
++    moe_out_v2_shaped<384, 8>(x, topk_ids, topk_weights, packed_ptrs, packed_meta, expert_map,
++                              limit, out, workspace);
+   } else {
+     TORCH_CHECK(false,
+                 "EXL3 TC MoE v2 supports (intermediate, bits_x2) in "
+-                "{(640,6),(512,6),(640,4),(512,4)} only");
++                "{(640,6),(512,6),(640,4),(512,4),(640,8),(512,8),(384,8)} only");
+   }
+ }
+ 

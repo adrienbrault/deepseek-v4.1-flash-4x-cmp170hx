@@ -1,0 +1,29 @@
+{
+  "libraries": [
+    {
+      "so": "_a4nx_ds41_C.so",
+      "sha256": "08c6508a0fcff2823c91419ff833cb8b96007fb4e0705b14fb584d9657dcba2c",
+      "width": 768
+    },
+    {
+      "so": "_a4nx_tp4_i768_C.so",
+      "sha256": "ea490c40d389bf1f33f18fbba4713dbfd9385da7d1a93f2401a2c9f7c7263e7c",
+      "width": 768
+    },
+    {
+      "so": "_a4nx_tp4_i640_C.so",
+      "sha256": "e58ce94fd7d4f7718c88f31f03e7ee5eb3975f20dd1113a5d26a6cc4b9f01e3f",
+      "width": 640
+    },
+    {
+      "so": "_a4nx_tp4_i512_C.so",
+      "sha256": "651f28ef83da482d55cc0001df7115c433cb0c526aabfe26da826c1fb7d6d82f",
+      "width": 512
+    },
+    {
+      "so": "_a4nx_tp4_i384_C.so",
+      "sha256": "e528681cb2b46c05dbb35dcfcefabb010d5819576af2d858919154ae9f2db2db",
+      "width": 384
+    }
+  ]
+}

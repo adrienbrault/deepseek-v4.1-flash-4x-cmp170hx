@@ -1,0 +1,7 @@
+out
+tests
+patches
+*.md
+*.log
+*.exit
+**/__pycache__

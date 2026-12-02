@@ -1,5 +1,9 @@
 # Export provenance
 
+The December 2 deployment pins its model shard hashes, image, per-rank sparse tables and mounted overlays in the [serving plan](../config/served.json). [Build sources](../docker/front-tail) · [Model inputs and licences](../THIRD_PARTY.md).
+
+## Historical record
+
 Prepared from local source records on 2026-11-14. No upstream fetch, serving-host access, GPU run, image build, commit or publication occurred. The structure follows the existing CMP 170HX Flash-Next and two RTX 5090 recipe repositories: current serving state first, dated result directories, `scripts/` launchers, `docs/HISTORY.md`, `docs/GOTCHAS.md` and generated `docs/img/` charts.
 
 `SOURCE-INVENTORY.json` records the original relative source location, licence and SHA256 for directly exported source files. `patches/manifest.json` records ordered patches and hashes after removal of assistant trailers from mail metadata; no diff body or copyright statement was changed. Engram overlay files and their patches are regenerated with the retained source transformations over hash-checked non-output inputs. Split-K overlay files are regenerated from the retained reference sources and transformations. The source verifier parses those modules without importing torch or running kernels. Both regenerated Engram files and both regenerated split-K files also match the current r7a served-source pin table exactly.

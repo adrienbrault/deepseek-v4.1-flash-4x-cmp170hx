@@ -1,0 +1,204 @@
+[
+  {
+    "layer": "01-ctx-combined",
+    "tag": "dsv41:r18b-ctx-combined-r2 (later served as r18c)",
+    "image_id": "sha256:541bfa445f10334bf3c6e3c11dc6288218eecd15765e78f688f92d42e8e0d1db",
+    "parent_image_id": "sha256:f3027769f90387db0c6f6d0cbd2f05348a8e74023094f9c0d4ec4946d1ea206c",
+    "dockerfile": "01-ctx-combined/Dockerfile.ctx-combined",
+    "build_script_origin": "rounds/ctx-1m-r2/build-children-r2.sh (not exported: host paths and private seal inputs)",
+    "source_dir_origin": "r18/kit",
+    "infra_source_commit": "95cab171a28d94330ac49546d750aa6a696f6c3e",
+    "purpose": "Apply overlay patches 0010 (short indexer bucket for FULL graphs, DSV41_CTX_BUCKET=1) and 0009 (fixed MLA prefill workspace, DSV41_CTX_WORKSPACE=1) in series to the installed r18b vLLM package for the 1,048,576-token window; both switches default off.",
+    "licenses": [
+      "Apache-2.0 (patches 0010 and 0009, vLLM-derived)",
+      "MIT (Dockerfile, ctx builders, series, tests)"
+    ],
+    "rebuildable": true,
+    "image_id_evidence": "Infra docs: rounds/ctx-1m-r2/results-combined-r2-1m/NOTES.md and summary.md name 541bfa44 as the combined child of run context-limit-20261123T222919Z; LEDGER.md rows of 11-24 and 11-26; rounds/current-r18c-r1/generate.py and lifecycle.sh pin it; serve/profiles/r18c-direct.json.",
+    "parent_evidence": "Build script: build-children-r2.sh tags base f3027769 as R18B_BASE and asserts the child's RootFS layers extend the base's; build_ctx_bucket.py names the same r18b image ID. The build receipt itself was written outside the repository and is not available.",
+    "source_commit_basis": "Last commit of the exported files (95cab171a, 2026-11-23 20:36 UTC). build-children-r2.sh (6d030155f, 20:33 UTC) builds both r2b children in one run, and the bucket child's window was running at 20:40 UTC (commit 3b3ddcafc), so the build used this tree; inferred from commit timing.",
+    "local_check": "tools/build_ctx_combined.py check-local replays 0010 then 0009 against the source repository's read-only r18b port tree and reproduces the 14 pinned output SHA-256 values (PASS, 2026-11-30, macOS, with docker/r18/tools/apply_overlays.py on the path).",
+    "gaps": [
+      "The parent is a local image ID with no registry reference; it must be present in the local Docker store.",
+      "The Dockerfile rebuilds this layer on its recorded parent. Pass --build-arg R18B_BASE=<image ID> to build on another r18b image.",
+      "The r18b parent is reproducible only from docker/r18 plus the external vendor, offline-wheel, native and adaptive-verify inputs listed in docs/REPRODUCING.md.",
+      "ctx_receipts.py imports apply_overlays.py from the parent's /opt/dsv41/tools (exported as docker/r18/tools/apply_overlays.py, same SHA-256).",
+      "The CPU qualification after the build (check_image_cpu.py with the sealed r18b argv, test_ctx_integration.py in the child) needs the private sealed argv and is not reproducible from this checkout.",
+      "The check-local replay needs the r18b source port tree, which is not in this repository."
+    ],
+    "served_as": "r18c",
+    "export_edits": [
+      {
+        "file": "01-ctx-combined/Dockerfile.ctx-combined",
+        "origin": "r18/kit/Dockerfile.ctx-combined",
+        "change": "Build-arg default: r18b tag -> r18b image ID",
+        "origin_sha256": "67a0335681cf8b134e9b69e2a1b220ce1e76ae468e64cb5be09a64fc0eec0451",
+        "exported_sha256": "27ba8efa11811872db4801d3be17cae6e6c6449b899de5f9b6e181c8153fd559"
+      }
+    ],
+    "touches_true_ring": false
+  },
+  {
+    "layer": "02-hetero",
+    "tag": "dsv41:r18c-hetero (served as r18d)",
+    "image_id": "sha256:7667cdf462de740fe3f38e1a785738362890bef19ea9edaf812adddc5002a62f",
+    "parent_image_id": "sha256:541bfa445f10334bf3c6e3c11dc6288218eecd15765e78f688f92d42e8e0d1db",
+    "dockerfile": "02-hetero/Dockerfile.r18c-hetero",
+    "build_script_origin": "none: the Dockerfile header gives the docker tag and docker build commands",
+    "source_dir_origin": "r18/kit",
+    "infra_source_commit": "e5865ab80d09f2c4132cd8df1dd603f56a4e5fe4",
+    "purpose": "apply_hetero.py: per-SKU split-K sparse decode table through \"{sm_count}\" in VLLM_SM80_SPARSE_CONFIG, and DSV41_WKV_REPLICA_MIXED_SM=1 for the Engram wkv replica on cards with different SM counts. apply_moe_capmap.py: vllm-exl3 patch 0012, opt-in capacity-aware routed-MoE chunk map (VLLM_EXL3_MOE_TP_SMALL_CARD), and the dispatch-fuse exl3.py pin moved to the patched file. With none of the three variables set the behaviour is r18c's.",
+    "licenses": [
+      "AGPL-3.0-only (patch 0012, apply_moe_capmap.py)",
+      "Apache-2.0 and MIT (apply_hetero.py: no header; MIT orchestration whose replacement text extends Apache-2.0 vLLM SM80 files and the MIT wkv replica)",
+      "MIT (Dockerfile)"
+    ],
+    "rebuildable": true,
+    "image_id_evidence": "Infra docs and profile: serve/profiles/r18d.json; NUMBERS.md hetero chain Arm B (chain-20261127T113754Z/B); HANDOVER-2026-11-27.md; rounds/moe-capmap-1b-r1/Dockerfile and build.sh use it as FROM. No build receipt or log of this build is in the repository.",
+    "parent_evidence": "Dockerfile.r18c-hetero header (docker tag 541bfa44 as R18C_BASE). The 1b layer's installer pins the parent exl3.py at e738e66c, the bytes this layer's 0012 produces.",
+    "source_commit_basis": "Inferred from timing, not from a receipt. An earlier build of this Dockerfile, sha256:fe9d7069d20e84ae0a7c12bc8c81d189c65e2a49737542bbe54817c51bc1ebad, reproduces from 3372011c2 (all five file pins of the untracked r18d draft match a replay of that revision). r18d.json moved from fe9d7069 (276386741, 10:53 UTC) to 7667cdf4 before Arm B started at 11:37:54 UTC; e5865ab80 (11:36:40 UTC, seed fallback for extra capture shapes) is the last change to apply_hetero.py. 0012 and apply_moe_capmap.py are unchanged since 6d4a824d9. The sm80_sparse_config.py hashes that would separate the 6d4a824d9 and e5865ab80 versions (c3d951ab..., 57055b24...) appear nowhere in the source repository.",
+    "local_check": "CPU simulation on the parent's source files: apply_hetero.py and apply_moe_capmap.py pass with the exported bytes, and the result differs from the origin tools' result only in the comment and docstring lines listed under export_edits. Unedited 0012 reproduces the origin pins e738e66c (exl3.py) and 37366375 (moe_capmap.py).",
+    "gaps": [
+      "The parent is a local image ID with no registry reference; it must be present in the local Docker store.",
+      "The Dockerfile rebuilds this layer on its recorded parent. Pass --build-arg R18C_BASE=<image ID> to build on another layer-01 image.",
+      "The rebuilt sm80_sparse_config.py, dsv41_wkv_replica/replica.py and moe_capmap.py differ from the served image's bytes in one comment or docstring line each (export_edits).",
+      "The per-SKU split-K tables (p2-sm108.json, p2-sm126.json) are launcher-mounted runtime inputs, not image content, and are not exported here."
+    ],
+    "served_as": "r18d",
+    "export_edits": [
+      {
+        "file": "02-hetero/Dockerfile.r18c-hetero",
+        "origin": "r18/kit/Dockerfile.r18c-hetero",
+        "change": "Build-arg default: r18c tag -> r18c image ID; comment names this directory as the context",
+        "origin_sha256": "a09287ee54b7fb4c1f2baafd2d9d098ca73eb1429ef6f32ca0256315401f1050",
+        "exported_sha256": "4fd6ff2586550e2287384ddb97e51ac5dbfc1a0725b6ab2817d39e829281072c"
+      },
+      {
+        "file": "02-hetero/tools/apply_hetero.py",
+        "origin": "r18/kit/tools/apply_hetero.py",
+        "change": "Host name and card names removed from the docstring and from the two comment lines the edits insert",
+        "origin_sha256": "112e93c99f0b7c3dd5dc0bfa693e014ff9141cf51ab510d6f27b7ced57b7d519",
+        "exported_sha256": "a1b2f59c74f3f0f50e56c221bfeacdd1461c6316d10e7774fc9848d232ecaf16"
+      },
+      {
+        "file": "02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+        "origin": "r18/kit/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+        "change": "Host-name prefix removed from the Origin header; GPU serial removed from a docstring in the created moe_capmap.py",
+        "origin_sha256": "83554c8c634bb718dc466f490c9714fe7ea180b50de931b9b5de7c63bfaa968f",
+        "exported_sha256": "ac8cb1fa334da7fab449512a02a57c13e6e1c073c6159f75813da2f5578c70b7"
+      },
+      {
+        "file": "02-hetero/tools/apply_moe_capmap.py",
+        "origin": "r18/kit/tools/apply_moe_capmap.py",
+        "change": "AFTER[CAPMAP] pin moved to the moe_capmap.py bytes the edited 0012 creates (docstring-only difference)",
+        "origin_sha256": "a62b43fc262100d7f1befab94b0d62b00e9a23d20556111be73472217d8c25bb",
+        "exported_sha256": "573901071bf36104cb0f0b4794ae16c72fbfbe9bbbecfd56d30e791987106cf2"
+      }
+    ],
+    "touches_true_ring": false
+  },
+  {
+    "layer": "03-moe-capmap-1b",
+    "tag": "dsv41:moe-capmap-1b-r1 (served as r18e and r18f)",
+    "image_id": "sha256:4cc57ea801a6cb619859d84b27a68cb5d1a2e5523490b2ea23850f12127df278",
+    "parent_image_id": "sha256:7667cdf462de740fe3f38e1a785738362890bef19ea9edaf812adddc5002a62f",
+    "dockerfile": "03-moe-capmap-1b/Dockerfile",
+    "build_script_origin": "rounds/moe-capmap-1b-r1/build.sh (exported verbatim)",
+    "source_dir_origin": "rounds/moe-capmap-1b-r1",
+    "infra_source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
+    "purpose": "Capacity map 1b: VLLM_EXL3_MOE_TP_SMALL_384_LAYERS=N gives the small card 384 columns and the other cards 640 on backbone layers 0..N-1 (default 0 keeps the 1a map). plugin.patch on exl3.py, mixed_k_guard.py, tc_moe_hook.py and layers.py; src/moe_capmap.py installed whole; I=384 instantiations in moe_prefill.cu (TC prefill) and moe_prefill_try.cu (7b); both libraries rebuilt on CPU.",
+    "licenses": [
+      "AGPL-3.0-only (src/moe_capmap.py; plugin.patch exl3.py and mixed_k_guard.py hunks)",
+      "Apache-2.0 (src/moe_prefill.cu, src/moe_prefill_try.cu; plugin.patch tc_moe_hook.py and layers.py hunks)",
+      "MIT (Dockerfile, build.sh, install.py)"
+    ],
+    "rebuildable": true,
+    "image_id_evidence": "Infra docs and receipts: k4-tc-r0 build receipt and image-id.txt (parent_image); serve/profiles/r18e.json and r18f.json; NUMBERS.md (eval-20261127T125219Z); HANDOVER-2026-11-27.md.",
+    "parent_evidence": "Dockerfile FROM and build.sh base (7667cdf4).",
+    "source_commit_basis": "Last commit of the exported files; the files were not changed after the build.",
+    "local_check": "plugin.patch applied to the r18 sources reproduces the installer's four child pins; install_plugin() passes against the simulated layer-2 output. The CUDA build was not run.",
+    "gaps": [
+      "The parent is a local image ID with no registry reference; it must be present in the local Docker store.",
+      "The Dockerfile rebuilds this layer on its recorded parent. FROM and build.sh (base=) name the recorded parent ID; replace both to build on another layer-02 image.",
+      "The installer imports apply_moe_capmap.py (layer 02) and build_runtime_native.py, and rebuilds from the TC source tree and native prefill sources that the r18b layer copies from the external vendor and native inputs.",
+      "The nvcc toolchain and torch come from the parent image."
+    ],
+    "served_as": "r18e, r18f",
+    "export_edits": [
+      {
+        "file": "03-moe-capmap-1b/src/moe_capmap.py",
+        "origin": "rounds/moe-capmap-1b-r1/src/moe_capmap.py",
+        "change": "GPU serial removed from a docstring",
+        "origin_sha256": "93b5b36463e58e2413c8442738d5274b2bd2ac72c7a22cb42939298942d7060b",
+        "exported_sha256": "13467fa69f8f9e6b96081bece4688714987e840769e169e681630cbd6874b2be"
+      }
+    ],
+    "touches_true_ring": false
+  },
+  {
+    "layer": "04-k4-tc-r1",
+    "tag": "dsv41:k4-tc-r1",
+    "image_id": "sha256:c7505bf4b9cb85b0c10d1831e13ec450fc42c8ab98a56a252861582c0e77a65f",
+    "parent_image_id": "sha256:4cc57ea801a6cb619859d84b27a68cb5d1a2e5523490b2ea23850f12127df278",
+    "dockerfile": "04-k4-tc-r1/Dockerfile",
+    "build_script_origin": "rounds/k4-tc-r0/build.sh (exported verbatim)",
+    "source_dir_origin": "rounds/k4-tc-r0",
+    "infra_source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
+    "purpose": "K4 (bits_x2 8) tensor-core prefill and 7b prefill (PR 2): four whole-file overlays under src/ (moe_prefill.cu, moe_prefill_try.cu, tc_moe_hook.py, layers.py), parent and child SHA-256 pins, 26 served files and the native seal checked unchanged, both libraries rebuilt on CPU, ptxas report and receipt in /opt/dsv41-k4-tc/.",
+    "licenses": [
+      "Apache-2.0 (src/ overlays and patches/)",
+      "MIT (Dockerfile, build.sh, .dockerignore, install.py, gates.py, ptxas_report.py, tile.py)"
+    ],
+    "rebuildable": true,
+    "image_id_evidence": "Receipt: rounds/k4-tc-r0/out/build-20261129T191636Z/image-id.txt and image/receipt.json (parent_image 4cc57ea8).",
+    "parent_evidence": "Receipt and Dockerfile FROM (4cc57ea8); build.sh asserts dsv41:moe-capmap-1b-r1 resolves to it.",
+    "source_commit_basis": "Commit ce6874bd7 (19:16:21 UTC) precedes the build directory stamp 19:16:36 UTC; the src/ files match the receipt's child pins and the four modules match the layer-05 receipt's pr2_modules pins.",
+    "local_check": "patches/01-04 applied to the layer-03 outputs reproduce the four src/ files byte for byte.",
+    "gaps": [
+      "The parent is a local image ID with no registry reference; it must be present in the local Docker store.",
+      "The Dockerfile rebuilds this layer on its recorded parent. FROM and build.sh (base=) name the recorded parent ID and build.sh checks the dsv41:moe-capmap-1b-r1 tag; replace them to build on another layer-03 image. install.py also pins the parent's TC build receipt (27aefc6a), which records the layer-03 library SHA-256, so a rebuilt layer 03 must reproduce that library byte for byte or the pin must move.",
+      "install.py pins 26 parent files, the parent's TC receipt (27aefc6a) and the native seal; these exist only in the parent image.",
+      "The receipt records gpu_qualification PENDING; GPU qualification happened after the build on the served host."
+    ],
+    "served_as": "none (parent of r18g)",
+    "export_edits": [],
+    "touches_true_ring": false
+  },
+  {
+    "layer": "05-k4-tc-r2",
+    "tag": "dsv41:k4-tc-r2 (served as r18g)",
+    "image_id": "sha256:60f8da4c1a0c0333f62ba1dbdba38a7a766eaf259156b762ce407f4775e48ceb",
+    "parent_image_id": "sha256:c7505bf4b9cb85b0c10d1831e13ec450fc42c8ab98a56a252861582c0e77a65f",
+    "dockerfile": "05-k4-tc-r2/Dockerfile",
+    "build_script_origin": "rounds/k4-tc-r0/pr3/build.sh (not exported: it stages this directory from the round layout)",
+    "source_dir_origin": "rounds/k4-tc-r0/pr3 and rounds/k4-tc-r0 (PR 2 modules)",
+    "infra_source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
+    "purpose": "K4 TC-v2 decode kernels at I = 640/512/384 (PR 3 + 3b): moe_v2.cu and tc_moe_hook.py replaced under pins, only _dsv41_tc_moe_C rebuilt; PR 2's 7b library, receipts and /opt/dsv41-k4-tc/ checked byte-identical; receipt in /opt/dsv41-k4-tc-v2/.",
+    "licenses": [
+      "Apache-2.0 (pr3/src overlays and patches/)",
+      "MIT (Dockerfile, pr3 installer and helpers, PR 2 modules)"
+    ],
+    "rebuildable": true,
+    "image_id_evidence": "Receipt: rounds/k4-tc-r0/pr3/out/build-20261129T202009Z/image-id.txt (parent c7505bf4); serve/profiles/r18g.json; commit 149db6737.",
+    "parent_evidence": "Receipt image-id.txt parent field (c7505bf4); the original Dockerfile used the dsv41:k4-tc-r1 tag.",
+    "source_commit_basis": "Commit 9dad6aa5b (19:57 UTC) precedes the build stamp 20:20:09 UTC; the receipt pins the pr3/src child bytes and the PR 2 module bytes exported here.",
+    "local_check": "patches/01-02 applied to the served moe_v2.cu and the layer-04 tc_moe_hook.py reproduce the two pr3/src files.",
+    "gaps": [
+      "The parent is a local image ID with no registry reference; it must be present in the local Docker store.",
+      "The Dockerfile rebuilds this layer on its recorded parent. FROM names the recorded parent ID; replace it to build on another layer-04 image.",
+      "The four PR 2 modules at the directory root are byte-identical copies of layer 04's; pr3/install.py refuses any other bytes.",
+      "The receipt records gpu_qualification PENDING; the served image passed its GPU screen after the build."
+    ],
+    "served_as": "r18g",
+    "export_edits": [
+      {
+        "file": "05-k4-tc-r2/Dockerfile",
+        "origin": "rounds/k4-tc-r0/pr3/Dockerfile",
+        "change": "FROM tag -> parent image ID; comment names this directory as the staged context",
+        "origin_sha256": "29263bb897bfe461c9ad62bbc32bd0f02cb210f92edbc29f426fe9635b96b1a6",
+        "exported_sha256": "64242d604668806105b825535b9d4d331b8a3f72ebd40af7e3c233fd6c617f68"
+      }
+    ],
+    "touches_true_ring": false
+  }
+]

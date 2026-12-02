@@ -1,0 +1,301 @@
+Subject: Opt-in capacity-aware routed-MoE chunk map keyed on a card serial/UUID
+
+Origin: rounds/moe-capmap-r1 (vram-spare-r0 option 1a)
+License: AGPL-3.0-only
+
+diff --git a/src/vllm_exl3/exl3.py b/src/vllm_exl3/exl3.py
+--- a/src/vllm_exl3/exl3.py
++++ b/src/vllm_exl3/exl3.py
+@@ -1364,6 +1364,31 @@
+     name = str(getattr(layer, "layer_name", None) or getattr(layer, "prefix", None) or "")
+     m = re.search(r"layers\.(\d+)", name)
+     return int(m.group(1)) % tp_size if m else 0
++
++
++def _moe_capmap_geometry(
++    layer: Any, intermediate_size_per_partition: int, wanted: str,
++) -> tuple[int, int, int, int, int]:
++    """Resolve (rank, TP size, full width, alignment, rotation) for this layer."""
++    from . import moe_capmap
++
++    geometry = {}
++    error = None
++    try:
++        tp_rank, tp_size = _resolve_tp_geometry(layer)
++        geometry.update(
++            tp_rank=tp_rank, tp_size=tp_size, full=intermediate_size_per_partition * tp_size,
++            align=_moe_tp_align(), rotate=os.environ.get("VLLM_EXL3_MOE_TP_ROTATE", "0"),
++            use_ep=bool(getattr(layer, "use_ep", False)),
++        )
++        name = str(getattr(layer, "layer_name", None) or getattr(layer, "prefix", None) or "")
++        m = re.search(r"layers\.(\d+)", name)
++        if not m:
++            raise ValueError(f"routed layer {name!r} has no layers.N index")
++        geometry["layer_index"] = int(m.group(1))
++    except Exception as exc:
++        error = repr(exc)
++    return moe_capmap.resolve_layer(wanted, geometry, error, log=logger.info)
+ 
+ 
+ def _tp_slice(
+@@ -3631,19 +3656,30 @@
+ 
+         # Hadamard-aligned uneven TP (VLLM_EXL3_MOE_TP_ALIGN): vLLM hands every
+         # rank the equal chunk; replace it with this rank's block-aligned width.
+-        align = _moe_tp_align()
+-        if align > 0 and not getattr(layer, "use_ep", False):
+-            tp_rank, tp_size = _resolve_tp_geometry(layer)
+-            full = intermediate_size_per_partition * tp_size
+-            if tp_size > 1 and full % align == 0:
+-                layer._exl3_tp_rotation = moe_tp_rotation(layer, tp_size)
+-                tp_rank = (tp_rank + layer._exl3_tp_rotation) % tp_size
+-                offset, local = aligned_tp_split(full, tp_rank, tp_size, align)
+-                logger.info(
+-                    "EXL3 aligned MoE TP: rank %d/%d intermediate %d -> %d (offset %d)",
+-                    tp_rank, tp_size, intermediate_size_per_partition, local, offset,
+-                )
+-                intermediate_size_per_partition = local
++        from .moe_capmap import requested as _capmap_requested
++
++        wanted = _capmap_requested()
++        if wanted is not None:
++            tp_rank, tp_size, full, align, rotation = _moe_capmap_geometry(
++                layer, intermediate_size_per_partition, wanted,
++            )
++        else:
++            align = _moe_tp_align()
++            rotation = None
++            if align > 0 and not getattr(layer, "use_ep", False):
++                tp_rank, tp_size = _resolve_tp_geometry(layer)
++                full = intermediate_size_per_partition * tp_size
++                if tp_size > 1 and full % align == 0:
++                    rotation = moe_tp_rotation(layer, tp_size)
++        if rotation is not None:
++            layer._exl3_tp_rotation = rotation
++            tp_rank = (tp_rank + rotation) % tp_size
++            offset, local = aligned_tp_split(full, tp_rank, tp_size, align)
++            logger.info(
++                "EXL3 aligned MoE TP: rank %d/%d intermediate %d -> %d (offset %d)",
++                tp_rank, tp_size, intermediate_size_per_partition, local, offset,
++            )
++            intermediate_size_per_partition = local
+ 
+         if tensor_mixed_k_enabled():
+             # Only the opt-in exact-width store needs 128-aligned local dims; the
+diff --git a/src/vllm_exl3/moe_capmap.py b/src/vllm_exl3/moe_capmap.py
+--- /dev/null
++++ b/src/vllm_exl3/moe_capmap.py
+@@ -0,0 +1,213 @@
++# SPDX-License-Identifier: AGPL-3.0-only
++"""Opt-in capacity-aware routed-MoE chunk map (VLLM_EXL3_MOE_TP_SMALL_CARD).
++
++The aligned split (VLLM_EXL3_MOE_TP_ALIGN=128) cuts DSV4.1's 2304-wide expert
++intermediate dimension over tp=4 into chunks of 5/5/4/4 Hadamard blocks
++(640/640/512/512), and VLLM_EXL3_MOE_TP_ROTATE=1 gives rank r of layer L chunk
++(r + L) % 4. Setting VLLM_EXL3_MOE_TP_SMALL_CARD to one card's GPU serial or
++UUID (never a TP index: CUDA orders devices fastest first, so rank order moves
++with the hardware) gives that card a 4-block chunk on every layer; the three
++other ranks rotate the two 5-block chunks and the remaining 4-block chunk, so
++each holds a 5-block chunk on two layers in three. The sum over slices, and so
++the math, is unchanged; the operand order of the MoE all-reduce is not.
++
++Unset, nothing here runs. The map functions are pure; torch, vLLM and NVML are
++imported only for device identity, the collective and its summary log.
++"""
++from __future__ import annotations
++
++import functools
++import os
++
++ENV = "VLLM_EXL3_MOE_TP_SMALL_CARD"
++TAG = "EXL3_MOE_CAPMAP"
++TP_SIZE = 4
++FULL_WIDTH = 2304
++ALIGN = 128
++BLOCKS = (5, 5, 4, 4)  # chunk index -> 128-column blocks (aligned_tp_split order)
++SMALL_CHUNK = 3
++
++
++def requested() -> str | None:
++    """The card named by VLLM_EXL3_MOE_TP_SMALL_CARD, or None when unset/empty."""
++    value = os.environ.get(ENV, "").strip()
++    return value or None
++
++
++def normalize_id(value: object) -> str:
++    """Compare UUIDs with or without nvidia-smi's ``GPU-`` prefix, any case."""
++    text = str(value or "").strip().lower()
++    return text[4:] if text.startswith("gpu-") else text
++
++
++def id_kind(value: str) -> str:
++    """A UUID has dashes; a board serial (13 digits) has none."""
++    return "uuid" if "-" in normalize_id(value) else "serial"
++
++
++def chunk_blocks(size: int, tp_size: int, align: int) -> tuple[int, ...]:
++    """Blocks per chunk index, exactly as ``exl3.aligned_tp_split`` counts them."""
++    if align <= 0 or size % align:
++        raise ValueError(f"{TAG}: size {size} is not a multiple of align {align}")
++    base, rem = divmod(size // align, tp_size)
++    return tuple(base + (1 if r < rem else 0) for r in range(tp_size))
++
++
++def check_geometry(size: int, tp_size: int, align: int) -> None:
++    """Require the exact served split."""
++    if (tp_size, size, align) != (TP_SIZE, FULL_WIDTH, ALIGN):
++        raise RuntimeError(
++            f"{TAG}: {ENV} needs TP={TP_SIZE}, full={FULL_WIDTH}, align={ALIGN}; "
++            f"got TP={tp_size}, full={size}, align={align}"
++        )
++
++
++def layer_chunks(layer_index: int, small_rank: int, tp_size: int = TP_SIZE) -> tuple[int, ...]:
++    """Chunk index held by each TP rank on one layer.
++
++    The small card always takes chunk 3 (4 blocks). The other ranks, in
++    ascending rank order at positions 0..2, take chunk (position + L) % 3, so
++    the 4-block chunk 2 visits each of them once every three layers.
++    """
++    if tp_size != TP_SIZE:
++        raise RuntimeError(f"{TAG}: needs tensor parallel size 4, got {tp_size}")
++    if isinstance(small_rank, bool) or not isinstance(small_rank, int) or not 0 <= small_rank < tp_size:
++        raise RuntimeError(f"{TAG}: small rank {small_rank!r} is not a TP rank")
++    if isinstance(layer_index, bool) or not isinstance(layer_index, int) or layer_index < 0:
++        raise RuntimeError(f"{TAG}: layer index {layer_index!r} is invalid")
++    chunks = [SMALL_CHUNK] * tp_size
++    others = [r for r in range(tp_size) if r != small_rank]
++    for position, rank in enumerate(others):
++        chunks[rank] = (position + layer_index) % 3
++    return tuple(chunks)
++
++
++def rank_blocks(rank: int, small_rank: int, num_layers: int) -> list[int]:
++    """Blocks this rank holds on layers 0..num_layers-1."""
++    return [BLOCKS[layer_chunks(layer, small_rank)[rank]] for layer in range(num_layers)]
++
++
++def pick_small_rank(identities: list[dict], wanted: str) -> int:
++    """The single TP rank whose card matches ``wanted``; refuse otherwise.
++
++    ``identities`` holds one gathered record per TP rank in group order, so
++    every rank computes the same answer from the same list.
++    """
++    want = normalize_id(wanted)
++    kind = id_kind(wanted)
++    problems = []
++    for index, ident in enumerate(identities):
++        if ident.get("rank") != index or ident.get("size") != len(identities):
++            problems.append(
++                f"group slot {index} reports rank {ident.get('rank')}/{ident.get('size')}"
++            )
++        if not ident.get(kind):
++            problems.append(f"rank {index} has no {kind}: {ident.get('error') or 'unknown'}")
++    if problems:
++        raise RuntimeError(f"{TAG}: cannot match {ENV}={wanted}: " + "; ".join(problems))
++    matches = [i for i, ident in enumerate(identities) if normalize_id(ident[kind]) == want]
++    if len(matches) != 1:
++        seen = ", ".join(f"rank {i}={ident.get(kind)}" for i, ident in enumerate(identities))
++        raise RuntimeError(
++            f"{TAG}: {ENV}={wanted} matches {len(matches)} TP ranks (need exactly 1); {seen}"
++        )
++    return matches[0]
++
++
++@functools.cache
++def local_identity(rank: int, size: int) -> dict:
++    """This process's card UUID (torch) and serial (NVML by UUID, never an NVML index).
++
++    Never raises: a failure travels in ``error`` so every rank still joins the
++    gather and all ranks refuse together instead of three hanging.
++    """
++    ident = {"rank": rank, "size": size, "uuid": None, "serial": None, "error": None}
++    errors = []
++    try:
++        import torch
++
++        props = torch.cuda.get_device_properties(torch.cuda.current_device())
++        ident["uuid"] = normalize_id(props.uuid)
++    except Exception as exc:  # noqa: BLE001 - reported after the gather
++        errors.append(f"uuid: {exc!r}")
++    if ident["uuid"]:
++        try:
++            from vllm.third_party import pynvml
++
++            pynvml.nvmlInit()
++            try:
++                handle = pynvml.nvmlDeviceGetHandleByUUID("GPU-" + ident["uuid"])
++                serial = pynvml.nvmlDeviceGetSerial(handle)
++                ident["serial"] = (serial.decode() if isinstance(serial, bytes) else str(serial)).strip()
++            finally:
++                pynvml.nvmlShutdown()
++        except Exception as exc:  # noqa: BLE001 - reported after the gather
++            errors.append(f"serial: {exc!r}")
++    ident["error"] = "; ".join(errors) or None
++    return ident
++
++
++_LOGGED: set[tuple[str, int]] = set()
++
++
++def _num_layers() -> int | None:
++    try:
++        from vllm.config import get_current_vllm_config_or_none
++
++        config = get_current_vllm_config_or_none()
++        value = config.model_config.hf_text_config.num_hidden_layers if config else None
++        return int(value) if value else None
++    except Exception:  # noqa: BLE001 - only the log line uses it
++        return None
++
++
++def summary(rank: int, small_rank: int, ident: dict, num_layers: int | None) -> str:
++    shown = num_layers or 3  # the map has period 3 in L
++    blocks = rank_blocks(rank, small_rank, shown)
++    return (
++        f"{TAG}: rank {rank}/{TP_SIZE} card uuid={ident.get('uuid')} serial={ident.get('serial')} "
++        f"small_rank={small_rank} small={'yes' if rank == small_rank else 'no'} "
++        f"layers={num_layers if num_layers else 'unknown (period 3 shown)'} "
++        f"five_block_layers={blocks.count(5)}/{shown} blocks={''.join(map(str, blocks))}"
++    )
++
++
++def resolve_layer(wanted: str, geometry: dict, geometry_error: str | None, log=None) -> tuple[int, int, int, int, int]:
++    """Exchange geometry and card identities once per layer, then agree on the split."""
++    import torch.distributed as dist
++    from vllm.distributed import get_tp_group
++
++    group = get_tp_group()
++    rank = group.rank_in_group
++    mine = dict(local_identity(rank, group.world_size),
++                wanted=normalize_id(wanted), geometry=geometry, geometry_error=geometry_error)
++    gathered: list = [None] * group.world_size
++    dist.all_gather_object(gathered, mine, group=group.cpu_group)
++
++    agreed = gathered[0]["geometry"]
++    for slot, row in enumerate(gathered):
++        if row["geometry_error"] is not None:
++            raise RuntimeError(f"{TAG}: group slot {slot} could not read layer geometry: {row['geometry_error']}")
++        local = row["geometry"]
++        tp_rank, tp_size = local["tp_rank"], local["tp_size"]
++        if (tp_rank, tp_size) != (slot, len(gathered)):
++            raise RuntimeError(
++                f"{TAG}: layer TP {tp_rank}/{tp_size} differs from TP group slot {slot}/{len(gathered)}"
++            )
++        check_geometry(local["full"], tp_size, local["align"])
++        if local["rotate"] != "1" or local["use_ep"]:
++            raise RuntimeError(f"{TAG}: {ENV} needs VLLM_EXL3_MOE_TP_ROTATE=1 and use_ep=False; "
++                               f"group slot {slot} has rotate={local['rotate']!r}, use_ep={local['use_ep']}")
++        if local["layer_index"] != agreed["layer_index"]:
++            raise RuntimeError(f"{TAG}: layer index mismatch: group slot 0 has {agreed['layer_index']}, "
++                               f"group slot {slot} has {local['layer_index']}")
++        if row["wanted"] != gathered[0]["wanted"]:
++            raise RuntimeError(f"{TAG}: TP ranks disagree on {ENV}")
++
++    small = pick_small_rank(gathered, gathered[0]["wanted"])
++    chunk = layer_chunks(agreed["layer_index"], small)[rank]
++    key = (mine["wanted"], rank)
++    if log is not None and key not in _LOGGED:
++        log(summary(rank, small, mine, _num_layers()))
++        _LOGGED.add(key)
++    return rank, TP_SIZE, agreed["full"], agreed["align"], (chunk - rank) % TP_SIZE

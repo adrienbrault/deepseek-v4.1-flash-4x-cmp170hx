@@ -1,0 +1,43 @@
+--- a/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu
++++ b/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu
+@@ -4,7 +4,7 @@
+ //
+ // EXL3 routed-expert MoE on the tensor cores for prefill-sized calls.
+ // DS V4.1 Flash port of Morrowmake vllm-cmp170hx@18305948ac: hidden 5120,
+-// intermediate 640, 512 or 384, bits_x2 6 (K3) or 4 (K2), mul1 codebook (id 2).
++// intermediate 640, 512 or 384, bits_x2 8 (K4), 6 (K3) or 4 (K2), mul1 codebook (id 2).
+ // The host switches on (intermediate, bits_x2). Calls larger than
+ // VLLM_EXL3_TC_PREFILL_ROWS (default 2048) run as row sub-chunks on one
+ // workspace; rows are independent, so the result matches one call.
+@@ -1119,9 +1119,9 @@
+   TORCH_CHECK(rows == 0 || rows >= kMoePrefillMinRows,
+               "EXL3 MoE prefill serves calls of at least ", kMoePrefillMinRows, " rows");
+   TORCH_CHECK(moe_prefill::served_shape(hidden, intermediate_size) &&
+-                  (bits_x2 == 6 || bits_x2 == 4),
++                  (bits_x2 == 6 || bits_x2 == 4 || bits_x2 == 8),
+               "EXL3 TC MoE prefill supports hidden 5120 and (intermediate, bits_x2) in "
+-              "{(640,6),(512,6),(384,6),(640,4),(512,4),(384,4)} only");
++              "{(640,6),(512,6),(384,6),(640,4),(512,4),(384,4),(640,8),(512,8),(384,8)} only");
+   const int64_t cap = moe_prefill::prefill_row_cap();
+   const int64_t chunk_rows = rows == 0 ? 0 : std::min(rows, cap);
+   const int64_t required =
+@@ -1165,8 +1165,18 @@
+     launch(std::integral_constant<int, 640>{}, std::integral_constant<int, 4>{});
+   } else if (intermediate_size == 512 && bits_x2 == 4) {
+     launch(std::integral_constant<int, 512>{}, std::integral_constant<int, 4>{});
++  } else if (intermediate_size == 384 && bits_x2 == 4) {
++    launch(std::integral_constant<int, 384>{}, std::integral_constant<int, 4>{});
++  } else if (intermediate_size == 640 && bits_x2 == 8) {
++    launch(std::integral_constant<int, 640>{}, std::integral_constant<int, 8>{});
++  } else if (intermediate_size == 512 && bits_x2 == 8) {
++    launch(std::integral_constant<int, 512>{}, std::integral_constant<int, 8>{});
++  } else if (intermediate_size == 384 && bits_x2 == 8) {
++    launch(std::integral_constant<int, 384>{}, std::integral_constant<int, 8>{});
+   } else {
+-    launch(std::integral_constant<int, 384>{}, std::integral_constant<int, 4>{});
++    // The check above admits exactly the nine pairs; a miss must not launch.
++    TORCH_CHECK(false, "EXL3 TC MoE prefill: no instance for (intermediate, bits_x2) = (",
++                intermediate_size, ", ", bits_x2, ")");
+   }
+ }
+ 

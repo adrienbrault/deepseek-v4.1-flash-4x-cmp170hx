@@ -1,0 +1,12 @@
+[
+  {"patch": "0010-ctx-bucket-r2.patch"},
+  {
+    "patch": "0009-ctx-workspace.patch",
+    "files": {
+      "vllm/v1/attention/backends/mla/indexer.py": [
+        "1c74112d68c8958c42af8a771b6b01c59f00796f03d900a42bca40509c16846d",
+        "0e32a34828e49772e8b3736346ff4dc4419f166eae7844c15a80fa69e05de4f6"
+      ]
+    }
+  }
+]

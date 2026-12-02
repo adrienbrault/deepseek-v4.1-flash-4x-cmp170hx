@@ -1,0 +1,60 @@
+--- a/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py
++++ b/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py
+@@ -72,8 +72,8 @@
+     if device.type != "cuda" or torch.cuda.get_device_capability(device) != (8, 0):
+         return "device (need sm_80 CUDA)"
+     bits = first.trellis.shape[-1] // 8
+-    if bits not in (4, 6):
+-        return f"bits_x2 {bits} (need K2/K3)"
++    if bits not in (4, 6, 8):
++        return f"bits_x2 {bits} (need K2/K3/K4)"
+     for pack in inners:
+         for name in ("gate", "up", "down"):
+             linear = pack.get(name)
+@@ -124,6 +124,13 @@
+         device = inners[0]["gate"].trellis.device
+         inter = int(layer._exl3_intermediate_local)
+         bits = int(inners[0]["gate"].trellis.shape[-1] // 8)
++        if bits == 8:
++            # K4 has TC prefill and 7b instances only; moe_v2.cu has no bits_x2 8
++            # lane, so a K4 layer never warms or selects TC-v2 (rows 43..64 stay plain).
++            layer_v2 = False
++            if not prefill:
++                _log_once(layer, "both paths off (K4 has no TC-v2 instance)")
++                return
+         ptrs, meta = [], []
+         for pack in inners:
+             pp, mm = [], []
+@@ -164,7 +171,10 @@
+                 bits, 10.0, out, workspace)
+         torch.cuda.current_stream(device).synchronize()
+         layer._exl3_tc = tc
+-        _log_once(layer, "rows 1..42 retain coop; TC begins at 43")
++        if bits == 8:
++            _log_once(layer, "K4: rows 1..64 retain coop/stock (no K4 TC-v2); TC begins at 65")
++        else:
++            _log_once(layer, "rows 1..42 retain coop; TC begins at 43")
+         logger.info("EXL3 TC MoE ready layer=%s I=%s K=%s v2=%s prefill=%s "
+                     "cap=%s shared_ws=%.1fMiB (Curtis White / Morrowmake)",
+                     getattr(layer, "prefix", getattr(layer, "layer_name", "?")),
+@@ -172,6 +182,20 @@
+                     workspace.numel() * 4 / 1048576)
+     except Exception as exc:
+         _log_once(layer, f"setup failed: {exc}")
++        # One countable WARNING per layer whose setup raised; reads no local
++        # that may be unbound (settings() itself can raise).
++        logger.warning("EXL3_TC_SETUP_FAILED layer=%s I=%s bits_x2=%s error=%s: %s",
++                       getattr(layer, "prefix", getattr(layer, "layer_name", "?")),
++                       getattr(layer, "_exl3_intermediate_local", None),
++                       _trellis_bits(inners), type(exc).__name__, exc)
++
++
++def _trellis_bits(inners):
++    """bits_x2 of the first gate trellis, for the failure line; None if unreadable."""
++    try:
++        return int(inners[0]["gate"].trellis.shape[-1] // 8)
++    except Exception:
++        return None
+ 
+ 
+ def try_apply(x, ids, weights, layer, expert_map, limit):

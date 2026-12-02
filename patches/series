@@ -77,3 +77,13 @@ serving/0002-r7f-memory-cap.patch
 ../docker/r18/patches/overlay-packages/0004-moe-stack.patch
 ../docker/r18/patches/overlay-packages/0005-prefill-qv.patch
 ../docker/r18/patches/overlay-packages/0006-fly.patch
+../docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch
+../docker/r18g/01-ctx-combined/patches/overlay-packages/0009-ctx-workspace.patch
+../docker/r18g/02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch
+../docker/r18g/03-moe-capmap-1b/plugin.patch
+../docker/r18g/04-k4-tc-r1/patches/01-moe_prefill.cu.patch
+../docker/r18g/04-k4-tc-r1/patches/02-moe_prefill_try.cu.patch
+../docker/r18g/04-k4-tc-r1/patches/03-tc_moe_hook.py.patch
+../docker/r18g/04-k4-tc-r1/patches/04-layers.py.patch
+../docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch
+../docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch

@@ -1,0 +1,9 @@
+# Verify the local tag against the sealed r18b image ID before building.
+ARG R18B_BASE=sha256:f3027769f90387db0c6f6d0cbd2f05348a8e74023094f9c0d4ec4946d1ea206c
+FROM ${R18B_BASE}
+COPY patches/overlay-packages/0010-ctx-bucket-r2.patch patches/overlay-packages/0009-ctx-workspace.patch /opt/dsv41/patches/overlay-packages/
+COPY patches/ctx/series.json /opt/dsv41/patches/ctx/
+COPY tools/build_ctx_bucket.py tools/build_ctx_workspace.py tools/build_ctx_combined.py tools/ctx_receipts.py /opt/dsv41/tools/
+COPY tests/check_image_cpu.py tests/test_ctx_integration.py tests/ctx_test_helpers.py /opt/dsv41/tests/
+RUN CUDA_VISIBLE_DEVICES= NVIDIA_VISIBLE_DEVICES=void \
+    python3 -B /opt/dsv41/tools/build_ctx_combined.py apply
