@@ -130,12 +130,12 @@ The [parameterized launch plan](config/served.json) pins image `sha256:29a2de2d0
 
 CUDA enumerates heterogeneous cards fastest-first, so the `126 SM` card is always `tp0` and each worker is pinned to its local EPYC NUMA node (`[2, 0, 1, 3]`). Stock CMP 170HX clocks are `1728 MHz` HBM2e (`NDIV 64`), `REFRESH 6`, and `0 MHz` SM offset (`250 W` stock cap).
 
-| TP Rank | SMs | VRAM (HBM2e) | HBM2e Clock (`170tune`) | HBM Refresh | SM Offset | Power Cap | PCIe Link | MoE TP4 Width | Model / KV Budget |
-| --- | ---: | ---: | --- | --- | ---: | ---: | --- | --- | --- |
-| `tp0` | `126` | `80 GiB` | `1836 MHz` (`NDIV 68`, `+108 MHz`) | `REFRESH 6` (stock) | `+105 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.48` / `5.41 GiB` |
-| `tp1` | `108` | `64 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `384` cols | `53.08` / `5.39 GiB` |
-| `tp2` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.45` / `5.44 GiB` |
-| `tp3` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `+162 MHz`) | `REFRESH 24` | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols | `68.56` / `5.33 GiB` |
+| TP Rank | SMs | VRAM (HBM2e) | HBM2e Tuning (`170tune`) | SM Offset | Power Cap | PCIe Link | MoE TP4 Width |
+| --- | ---: | ---: | --- | ---: | ---: | --- | --- |
+| `tp0` | `126` | `80 GiB` | `1836 MHz` (`NDIV 68`, `REFRESH 6`) | `+105 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols |
+| `tp1` | `108` | `64 GiB` | `1890 MHz` (`NDIV 70`, `REFRESH 24`) | `+150 MHz` | `225 W` | `Gen3 x16` | `384` cols |
+| `tp2` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `REFRESH 24`) | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols |
+| `tp3` | `108` | `80 GiB` | `1890 MHz` (`NDIV 70`, `REFRESH 24`) | `+150 MHz` | `225 W` | `Gen3 x16` | `640` / `512` cols |
 
 `tp0` runs backed off to `NDIV 68`, stock `REFRESH 6`, and `+105 MHz` SM offset for stability (alongside `DSV41_RANK_CHECK=3`). `tp1` has factory-disabled FBPAs and stays at `64 GiB`, so `moe_capmap` assigns it `384` expert columns on every layer while the three `80 GiB` cards rotate `640 / 640 / 512`, keeping all four ranks within `5.33–5.44 GiB` of KV budget.
 
