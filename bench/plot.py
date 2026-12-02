@@ -12,12 +12,12 @@ comparison. Missing stream metrics and memory categories are never inferred.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-from matplotlib.patches import FancyBboxPatch  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -147,17 +147,17 @@ def history(current, previous, earlier):
 
 def save_card(fig, name, caption):
     OUT.mkdir(parents=True, exist_ok=True)
-    card = FancyBboxPatch(
-        (0.005, 0.01), 0.99, 0.98,
-        boxstyle="round,pad=0.0,rounding_size=0.025",
-        transform=fig.transFigure, facecolor="#ffffff", edgecolor="#e2e8f0",
-        linewidth=1.1, zorder=-10, clip_on=False,
-    )
-    fig.patches.append(card)
-    fig.savefig(OUT / name, format="svg", facecolor="none", edgecolor="none",
-                metadata={"Title": caption, "Date": None})
     path = OUT / name
-    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
+    fig.savefig(path, format="svg", facecolor="none", edgecolor="none",
+                metadata={"Title": caption, "Date": None})
+    svg = path.read_text()
+    m = re.search(r'viewBox="0 0 ([0-9.]+) ([0-9.]+)"', svg)
+    if m:
+        w, h = float(m.group(1)), float(m.group(2))
+        rect = (f'  <rect x="0.75" y="0.75" width="{w - 1.5:.2f}" height="{h - 1.5:.2f}" '
+                f'rx="10" ry="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.1"/>\n')
+        svg = svg.replace('<g id="figure_1">\n', f'<g id="figure_1">\n{rect}', 1)
+    path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n")
     plt.close(fig)
 
 

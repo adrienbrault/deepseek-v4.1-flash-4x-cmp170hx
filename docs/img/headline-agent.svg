@@ -21,6 +21,7 @@
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
  <g id="figure_1">
+  <rect x="0.75" y="0.75" width="833.70" height="293.70" rx="10" ry="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.1"/>
   <g id="patch_1">
    <path d="M 0 295.2
 L 835.2 295.2
@@ -30,21 +31,8 @@ L 0 295.2
 z
 " style="fill: none"/>
   </g>
-  <g id="patch_2">
-   <path d="M 25.056 292.248
-L 810.144 292.248
-Q 831.024 292.248 831.024 284.868
-L 831.024 10.332
-Q 831.024 2.952 810.144 2.952
-L 25.056 2.952
-Q 4.176 2.952 4.176 10.332
-L 4.176 284.868
-Q 4.176 292.248 25.056 292.248
-z
-" style="fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.1; stroke-linejoin: miter"/>
-  </g>
   <g id="axes_1">
-   <g id="patch_3">
+   <g id="patch_2">
     <path d="M 45.936 253.872
 L 260.601169 253.872
 L 260.601169 82.656
@@ -157,7 +145,7 @@ z
      <use xlink:href="#mee7a00d16c" x="0" y="295.2" style="fill: #ea580c; fill-opacity: 0.09; stroke: #ea580c; stroke-opacity: 0.09"/>
     </g>
    </g>
-   <g id="patch_4">
+   <g id="patch_3">
     <path d="M 45.936 253.872
 L 260.601169 253.872
 " style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
@@ -200,7 +188,7 @@ z
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_5">
+   <g id="patch_4">
     <path d="M 320.707416 253.872
 L 535.372584 253.872
 L 535.372584 82.656
@@ -313,7 +301,7 @@ z
      <use xlink:href="#mc05a4f8c55" x="0" y="295.2" style="fill: #2563eb; fill-opacity: 0.09; stroke: #2563eb; stroke-opacity: 0.09"/>
     </g>
    </g>
-   <g id="patch_6">
+   <g id="patch_5">
     <path d="M 320.707416 253.872
 L 535.372584 253.872
 " style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
@@ -356,7 +344,7 @@ z
    </g>
   </g>
   <g id="axes_3">
-   <g id="patch_7">
+   <g id="patch_6">
     <path d="M 595.478831 253.872
 L 810.144 253.872
 L 810.144 82.656
@@ -452,7 +440,7 @@ L 810.144 104.128549
      </g>
     </g>
    </g>
-   <g id="patch_8">
+   <g id="patch_7">
     <path d="M 595.478831 253.872
 L 810.144 253.872
 " style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
