@@ -61,7 +61,8 @@ def summary(report, plan, report_hash):
                     cached_code=dict(shared_prefix_tokens=65536,append_tokens=8192,output_tokens=400,temperature=0,seed=15,
                                      tasks_sha256=TASKS,corpus_sha256=CORPUS)),
                 cells=cells,cold_64k=dict(prompt_tokens=65536,**metrics(cold,('ttft_ms','input_tok_s'))),
-                long_300k=dict(prompt_tokens=300000,output_tokens=64,**metrics(long,('ttft_s','decode_tok_s'))))
+                long_300k=dict(prompt_tokens=300000, output_tokens=64, input_tok_s=300000/number(long['ttft_s'],'long TTFT'),
+                               **metrics(long,('ttft_s','decode_tok_s'))))
 
 
 if __name__ == '__main__':
