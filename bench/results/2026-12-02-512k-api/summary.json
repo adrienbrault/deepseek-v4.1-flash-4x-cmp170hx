@@ -134,6 +134,7 @@
   "long_300k": {
     "prompt_tokens": 300000,
     "output_tokens": 64,
+    "input_tok_s": 4991.265285749938,
     "ttft_s": 60.105,
     "decode_tok_s": 29.03
   }

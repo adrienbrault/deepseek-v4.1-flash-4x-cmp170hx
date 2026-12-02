@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-9214ba7b.png)
+![DeepSeek serving measurements for December 2, 2026 UTC](docs/img/recipe-card-bbaabe65.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
@@ -50,7 +50,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 | Cold input | First-token latency | Input tok/s | Decode tok/s |
 | --- | ---: | ---: | ---: |
 | 65,536 tokens, one-token shared-cache warmup | 12.097 s | 5,417.5 | — |
-| 300,000 tokens, 64 generated | 60.10 s | — | 29.03 |
+| 300,000 tokens, 64 generated | 60.105 s | 4,991.3 | 29.03 |
 
 </details>
 
