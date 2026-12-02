@@ -6,10 +6,23 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 
 **Goal.** Run up to eight concurrent coding agents from one desktop box with 64 GB of host RAM and asymmetric GPU memory (`3 × 80 GiB` plus `1 × 64 GiB`). Four-way tensor parallelism distributes the model across all four GPUs with unpadded per-card expert shards, prefix caching reuses shared repository context, fair prefill schedules long appends alongside ongoing generation, and NVMe holds the 203 GB Engram lookup tables outside host RAM.
 
-- **Model.** Hybrid routed experts: official lossless MXFP4 from [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) in 24 front-and-tail layers (`0–9`, `24–26`, `28–35`, `37–39`) and Matt Belli’s A4NX INT8-TC experts from [`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) in 16 middle layers (`2.5d3.0` on `10–21` and `23`; `3.0` on `22`, `27`, `36`). Attention, shared experts, the output head, DSpark and Engram come from the official checkpoint. [Sources and licences](THIRD_PARTY.md)
-- **Engine.** Patched vLLM 0.34.0 with unpadded asymmetric TP4 capmap (`384`/`512`/`640` columns across all 40 layers), unpadded stock Marlin for MXFP4, INT8 tensor-core kernels for A4NX, full decode CUDA graphs (`1–48` tokens), piecewise mixed CUDA graphs (`64`, `128`, `256`, `512`, `1024`), PCIe Gen3 true-ring all-reduce, and mode-3 GPU majority-vote rank checking. [Serving plan](config/served.json)
-- **Window and KV pool.** Target session cap of 524,288 prompt-plus-output tokens with eight active sequence slots sharing 2,983,123 FP8 MLA KV slots on the production boot (engine ceiling configured at 1,048,576 on the measured boot). Fits eight 256K sessions or three 524K plus five 256K sessions with 99,539 slots to spare. [Production receipt](bench/results/2026-12-02-front-tail/production.json)
-- **Enabled features.** DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning and tool calls. The API serves the base model name plus separate names for a rank-one adapter and opt-in sampling aliases. [Served configuration](#served-configuration)
+- **Model** ([Sources and licences](THIRD_PARTY.md))
+  - **24 MXFP4 layers (`0–9`, `24–26`, `28–35`, `37–39`):** Official lossless routed experts from [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017).
+  - **16 A4NX INT8-TC layers:** Matt Belli’s [`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) (`2.5d3.0` on `10–21` and `23`; `3.0` on `22`, `27`, `36`).
+  - **Non-routed weights:** Attention, shared experts, output head, DSpark and Engram come from the official checkpoint.
+- **Engine** ([Serving plan](config/served.json))
+  - **Runtime:** Patched vLLM 0.34.0 with unpadded asymmetric TP4 capmap (`384`/`512`/`640` columns across all 40 layers).
+  - **MoE kernels:** Unpadded stock Marlin for MXFP4 layers and INT8 tensor-core kernels for A4NX layers.
+  - **CUDA graphs:** Full decode graphs (`1–48` tokens) plus piecewise mixed graphs (`64`, `128`, `256`, `512`, `1024`).
+  - **Collectives and safety:** PCIe Gen3 true-ring all-reduce and mode-3 GPU majority-vote rank checking.
+- **Window and KV pool** ([Production receipt](bench/results/2026-12-02-front-tail/production.json))
+  - **Session cap:** `524,288` prompt-plus-output tokens target (`1,048,576` engine ceiling on the measured boot) across `8` active sequence slots.
+  - **Shared KV pool:** `2,983,123` FP8 MLA KV slots on the production boot.
+  - **Capacity:** Fits eight `256K` sessions, or three `524K` plus five `256K` sessions with `99,539` slots to spare.
+- **Enabled features** ([Served configuration](#served-configuration))
+  - **Inference:** DSpark speculative decoding, prefix caching and fair prefill.
+  - **Capabilities:** Vision inputs, reasoning (`drop_thinking=false`) and tool calls.
+  - **API aliases:** Base model name plus separate names for a rank-one adapter and opt-in sampling aliases.
 
 ## Numbers
 
@@ -17,19 +30,37 @@ Measured 2026-12-02 UTC on one qualification boot using the base model name (`de
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
-- **Spec-Bench (mixed prefill and decode).** One stream reaches 152.3 wall output tok/s (187.3 tok/s per stream, 16.17 ms verify step, 326.7 ms median TTFT). Four streams reach 330.8 tok/s (90.4 per stream, 30.60 ms verify step, 252.0 ms median TTFT, +15.3% over the previous 3.5 bpw EXL3 daily). Eight streams reach 422.8 tok/s (57.0 per stream, 41.44 ms verify step, 262.1 ms median TTFT, +18.5% over the previous daily). [Summary][summary]
+- **Spec-Bench (mixed prefill and decode)** ([Summary][summary])
+  - **1 stream:** `152.3` wall output tok/s (`187.3` per stream, `16.17 ms` verify step, `326.7 ms` median TTFT).
+  - **4 streams:** `330.8` tok/s (`90.4` per stream, `30.60 ms` verify step, `252.0 ms` median TTFT, `+15.3%` over the previous 3.5 bpw EXL3 daily).
+  - **8 streams:** `422.8` tok/s (`57.0` per stream, `41.44 ms` verify step, `262.1 ms` median TTFT, `+18.5%` over the previous daily).
 
 ![Cached coding decode and append time to first token](docs/img/headline-code.svg)
 
-- **Cached code at `64K + 8K`.** On a verified 64K cached prefix with an 8K append per agent, one stream decodes at 323.1 tok/s (17.08 ms step, 1.95 s append TTFT), four streams sum to 604.1 tok/s (151.0 per stream, 31.28 ms step, 6.04 s p50 append TTFT), and eight streams sum to 709.7 tok/s (88.7 per stream, 38.41 ms step, 10.62 s p50 / 21.82 s p99 append TTFT, +16.0% decode over the previous daily; append p99 rose from 17.22 s). Shorter `1K + 2K` and `32K + 2K` cells are archived in [summary.json][summary].
-- **Offline quality.** Over 102,400 jointly finite teacher-forced positions against official DeepSeek-V4.1-Flash logits, this front-and-tail hybrid measures 0.029885 nats forward KL (−20.1% vs the previous 3.5 bpw EXL3 daily), 93.6748% top-1 agreement (+0.51 pp), and 63.55% next-token accuracy (official reference: 63.65%). [Quality receipt][quality]
+- **Cached code at `64K + 8K`** ([Summary][summary])
+  - **1 stream:** `323.1` tok/s (`17.08 ms` step, `1.95 s` append TTFT).
+  - **4 streams:** `604.1` tok/s (`151.0` per stream, `31.28 ms` step, `6.04 s` p50 append TTFT).
+  - **8 streams:** `709.7` tok/s (`88.7` per stream, `38.41 ms` step, `10.62 s` p50 / `21.82 s` p99 append TTFT, `+16.0%` decode over the previous daily; append p99 rose from `17.22 s`).
+  - Shorter `1K + 2K` and `32K + 2K` cells are archived in [summary.json][summary].
+- **Offline quality** ([Quality receipt][quality])
+  - **Scope:** `102,400` jointly finite teacher-forced positions against official DeepSeek-V4.1-Flash logits.
+  - **Forward KL:** `0.029885` nats (`−20.1%` vs the previous 3.5 bpw EXL3 daily).
+  - **Agreement and accuracy:** `93.6748%` top-1 agreement (`+0.51 pp`) and `63.55%` next-token accuracy (official reference: `63.65%`).
 
 ## How the configuration fits and scales
 
-- **Front-and-tail MXFP4 placement.** Keeping early layers `0–9` and sensitive late layers (`24–26`, `28–35`, `37–39`) in official MXFP4 prevents early residual-stream drift from amplifying through downstream routers, reducing KL by 6.1% versus placing A4NX on layers `0–8` at the same 24-layer count.
-- **Unpadded asymmetric TP4 capmap (`384`/`512`/`640`).** DeepSeek-V4.1-Flash’s 2,304 intermediate columns split into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), so every rank receives an exact multiple of 128 on both MXFP4 and A4NX layers. That removes Marlin’s 11.1% uniform-TP4 padding waste (`576 → 640`), keeps the 64 GiB card at 53.08 GiB model load against 68.5 GiB on the 80 GiB cards, and balances all four cards within 0.50 ms per decode step.
-- **Full decode plus piecewise mixed CUDA graphs.** Full decode graphs cover `1–48` tokens, while piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens, cutting concurrent Spec-Bench verify steps by 8.6% at c4 and 9.5% at c8 on the same weights.
-- **PCIe Gen3 true-ring, NVMe Engram and rank voting.** Custom ring all-reduce handles cross-die PCIe Gen3 transfers, NVMe streams the 203 GB Engram tables inside a 52 GiB container RAM cap, and mode-3 GPU majority voting checks sampling agreement across all four TP ranks (0 corrections through 17,084 qualification steps).
+- **Front-and-tail MXFP4 placement**
+  - Early layers (`0–9`) and sensitive late layers (`24–26`, `28–35`, `37–39`) stay in official MXFP4 to prevent early residual-stream drift from amplifying through downstream routers.
+  - Cuts KL by `6.1%` versus placing A4NX on layers `0–8` at the same 24-layer MXFP4 budget.
+- **Unpadded asymmetric TP4 capmap (`384`/`512`/`640`)**
+  - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
+  - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
+- **Full decode plus piecewise mixed CUDA graphs**
+  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens.
+  - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
+- **PCIe Gen3 true-ring, NVMe Engram and rank voting**
+  - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
+  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through `17,084` qualification steps).
 
 ## Full results
 
@@ -124,9 +155,16 @@ CUDA enumerates heterogeneous cards fastest-first, so the `126 SM` card is alway
 
 ## Method, caveats and repository map
 
-- **One qualification boot.** Headline numbers come from one 2026-12-02 UTC qualification boot; repeated runs of this harness typically vary 1–3%. [Notes][notes]
-- **Tradeoffs.** Compared to the previous 3.5 bpw EXL3 daily, KV capacity is 10.4% lower (2.98M vs 3.32M slots), median Spec-Bench c1 TTFT rose from 204 to 327 ms, and `64K + 8K` c8 p99 append TTFT rose from 17.22 to 21.82 s.
-- **Repository map.** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Benchmark archive](bench/results) · [History](docs/HISTORY.md) · [Build guide](docs/REPRODUCING.md) · [Third-party licences](THIRD_PARTY.md).
+- **One qualification boot** ([Notes][notes])
+  - Headline numbers come from one 2026-12-02 UTC qualification boot; repeated runs of this harness typically vary `1–3%`.
+- **Tradeoffs vs previous 3.5 bpw EXL3 daily**
+  - **KV pool:** `10.4%` lower (`2.98M` vs `3.32M` slots).
+  - **Spec-Bench c1 median TTFT:** Rose from `204 ms` to `327 ms`.
+  - **Cached code `64K + 8K` c8 p99 append TTFT:** Rose from `17.22 s` to `21.82 s`.
+- **Repository map**
+  - **Config and launch:** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Model config](config/front-tail-model/quantization_config.json)
+  - **Image and overlays:** [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Build guide](docs/REPRODUCING.md)
+  - **Benchmarks and history:** [Benchmark archive](bench/results) · [History](docs/HISTORY.md) · [Third-party licences](THIRD_PARTY.md)
 
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
