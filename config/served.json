@@ -474,7 +474,7 @@
     }
   },
   "required_assets": [
-    "local source-built serving image",
+    "serving image from GHCR or a local source build",
     "verified front+tail model view, original Engram files and model index",
     "writable cache directory"
   ],

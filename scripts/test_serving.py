@@ -60,6 +60,11 @@ class Serving(unittest.TestCase):
         self.assertEqual(args[args.index('--memory')+1], str(52 << 30))
         self.assertEqual(args[args.index('--memory-swap')+1], str(52 << 30))
 
+    def test_remote_default_and_local_source_override(self):
+        self.assertRegex(serve.DEFAULT_IMAGE, r'^ghcr\.io/adrienbrault/deepseek-v4\.1-flash-4x-cmp170hx@sha256:[0-9a-f]{64}$')
+        args = serve.launch(self.plan, dict(self.settings, SERVE_IMAGE='deepseek-cmp170hx:local'), *self.detect())
+        self.assertEqual(args[args.index('--entrypoint')+2], 'deepseek-cmp170hx:local')
+
     def test_four_equal_cards_and_unbounded_ram(self):
         topo = self.detect((81500,) * 4)
         args = serve.launch(self.plan, dict(self.settings, HOST_RAM_CAP_GIB='0'), *topo)
@@ -116,7 +121,7 @@ class Serving(unittest.TestCase):
         self.assertIn('DSV41_FLY_SERVING=1', args)
         self.assertTrue(any(f'src={adapter.resolve()},dst=/lora/' in s for s in args))
         self.assertTrue((self.root / 'CACHE_ROOT/cache').is_dir())
-        self.assertEqual(args[args.index('--entrypoint')+1:][:3], ['vllm', 'deepseek-cmp170hx:local', 'serve'])
+        self.assertEqual(args[args.index('--entrypoint')+1:][:3], ['vllm', serve.DEFAULT_IMAGE, 'serve'])
 
     def test_reject_partial_topology_and_truncated_shard(self):
         with self.assertRaisesRegex(ValueError, 'incomplete per-GPU'):

@@ -14,6 +14,7 @@ import shlex
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_IMAGE = 'ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f'
 INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'CACHE_ROOT',
           'SERVE_IMAGE', 'HOST_RAM_CAP_GIB', 'PORT')
 
@@ -141,7 +142,7 @@ def launch(plan, settings, small, nodes, *, run=False):
 
     port = int(settings['PORT'] or '8001')
     cap = int(settings['HOST_RAM_CAP_GIB'] or '52')
-    image = settings['SERVE_IMAGE'] or 'deepseek-cmp170hx:local'
+    image = settings['SERVE_IMAGE'] or DEFAULT_IMAGE
     if not 1 <= port <= 65535 or cap < 0 or image.startswith('-'):
         raise ValueError('invalid port, host RAM cap or image reference')
     opts = plan['docker_options'].copy()

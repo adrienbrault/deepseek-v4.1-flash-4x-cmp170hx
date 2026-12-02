@@ -4,7 +4,7 @@
 
 - Use Linux x86-64, Docker with the NVIDIA Container Toolkit, and four memory-unlocked CMP 170HX cards. The launcher supports three 80 GiB cards plus one 64 GiB card, or four 80 GiB cards. The published measurements used the mixed-capacity host.
 - Enable the CMP mailbox unlock and BAR1 peer access. Check all six GPU pairs for read/write P2P with `nvidia-smi topo -p2p r` and `nvidia-smi topo -p2p w`. The reference host used four Gen3 ×16 links, its tested per-card 170tune settings, and a 225 W power limit per card. [Hardware details](../README.md#hardware) · [cmpunlocker](https://github.com/amoghmunikote/cmpunlocker) · [170tune](https://github.com/cachenetics/170tune).
-- Use local NVMe for model storage. Allow at least 700 GB of free space on one filesystem for the selected downloads and assembled view, plus space for Docker and compiler caches. The two official Engram shards account for 203 GB. Install Python 3.10+ and `huggingface_hub` in your Python environment.
+- Use local NVMe for model storage. Allow at least 700 GB of free space on one filesystem for the selected downloads and assembled view, plus space for the Docker image. The two official Engram shards account for 203 GB. Install Python 3.10+ and `huggingface_hub` in your Python environment.
 
 ## 1. Prepare the model
 
@@ -17,14 +17,13 @@ scripts/prepare-model.sh /data/deepseek
 
 The two inputs are the pinned official DeepSeek checkpoint and Matt Belli’s A4NX pack. Sixteen official shard files mix discarded expert weights with required tensors. The script fetches only the headers and retained byte ranges from those files. It downloads the other 32 official files and exactly 16 A4NX expert shards. The model metadata comes from this checkout. All 72 reconstructed headers and their tensor mappings were checked against the served view. The 16 packed shard hashes were checked against the pinned model repository. Keep the two original Engram shards and the official index available to the running server. [Model configuration and shard hashes](../config/front-tail-model) · [Checkpoint revisions and licences](../THIRD_PARTY.md).
 
-## 2. Build the image and set host paths
+## 2. Set host paths
 
 ```sh
-docker build --platform linux/amd64 --build-arg MAX_JOBS=2 -t deepseek-cmp170hx:local .
 cp scripts/host.env.example scripts/host.env
 ```
 
-Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. The Dockerfile starts from the digest-pinned public vLLM 0.34.0 release and builds the SM80 native libraries without a GPU. Set `SERVE_IMAGE` if you tagged your image differently. [Dockerfile](../Dockerfile).
+Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. Leave `SERVE_IMAGE` blank to use the published Linux amd64 image. Docker pulls it on first launch. To download it ahead of time, run `docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f`.
 
 The default exposes the base model. Set `ADAPTER_ROOT` only if you have the rank-one `wo_b` adapter and want the four published aliases. The optional adapter is external to this distribution. The default `HOST_RAM_CAP_GIB=52` bounds memory and swap for NVMe-backed Engram. Set it to `0` for an unbounded container on a larger host. Engram still reads from the official files, with host memory available for the page cache.
 
@@ -37,7 +36,15 @@ scripts/serve.sh --run
 
 The launcher orders GPUs by PCI bus, selects the 64 GiB card’s serial when present, and binds workers to the corresponding NUMA nodes on multi-node hosts. Four equal cards use normal rotated A4NX sharding and stock Marlin. A single NUMA node needs no binding flag. The server runs in the foreground on loopback port 8001 by default. From another terminal, use `curl -fsS http://127.0.0.1:8001/health` and `curl -fsS http://127.0.0.1:8001/v1/models`. Each request can use 524,288 tokens across prompt and output. Use `scripts/serve.sh --print` to inspect the measured reference profile on any machine.
 
-The published GPU measurements use the December 2 deployment. The portable launcher passed Linux tests for both supported memory layouts, single-node NUMA, RAM limits, and adapter selection. With GPUs hidden, the measured image registered eight vLLM plugins for the base configuration and nine with the adapter. A separate GPU qualification of the public image is outstanding.
+The published GPU measurements use the December 2 deployment. The portable launcher passed Linux tests for both supported memory layouts, single-node NUMA, RAM limits, and adapter selection. On Linux with GPUs hidden, the published image passed its profile tests, matched all 28 installed file digests, registered all eight base plugins and all nine adapter plugins, and loaded the three SM80 A4NX widths. The published and measured images have identical SM80 machine code in all 465 A4NX kernel sections, 46 true-ring sections and nine bounded-indexer sections. The two stock vLLM native libraries also match by SHA-256. A GPU throughput comparison between the two images is outstanding.
+
+## Optional source build
+
+The root Dockerfile builds the SM80 native libraries from the digest-pinned public vLLM 0.34.0 image. Build from the repository root, then set `SERVE_IMAGE=deepseek-cmp170hx:local` in `scripts/host.env`. [Dockerfile](../Dockerfile).
+
+```sh
+docker build --platform linux/amd64 --build-arg MAX_JOBS=2 -t deepseek-cmp170hx:local .
+```
 
 ## Publish an image
 

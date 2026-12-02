@@ -102,12 +102,11 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 
 ## Quick start
 
-Prepare the model, build the image from the repository root, and set your storage paths in `scripts/host.env`. The default serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md).
+Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md).
 
 ```sh
 python3 -m pip install huggingface_hub
 scripts/prepare-model.sh /data/deepseek
-docker build --platform linux/amd64 -t deepseek-cmp170hx:local .
 cp scripts/host.env.example scripts/host.env
 scripts/serve.sh --check
 scripts/serve.sh --run
