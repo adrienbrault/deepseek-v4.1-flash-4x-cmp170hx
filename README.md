@@ -103,8 +103,6 @@ The source export requires external model assets (official DeepSeek-V4.1-Flash c
 
 **Agent clients must send each assistant turn’s `reasoning_content` back alongside its content and tool calls.** The server sets `drop_thinking=false` by default to retain prior reasoning turns in multi-turn agent loops.
 
-**Allow at least 10 minutes after stopping any prior GPU workload on these cards before starting the server.** Earlier testing observed silent kernel and weight-load errors when boots started within 2.5 minutes of stopping a prior GPU workload; settled boots were clean.
-
 ## Served configuration
 
 The [parameterized launch plan](config/served.json) pins image `sha256:29a2de2d093f5d8e35e067e7a64c404a0e39bb800a56e0498676e43b8a3ec7c3` and the front-and-tail model view (`24` MXFP4 layers, `16` A4NX layers). [Model config](config/front-tail-model/quantization_config.json)
