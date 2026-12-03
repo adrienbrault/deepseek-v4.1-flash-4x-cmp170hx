@@ -58,7 +58,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 - **Offline quality** ([Quality receipt][quality])
   - **Scope:** Served model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats.
-  - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.65%`).
+  - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
 
 ## How the configuration fits and scales
 
