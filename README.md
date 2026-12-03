@@ -56,7 +56,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 </details>
 
 - **Offline quality** ([Quality receipt][quality])
-  - **Scope:** Earlier December 2 evaluation of the same model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
+  - **Scope:** Served model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.65%`).
 
@@ -69,11 +69,11 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
   - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
 - **Full decode plus piecewise mixed CUDA graphs**
-  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution. Eight additional FULL graphs per rank cover one or two decode sessions at up to 12 rows when context exceeds 262,144 tokens. At 300K, the server produced 63 tokens after its first in 0.228 s (276.71 tok/s), versus 2.317 s (27.19 tok/s) with the previous profile. Client-arrival timing on the short, buffered stream gave 710.08 tok/s. [Server timings][summary].
+  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution. Eight additional FULL graphs per rank cover one or two decode sessions at up to 12 rows when context exceeds 262,144 tokens. At 300K, the server produced 63 tokens after its first in 0.228 s (276.71 tok/s). Client-arrival timing on the short, buffered stream gave 710.08 tok/s. [Server timings][summary].
   - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
 - **PCIe Gen3 true-ring, NVMe Engram and rank voting**
   - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
-  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through 237 steps per rank at the 13:15 UTC December 2 check).
+  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections through 8,283 steps per rank on the measured boot).
 
 ## Progression across served configurations
 
@@ -120,7 +120,7 @@ scripts/serve.sh --run
 
 The public launcher defaults to the verified GHCR image `sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. [Launcher](scripts/serve.py) · [Model configuration](config/front-tail-model/quantization_config.json)
 
-**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. On base-model requests, the adapter-enabled daily measured **339.9 vs 355.1 tok/s at c4** (4.3% lower) and **441.5 vs 484.7 at c8** (8.9% lower). Verify steps took **28.87 vs 27.94 ms** and **39.59 vs 36.18 ms**, respectively. These figures include LoRA dispatch on the enabled server. The two boots also differed in image build and TP rank order, so the comparison cannot isolate dispatch overhead. [Matched workload and results][notes]
+**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The numbers above were measured with the adapter disabled.
 
 | Item | Setting |
 | --- | --- |
@@ -158,7 +158,7 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 
 - **One qualification boot** ([Notes][notes])
   - Headline numbers come from one 2026-12-02 UTC qualification boot; repeated runs of this harness typically vary `1–3%`.
-  - The c1 Spec-Bench cell ran for `57.62 s` against a 60-second target. Historical 36-request TTFT can be compared on the same IDs. Historical subset wall throughput and verify time are unavailable. [Historical projection](bench/results/2026-12-02-512k-api/historical-36.json)
+  - The c1 Spec-Bench cell ran for `57.62 s` against a 60-second target.
 - **Repository map**
   - **Config and launch:** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Model config](config/front-tail-model/quantization_config.json)
   - **Image and overlays:** [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Build guide](docs/REPRODUCING.md)
