@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Fails when the staged diff (default), modified/new files (--worktree), or whole checkout (--tree) contains something that must not reach the
-# public repo: private or Tailscale addresses, local machine paths, assistant scratchpad paths, session identifiers,
-# credential-shaped strings. CLAUDE.md lists the rules. Run before every commit; nothing can be unpublished afterwards.
+# public repo: private or Tailscale addresses, local machine paths, credential-shaped strings, and the owner's private
+# list of names, kept outside this repository: one extended regular expression per line, # for comments, read from
+# $PUBLIC_HYGIENE_PATTERNS (default ~/.config/public-hygiene/patterns). Without that list the check fails.
+# CLAUDE.md lists the rules. Run before every commit; nothing can be unpublished afterwards.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 SELF=scripts/check-public-hygiene.sh
+PRIVATE="${PUBLIC_HYGIENE_PATTERNS:-$HOME/.config/public-hygiene/patterns}"
+if [ ! -r "$PRIVATE" ] || ! grep -qvE '^[[:space:]]*(#|$)' "$PRIVATE"; then
+  echo "check-public-hygiene: FAIL: no private pattern list at $PRIVATE (set PUBLIC_HYGIENE_PATTERNS)"; exit 2
+fi
 PATS=(
   '(^|[^0-9.])10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'
   '(^|[^0-9.])192\.168\.[0-9]{1,3}\.[0-9]{1,3}'
@@ -23,10 +29,11 @@ PATS=(
   'BEGIN [A-Z ]*PRIVATE KEY'
   'xox[bpa]-[A-Za-z0-9-]{20,}'
 )
+while IFS= read -r l; do PATS+=("$l"); done < <(grep -vE '^[[:space:]]*(#|$)' "$PRIVATE")
 RE=$(IFS='|'; echo "${PATS[*]}")
 # Exempt: the docker bridge gateway (172.17.0.1 is the same on every host), and lines carrying a hygiene-ok marker
 # with a reason (fictional addresses inside frozen benchmark prompts), and the one published SWE-bench prediction whose
-# patch quotes Django's documentation example address 192.168.2.1 (django__django-16145; R586 preds.jsonl, verbatim).
+# patch quotes Django's documentation example address 192.168.2.1 (django__django-16145, verbatim from the published predictions).
 EXEMPT='172\.17\.0\.1|hygiene-ok|"instance_id": *"django__django-16145"'
 hits=0
 if [ "${1:-}" = "--tree" ] || [ "${1:-}" = "--worktree" ]; then
