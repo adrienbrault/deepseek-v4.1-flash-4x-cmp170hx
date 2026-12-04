@@ -10,7 +10,7 @@ This repository will hold the serving recipe for DeepSeek-V4.1-Flash-1017 on the
 
 The owner will publish this repository later. Treat its contents and every future commit as public now. Commit identity: `Adrien Brault <adrien.brault@gmail.com>`; do not substitute a noreply address. Do not push until the owner asks.
 
-- Run `bash scripts/check-public-hygiene.sh` before every commit and `bash scripts/check-public-hygiene.sh --tree` before publication.
+- Run `bash scripts/check-public-hygiene.sh` before every commit and `bash scripts/check-public-hygiene.sh --tree` before publication. It also reads the owner's private pattern list from `~/.config/public-hygiene/patterns` (or `$PUBLIC_HYGIENE_PATTERNS`) and fails without it. Never copy that list, or any string from it, into this repository.
 - Stage explicit paths only. Never use `git add .` or `git add -A`.
 - Keep host paths, private infrastructure references, nonpublic addresses, credentials, machine identifiers, session links and assistant attribution out of published files and commit messages. Refer to the host as "the 4x CMP 170HX box".
 - `scripts/host.env` is local and ignored. Never publish boot logs or generated benchmark text without reviewing and removing private data.
