@@ -94,24 +94,24 @@ scripts/serve.sh --run
 
 ## Progression across served configurations
 
-Chronological hardware and software milestones on the same 4× CMP 170HX box, from initial bring-up through the public base-only release. [Serving history](docs/HISTORY.md)
+Reverse-chronological hardware and software milestones on the same 4× CMP 170HX box, from the public base-only release back to initial bring-up. [Serving history](docs/HISTORY.md)
 
 | Date (UTC) | Milestone / configuration | Hardware and stack change | Spec-Bench c4 / c8 tok/s | Code `64K + 8K` c8 tok/s | Highlight |
 | --- | --- | --- | ---: | ---: | --- |
-| <code>2026&#8209;10&#8209;19</code> | Initial bring-up | 4× 64 GiB (74 SM), PCIe **Gen2 x4**, 175 W, `170tune` OC, NVMe RAID0 Engram (`EAQ` 2.9 bpw EXL3) | — | — | First 4-card boot (0.0626 KL) |
-| <code>2026&#8209;10&#8209;28</code> | BAR1 P2P + true-ring | Custom BAR1 P2P driver (`SYS` P2P/IPC across all 6 pairs) and PCIe true-ring all-reduce | — | — | Direct GPU-to-GPU IPC (no host SHM) |
-| <code>2026&#8209;11&#8209;02</code> | Host CPU and RAM | EPYC 7401P → 7371 and 64 GB DDR4-2667 across all 8 channels | — | — | Faster host loop, 8-channel RAM |
-| <code>2026&#8209;11&#8209;10</code> | **PCIe x4 → x16** mod (`r6`) | AC-coupling capacitor rework on all four cards (**Gen2 x16**); fused dispatch and row stats | — | — | 4× wider PCIe links across all cards |
-| <code>2026&#8209;11&#8209;16</code> | `r7f` (`EAQ` 2.9 bpw EXL3) | `Fixed640` MoE, bounded indexer, rows-family kernels, eager prefill MoE, 52 GiB container cap | 244.1 / 291.4 | 404.3 | First full headline (2.48M KV) |
-| <code>2026&#8209;11&#8209;24</code> | `r18b` (`EAQ` 2.9 bpw EXL3) | Rebased onto vLLM 0.34.0, fair prefill, half-share prefill, adaptive c8 verify cap (Gen2 x16, 175 W) | 240.0 / 291.8 | 456.3 | +12.9% long-context code (2.48M KV) |
-| <code>2026&#8209;11&#8209;26</code> | **VFI / fuse unlock + Gen3** | Fuse unlock (74 → 108/126 SM, 3× 80 GiB + 1× 64 GiB) and **PCIe Gen3** boot walk | — | — | +48 GiB VRAM, +120 SMs, 2× PCIe speed |
-| <code>2026&#8209;11&#8209;27</code> | `r18d` + **225 W cap** (`r18e`) | Per-SKU sparse tables (108/126 SM), `moe-capmap` (384/512/640), power cap 175 W → 225 W | 272.3 / 335.9 | — | KV pool jumped to 8.51M (3.4×) |
-| <code>2026&#8209;11&#8209;28</code> | `r18f` (4× Gen3 x16 + NUMA) | All four cards at Gen3 x16, strict per-rank NUMA membind, batched ring-gate skip | 289.9 / 354.1 | — | Cold prefill ~4.9k tok/s (8.51M KV) |
-| <code>2026&#8209;11&#8209;30</code> | `r18g-vote` (`LibertAI` 3.5 bpw EXL3) | Upgraded routed experts to 3.5 bpw, K4 TC kernels, mode-3 GPU rank voting, `tp0` OC backoff | 286.9 / 356.8 | 650.4 | KL cut 0.0626 → 0.0374 (3.32M KV) |
-| <code>2026&#8209;12&#8209;02</code> | **`24× MXFP4 + 16× A4NX` + piecewise** | Front-and-tail official MXFP4 (unpadded Marlin), 16× A4NX INT8-TC, full + piecewise CUDA graphs | **330.8 / 422.8** | **709.7** | KL cut to **0.0299** (2.98M KV) |
-| <code>2026&#8209;12&#8209;02</code> | **Solo prefill + 512K API budget** | Eager solo prefill between mixed graph sizes, tokenizer child and combined 512K API admission | **339.1 / 438.2** | **752.2** | 5.4k cold prefill, enforced 512K cap |
-| <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5**¹ | 300K decode **27 → 273 tok/s** (2.98M KV) |
 | <code>2026&#8209;12&#8209;02</code> | **Public GHCR image, base-only default** | Optional LoRA disabled, GPUs in PCI order | **355.1 / 484.7** | **730.8** | 276.7 tok/s at 300K, 2.90M KV |
+| <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5**¹ | 300K decode **27 → 273 tok/s** (2.98M KV) |
+| <code>2026&#8209;12&#8209;02</code> | **Solo prefill + 512K API budget** | Eager solo prefill between mixed graph sizes, tokenizer child and combined 512K API admission | **339.1 / 438.2** | **752.2** | 5.4k cold prefill, enforced 512K cap |
+| <code>2026&#8209;12&#8209;02</code> | **`24× MXFP4 + 16× A4NX` + piecewise** | Front-and-tail official MXFP4 (unpadded Marlin), 16× A4NX INT8-TC, full + piecewise CUDA graphs | **330.8 / 422.8** | **709.7** | KL cut to **0.0299** (2.98M KV) |
+| <code>2026&#8209;11&#8209;30</code> | `r18g-vote` (`LibertAI` 3.5 bpw EXL3) | Upgraded routed experts to 3.5 bpw, K4 TC kernels, mode-3 GPU rank voting, `tp0` OC backoff | 286.9 / 356.8 | 650.4 | KL cut 0.0626 → 0.0374 (3.32M KV) |
+| <code>2026&#8209;11&#8209;28</code> | `r18f` (4× Gen3 x16 + NUMA) | All four cards at Gen3 x16, strict per-rank NUMA membind, batched ring-gate skip | 289.9 / 354.1 | — | Cold prefill ~4.9k tok/s (8.51M KV) |
+| <code>2026&#8209;11&#8209;27</code> | `r18d` + **225 W cap** (`r18e`) | Per-SKU sparse tables (108/126 SM), `moe-capmap` (384/512/640), power cap 175 W → 225 W | 272.3 / 335.9 | — | KV pool jumped to 8.51M (3.4×) |
+| <code>2026&#8209;11&#8209;26</code> | **VFI / fuse unlock + Gen3** | Fuse unlock (74 → 108/126 SM, 3× 80 GiB + 1× 64 GiB) and **PCIe Gen3** boot walk | — | — | +48 GiB VRAM, +120 SMs, 2× PCIe speed |
+| <code>2026&#8209;11&#8209;24</code> | `r18b` (`EAQ` 2.9 bpw EXL3) | Rebased onto vLLM 0.34.0, fair prefill, half-share prefill, adaptive c8 verify cap (Gen2 x16, 175 W) | 240.0 / 291.8 | 456.3 | +12.9% long-context code (2.48M KV) |
+| <code>2026&#8209;11&#8209;16</code> | `r7f` (`EAQ` 2.9 bpw EXL3) | `Fixed640` MoE, bounded indexer, rows-family kernels, eager prefill MoE, 52 GiB container cap | 244.1 / 291.4 | 404.3 | First full headline (2.48M KV) |
+| <code>2026&#8209;11&#8209;10</code> | **PCIe x4 → x16** mod (`r6`) | AC-coupling capacitor rework on all four cards (**Gen2 x16**); fused dispatch and row stats | — | — | 4× wider PCIe links across all cards |
+| <code>2026&#8209;11&#8209;02</code> | Host CPU and RAM | EPYC 7401P → 7371 and 64 GB DDR4-2667 across all 8 channels | — | — | Faster host loop, 8-channel RAM |
+| <code>2026&#8209;10&#8209;28</code> | BAR1 P2P + true-ring | Custom BAR1 P2P driver (`SYS` P2P/IPC across all 6 pairs) and PCIe true-ring all-reduce | — | — | Direct GPU-to-GPU IPC (no host SHM) |
+| <code>2026&#8209;10&#8209;19</code> | Initial bring-up | 4× 64 GiB (74 SM), PCIe **Gen2 x4**, 175 W, `170tune` OC, NVMe RAID0 Engram (`EAQ` 2.9 bpw EXL3) | — | — | First 4-card boot (0.0626 KL) |
 
 ¹ Cached Code 64K + 8K at c8 took 37.27 ms per verify step, down from 37.67 ms. The previous profile delivered 752.2 tok/s on its first control and 722.0 tok/s on the repeat. [December 2 workload and repeated control](bench/results/2026-12-02-long-decode/NOTES.md#repeated-short-workload-control).
 
