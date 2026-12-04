@@ -94,7 +94,7 @@ scripts/serve.sh --run
 
 ## Progression across served configurations
 
-Reverse-chronological hardware and software milestones on the same 4× CMP 170HX box, from the public base-only release back to initial bring-up. [Serving history](docs/HISTORY.md)
+Reverse-chronological hardware and software milestones on the same 4× CMP 170HX box, from the public base-only release back to initial bring-up. [Serving history](docs/HISTORY.md) · [Timeline of every boot, run and measurement](https://adrienbrault.github.io/deepseek-v4.1-flash-4x-cmp170hx/)
 
 | Date (UTC) | Milestone / configuration | Hardware and stack change | Spec-Bench c4 / c8 tok/s | Code `64K + 8K` c8 tok/s | Highlight |
 | --- | --- | --- | ---: | ---: | --- |
