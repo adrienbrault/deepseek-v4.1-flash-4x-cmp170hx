@@ -14,13 +14,13 @@ Claude Code environment settings matched DeepSeek's documented Anthropic-API con
 
 On the initial single pass across the 63 CPU tasks, 26 passed (`41.3%`), 30 failed (`0.0`), and 7 errored before verification (4 host Docker subnet exhaustion errors, 2 `OutputTokenExceededError` from an initial CLI thinking-token cap misconfiguration, and 1 context-window API error before auto-compaction was aligned to 512K).
 
-All 56 completed trials (26 passed, 30 failed) were kept untouched with zero failed tasks retried. Re-running only the 7 errored trials produced 1 additional pass (`retro-console-soc`), 2 verified failures (`freecad-impeller`, `production-planning`), and 4 remaining errors (`photonic-waveguide-routing` exceeded the 16,384-token per-turn output limit inside a single thinking block; `live-database-cutover` raised `UnknownApiError` after ~2.5 hours and 131M cached input tokens; `batched-eval-parity` and `lake-temp-glm` failed container build on a host Docker buildx file permission error before the agent started).
+All 56 completed trials (26 passed, 30 failed) were kept untouched with zero failed tasks retried. Re-running only the 7 errored trials (including fixing a root-owned host Docker buildx file permission error on `batched-eval-parity` and `lake-temp-glm`) produced 2 additional passes (`retro-console-soc`, `lake-temp-glm`), 3 verified failures (`freecad-impeller`, `production-planning`, `batched-eval-parity`), and 2 remaining errors (`photonic-waveguide-routing` exceeded the 16,384-token per-turn output limit inside a single thinking block; `live-database-cutover` raised `UnknownApiError` after ~2.5 hours and 131M cached input tokens).
 
 | Metric | Value | Denominator |
 | --- | ---: | --- |
-| CPU tasks passed (counting 4 errors as 0) | **42.9%** (`27 / 63`) | 63 CPU tasks |
-| Conservative full-suite lower bound | **40.9%** (`27 / 66`) | All 66 tasks (3 GPU tasks excluded) |
-| Non-errored tasks passed | **45.8%** (`27 / 59`) | 59 completed trials |
+| Conservative full-suite lower bound | **42.4%** (`28 / 66`) | All 66 tasks (3 GPU tasks skipped) |
+| CPU tasks passed (counting 2 errors as 0) | **44.4%** (`28 / 63`) | 63 CPU tasks |
+| Non-errored tasks passed | **45.9%** (`28 / 61`) | 61 completed trials |
 | Initial single pass (before error-only retry) | **41.3%** (`26 / 63`) | 63 CPU tasks (7 errored) |
 | Official DeepSeek-V4.1-Flash FP8 reference (Claude Code) | **42.3%** | Full suite (model card) |
 

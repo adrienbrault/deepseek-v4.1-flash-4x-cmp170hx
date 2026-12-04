@@ -26,9 +26,9 @@
       "math-eval-grader"
     ],
     "evaluated_cpu_tasks": 63,
-    "passed": 27,
-    "failed": 32,
-    "errored": 4,
+    "passed": 28,
+    "failed": 33,
+    "errored": 2,
     "initial_single_pass": {
       "passed": 26,
       "failed": 30,
@@ -39,16 +39,14 @@
     "after_error_only_retry": {
       "failed_tasks_retried": 0,
       "errored_tasks_retried": 7,
-      "passed": 27,
-      "failed": 32,
-      "errored": 4,
-      "pass_rate_cpu_pct": 42.86,
-      "pass_rate_non_errored_pct": 45.76,
-      "pass_rate_full66_lower_bound_pct": 40.91
+      "passed": 28,
+      "failed": 33,
+      "errored": 2,
+      "pass_rate_cpu_pct": 44.44,
+      "pass_rate_non_errored_pct": 45.9,
+      "pass_rate_full66_lower_bound_pct": 42.42
     },
     "remaining_errors": {
-      "batched-eval-parity": "RuntimeError (host Docker buildx permission denied before agent start)",
-      "lake-temp-glm": "RuntimeError (host Docker buildx permission denied before agent start)",
       "photonic-waveguide-routing": "OutputTokenExceededError (single thinking turn exceeded 16,384 output token limit)",
       "live-database-cutover": "UnknownApiError (after ~2.5 h and 131M cached input tokens)"
     }

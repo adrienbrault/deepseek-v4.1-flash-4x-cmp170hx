@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek base-only GHCR image measurements for December 2, 2026 UTC](docs/img/recipe-card-fb261ba5.png)
+![DeepSeek base-only GHCR image measurements for December 2, 2026 UTC](docs/img/recipe-card-97d2226c.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
@@ -60,7 +60,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
 - **Terminal-Bench 4.0 (2026-12-04 UTC)** ([Notes][tb4-notes] · [Summary][tb4])
-  - **Score:** `42.9%` (`27 / 63` CPU tasks; `40.9%` across all 66 with 3 GPU tasks excluded) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
+  - **Score:** `42.4%` (`28 / 66` across the full suite with 3 GPU tasks skipped; `44.4%` / `28 / 63` on CPU tasks) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
   - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
 
 ## Quick start
