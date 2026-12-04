@@ -63,6 +63,20 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - **Score:** `42.9%` (`27 / 63` CPU tasks; `40.9%` across all 66 with 3 GPU tasks excluded) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
   - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
 
+## Quick start
+
+Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md). [Public image GPU measurements](bench/results/2026-12-02-public-image/NOTES.md).
+
+```sh
+python3 -m pip install huggingface_hub
+scripts/prepare-model.sh /data/deepseek
+cp scripts/host.env.example scripts/host.env
+scripts/serve.sh --check
+scripts/serve.sh --run
+```
+
+**Agent clients must send each assistant turn’s `reasoning_content` back alongside its content and tool calls.** The server sets `drop_thinking=false` by default to retain prior reasoning turns in multi-turn agent loops.
+
 ## How the configuration fits and scales
 
 - **Front-and-tail MXFP4 placement**
@@ -104,20 +118,6 @@ Chronological hardware and software milestones on the same 4× CMP 170HX box, fr
 - **Earlier front+tail qualification vs `LibertAI` 3.5 bpw EXL3 (`2026-11-30`):**
   - **Gains:** Spec-Bench wall output `+15.3%` at c4 / `+18.5%` at c8, cached `64K + 8K` c8 decode `+16.0%`, forward KL `−20.1%`, top-1 agreement `+0.51 pp`.
   - **Tradeoffs:** KV pool `−10.4%` (`2.98M` vs `3.32M` slots), Spec-Bench c1 median TTFT `204 → 327 ms`, `64K + 8K` c8 p99 append TTFT `17.22 → 21.82 s`.
-
-## Quick start
-
-Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md). [Public image GPU measurements](bench/results/2026-12-02-public-image/NOTES.md).
-
-```sh
-python3 -m pip install huggingface_hub
-scripts/prepare-model.sh /data/deepseek
-cp scripts/host.env.example scripts/host.env
-scripts/serve.sh --check
-scripts/serve.sh --run
-```
-
-**Agent clients must send each assistant turn’s `reasoning_content` back alongside its content and tool calls.** The server sets `drop_thinking=false` by default to retain prior reasoning turns in multi-turn agent loops.
 
 ## Served configuration
 
