@@ -2,7 +2,7 @@
   "date_utc": "2026-11-14",
   "configuration": "current-r7b",
   "status": "PARTIAL, one profiling boot",
-  "source": "rounds/profile-r7b-r1/REPORT-20261114T111118Z.md",
+  "source": "profile-r7b-r1/REPORT-20261114T111118Z.md",
   "cells": [
     {
       "cell": "c4k3",

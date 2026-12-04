@@ -1,6 +1,6 @@
 # Same-hour loaded suite v2, 2026-11-16 UTC
 
-Source: `rounds/suite-r7e-r1/RESULTS.md`, run `20261116T110411Z-1955810-suite-r7e`. One r7d boot at 11:04–11:19 UTC, then one r7e boot at 11:19–11:35 UTC. Both boot exits were zero with identity and KV checks passing. The chain report stopped on its same-hour-window check despite a recorded 31-minute chain; this export transcribes the retained per-boot summary table, without claiming a repaired sealed chain report. No raw logs or host paths are copied.
+Source: `suite-r7e-r1/RESULTS.md`, run `20261116T110411Z-1955810-suite-r7e`. One r7d boot at 11:04–11:19 UTC, then one r7e boot at 11:19–11:35 UTC. Both boot exits were zero with identity and KV checks passing. The chain report stopped on its same-hour-window check despite a recorded 31-minute chain; this export transcribes the retained per-boot summary table, without claiming a repaired sealed chain report. No raw logs or host paths are copied.
 
 Configuration: TP4, four Gen2 x16 CMP 170HX cards, 175 W per card, DSpark K5, adaptive verification off, FULL_DECODE_ONLY, capture sizes 1–48, max eight sequences and 2,048 batched tokens. R7e is r7d plus the bitwise eager prefill schedule. R7f subsequently changed only the container memory cap to 52 GiB. These measurements remain labelled r7e.
 

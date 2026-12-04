@@ -2,7 +2,7 @@
   "date_utc": "2026-11-16",
   "configuration": "current-r7e",
   "reference_configuration": "current-r7d",
-  "source": "rounds/suite-r7e-r1/out/20261116T110411Z-1955810-suite-r7e",
+  "source": "suite-r7e-r1/out/20261116T110411Z-1955810-suite-r7e",
   "interval_utc": [
     "11:04",
     "11:35"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Cold-prefill curve on the serving daily (the host, 127.0.0.1:8001).
+"""Cold-prefill curve on the serving daily (the 4x CMP 170HX box, 127.0.0.1:8001).
 
 One request at a time. Each prompt is fresh random-word prose with its own cache
 salt, so nothing hits the prefix cache. One forced output token, temperature 0.

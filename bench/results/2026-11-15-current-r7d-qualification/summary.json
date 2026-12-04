@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-11-15",
   "configuration": "current-r7d",
-  "source": "rounds/moe-stack-confirm-r1/out/20261115T214428Z-3587331-moe-stack-confirm",
+  "source": "moe-stack-confirm-r1/out/20261115T214428Z-3587331-moe-stack-confirm",
   "interval_utc": [
     "21:44",
     "22:02"
@@ -55,7 +55,7 @@
         6
       ],
       "reference": "same-hour current-r7c",
-      "source": "rounds/moe-stack-confirm-r1/RESULTS.md"
+      "source": "moe-stack-confirm-r1/RESULTS.md"
     }
   },
   "acceptance": {
@@ -68,7 +68,7 @@
     "result": "PASS",
     "serving_after_teardown": false
   },
-  "extraction": "Absolute new measurements transcribed only from NUMBERS.md current-r7d section. No sealed reports, raw traffic, new benchmark or inferred stream statistics. Capture-only eager repair retained from the confirmation source; acceptance adds no speed measurement.",
+  "extraction": "Absolute new measurements transcribed only from the current-r7d section of the owner's measurement log. No sealed reports, raw traffic, new benchmark or inferred stream statistics. Capture-only eager repair retained from the confirmation source; acceptance adds no speed measurement.",
   "fixed_work": {
     "instrument": "agent_fixed_work.py",
     "tok_s": 133.8,
