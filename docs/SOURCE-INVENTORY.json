@@ -1,559 +1,559 @@
 [
   {
     "file": "patches/native/0001-ptr.patch",
-    "origin": "rounds/moe-trim-r1/patches/0001-ptr.patch",
+    "origin": "moe-trim-r1/patches/0001-ptr.patch",
     "license": "MIT",
     "sha256": "d9479e55f0b4573aa15c3b62aa6f367fe476a8c6d469cd9bf70b9fd0a72856a8"
   },
   {
     "file": "patches/native/0002-rowclamp.patch",
-    "origin": "rounds/moe-trim-r1/patches/0002-rowclamp.patch",
+    "origin": "moe-trim-r1/patches/0002-rowclamp.patch",
     "license": "MIT",
     "sha256": "1cc765f11f132d22559fa940b7deeb3744cbe94bff3f57b0556ee07af4c5e289"
   },
   {
     "file": "patches/native/0003-noclamp.patch",
-    "origin": "rounds/moe-trim-r1/patches/0003-noclamp.patch",
+    "origin": "moe-trim-r1/patches/0003-noclamp.patch",
     "license": "MIT",
     "sha256": "b6cb687570f88c6432bccc9d4834997f2dbbca19512eb5f44e0766391b829bbd"
   },
   {
     "file": "patches/native/0004-laneclamp.patch",
-    "origin": "rounds/moe-trim-r1/patches/0004-laneclamp.patch",
+    "origin": "moe-trim-r1/patches/0004-laneclamp.patch",
     "license": "MIT",
     "sha256": "d45ff7c3cb05b0d4da36561424c0b2a70b7f7fa3be1252ba3063378ad84c26d7"
   },
   {
     "file": "patches/native/0005-pitch.patch",
-    "origin": "rounds/moe-trim-r1/patches/0005-pitch.patch",
+    "origin": "moe-trim-r1/patches/0005-pitch.patch",
     "license": "MIT",
     "sha256": "63456bb2f38382f6bf823a7800a53faa8b39187b1d1512957316d2368b52650d"
   },
   {
     "file": "patches/native/0006-stores.patch",
-    "origin": "rounds/moe-trim-r1/patches/0006-stores.patch",
+    "origin": "moe-trim-r1/patches/0006-stores.patch",
     "license": "MIT",
     "sha256": "da9311671f50b31827c2118fd5557ac48e186d0173a5c63cb1cc1ca5a0ac35c8"
   },
   {
     "file": "patches/native/0007-fixed512.patch",
-    "origin": "rounds/moe-trim-r1/patches/0007-fixed512.patch",
+    "origin": "moe-trim-r1/patches/0007-fixed512.patch",
     "license": "MIT",
     "sha256": "bb25dc37fbbe31c274663d2053d4fc177867900d1da8cd4e8341ba3e8bd6f3b3"
   },
   {
     "file": "patches/native/0008-fixed640.patch",
-    "origin": "rounds/moe-trim-r1/patches/0008-fixed640.patch",
+    "origin": "moe-trim-r1/patches/0008-fixed640.patch",
     "license": "MIT",
     "sha256": "58c3daada939d588e9d89df0fe51dc01fdfade466a965144ed805bc04fe916ad"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax/__init__.py",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax/__init__.py",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax/__init__.py",
     "license": "MIT",
     "sha256": "ba0757324c80835850a5a1c23234b9a3a05cfe35b110225bf7142e76056c6eb5"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax/argmax.py",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax/argmax.py",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax/argmax.py",
     "license": "MIT",
     "sha256": "d3d7872f014c1d510e275841c98907b845e43ae3f380eba196bbaf42b3d63842"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax/eligibility.py",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax/eligibility.py",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax/eligibility.py",
     "license": "MIT",
     "sha256": "a59083257301b617ec982e208a63e6be9db8bfb5f277fca2854e40d257bf79b4"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax/hooks.py",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax/hooks.py",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax/hooks.py",
     "license": "MIT",
     "sha256": "b23d1f0591356c299006015a6d32ced84b0e8c0197b1260f1bc445fcb6789a35"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax/kernels.py",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax/kernels.py",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax/kernels.py",
     "license": "MIT",
     "sha256": "26e8ecea921bfb64c0bb1924f4dcf19aa111e611fc228fa36ecc824b024c3c90"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax-0.1.0.dist-info/METADATA",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax-0.1.0.dist-info/METADATA",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "e04e5e344a62f12c4ffd859f5349b13cd6488593e5f680b3a829dbfb41c1bdf3"
   },
   {
     "file": "docker/overlays/dsv41_lora_argmax-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/lora-argmax-r1/overlay/dsv41_lora_argmax-0.1.0.dist-info/entry_points.txt",
+    "origin": "lora-argmax-r1/overlay/dsv41_lora_argmax-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "edcc03ce32c6de0a89c713fc7d3c957c4aa332c764f8ce19ece798678d70e860"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/__init__.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/__init__.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/__init__.py",
     "license": "MIT",
     "sha256": "b01e54b14c8cd0ed37fad5abaa4db9bbaa97b0797cda091427246a15f7ca590d"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/config.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/config.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/config.py",
     "license": "MIT",
     "sha256": "d1b33d030b76c19793de7ff62d54798c5ae958c657e4a6214e4bef1912774769"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/contracts.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/contracts.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/contracts.py",
     "license": "MIT",
     "sha256": "71b2363a0a3ea073feeef4dd5ca867b1bd0f15287598adeb5b555b4b88d1d652"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/integration.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/integration.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/integration.py",
     "license": "MIT",
     "sha256": "513d19bd92d35528cb0d309cf1e36b69c161b0fe467da377bb457652ffbcfc3d"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/metadata-contract.json",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/metadata-contract.json",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/metadata-contract.json",
     "license": "MIT",
     "sha256": "6c80950b4446bc27bf528e16940c4c9c77147bd40251088ae4ded3fc2b510225"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/swa_meta.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/swa_meta.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/swa_meta.py",
     "license": "MIT",
     "sha256": "93783ef2dd9cafd108598710c69e7e08229b3186424d3ceefcf7639c1eab8717"
   },
   {
     "file": "docker/overlays/dsv41_attn_port/topk_glue.py",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port/topk_glue.py",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port/topk_glue.py",
     "license": "MIT",
     "sha256": "2063eeb5002124efb92263b0eba47828ff845fb01a2febd516e25c93d5e46353"
   },
   {
     "file": "docker/overlays/dsv41_attn_port-0.1.0.dist-info/METADATA",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port-0.1.0.dist-info/METADATA",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "ed37f529aa134607c02698a4e0641decc16168ea8f0c5de40ebf8c649268675d"
   },
   {
     "file": "docker/overlays/dsv41_attn_port-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/attn-port-r1/overlay/dsv41_attn_port-0.1.0.dist-info/entry_points.txt",
+    "origin": "attn-port-r1/overlay/dsv41_attn_port-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "090d33567df427732e30c8a1d5e596b5c4871eaa044f84004bf0f509b562db3a"
   },
   {
     "file": "docker/overlays/dsv41_attn_audit/__init__.py",
-    "origin": "rounds/stack-r2/overlay/dsv41_attn_audit/__init__.py",
+    "origin": "stack-r2/overlay/dsv41_attn_audit/__init__.py",
     "license": "MIT",
     "sha256": "ad75c3358e2c739c6a5d473b9664b4a21cbb6c8d9429b98c4d5f7faa90849689"
   },
   {
     "file": "docker/overlays/dsv41_attn_audit-0.1.0.dist-info/METADATA",
-    "origin": "rounds/stack-r2/overlay/dsv41_attn_audit-0.1.0.dist-info/METADATA",
+    "origin": "stack-r2/overlay/dsv41_attn_audit-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "942231ad6d871a3082f9b43760fdbee025ebce338e964ce7136d7f9e17656624"
   },
   {
     "file": "docker/overlays/dsv41_attn_audit-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/stack-r2/overlay/dsv41_attn_audit-0.1.0.dist-info/entry_points.txt",
+    "origin": "stack-r2/overlay/dsv41_attn_audit-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "99f03e9ec19f57a1196a8e4f5710604def6c496f3c001080a48ed0ff6c235ca4"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax/__init__.py",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax/__init__.py",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax/__init__.py",
     "license": "MIT",
     "sha256": "a3ba518079cb8bfe6911653df50e3632aefd98294862552c827351d180f6cb5b"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax/hooks.py",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax/hooks.py",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax/hooks.py",
     "license": "MIT",
     "sha256": "7718810d8fe458c8735ca29ad81f09848ec56c24dc2930c4cc41d67b731d89d5"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax/kernels.py",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax/kernels.py",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax/kernels.py",
     "license": "MIT",
     "sha256": "be345207c3062bc0923a92f32c9b0496a829baff490f569a997d0e1d392f849d"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax/shard.py",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax/shard.py",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax/shard.py",
     "license": "MIT",
     "sha256": "8910b7601cf97a769bb2c2e83a14c70909a3f6cad5ab5520ac1075c1d51cf5b9"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax-0.1.0.dist-info/METADATA",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax-0.1.0.dist-info/METADATA",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "5a69cd5fd2455decd29e48286b61767fb2981a6cce3a7a9355d95524b2ab33d0"
   },
   {
     "file": "docker/overlays/dsv41_draft_argmax-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/comm-r1/overlay/dsv41_draft_argmax-0.1.0.dist-info/entry_points.txt",
+    "origin": "comm-r1/overlay/dsv41_draft_argmax-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "ce334889cfad1120984a571bbe6bc4ce1259a6f6694d9405d9644e73badef5a5"
   },
   {
     "file": "docker/overlays/dsv41_rowstats/__init__.py",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats/__init__.py",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats/__init__.py",
     "license": "MIT",
     "sha256": "be698361c13421cf5b10a4166a92cf5148ff08512ff8ea45ed51e4439c91752b"
   },
   {
     "file": "docker/overlays/dsv41_rowstats/equivalence.py",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats/equivalence.py",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats/equivalence.py",
     "license": "MIT",
     "sha256": "817b2a8bed540187eef09758f3b5eac215444231fb21cd2fc53344633ba6baec"
   },
   {
     "file": "docker/overlays/dsv41_rowstats/hooks.py",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats/hooks.py",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats/hooks.py",
     "license": "MIT",
     "sha256": "fda238444c46378311d8f255aa7f58aaa5107c48de239c9d1dfe8eb8fdcdef21"
   },
   {
     "file": "docker/overlays/dsv41_rowstats/lean.py",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats/lean.py",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats/lean.py",
     "license": "MIT",
     "sha256": "cd27c8349efc202e706ec878ae2bf3370db65d18f39ae4f1161dd8442f261fc1"
   },
   {
     "file": "docker/overlays/dsv41_rowstats-0.1.0.dist-info/METADATA",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats-0.1.0.dist-info/METADATA",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "2f7a8a728961e72f17692ceb826424d8edf7a2a29ce791ccfecfbefdb31cde65"
   },
   {
     "file": "docker/overlays/dsv41_rowstats-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/rowstats-r1/overlay/dsv41_rowstats-0.1.0.dist-info/entry_points.txt",
+    "origin": "rowstats-r1/overlay/dsv41_rowstats-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "3324e073c5f9dd32a80c7adfb5bfbb8a00f1f7175ceb039a97c1d4827917e540"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica/__init__.py",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica/__init__.py",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica/__init__.py",
     "license": "MIT",
     "sha256": "df1edee0ac6343110ea64f9e4f75b6d15c7649d324189b3669eff9bab5f76cac"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica/config.py",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica/config.py",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica/config.py",
     "license": "MIT",
     "sha256": "a6f43049874d9198997b34fd74a4c78ee5f4bf2f63a523c8baa0e7c736b459a5"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica/hooks.py",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica/hooks.py",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica/hooks.py",
     "license": "MIT",
     "sha256": "c1e72aea531d3321d09a78a5a63114ebdcea8edc759186700b9e31a5c6e28379"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica/replica.py",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica/replica.py",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica/replica.py",
     "license": "MIT",
     "sha256": "953330a809574dfca18f25b2358673268c80ffcc42173bee5dcfaad1b4e3e96d"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica/reviewed.py",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica/reviewed.py",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica/reviewed.py",
     "license": "MIT",
     "sha256": "1e5b62de40d29e2f985af9394150779f5b7c9460fb7a7c31b226ab3136b2ecad"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica-0.1.0.dist-info/METADATA",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica-0.1.0.dist-info/METADATA",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "9341762a9e899fa97996a71c9ab249892c9f9c8925573b183ea444a48fcd5169"
   },
   {
     "file": "docker/overlays/dsv41_wkv_replica-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/wkv-replica-r1/overlay/dsv41_wkv_replica-0.1.0.dist-info/entry_points.txt",
+    "origin": "wkv-replica-r1/overlay/dsv41_wkv_replica-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "65df06f1b395c9c8fddcb90c9be1473d4a87541c6cffbb9a14dc264926f93523"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse/__init__.py",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/__init__.py",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/__init__.py",
     "license": "MIT",
     "sha256": "b579d8bc743d968e94b01513f74c4282dc36407bbe553bdb3d1ae1400efba79e"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse/hooks.py",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/hooks.py",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/hooks.py",
     "license": "MIT",
     "sha256": "a64fba7e737ae266fd7e1126c99e996970da476d7e5674352ee9ec4ebdb22d4d"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse/kernel.py",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/kernel.py",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/kernel.py",
     "license": "MIT",
     "sha256": "04999fb24c0e0ea76f123feaed90ebe7df5f0b0b8f2ca015fcd58f7c1710dc6c"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse/prep.py",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/prep.py",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse/prep.py",
     "license": "MIT",
     "sha256": "2cf99ce189817f3a053ec9dabbb8aee9f5ec24b7b21eb274d7fe76dfa548dc50"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse-0.1.0.dist-info/METADATA",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse-0.1.0.dist-info/METADATA",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "3a9d8a097fd56a73f5402075470b64febffdfa1be23a6ecbca12b493ec215f5a"
   },
   {
     "file": "docker/overlays/dsv41_dispatch_fuse-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/dispatch-fuse-r1/overlay/dsv41_dispatch_fuse-0.1.0.dist-info/entry_points.txt",
+    "origin": "dispatch-fuse-r1/overlay/dsv41_dispatch_fuse-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "f8733ae45eaa1c595b1061872b92f16bff5513e7804cac36cde17517a128403c"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/__init__.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/__init__.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/__init__.py",
     "license": "MIT",
     "sha256": "2bd74c7617333491d0cc90ece5b8c463b2af28f3f39f5f26225cf85c92e25154"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/dense.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/dense.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/dense.py",
     "license": "MIT",
     "sha256": "97c442c74864272002e96ea6c2f82f9f09d1cb84f3e17ff7d5ef8e08947fe35a"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/draft.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/draft.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/draft.py",
     "license": "MIT",
     "sha256": "afea7dbd04870c883be5ed6a566caaef631bfe1f5afa54b182425809dcfd1904"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/fused_rank1.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/fused_rank1.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/fused_rank1.py",
     "license": "MIT",
     "sha256": "5e4188e153b177faf85dfbb386a5d7e3ac5844b834eae467a2b8f192ddc0bce5"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/graphs.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/graphs.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/graphs.py",
     "license": "MIT",
     "sha256": "14462e8fdf163492d229e227e307aa3970def28841cf147835d95814ed541ec9"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7/hooks.py",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7/hooks.py",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7/hooks.py",
     "license": "MIT",
     "sha256": "8d5052dd2cf79616625ad2d8cd75548918e3f1ff445fe33d82850f102956014a"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/METADATA",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/METADATA",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "sha256": "3d2e274978731349010b92e0ccafb64ce9a7d655b30970847fc599f45c23c08d"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/entry_points.txt",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "sha256": "6d20280d8145dbcfe56404d318571df49017bace26d881b4a8db84421ba71279"
   },
   {
     "file": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/top_level.txt",
-    "origin": "rounds/ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/top_level.txt",
+    "origin": "ablit-r7-r1/overlay/dsv41_ablit_r7-0.1.0.dist-info/top_level.txt",
     "license": "MIT",
     "sha256": "6982eea5bc58845537a0554f3e0d2bbd62e4168aaaf530dfdf6b0974caf21e9f"
   },
   {
     "file": "docker/overlays/vllm_exl3/__init__.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/__init__.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/__init__.py",
     "license": "AGPL-3.0-only",
     "sha256": "f2398a243040493136aa46e44d8c04c1612da22e0af275f163aa0ea2779c77f7"
   },
   {
     "file": "docker/overlays/vllm_exl3/ats_alias.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/ats_alias.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/ats_alias.py",
     "license": "AGPL-3.0-only",
     "sha256": "15fa59d065a7a5bfd704c678ee050b775e69e861c87865196d072391d068d571"
   },
   {
     "file": "docker/overlays/vllm_exl3/bf16_madv_compat.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/bf16_madv_compat.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/bf16_madv_compat.py",
     "license": "AGPL-3.0-only",
     "sha256": "cf6420fe402ae020cce8127aa4695c59078bccb333b5adaaaac9ba85fb9f6fe1"
   },
   {
     "file": "docker/overlays/vllm_exl3/coop_kernel.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/coop_kernel.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/coop_kernel.py",
     "license": "AGPL-3.0-only",
     "sha256": "e039ba5cccfe8ea889d54264dd8215cbeef7a253707bd66c34117ffb38331f20"
   },
   {
     "file": "docker/overlays/vllm_exl3/cpu_offload.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/cpu_offload.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/cpu_offload.py",
     "license": "AGPL-3.0-only",
     "sha256": "f1765f3c877fd547b1340eb1663e1cc4fd728eeefb99a46d2ca15fa25b50a2c4"
   },
   {
     "file": "docker/overlays/vllm_exl3/deepseek_v41.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/deepseek_v41.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/deepseek_v41.py",
     "license": "AGPL-3.0-only",
     "sha256": "79ba8eb474dbfcacfe6211bf041affd575a62261045aaf20fc637804195f6343"
   },
   {
     "file": "docker/overlays/vllm_exl3/dequant.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/dequant.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/dequant.py",
     "license": "AGPL-3.0-only",
     "sha256": "c0b24b26129eb2281d0de14aaf484abbe947be01fb80b7f3e7de0ed9974aa671"
   },
   {
     "file": "docker/overlays/vllm_exl3/exl3.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/exl3.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/exl3.py",
     "license": "AGPL-3.0-only",
     "sha256": "ea590cbcccb30f9b51b87cc2b5653d928b0b3bac4397d82f2dd2a9c3a8562dde"
   },
   {
     "file": "docker/overlays/vllm_exl3/k78_compat.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/k78_compat.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/k78_compat.py",
     "license": "AGPL-3.0-only",
     "sha256": "cc0df4be698905423402cff59c1defc326e4aa1d89bbc1c05d0a35c55c091a98"
   },
   {
     "file": "docker/overlays/vllm_exl3/mixed_k_guard.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/mixed_k_guard.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/mixed_k_guard.py",
     "license": "AGPL-3.0-only",
     "sha256": "305802356c3ea695150d7a256f71552d1caabdf2c0889139d63006c4c905f4e5"
   },
   {
     "file": "docker/overlays/vllm_exl3/physical_k_compat.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/physical_k_compat.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/physical_k_compat.py",
     "license": "AGPL-3.0-only",
     "sha256": "8f37cf7413c41b4cff134cb00013cfaca2620a329f728bb6093d02db8fe65676"
   },
   {
     "file": "docker/overlays/vllm_exl3/prefill_policy.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/prefill_policy.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/prefill_policy.py",
     "license": "AGPL-3.0-only",
     "sha256": "0504f737127e639cc7751b9880b325915b3a6cbaac9d9f6bcbffe8a35fe2a637"
   },
   {
     "file": "docker/overlays/vllm_exl3/route_stats.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/route_stats.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/route_stats.py",
     "license": "AGPL-3.0-only",
     "sha256": "93384c7cebb22dfc5fcd7c44ee064b2579a80f3530743a7348c08a917189e5c5"
   },
   {
     "file": "docker/overlays/vllm_exl3/runtime_policy.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/runtime_policy.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/runtime_policy.py",
     "license": "AGPL-3.0-only",
     "sha256": "4092c56f5f873d36f8ec07a8e054ed2e5f95c414b3bca384f7f694f4a9004137"
   },
   {
     "file": "docker/overlays/vllm_exl3/tc_moe_hook.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tc_moe_hook.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tc_moe_hook.py",
     "license": "AGPL-3.0-only",
     "sha256": "41f5894553591457b200499f923c5b9bfb824caf1a6955fa6cdf6c76831f63ff"
   },
   {
     "file": "docker/overlays/vllm_exl3/tensor_metadata.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tensor_metadata.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tensor_metadata.py",
     "license": "AGPL-3.0-only",
     "sha256": "96a8c1b70e6fb32aa467eb0ecb6741f6ef58ba4c507a9cd4a0204a60eae7481a"
   },
   {
     "file": "docker/overlays/vllm_exl3/tensor_mixed_k.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tensor_mixed_k.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tensor_mixed_k.py",
     "license": "AGPL-3.0-only",
     "sha256": "b0f93f3e7ab35602da6dc86644d119d60b9a68cb6f2de96b19f9f12bf2f26353"
   },
   {
     "file": "docker/overlays/vllm_exl3/tp_geometry_compat.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tp_geometry_compat.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/tp_geometry_compat.py",
     "license": "AGPL-3.0-only",
     "sha256": "352f75fc402d52e509a6f9d1ddfa6d5eaddf8fb4cd2da3aab1500118d095dfb9"
   },
   {
     "file": "docker/overlays/vllm_exl3/uva_offload.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/uva_offload.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/uva_offload.py",
     "license": "AGPL-3.0-only",
     "sha256": "f8ea7047a1a3e80b2b3e5acb76d05475946f788641caf480f30ee23104b9bbf1"
   },
   {
     "file": "docker/overlays/vllm_exl3/v41_context.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/v41_context.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/v41_context.py",
     "license": "AGPL-3.0-only",
     "sha256": "f0b0ad2390caa729aa49b72211e899c696d055d558de13c4856ba8a936bd4add"
   },
   {
     "file": "docker/overlays/vllm_exl3/worker_parity.py",
-    "origin": "rounds/fastloop-r1/in/f760-capture-sources/files/vllm_exl3/worker_parity.py",
+    "origin": "fastloop-r1/in/f760-capture-sources/files/vllm_exl3/worker_parity.py",
     "license": "AGPL-3.0-only",
     "sha256": "19691588c435ba149e719060ed04aca099d78178774531ba5cd7f9e66e4986f0"
   },
   {
     "file": "patches/splitk/0001-splitk-numerics-variants.patch",
-    "origin": "rounds/splitk-numerics-r1/0001-splitk-numerics-variants.patch",
+    "origin": "splitk-numerics-r1/0001-splitk-numerics-variants.patch",
     "license": "Apache-2.0",
     "sha256": "279522c240b9d08ddc99836c98c401e0461b1f177284d531cdf9dd78fba623ca"
   },
   {
     "file": "docker/overlays/dsv41_depth/__init__.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/__init__.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/__init__.py",
     "license": "Apache-2.0",
     "sha256": "6c6ec57de9f82ef42d82760f144a4571cb16b3cd6de33aaa7aa9fd65e8ab1fa1"
   },
   {
     "file": "docker/overlays/dsv41_depth/confidence.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/confidence.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/confidence.py",
     "license": "Apache-2.0",
     "sha256": "fa2dd1c3763d24087caf64242b09466f1890e124fb3192a82d5a70a4a7c8e647"
   },
   {
     "file": "docker/overlays/dsv41_depth/config.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/config.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/config.py",
     "license": "Apache-2.0",
     "sha256": "aaed4da1c771b23ecc4d0d6fd205004ca10f35add8fa3318f1768e7792f2e10f"
   },
   {
     "file": "docker/overlays/dsv41_depth/decision.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/decision.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/decision.py",
     "license": "Apache-2.0",
     "sha256": "fc4c8c4fa261123b15741373c35632ca6e7a00f9065dded35137fe4a7f6cfa72"
   },
   {
     "file": "docker/overlays/dsv41_depth/host_rule.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/host_rule.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/host_rule.py",
     "license": "Apache-2.0",
     "sha256": "477b46dabf70c2e0fb81bd2610402fa717a86a98720066b487600da3f5dc2fd7"
   },
   {
     "file": "docker/overlays/dsv41_depth/policy.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/policy.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/policy.py",
     "license": "Apache-2.0",
     "sha256": "decdf7bc2a059823571503a8b6edf358dd19c14db5d01174c8bf2e73760fe4e3"
   },
   {
     "file": "docker/overlays/dsv41_depth/scheduler.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_depth/scheduler.py",
+    "origin": "moe-gap-r2/src/dsv41_depth/scheduler.py",
     "license": "Apache-2.0",
     "sha256": "82c0a5ac5dc766a20b459699326e04bf2091183c281126a162e26e66e26ab843"
   },
   {
     "file": "docker/overlays/vllm/utils/dsv41_row_mask.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_row_mask.py",
+    "origin": "moe-gap-r2/src/dsv41_row_mask.py",
     "license": "Apache-2.0",
     "sha256": "50abe80da1499f61cbc43388564a709897180ffb6f6a951b34e952dabe861e2c"
   },
   {
     "file": "docker/overlays/vllm/utils/dsv41_row_mask_kernels.py",
-    "origin": "rounds/moe-gap-r2/src/dsv41_row_mask_kernels.py",
+    "origin": "moe-gap-r2/src/dsv41_row_mask_kernels.py",
     "license": "Apache-2.0",
     "sha256": "5e3b00541d8e9dbab5cafca7fff1d2bca9326a5f44e92d5111e66ca54a787f7b"
   },
   {
     "file": "config/calibrated-depth.json",
-    "origin": "rounds/moe-gap-r2/policy/morrowmake-v1.0.2.json",
+    "origin": "moe-gap-r2/policy/morrowmake-v1.0.2.json",
     "license": "Apache-2.0",
     "sha256": "ca870638c4d333e1d6350e3a5b9f06aa1c0427c47feed020728f7faa9e5197ab"
   },
@@ -601,168 +601,168 @@
   },
   {
     "file": "docker/overlays/dsv41_moe_stack/__init__.py",
-    "origin": "rounds/moe-stack-confirm-r1/overlay/dsv41_moe_stack/__init__.py",
+    "origin": "moe-stack-confirm-r1/overlay/dsv41_moe_stack/__init__.py",
     "license": "MIT",
     "source_commit": "e9452f33ce9b82447c1a05eda77fff353b202f61",
     "sha256": "d9486da63c4f9dadc14e2030c286be1edc5f4f12b97ae04f7159abbbd04b8732"
   },
   {
     "file": "docker/overlays/dsv41_moe_stack/stack_plugin.py",
-    "origin": "rounds/moe-stack-confirm-r1/overlay/dsv41_moe_stack/stack_plugin.py",
+    "origin": "moe-stack-confirm-r1/overlay/dsv41_moe_stack/stack_plugin.py",
     "license": "MIT",
     "source_commit": "8a44b36ee5fd81ae0ae2f0fa9f50cbb4908a56be",
     "sha256": "9d690095d00d06ba80ddc7cf90ab3fbad2c662af9e13395e0d4298424d7dc894"
   },
   {
     "file": "docker/overlays/dsv41_moe_stack-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/moe-stack-confirm-r1/overlay/dsv41_moe_stack-0.1.0.dist-info/entry_points.txt",
+    "origin": "moe-stack-confirm-r1/overlay/dsv41_moe_stack-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "source_commit": "1602c2d8af605f0baed4de263e7cbff29e288402",
     "sha256": "86926f395a05ab98607ffe78c190f62f4646db8be6bd4270e6f201367075d824"
   },
   {
     "file": "docker/overlays/dsv41_moe_stack-0.1.0.dist-info/METADATA",
-    "origin": "rounds/moe-stack-confirm-r1/overlay/dsv41_moe_stack-0.1.0.dist-info/METADATA",
+    "origin": "moe-stack-confirm-r1/overlay/dsv41_moe_stack-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "source_commit": "1602c2d8af605f0baed4de263e7cbff29e288402",
     "sha256": "62dfc81b47bbbc76f0147446e4c1a3f7c8ec3c008bfcc22006c99974166b04d4"
   },
   {
     "file": "docker/overlays/stack-code/stack_runtime.py",
-    "origin": "rounds/moe-stack-live-r1/stack_runtime.py",
+    "origin": "moe-stack-live-r1/stack_runtime.py",
     "license": "MIT",
     "source_commit": "fcca55da2810d1311c52a4b39182ca5a2d1eef50",
     "sha256": "5afaeceb489c76739b4f33e8993a4cfafc62b37e6910564253627bb9b106afec"
   },
   {
     "file": "docker/overlays/stack-rounds/moe-rows-family-r1/common.py",
-    "origin": "rounds/moe-rows-family-r1/common.py",
+    "origin": "moe-rows-family-r1/common.py",
     "license": "MIT",
     "source_commit": "bfb423532b113e57a29bea069e36b60bb1b3e901",
     "sha256": "85e339361c4e25ffc207eb93f751515dc1278530524c12ce86831fc8b2c2ab37"
   },
   {
     "file": "docker/overlays/stack-rounds/moe-rows-family-r1/build.py",
-    "origin": "rounds/moe-rows-family-r1/build.py",
+    "origin": "moe-rows-family-r1/build.py",
     "license": "MIT",
     "source_commit": "3b0db24d48cc9cbf3ca7254e372409baf907faae",
     "sha256": "b04ab9fe49b5577b5c107c24bad41831f2c86f4024c0d20625d827166661c271"
   },
   {
     "file": "docker/overlays/stack-rounds/moe-k2-fixed16-r1/common.py",
-    "origin": "rounds/moe-k2-fixed16-r1/common.py",
+    "origin": "moe-k2-fixed16-r1/common.py",
     "license": "MIT",
     "source_commit": "2a6749008e6d0c7f1ec792b3e913471f6ea26632",
     "sha256": "0440f90a2259fc6991a6c14461cf72403c4dc3bb9a570e892cb8af6dca9a7b5c"
   },
   {
     "file": "docker/overlays/stack-rounds/moe-k2-fixed16-r1/build.py",
-    "origin": "rounds/moe-k2-fixed16-r1/build.py",
+    "origin": "moe-k2-fixed16-r1/build.py",
     "license": "MIT",
     "source_commit": "2a6749008e6d0c7f1ec792b3e913471f6ea26632",
     "sha256": "0db254856d3d1dbae58e583d7fa94ab74ece77e46f32c4b94c7922bb6fb8d550"
   },
   {
     "file": "docker/overlays/stack-rounds/c8-moe24-r1/common.py",
-    "origin": "rounds/c8-moe24-r1/common.py",
+    "origin": "c8-moe24-r1/common.py",
     "license": "MIT",
     "source_commit": "ce698941f79a46fdf558cd6dd0ddade2c3e92d7a",
     "sha256": "131c501155904b1fc8be42dfa7a7362148776dcc305cab9257a97b59c0a3ac10"
   },
   {
     "file": "docker/overlays/stack-rounds/c8-moe24-r1/build.py",
-    "origin": "rounds/c8-moe24-r1/build.py",
+    "origin": "c8-moe24-r1/build.py",
     "license": "MIT",
     "source_commit": "ce698941f79a46fdf558cd6dd0ddade2c3e92d7a",
     "sha256": "9b634eecf20ff747222ea17d57ee1e9dc0e0464b938713a00eae855156c67ee2"
   },
   {
     "file": "docker/overlays/dsv41_prefill_7b/__init__.py",
-    "origin": "rounds/current-r7e-r1/overlay/dsv41_prefill_7b/__init__.py",
+    "origin": "current-r7e-r1/overlay/dsv41_prefill_7b/__init__.py",
     "license": "MIT",
     "source_commit": "9aff522d77f8df5f70dea111c22d00d3380c10af",
     "sha256": "33c7065b10aa12b6a2bfd8cc8deb5c028a9af692d6758acb64d004276aae92da"
   },
   {
     "file": "docker/overlays/dsv41_prefill_7b-0.1.0.dist-info/METADATA",
-    "origin": "rounds/current-r7e-r1/overlay/dsv41_prefill_7b-0.1.0.dist-info/METADATA",
+    "origin": "current-r7e-r1/overlay/dsv41_prefill_7b-0.1.0.dist-info/METADATA",
     "license": "MIT",
     "source_commit": "9aff522d77f8df5f70dea111c22d00d3380c10af",
     "sha256": "984b4a711cdc633a184cc3aeab79e50dd5160ff3a5983bb53ec9a6b601771289"
   },
   {
     "file": "docker/overlays/dsv41_prefill_7b-0.1.0.dist-info/entry_points.txt",
-    "origin": "rounds/current-r7e-r1/overlay/dsv41_prefill_7b-0.1.0.dist-info/entry_points.txt",
+    "origin": "current-r7e-r1/overlay/dsv41_prefill_7b-0.1.0.dist-info/entry_points.txt",
     "license": "MIT",
     "source_commit": "9aff522d77f8df5f70dea111c22d00d3380c10af",
     "sha256": "b9f563bf4ca6bed8338e6a62215df8e6e015751096b9b94eabdfd925870f8b5d"
   },
   {
     "file": "docker/overlays/prefill-code/prefill_7b_candidate.py",
-    "origin": "rounds/prefill-7b-r7d-r1/qv_candidate.py",
+    "origin": "prefill-7b-r7d-r1/qv_candidate.py",
     "license": "MIT",
     "source_commit": "ce7916785b71b9890072ce5bf39c864d3110905e",
     "sha256": "60078ba873360e513820fcafc68b561ed3e908c63e6ddb3539ad5ca7535eb1e0"
   },
   {
     "file": "docker/overlays/prefill-code/borrowed_workspace.py",
-    "origin": "rounds/prefill-7b-r7d-r1/borrowed_workspace.py",
+    "origin": "prefill-7b-r7d-r1/borrowed_workspace.py",
     "license": "MIT",
     "source_commit": "ce7916785b71b9890072ce5bf39c864d3110905e",
     "sha256": "9a20b1413fdc1c0cf940cb36bdc5c56da743c22cfbd4ef42ac5a035ab26ded18"
   },
   {
     "file": "docker/overlays/prefill-code/prefill_7b_owner.py",
-    "origin": "rounds/prefill-qv-r1/qv_candidate.py",
+    "origin": "prefill-qv-r1/qv_candidate.py",
     "license": "MIT",
     "source_commit": "c21f02811cb6534ed6ab56b3918a6f618efa968b",
     "sha256": "7705bab977a1573d16fef5823907e06afdc510b3b4bc024a0e968483d4347c45"
   },
   {
     "file": "docker/overlays/prefill-code/graph_policy.py",
-    "origin": "rounds/prefill-qv-r1/graph_policy.py",
+    "origin": "prefill-qv-r1/graph_policy.py",
     "license": "MIT",
     "source_commit": "c21f02811cb6534ed6ab56b3918a6f618efa968b",
     "sha256": "e91eae5481c9788e197f759cfe3ba4496270deca480f0b13c291d1584c91e031"
   },
   {
     "file": "docker/overlays/prefill-code/stack_identity_owner.py",
-    "origin": "rounds/indexer-bounded-confirm3/qv_candidate.py",
+    "origin": "indexer-bounded-confirm3/qv_candidate.py",
     "license": "MIT",
     "source_commit": "9cb7bd36605051bb6adaf4bfea8a6cb719e9286c",
     "sha256": "2806c25bfd3d80c73c9a9e19171dc0a41a0e36a7ef6aeb3b7c708784beb2005a"
   },
   {
     "file": "docker/overlays/prefill-code/r7b_identity.py",
-    "origin": "rounds/current-r7b-r1/qv_candidate.py",
+    "origin": "current-r7b-r1/qv_candidate.py",
     "license": "MIT",
     "source_commit": "84c0593374d66a454a8677288fa5e067969dec59",
     "sha256": "a30f3ee23b48011b7fb4a56f7969305432d6b758630d42208a11450ebb6633e7"
   },
   {
     "file": "docker/overlays/prefill-bitwise/runtime.py",
-    "origin": "rounds/bitwise-prefill-r1/runtime.py",
+    "origin": "bitwise-prefill-r1/runtime.py",
     "license": "MIT",
     "source_commit": "a221d3f4fe2eeca99aa57a7e79eecc1a461fc02a",
     "sha256": "bfd06542ddfadecf80f7560cfa17d4a4ec18cfbfc3f5abc2a0549de253e281e7"
   },
   {
     "file": "docker/overlays/prefill-bitwise/layers.py",
-    "origin": "rounds/bitwise-prefill-r1/layers.py",
+    "origin": "bitwise-prefill-r1/layers.py",
     "license": "Apache-2.0",
     "source_commit": "6e12df5406a1a6c05183e50e49a92adfaf610d03",
     "sha256": "728c820ebe4f7cdcfa2a8f43fb2deeeb225fd71a3c8f1bc7c81259c327d822d9"
   },
   {
     "file": "docker/overlays/prefill-bitwise/common.py",
-    "origin": "rounds/bitwise-prefill-r1/common.py",
+    "origin": "bitwise-prefill-r1/common.py",
     "license": "MIT",
     "source_commit": "4fd0e397de2dc64fdaa2c2d7921af003380a06df",
     "sha256": "eb296627bf6790003d4303d89cef9227fb685725ad60f6d40bf784a1df1d71d7"
   },
   {
     "file": "docker/overlays/prefill-bitwise/prefetch.py",
-    "origin": "rounds/bitwise-prefill-r1/prefetch.py",
+    "origin": "bitwise-prefill-r1/prefetch.py",
     "license": "MIT",
     "source_commit": "ce32dde419f88dad330a89f94fa470f685db53a8",
     "sha256": "51f9111f534f6f5554aa23178d0d667ee351785c74bf5c82f0892b9ab540c7ce"
@@ -2211,245 +2211,245 @@
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/Dockerfile",
-    "origin": "rounds/moe-capmap-1b-r1/Dockerfile",
+    "origin": "moe-capmap-1b-r1/Dockerfile",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "MIT",
     "sha256": "4120b36e1aac0cba939a58866d68a7b6da76db1383d79f107ed6f0bb9e343333"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/build.sh",
-    "origin": "rounds/moe-capmap-1b-r1/build.sh",
+    "origin": "moe-capmap-1b-r1/build.sh",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "MIT",
     "sha256": "4d4b4f556d94bc87de29bd855cf7c739f06d8edefd49830d788777ff17637e55"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/install.py",
-    "origin": "rounds/moe-capmap-1b-r1/install.py",
+    "origin": "moe-capmap-1b-r1/install.py",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "MIT",
     "sha256": "725890690a826e916465d88d85074e56db2e845a2ebc72fb38a51776beba2ff2"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/plugin.patch",
-    "origin": "rounds/moe-capmap-1b-r1/plugin.patch",
+    "origin": "moe-capmap-1b-r1/plugin.patch",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "Apache-2.0 and AGPL-3.0-only",
     "sha256": "1a7c52df158adc5e4a12f2fe8ad6b03c784ce1dbfe551c42ebe329dcdc7b4262"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/src/moe_capmap.py",
-    "origin": "rounds/moe-capmap-1b-r1/src/moe_capmap.py",
+    "origin": "moe-capmap-1b-r1/src/moe_capmap.py",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "AGPL-3.0-only",
     "sha256": "13467fa69f8f9e6b96081bece4688714987e840769e169e681630cbd6874b2be"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/src/moe_prefill.cu",
-    "origin": "rounds/moe-capmap-1b-r1/src/moe_prefill.cu",
+    "origin": "moe-capmap-1b-r1/src/moe_prefill.cu",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "Apache-2.0",
     "sha256": "9d93698c38e36cbf7063d16704e5c540af72d1c49d920cda009d3ec65e74d186"
   },
   {
     "file": "docker/r18g/03-moe-capmap-1b/src/moe_prefill_try.cu",
-    "origin": "rounds/moe-capmap-1b-r1/src/moe_prefill_try.cu",
+    "origin": "moe-capmap-1b-r1/src/moe_prefill_try.cu",
     "source_commit": "e54a917d9491cfdeb3c88e283b073899ed1df125",
     "license": "Apache-2.0",
     "sha256": "cda73642ceaefa065cc50f9ebd4ec32cadd768dfeb6f4dc16d9036fbf2ce9251"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/Dockerfile",
-    "origin": "rounds/k4-tc-r0/Dockerfile",
+    "origin": "k4-tc-r0/Dockerfile",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "b6c142bb6bed01c5dabdf46d6185969c9c932ad778a02fba30e33078720d12ca"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/build.sh",
-    "origin": "rounds/k4-tc-r0/build.sh",
+    "origin": "k4-tc-r0/build.sh",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "d292db37a7d6d2c1388969a769d95c0cfdc78115d072fe16c19aa4a176a77019"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/.dockerignore",
-    "origin": "rounds/k4-tc-r0/.dockerignore",
+    "origin": "k4-tc-r0/.dockerignore",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "071469b4ed2afdff9369f69649c9e61208435113439341acea125ca6e2099a0e"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/install.py",
-    "origin": "rounds/k4-tc-r0/install.py",
+    "origin": "k4-tc-r0/install.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "900f49eceddb3fe26035c6c8048649202c60aa066f531dd56489397d3129b8ef"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/gates.py",
-    "origin": "rounds/k4-tc-r0/gates.py",
+    "origin": "k4-tc-r0/gates.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "be9c6351666a93a31b01bc7768c9f9ed3d2c24a92c2b5dd96c6216c8bc927b5d"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/ptxas_report.py",
-    "origin": "rounds/k4-tc-r0/ptxas_report.py",
+    "origin": "k4-tc-r0/ptxas_report.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "6faf9171a4ac47260264e385531db1a56715558d8b4879ae20fa2987faf9d081"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/tile.py",
-    "origin": "rounds/k4-tc-r0/tile.py",
+    "origin": "k4-tc-r0/tile.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "ae7c73ed158dce76b520908f5da4d6c249db4da012cefa53e3a3b9895b1d1944"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu",
-    "origin": "rounds/k4-tc-r0/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu",
+    "origin": "k4-tc-r0/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_prefill.cu",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "e770d8e0ba0eb53851c019bc3a0b97a8f9e9a87425bc0550cfade40af3032829"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
-    "origin": "rounds/k4-tc-r0/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
+    "origin": "k4-tc-r0/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "130275252491c5cde62a892498a826af77a8fa17b67472868d2c918616033adf"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
-    "origin": "rounds/k4-tc-r0/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "origin": "k4-tc-r0/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "bfd718f9d64dfd7d09215c4af4f411c64f6979376ae36e8489df5a75183b07f7"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/src/opt/prefill-bitwise/layers.py",
-    "origin": "rounds/k4-tc-r0/src/opt/prefill-bitwise/layers.py",
+    "origin": "k4-tc-r0/src/opt/prefill-bitwise/layers.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "0f90cb41187e7f8835e5b43e111ad0dabf60e6ee6f59477c831d03f959fd14d8"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/patches/01-moe_prefill.cu.patch",
-    "origin": "rounds/k4-tc-r0/patches/01-moe_prefill.cu.patch",
+    "origin": "k4-tc-r0/patches/01-moe_prefill.cu.patch",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "8722467c939751a8ec963d85a4b95aa01a5bfbab57cd6e58cffae12e503db590"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/patches/02-moe_prefill_try.cu.patch",
-    "origin": "rounds/k4-tc-r0/patches/02-moe_prefill_try.cu.patch",
+    "origin": "k4-tc-r0/patches/02-moe_prefill_try.cu.patch",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "b77df73f91bd491bc18bdcb57b23b5a5706a36eaed75f978668310f64af489f1"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/patches/03-tc_moe_hook.py.patch",
-    "origin": "rounds/k4-tc-r0/patches/03-tc_moe_hook.py.patch",
+    "origin": "k4-tc-r0/patches/03-tc_moe_hook.py.patch",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "baa55a4a10a218f2648750109f87995df3f9c3869e8ac1e3a5e46a30f3a8ea7b"
   },
   {
     "file": "docker/r18g/04-k4-tc-r1/patches/04-layers.py.patch",
-    "origin": "rounds/k4-tc-r0/patches/04-layers.py.patch",
+    "origin": "k4-tc-r0/patches/04-layers.py.patch",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "Apache-2.0",
     "sha256": "84f93029835edf53cd62a924b178dc212c32972d01f242b0912c556cc7002fe5"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/Dockerfile",
-    "origin": "rounds/k4-tc-r0/pr3/Dockerfile",
+    "origin": "k4-tc-r0/pr3/Dockerfile",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "MIT",
     "sha256": "64242d604668806105b825535b9d4d331b8a3f72ebd40af7e3c233fd6c617f68"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/install.py",
-    "origin": "rounds/k4-tc-r0/install.py",
+    "origin": "k4-tc-r0/install.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "900f49eceddb3fe26035c6c8048649202c60aa066f531dd56489397d3129b8ef"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/gates.py",
-    "origin": "rounds/k4-tc-r0/gates.py",
+    "origin": "k4-tc-r0/gates.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "be9c6351666a93a31b01bc7768c9f9ed3d2c24a92c2b5dd96c6216c8bc927b5d"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/ptxas_report.py",
-    "origin": "rounds/k4-tc-r0/ptxas_report.py",
+    "origin": "k4-tc-r0/ptxas_report.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "6faf9171a4ac47260264e385531db1a56715558d8b4879ae20fa2987faf9d081"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/tile.py",
-    "origin": "rounds/k4-tc-r0/tile.py",
+    "origin": "k4-tc-r0/tile.py",
     "source_commit": "ce6874bd70575c9d97c208ce16092a330d0f3a99",
     "license": "MIT",
     "sha256": "ae7c73ed158dce76b520908f5da4d6c249db4da012cefa53e3a3b9895b1d1944"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/install.py",
-    "origin": "rounds/k4-tc-r0/pr3/install.py",
+    "origin": "k4-tc-r0/pr3/install.py",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "MIT",
     "sha256": "81a20a5de4c71dd3433e37fec38656c365792c1b832761d64ba035575b3e6151"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/lanes.py",
-    "origin": "rounds/k4-tc-r0/pr3/lanes.py",
+    "origin": "k4-tc-r0/pr3/lanes.py",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "MIT",
     "sha256": "7b43141c4e1c638e7cd87cf349aa5ff214f07b43f4e40c6f1c7bc334f2bd32dd"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/gates_v2.py",
-    "origin": "rounds/k4-tc-r0/pr3/gates_v2.py",
+    "origin": "k4-tc-r0/pr3/gates_v2.py",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "MIT",
     "sha256": "326743faac82862fead7aaa799442b84f3c5c454dade05558acb8b324cccf61b"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/ptxas_v2.py",
-    "origin": "rounds/k4-tc-r0/pr3/ptxas_v2.py",
+    "origin": "k4-tc-r0/pr3/ptxas_v2.py",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "MIT",
     "sha256": "ee12f73f71fe013abacdfc22cabb2daefa45ff987cfce5c1bb07dba691442fdf"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu",
-    "origin": "rounds/k4-tc-r0/pr3/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu",
+    "origin": "k4-tc-r0/pr3/src/opt/dsv41/vendor/vllm-exl3/src/vllm_exl3/tc_moe/moe_v2.cu",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "Apache-2.0",
     "sha256": "b62ff7733296b2e4e51940bc5c27cb2458d21b4e860882b19aa0a8e3514c421d"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/pr3/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
-    "origin": "rounds/k4-tc-r0/pr3/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
+    "origin": "k4-tc-r0/pr3/src/usr/local/lib/python3.12/dist-packages/vllm_exl3/tc_moe_hook.py",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "Apache-2.0",
     "sha256": "4d2109da21eab5ad53e1cf5750cc1b4c15aad3e15eb7b4b41ee2d61ad81e9100"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch",
-    "origin": "rounds/k4-tc-r0/pr3/patches/01-moe_v2.cu.patch",
+    "origin": "k4-tc-r0/pr3/patches/01-moe_v2.cu.patch",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "Apache-2.0",
     "sha256": "bd227158b9885e80ed2fb3dda67286ad15baee80c78a5bf4797eba31ce141a18"
   },
   {
     "file": "docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch",
-    "origin": "rounds/k4-tc-r0/pr3/patches/02-tc_moe_hook.py.patch",
+    "origin": "k4-tc-r0/pr3/patches/02-tc_moe_hook.py.patch",
     "source_commit": "9dad6aa5bc555c474f9044c292615743ba55ba04",
     "license": "Apache-2.0",
     "sha256": "d447434c9a7d07530a9501a3aa8a02efb0d5ed43484c8959a68a89aa682a7549"

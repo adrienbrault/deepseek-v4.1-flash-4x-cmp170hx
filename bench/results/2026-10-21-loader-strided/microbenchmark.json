@@ -1,5 +1,5 @@
 {
-  "scope": "Linux CPU warm memory only; not Opera boot saving",
+  "scope": "Linux CPU warm memory only; not a boot-time saving on the box",
   "torch_version": "2.8.0+cpu",
   "rows": [
     {

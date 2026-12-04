@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-11-15",
   "configuration": "current-r7c",
-  "source": "rounds/indexer-bounded-confirm3/out/20261115T173926Z-1666654-indexer-confirm3",
+  "source": "indexer-bounded-confirm3/out/20261115T173926Z-1666654-indexer-confirm3",
   "interval_utc": [
     "17:39",
     "18:30"
@@ -140,5 +140,5 @@
     "result": "PASS",
     "serving_after_teardown": false
   },
-  "extraction": "Transcribed from the retained headline table and committed confirmation/promotion RESULTS and LEDGER entries. No raw per-request records or sealed report are included; no benchmark was run locally. Burst-v2 throughput and ordered-v3 step times are separate measurements."
+  "extraction": "Transcribed from the retained headline table and committed confirmation/promotion results notes and idea-log entries. No raw per-request records or sealed report are included; no benchmark was run locally. Burst-v2 throughput and ordered-v3 step times are separate measurements."
 }

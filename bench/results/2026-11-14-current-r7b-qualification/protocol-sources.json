@@ -12,7 +12,7 @@
     "sha256": "a7cd81847a32c74f75ac3f99b6c2d18a59a3e6c29b03935624e55108d6ed59d6"
   },
   {
-    "source": "rounds/current-r7b-r1/qualify.py",
+    "source": "current-r7b-r1/qualify.py",
     "sha256": "4c80c161524ffd2b98b738d1f0c5928706613904511ddb1e21f334e6fb5b4a49"
   }
 ]

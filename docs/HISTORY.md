@@ -16,7 +16,7 @@ The table records changes of the daily definition. A selected definition can rem
 | --- | --- | --- |
 | 2026-10-21 | initial preparation | [Historical measurements](../bench/results/); the original README had no serving definition. Those rates do not describe the November stack. |
 | 2026-11-10 | current-r6 | Attention, draft argmax, row statistics, replicated wkv, fused dispatch and extended true-ring rows; hardware links returned to four Gen2 x16 links. No numeric summary exported for this promotion. |
-| 2026-11-13 | current-r7 | Expanded true-ring row list; source `rounds/stack-r2/out/20261112T192726Z-3009517-r7-equiv-speed`. Fair prefill removed. No numeric summary exported for this promotion. |
+| 2026-11-13 | current-r7 | Expanded true-ring row list; source `stack-r2/out/20261112T192726Z-3009517-r7-equiv-speed`. Fair prefill removed. No numeric summary exported for this promotion. |
 | 2026-11-13 | current-r7a | Per-request rank-one abliterated adapter, fused dense update and GPU-local worker CPU affinity. No numeric summary exported for this promotion. |
 | 2026-11-14 09:45 | current-r7b | [Fixed640 native series](../patches/native/); [qualification](../bench/results/2026-11-14-current-r7b-qualification/), source `20261114T052150Z-2097332-qualify`; acceptance `20261114T092653Z-4010770-actual-acceptance`. Promotion minute follows the retained current operating record. |
 | 2026-11-15 19:45 | current-r7c | Exact bounded indexer top-k on r7b, read-only k1b library; [confirmation and acceptance](../bench/results/2026-11-15-current-r7c-qualification/). Serving absent after acceptance teardown. |
@@ -34,7 +34,7 @@ The 2026-11-20 UTC r18b acceptance on the same installed image passed base-name 
 
 ## Current-r7b qualification, 2026-11-14
 
-The [qualification notes](../bench/results/2026-11-14-current-r7b-qualification/NOTES.md) and [summary](../bench/results/2026-11-14-current-r7b-qualification/summary.json) retain the two ON boots measured on 2026-11-14 05:21–07:02 UTC, results directory `rounds/current-r7b-r1/out/20261114T052150Z-2097332-qualify`. The configuration used TP4, four Gen2 x16 links, 175 W per card, DSpark K5 and the fixed640 cooperative kernel. Decode used frozen `decode-prompts-v2` chat prompts, mostly reasoning prose before code, temperature zero, seed 15, EOS suppression and 400 output tokens per request. Each batch summed measured request decode rates, each boot averaged its scored batches, then the published row averaged the two boot means.
+The [qualification notes](../bench/results/2026-11-14-current-r7b-qualification/NOTES.md) and [summary](../bench/results/2026-11-14-current-r7b-qualification/summary.json) retain the two ON boots measured on 2026-11-14 05:21–07:02 UTC, results directory `current-r7b-r1/out/20261114T052150Z-2097332-qualify`. The configuration used TP4, four Gen2 x16 links, 175 W per card, DSpark K5 and the fixed640 cooperative kernel. Decode used frozen `decode-prompts-v2` chat prompts, mostly reasoning prose before code, temperature zero, seed 15, EOS suppression and 400 output tokens per request. Each batch summed measured request decode rates, each boot averaged its scored batches, then the published row averaged the two boot means.
 
 | concurrency | decode aggregate mean, tok/s | ON boot rates, tok/s |
 | ---: | ---: | --- |

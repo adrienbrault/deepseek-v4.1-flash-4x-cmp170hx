@@ -1,7 +1,7 @@
 {
   "date_utc": "2026-11-14",
   "configuration": "current-r7b",
-  "source": "rounds/current-r7b-r1/out/20261114T052150Z-2097332-qualify",
+  "source": "current-r7b-r1/out/20261114T052150Z-2097332-qualify",
   "interval_utc": [
     "05:21",
     "07:02"
