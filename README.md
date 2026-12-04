@@ -59,10 +59,10 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - **Scope:** Served model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
-- **Agentic coding evaluation (Terminal-Bench 4.0, 2026-12-04 UTC)** ([Summary][tb4] · [Notes][tb4-notes])
-  - **Score:** `42.9%` (`27 / 63` CPU tasks, counting 4 remaining errors as 0), `40.9%` (`27 / 66`) conservative full-suite lower bound with 3 GPU-requiring tasks excluded, and `45.8%` (`27 / 59`) on completed trials, against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
-  - **Protocol:** Harbor with Claude Code CLI (`--effort max`, `CLAUDE_CODE_MAX_OUTPUT_TOKENS=16384`, auto-compact at 40% of a 420K window) over `/v1/messages` at `n=6` concurrency on the served `24 × MXFP4 + 16 × A4NX` weights and `fp8_ds_mla` KV cache (with wide FULL decode graphs extended to `c1–c8`, greedy-identical output). Initial single pass scored `26 / 63` (`41.3%`) with 7 errored trials; 0 failed tasks were retried and only the 7 errored trials were re-run.
-  - **28.8-hour soak:** `3.48B` prompt tokens (`98.98%` prefix cache hit) and `34.99M` generated tokens at `337.0 tok/s` sustained active decode (`538.2 tok/s` peak), with `0` preemptions, `0` Xids and `0` volatile ECC errors.
+- **Terminal-Bench 4.0 (2026-12-04 UTC)** ([Notes][tb4-notes] · [Summary][tb4])
+  - **Score:** `42.9%` (`27 / 63` CPU tasks; `40.9%` across all 66 with 3 GPU tasks excluded) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
+  - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
+  - **28.8-hour soak:** `3.48B` prompt tokens (`98.98%` prefix hit) and `34.99M` generated tokens at `337.0 tok/s` avg (`538.2 tok/s` peak), `0` preemptions / Xids / ECC.
 
 ## How the configuration fits and scales
 
