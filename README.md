@@ -62,7 +62,6 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 - **Terminal-Bench 4.0 (2026-12-04 UTC)** ([Notes][tb4-notes] · [Summary][tb4])
   - **Score:** `42.9%` (`27 / 63` CPU tasks; `40.9%` across all 66 with 3 GPU tasks excluded) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
   - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
-  - **28.8-hour soak:** `3.48B` prompt tokens (`98.98%` prefix hit) and `34.99M` generated tokens at `337.0 tok/s` avg (`538.2 tok/s` peak), `0` preemptions / Xids / ECC.
 
 ## How the configuration fits and scales
 
