@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek published-image measurements for December 5, 2026 UTC](docs/img/recipe-card-0d06b0e8.png)
+![DeepSeek published-image measurements for December 5, 2026 UTC](docs/img/recipe-card-a673c784.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
@@ -58,16 +58,15 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 
 </details>
 
-- **Sixteen sessions and 48-row kernels (2026-12-05 UTC)** ([Notes][notes])
-  - **Decode step time:** on a forced-width grid of the served daily, decode steps of 48 rows took `7.3%` less time (`3.5 ms`) and steps of 32 to 36 rows `5.6%` less. Steps of up to 24 rows, which include every single-session step, run the same kernels as before.
-  - **Daily with the adapter:** two runs on the same afternoon reached `351.3` and `353.3` Spec-Bench wall tok/s at c4 and `458.1` and `465.6` at c8, against `327.4` and `429.2` for the morning configuration. Cached code `64K + 8K` at c4 fell from `661.5` to `599.0` and `599.3` aggregate tok/s with lower acceptance (`4.43` and `4.44` against `5.04` tokens per step). At c16 the same daily reached `574.8` Spec-Bench wall tok/s and `948.8` cached-code aggregate tok/s (`1,600` tokens) at 21:44 UTC.
 - **Host-RAM KV tier (2026-12-05 UTC)** ([Notes][kv-notes] · [Evidence][evidence])
-  - **Restores:** after only the GPU prefix cache was reset, a 300K prompt came back with `299,904` cached tokens and a `1.51 s` first token, and the oldest of five 300K prompts with `1.56 s`; each answer matched the answer given while the prefix was in GPU KV.
-  - **Agent sessions:** twelve `~250K`-token sessions at concurrency 8 found every prefix cached on their second and third turns. Median third-turn wall time was `12.6 s`, against `97.6 s` when the tier stored a copy per rank.
+  - **Restores:** `300K` prefix restored from host RAM in `1.51 s` (`299,904` cached tokens, matching GPU control; `60–78 s` cold).
+  - **Agent sessions:** twelve `250K` sessions at `c8` hit `100%` prefix cache on turns 2 and 3 (median turn-3 wall `12.6 s` vs `97.6 s` without single-copy offload).
 - **Offline quality (2026-12-02 UTC, same weights)** ([Quality receipt][quality])
   - **Scope:** Served model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
-  - **Forward KL:** `0.029885` nats.
-  - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
+  - **Forward KL:** `0.029885` nats; `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
+- **Terminal-Bench 4.0 (2026-12-04 UTC, same weights)** ([Notes][tb4-notes] · [Summary][tb4])
+  - **Score:** `42.4%` (`28 / 66` across the full suite with 3 GPU tasks skipped; `44.4%` / `28 / 63` on CPU tasks) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
+  - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
 
 ## Quick start
 
@@ -192,3 +191,5 @@ Original recipe work uses the [MIT licence](LICENSE). Third-party code and model
 [kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
 [evidence]: bench/results/2026-12-05-dram-l2/evidence.json
 [quality]: bench/results/2026-12-02-front-tail/quality.json
+[tb4]: bench/results/2026-12-04-terminal-bench-4/summary.json
+[tb4-notes]: bench/results/2026-12-04-terminal-bench-4/NOTES.md
