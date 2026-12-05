@@ -8,7 +8,7 @@
 
 ## 1. Prepare the model
 
-From the repository root, choose an empty output location on your model drive. The script reuses completed downloads and verifies SHA-256 for all 88 output shards, both original Engram shards and the tokenizer before publishing the view.
+From the repository root, choose a storage directory on your model drive. The script downloads into its `official` and `a4nx` subdirectories, reuses completed downloads there and refuses to overwrite an existing `front-tail` view. It verifies SHA-256 for all 88 output shards, both original Engram shards and the tokenizer before publishing the view.
 
 ```sh
 python3 -m pip install huggingface_hub
@@ -35,6 +35,8 @@ scripts/serve.sh --run
 ```
 
 The launcher orders GPUs by PCI bus, selects the 64 GiB card’s serial when present, and binds workers to the corresponding NUMA nodes on multi-node hosts. Four equal cards use normal rotated A4NX sharding and stock Marlin. A single NUMA node needs no binding flag. The server runs in the foreground on loopback port 8001 by default. From another terminal, use `curl -fsS http://127.0.0.1:8001/health` and `curl -fsS http://127.0.0.1:8001/v1/models`. Each request can use 524,288 tokens across prompt and output. Use `scripts/serve.sh --print` to inspect the measured reference profile on any machine.
+
+The container runs as root with host networking, `CAP_SYS_NICE` and an unlimited memlock limit, and the API binds to `127.0.0.1`. The launch settings assume a single-tenant host.
 
 The pinned image passed a December 2 GPU screen using this base-only launch on three 80 GiB cards and one 64 GiB card. With an empty runtime cache and existing assembled weights it served its first requests after about eight minutes. It reached 355.1 / 484.7 wall tok/s at Spec-Bench c4/c8, 5,600 input tok/s on a cold 64K prompt, and 276.7 decode tok/s at 300K. The KV pool held 2,898,876 tokens. All four short greedy outputs and the 64-token long output matched the daily. The same run measured higher c4 tail latency. [Full comparison and validation scope](../bench/results/2026-12-02-public-image/NOTES.md).
 
