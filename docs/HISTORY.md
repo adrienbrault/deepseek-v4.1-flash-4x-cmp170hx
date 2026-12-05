@@ -6,6 +6,10 @@ At 10:38:35 UTC on December 2 the base moved to the tokenizer child, with an eag
 
 At 13:14:42 UTC on December 2 the service enabled eight additional FULL graphs per rank for one or two decode sessions above 262,144 tokens. The new boot allocated 2,978,676 KV slots. The 300K qualification recorded 273.28 server decode tok/s and 707.79 tok/s between streamed chunks. [Qualification](../bench/results/2026-12-02-long-decode/NOTES.md) · [Cutover](../bench/results/2026-12-02-long-decode/production.json).
 
+At 00:17:47 UTC on December 3 the wide FULL graphs extended from one or two decode sessions to one through eight, 32 per rank, with 17 MiB reserved per added graph when the memory profile sizes the KV pool. The pool fell to 2,685,556 slots, and the 64 GiB card kept over 1 GiB free after a 300K cold prefill. [Patch 0031](../patches/vllm/0031-c8-long-decode-graphs.patch).
+
+At 08:01:25 UTC on December 5 the service added an 8 GiB host-RAM KV tier through vLLM's native offload, with `max_tp_shards=1` on the V4.1 KV specs so that one slot per block serves all four ranks (4,709,376 tokens). The 08:02:36 UTC check verified six read-only overlays at their pins, the one-slot layout on all four ranks, the frozen 300K replay and 1,063 MiB free on the 64 GiB card. [Notes](../bench/results/2026-12-05-dram-l2/NOTES.md) · [Evidence](../bench/results/2026-12-05-dram-l2/evidence.json) · [Patch 0032](../patches/vllm/0032-replicated-mla-kv-specs.patch).
+
 ## Historical record
 
 The table records changes of the daily definition. A selected definition can remain stopped. The numeric history figure uses only the dated summaries available in this repository; earlier entries without November suite summaries are omitted.

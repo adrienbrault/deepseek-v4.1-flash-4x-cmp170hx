@@ -1,0 +1,233 @@
+{
+  "schema": "dram-l2-evidence/1",
+  "configuration": "front-tail-24-long-decode-512k-api with --kv-offloading-size 8 --kv-offloading-backend native",
+  "date_utc": "2026-12-05",
+  "tier": {
+    "backend": "native",
+    "size_bytes": 8589934592,
+    "region_gb_logged": 8.59,
+    "bytes_per_128_token_block": {
+      "replicated_max_tp_shards_1": 233472,
+      "without_patch_0032": 921600
+    },
+    "tokens_held": {
+      "replicated_max_tp_shards_1": 4709376,
+      "without_patch_0032": 1192960
+    },
+    "gpu_kv_pool_tokens": 2685556
+  },
+  "restore_probe": {
+    "boot_start_utc": "2026-12-05T05:49:00Z",
+    "method": "one request at a time, temperature 0, synthetic number lists; X cold, X plus a question on its first number while X is in GPU KV (control), wait for offload stores to settle, reset only the GPU prefix cache, X plus the question again; then five 300K prompts C1..C5 cold, GPU-only reset, C1 plus the question",
+    "rows": [
+      {
+        "label": "X32000-cold",
+        "ttft_s": 8.298,
+        "prompt_tokens": 31984,
+        "cached_tokens": 0
+      },
+      {
+        "label": "X32000-gpu-control",
+        "ttft_s": 0.707,
+        "prompt_tokens": 31993,
+        "cached_tokens": 31872,
+        "answer_matches_first_number": true
+      },
+      {
+        "label": "X32000-after-gpu-reset",
+        "ttft_s": 0.347,
+        "prompt_tokens": 31993,
+        "cached_tokens": 31872,
+        "answer_matches_first_number": true
+      },
+      {
+        "label": "X300000-cold",
+        "ttft_s": 78.531,
+        "prompt_tokens": 299955,
+        "cached_tokens": 0
+      },
+      {
+        "label": "X300000-gpu-control",
+        "ttft_s": 1.314,
+        "prompt_tokens": 299964,
+        "cached_tokens": 299904,
+        "answer_matches_first_number": true
+      },
+      {
+        "label": "X300000-after-gpu-reset",
+        "ttft_s": 1.51,
+        "prompt_tokens": 299964,
+        "cached_tokens": 299904,
+        "answer_matches_first_number": true
+      },
+      {
+        "label": "C1-cold",
+        "ttft_s": 76.047,
+        "prompt_tokens": 299963,
+        "cached_tokens": 0
+      },
+      {
+        "label": "C2-cold",
+        "ttft_s": 74.79,
+        "prompt_tokens": 299980,
+        "cached_tokens": 0
+      },
+      {
+        "label": "C3-cold",
+        "ttft_s": 74.029,
+        "prompt_tokens": 299994,
+        "cached_tokens": 0
+      },
+      {
+        "label": "C4-cold",
+        "ttft_s": 73.785,
+        "prompt_tokens": 299909,
+        "cached_tokens": 0
+      },
+      {
+        "label": "C5-cold",
+        "ttft_s": 73.617,
+        "prompt_tokens": 299895,
+        "cached_tokens": 0
+      },
+      {
+        "label": "C1-of-5-after-gpu-reset",
+        "ttft_s": 1.558,
+        "prompt_tokens": 299972,
+        "cached_tokens": 299904,
+        "answer_matches_first_number": true
+      }
+    ]
+  },
+  "sessions": {
+    "replicated": {
+      "sessions": 12,
+      "concurrency": 8,
+      "turns": 3,
+      "append_tokens": 1000,
+      "turn_rows": [
+        {
+          "turn": 1,
+          "requests": 12,
+          "wall_s_median": 403.07,
+          "wall_s_min": 66.75,
+          "wall_s_max": 516.49,
+          "prompt_tokens_min": 249921,
+          "prompt_tokens_max": 250007,
+          "cached_tokens_min": 0,
+          "requests_with_zero_cached": 12,
+          "errors": 0,
+          "preemptions": 0.0
+        },
+        {
+          "turn": 2,
+          "requests": 12,
+          "wall_s_median": 43.78,
+          "wall_s_min": 1.86,
+          "wall_s_max": 370.94,
+          "prompt_tokens_min": 252939,
+          "prompt_tokens_max": 253030,
+          "cached_tokens_min": 249856,
+          "requests_with_zero_cached": 0,
+          "errors": 0,
+          "preemptions": 0.0
+        },
+        {
+          "turn": 3,
+          "requests": 12,
+          "wall_s_median": 12.55,
+          "wall_s_min": 1.9,
+          "wall_s_max": 14.7,
+          "prompt_tokens_min": 255963,
+          "prompt_tokens_max": 256050,
+          "cached_tokens_min": 252928,
+          "requests_with_zero_cached": 0,
+          "errors": 0,
+          "preemptions": 0.0
+        }
+      ]
+    },
+    "without_patch_0032": {
+      "sessions": 12,
+      "concurrency": 8,
+      "turns": 3,
+      "append_tokens": 1000,
+      "turn_rows": [
+        {
+          "turn": 1,
+          "requests": 12,
+          "wall_s_median": 365.31,
+          "wall_s_min": 58.46,
+          "wall_s_max": 462.66,
+          "prompt_tokens_min": 250165,
+          "prompt_tokens_max": 250230,
+          "cached_tokens_min": 0,
+          "requests_with_zero_cached": 12,
+          "errors": 0,
+          "preemptions": 0.0
+        },
+        {
+          "turn": 2,
+          "requests": 12,
+          "wall_s_median": 126.41,
+          "wall_s_min": 11.68,
+          "wall_s_max": 333.68,
+          "prompt_tokens_min": 253181,
+          "prompt_tokens_max": 253252,
+          "cached_tokens_min": 0,
+          "requests_with_zero_cached": 1,
+          "errors": 0,
+          "preemptions": 0.0
+        },
+        {
+          "turn": 3,
+          "requests": 12,
+          "wall_s_median": 97.64,
+          "wall_s_min": 59.14,
+          "wall_s_max": 254.77,
+          "prompt_tokens_min": 256206,
+          "prompt_tokens_max": 256275,
+          "cached_tokens_min": 0,
+          "requests_with_zero_cached": 3,
+          "errors": 0,
+          "preemptions": 0.0
+        }
+      ]
+    },
+    "method": "12 synthetic sessions of about 250K tokens, 8 concurrent, 3 turns each appending 1,000 tokens; wall time includes waiting for a slot"
+  },
+  "production_check": {
+    "verified_utc": "2026-12-05T08:02:36Z",
+    "kv_pool_tokens": 2685556,
+    "offload_layout_all_ranks": {
+      "rank_slot": 0,
+      "row_bytes": 233472,
+      "slot_bytes": 230400
+    },
+    "replay_300k": {
+      "prompt_tokens": 300000,
+      "completion_tokens": 64,
+      "cached_tokens": 0,
+      "ttft_s": 59.964,
+      "decode_tok_s": 643.55,
+      "token_ids_sha256": "c0b815eb36319c759b8a7da3b7d6793c5ceb06e41bfe38e1bc4f4c6c678463c1",
+      "prompt_sha256": "25b51ac78db999617329444eb19df6049b19a7b0e71343665c2eca77b559ca05"
+    },
+    "replay_identical_to_frozen_reference": true,
+    "wide_graphs_per_rank": 32,
+    "replayed_wide_step_tokens": 300006,
+    "stored_into_tier_bytes": 539827200,
+    "free_mib_after_replay": {
+      "64_gib_card": 1063,
+      "80_gib_cards": [
+        1661,
+        1513,
+        1503
+      ]
+    },
+    "rank_vote_steps_per_rank": 235,
+    "rank_vote_corrections": 0,
+    "xids": 0,
+    "volatile_ecc": 0
+  }
+}

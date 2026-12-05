@@ -1,0 +1,28 @@
+--- a/vllm/models/deepseek_v41/attention.py
++++ b/vllm/models/deepseek_v41/attention.py
+@@ -1279,6 +1279,7 @@
+         return MLAAttentionSpec(
+             block_size=vllm_config.cache_config.block_size,
+             num_kv_heads=1,
++            max_tp_shards=1,
+             head_size=self.head_dim,
+             dtype=torch.uint8 if uses_fp8_ds_mla_layout else self.kv_cache_torch_dtype,
+             tokens_per_state=self.compress_ratio,
+@@ -1349,6 +1350,7 @@
+         return MLAAttentionSpec(
+             block_size=self.cache_config.block_size,
+             num_kv_heads=1,
++            max_tp_shards=1,
+             head_size=self.head_dim,
+             dtype=self.dtype,
+             tokens_per_state=self.compress_ratio,
+--- a/vllm/models/deepseek_v41/compressor.py
++++ b/vllm/models/deepseek_v41/compressor.py
+@@ -260,6 +260,7 @@
+         return CircularBufferSpec(
+             block_size=self.block_size,
+             num_kv_heads=1,
++            max_tp_shards=1,
+             head_size=self.state_dim,
+             head_size_v=0,
+             dtype=self.dtype,

@@ -92,3 +92,5 @@ vllm/0027-tokenize-client-content-as-text.patch
 vllm/0028-solo-prefill.patch
 vllm/0029-api-context-budget.patch
 vllm/0030-small-long-decode-graphs.patch
+vllm/0031-c8-long-decode-graphs.patch
+vllm/0032-replicated-mla-kv-specs.patch
