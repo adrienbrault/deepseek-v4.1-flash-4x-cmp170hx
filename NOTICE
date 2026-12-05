@@ -10,4 +10,6 @@ ExLlamaV3, its vcruz305 fork, and the GNmac cooperative native code: MIT.
 Curtis White / CurtisAccelerate supplied the DeepSeek tensor-core shape port;
 its kernels derive from Morrowmake (Apache-2.0) and the EXL3 codec (MIT).
 Original copyright headers remain in source. See licenses/ and THIRD_PARTY.md.
-Model weights, adapters, prompts, generated text and captured tensors are absent.
+Model weights, adapters, prompts and captured tensors are absent. Generated text
+is limited to short answers from the fixed known-answer and serving checks
+under bench/results/.
