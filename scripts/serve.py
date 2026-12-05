@@ -80,7 +80,9 @@ def topology(inventory, sys_root=Path('/sys')):
     large = sum(74 * 1024 <= size <= 82 * 1024 for _, _, size, _ in cards)
     if (len(small), large) not in ((1, 3), (0, 4)) or len(cards) != 4 or len({c[0] for c in cards}) != 4:
         raise ValueError('expected three 80 GiB and one 64 GiB CMP, or four 80 GiB CMPs')
-    if small and (not small[0].isdigit() or sum(c[1] == small[0] for c in cards) != 1):
+    if small and not re.fullmatch(r'[A-Za-z0-9-]+', small[0]):
+        raise ValueError(f'the 64 GiB card reports no usable nvidia-smi serial: {small[0]!r}')
+    if small and sum(c[1] == small[0] for c in cards) != 1:
         raise ValueError('the 64 GiB card needs a unique nvidia-smi serial')
     nodes = [node for *_, node in cards]
     online = sys_root / 'devices/system/node/online'
@@ -99,7 +101,11 @@ def model_profile(plan, adapter_enabled):
     if not adapter_enabled:
         # The four-name plugin shares a LoRA request between its two adapter names.
         # The portable base-only profile does not install its sampler wrappers.
-        del cmd[cmd.index('-cc.cudagraph_specialize_lora=false'):cmd.index('--block-size')]
+        start, end = cmd.index('-cc.cudagraph_specialize_lora=false'), cmd.index('--block-size')
+        flags = [arg for arg in cmd[start + 1:end] if arg.startswith('--')]
+        if not flags or any('lora' not in flag for flag in flags):
+            raise ValueError(f'expected only LoRA flags before --block-size, found {flags}')
+        del cmd[start:end]
         cmd.remove(json.loads(env.pop('DSV41_FLY_NAMES'))['raw'] + '-fast')
         env.update(DSV41_DENSE_LORA='0', DSV41_ABLIT_R7='0', DSV41_FLY_SERVING='0')
         plugins = env['VLLM_PLUGINS'].split(',')
