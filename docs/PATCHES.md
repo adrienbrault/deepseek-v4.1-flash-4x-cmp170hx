@@ -2,7 +2,7 @@
 
 Apply each component group in its listed order to its stated base. `patches/series` is the package index and `patches/manifest.json` records targets and SHA256 digests. The groups have different source roots and are not one stream to apply blindly with `git am`. Optional features present in base patches are enabled only by the served configuration. Format-patch assistant trailers have been removed from mail metadata; copyright and licence text and diff bodies are retained.
 
-The current runtime adds six ordered patches after the native parent. The tokenizer backport builds into the child image. The selector, admission, long-decode and KV-spec patches are mounted as hash-pinned modules from the serving plan.
+The current runtime adds ten ordered patches after the native parent. The tokenizer backport and the 48-row indexer build into the child image. The selector, admission, long-decode, KV-spec, sixteen-session, verification and mHC patches are mounted as hash-pinned modules from the serving plan.
 
 | Patch | Purpose | Base and licence |
 | --- | --- | --- |
@@ -12,6 +12,10 @@ The current runtime adds six ordered patches after the native parent. The tokeni
 | [0030](../patches/vllm/0030-small-long-decode-graphs.patch) | Capture eight FULL graphs per rank for small decode batches over 262,144 tokens, with a 524,288-token indexer bound. | Prior serving mounts plus the image indexer, Apache-2.0. [File hashes](../patches/manifest.json) |
 | [0031](../patches/vllm/0031-c8-long-decode-graphs.patch) | Extend the 524,288-token FULL decode graphs from one or two sessions to one through eight (32 per rank) and reserve 17 MiB per added graph when the memory profile sizes the KV pool. | Outputs of 0030, Apache-2.0. [File hashes](../patches/manifest.json) |
 | [0032](../patches/vllm/0032-replicated-mla-kv-specs.patch) | Declare `max_tp_shards=1` on the three single-head DeepSeek V4.1 KV specs, as the DeepSeek V4 model in the same vLLM revision does, so the host-RAM KV offload stores one copy of each block for all four ranks. | Image files of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0033](../patches/vllm/0033-sixteen-session-decode.patch) | Serve up to 16 decode sessions: an 80-token cap on the drafter's own decode graphs, a 256 MiB reserve in the graph memory estimate before KV sizing, and a context workspace that admits 16 sequences. | Outputs of 0031 and image files of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0034](../patches/vllm/0034-adaptive-verify-row-cap-and-cost-cache.patch) | Limit each adaptive-verification step to the policy's `max_rows` decode rows (48), choosing the widest draft length that fits, and optionally replace the policy's step costs with a keyed calibration table (unset in the served launch). | Image file of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0035](../patches/vllm/0035-mhc-fused-post-pre-64-tokens.patch) | Raise the token limit of the fused mHC post and pre kernel from 32 to 64. | Image file of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0036](../patches/vllm/0036-bounded-indexer-48-rows.patch) | Admit 3 to 48 rows in the bounded indexer top-k extension and register every row count from 3 to 48, with one 48-row workspace per kind. [`build.py`](../docker/front-tail/indexer48/build.py) applies it to copies of the image sources and rebuilds the extension with the sealed compiler flags. | Image sources from `docker/native/runtime/indexer` and `docker/r18/overlays/rootfs/opt/qv`, MIT. [File hashes](../patches/manifest.json) |
 
 | order | patch | one-line purpose | target files | base and licence |
 | ---: | --- | --- | --- | --- |

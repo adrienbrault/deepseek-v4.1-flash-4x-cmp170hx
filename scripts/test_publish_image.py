@@ -51,7 +51,9 @@ class Publisher(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / src, target)
         for folder in ('config', 'licenses', 'patches', 'docker/front-tail/admission',
-                       'docker/front-tail/long-decode', 'docker/front-tail/piecewise'):
+                       'docker/front-tail/long-decode', 'docker/front-tail/piecewise',
+                       'docker/front-tail/kv-offload', 'docker/front-tail/c16',
+                       'docker/front-tail/adaptive-verify', 'docker/front-tail/mhc64'):
             dest = self.root / folder
             dest.mkdir(parents=True)
             (dest / 'fixture').touch()

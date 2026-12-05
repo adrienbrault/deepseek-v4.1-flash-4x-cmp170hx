@@ -94,3 +94,7 @@ vllm/0029-api-context-budget.patch
 vllm/0030-small-long-decode-graphs.patch
 vllm/0031-c8-long-decode-graphs.patch
 vllm/0032-replicated-mla-kv-specs.patch
+vllm/0033-sixteen-session-decode.patch
+vllm/0034-adaptive-verify-row-cap-and-cost-cache.patch
+vllm/0035-mhc-fused-post-pre-64-tokens.patch
+vllm/0036-bounded-indexer-48-rows.patch

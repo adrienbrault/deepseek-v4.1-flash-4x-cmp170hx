@@ -1,0 +1,108 @@
+--- a/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ import gc
+ import itertools
++import os
+ from collections import defaultdict
+ from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
+ from contextlib import ExitStack
+@@ -185,8 +186,11 @@
+         decode_request_sizes: Sequence[int] | None = None,
+         indexer_context_bucket: DecodeContextBucket | None = None,
+         wide_twins: bool = False,
++        decode_max_tokens: int | None = None,
+     ):
+         self.vllm_config = vllm_config
++        # Most tokens of one uniform decode graph; None: the target's cap.
++        self.decode_max_tokens = decode_max_tokens
+         self.decode_request_sizes = decode_request_sizes
+         self.indexer_context_bucket = indexer_context_bucket
+         self.wide_twins = wide_twins
+@@ -372,7 +376,8 @@
+             decode_shapes = decode_cudagraph_capture_shapes(
+                 decode_sizes,
+                 self.decode_max_reqs,
+-                decode_cudagraph_capture_max_tokens(compilation_config),
++                self.decode_max_tokens
++                or decode_cudagraph_capture_max_tokens(compilation_config),
+             )
+             for (n, q), num_active_loras in product(
+                 decode_shapes, self.lora_capture_cases
+@@ -1157,7 +1162,14 @@
+                 full_estimate = short_estimate + extra
+                 logger.info("HEADLINE_LONG_PROFILE added_graph_budget_bytes=%s wide_twins=%s",
+                             extra, wides)
+-            return max(measured - sum(mem_samples) + full_estimate, 0)
++            # c16-r1: DSV41_GRAPH_BUDGET_EXTRA_MIB adds a fixed reserve to the graph estimate, so KV
++            # sizing leaves that much more free VRAM on every rank. Unset or 0: unchanged.
++            extra_mib = int(os.environ.get("DSV41_GRAPH_BUDGET_EXTRA_MIB", "0").strip() or "0")
++            if extra_mib < 0:
++                raise ValueError(f"DSV41_GRAPH_BUDGET_EXTRA_MIB={extra_mib} must be >= 0")
++            if extra_mib:
++                logger.info("DSV41_GRAPH_BUDGET_EXTRA_MIB=%d added to the graph estimate", extra_mib)
++            return max(measured - sum(mem_samples) + full_estimate + extra_mib * 1024 * 1024, 0)
+         finally:
+             compilation_counter.num_cudagraph_captured = saved_num_cudagraph_captured
+             compilation_counter.num_gpu_runner_capture_triggers = saved_capture_triggers
+--- a/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py
++++ b/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ import copy
++import os
+ from typing import Any
+ 
+ import torch
+@@ -34,6 +35,20 @@
+ from vllm.v1.worker.utils import AttentionGroup
+ 
+ logger = init_logger(__name__)
++
++
++def _draft_graph_tokens(vllm_config: VllmConfig, query_len: int) -> int | None:
++    """DSV41_DRAFT_GRAPH_TOKENS: the drafter's own uniform decode graph cap (None: the target's)."""
++    raw = os.environ.get("DSV41_DRAFT_GRAPH_TOKENS", "0").strip() or "0"
++    tokens = int(raw)
++    if tokens == 0:
++        return None
++    recorded = vllm_config.compilation_config.max_cudagraph_capture_size or 0
++    if not query_len <= tokens <= recorded:
++        raise ValueError(f"DSV41_DRAFT_GRAPH_TOKENS={tokens} must lie in {query_len}..{recorded} "
++                         "(the recorded max that attention buffers are sized by)")
++    logger.info("DSV41_DRAFT_GRAPH_TOKENS=%d: drafter graphs up to %d requests", tokens, tokens // query_len)
++    return tokens
+ 
+ 
+ class DFlashSpeculator(DraftModelSpeculator):
+@@ -161,6 +176,7 @@
+             self.device,
+             cudagraph_mode,
+             decode_query_lens={self.num_query_per_req: self.max_num_reqs},
++            decode_max_tokens=_draft_graph_tokens(self.vllm_config, self.num_query_per_req),
+         )
+ 
+     def capture(self) -> None:
+--- a/vllm/v1/attention/backends/mla/ctx_workspace.py
++++ b/vllm/v1/attention/backends/mla/ctx_workspace.py
+@@ -13,6 +13,9 @@
+ # together with the window and query append.
+ MLA_GATHER_ROWS = 4 * (SHORT_CONTEXT + WINDOW + MAX_QUERY_ROWS)
+ INDEXER_KEY_ROWS = MAX_REQUESTS * MAX_CONTEXT
++# c16-r1: the workspace above is sized by MAX_REQUESTS; the indexer's prefill chunker splits
++# multi-request chunks at INDEXER_KEY_ROWS, so more sequences need no larger workspace.
++MAX_SEQS = 16
+ 
+ 
+ def ctx_workspace_enabled(config, platform) -> bool:
+@@ -32,7 +35,7 @@
+     text = model.hf_text_config
+     if (
+         model.max_model_len > MAX_CONTEXT
+-        or scheduler.max_num_seqs > MAX_REQUESTS
++        or scheduler.max_num_seqs > MAX_SEQS
+         or scheduler.max_num_batched_tokens > MAX_QUERY_ROWS
+         or text.sliding_window > WINDOW
+         or text.head_dim != 512
