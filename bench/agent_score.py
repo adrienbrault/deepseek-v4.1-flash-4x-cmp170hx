@@ -6,10 +6,17 @@ def pct(xs, q):
     return xs[min(len(xs) - 1, int(q * (len(xs) - 1) + 0.5))] if xs else None
 
 def main():
+    usage = 'usage: agent_score.py RECORDS.jsonl [LABEL] [--json OUTPUT.json]'
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
-    out = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
-    if out in args:
+    out = None
+    if '--json' in sys.argv:
+        i = sys.argv.index('--json')
+        if i + 1 >= len(sys.argv) or sys.argv[i + 1].startswith('--'):
+            sys.exit(usage)
+        out = sys.argv[i + 1]
         args.remove(out)
+    if not args:
+        sys.exit(usage)
     path, label = (args[0], args[1] if len(args) > 1 else '')
     recs = [json.loads(l) for l in open(path) if l.strip()]
     ok = [r for r in recs if r.get('ok') and r.get('ttft_s') is not None and (r['wall_s'] > r['ttft_s'])]
