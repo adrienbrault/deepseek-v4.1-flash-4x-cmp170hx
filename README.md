@@ -14,7 +14,7 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
   - `524,288` rendered input plus requested output tokens per API request, across `8` concurrent slots sharing `2.90M` FP8 MLA KV tokens (fits eight `256K` sessions, or three `524K` plus five `256K`).
 - **Enabled features** ([Served configuration](#served-configuration))
   - DSpark speculative decoding, prefix caching, fair prefill, vision inputs, reasoning (`drop_thinking=false`), and tool calls.
-  - **Opt-in `-abliterated` model ID:** Mount an optional rank-1 LoRA (`ADAPTER_ROOT`) to serve both the untouched base model and `-abliterated` simultaneously per request from one server with negligible VRAM overhead.
+  - **Opt-in `-abliterated` model ID:** Mount an optional rank-1 LoRA (`ADAPTER_ROOT`) to serve both the untouched base model and `-abliterated` simultaneously per request from one server with negligible VRAM overhead. The adapter is not distributed with this recipe.
 
 ## Numbers
 
@@ -60,8 +60,9 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
 - **Terminal-Bench 4.0 (2026-12-04 UTC)** ([Notes][tb4-notes] · [Summary][tb4])
-  - **Score:** `42.4%` (`28 / 66` across the full suite with 3 GPU tasks skipped; `44.4%` / `28 / 63` on CPU tasks) against DeepSeek’s official FP8 Claude Code reference of `42.3%`.
-  - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried.
+  - **CPU tasks:** `44.4%` (`28 / 63`), with the 2 tasks that still errored counted as failures.
+  - **Full-suite lower bound:** `42.4%` (`28 / 66`). The 3 tasks that need an H100-class GPU in the task container were not run and count as failures. DeepSeek’s official FP8 result with Claude Code is `42.3%` on the full suite; the two runs differ in task coverage.
+  - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache. The 7 trials that errored before verification were re-run once; no failed task was re-run.
 
 ## Quick start
 
@@ -123,7 +124,7 @@ Reverse-chronological hardware and software milestones on the same 4× CMP 170HX
 
 The public launcher defaults to the verified GHCR image `sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. [Launcher](scripts/serve.py) · [Model configuration](config/front-tail-model/quantization_config.json)
 
-**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The numbers above were measured with the adapter disabled.
+**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The adapter is not distributed with this recipe. The numbers above were measured with the adapter disabled.
 
 | Item | Setting |
 | --- | --- |
@@ -133,7 +134,7 @@ The public launcher defaults to the verified GHCR image `sha256:67ca018867315ff6
 | Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width (<code>c8</code> capped at <code>3</code>)</li></ul> |
 | Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
 | GPU execution | <ul><li>Full decode CUDA graphs (<code>1–48</code>) and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>Per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs)</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
-| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Serves the untouched base model by default, plus optional per-request <code>-abliterated</code> (rank-1 LoRA via <code>ADAPTER_ROOT</code>, negligible VRAM) and <code>-fast</code> aliases</li></ul> |
+| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Serves the untouched base model by default. Mounting the rank-1 LoRA via <code>ADAPTER_ROOT</code> adds the per-request <code>-abliterated</code> model and the <code>-fast</code> aliases (negligible VRAM).</li></ul> |
 
 ## Hardware
 
