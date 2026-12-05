@@ -1,17 +1,17 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek served-configuration measurements for December 5, 2026 UTC](docs/img/recipe-card-e26fa43c.png)
+![DeepSeek published-image measurements for December 5, 2026 UTC](docs/img/recipe-card-243a2438.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
-**Goal.** Run up to eight concurrent coding agents from one desktop box with 64 GB of host RAM and asymmetric GPU memory (`3 × 80 GiB` plus `1 × 64 GiB`). Four-way tensor parallelism distributes the model across all four GPUs with unpadded per-card expert shards, prefix caching reuses shared repository context, fair prefill schedules long appends alongside ongoing generation, and NVMe holds the 203 GB Engram lookup tables outside host RAM.
+**Goal.** Run up to sixteen concurrent coding agents from one desktop box with 64 GB of host RAM and asymmetric GPU memory (`3 × 80 GiB` plus `1 × 64 GiB`). Four-way tensor parallelism distributes the model across all four GPUs with unpadded per-card expert shards, prefix caching reuses shared repository context, fair prefill schedules long appends alongside ongoing generation, and NVMe holds the 203 GB Engram lookup tables outside host RAM.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
   - Official [`deepseek-ai/DeepSeek-V4.1-Flash-1017`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) everywhere, except 16 middle routed-expert layers from Matt Belli’s A4NX INT8-TC shards ([`Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB`](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB)).
 - **Engine** ([Serving plan](config/served.json))
   - Patched vLLM 0.34.0 (TP4), unpadded stock Marlin + A4NX INT8-TC kernels, mixed CUDA graphs, and NVMe-backed Engram.
 - **Window and KV pool** ([Measurement][summary])
-  - `524,288` rendered input plus requested output tokens per API request, across `8` concurrent slots sharing `2.69M` FP8 MLA KV tokens on the GPUs (fits eight `256K` sessions, or two `524K` plus six `256K`).
+  - `524,288` rendered input plus requested output tokens per API request, across `16` concurrent slots sharing `2.24M` FP8 MLA KV tokens on the GPUs (fits eight `256K` sessions, or two `524K` plus four `256K`), or `2.54M` with the optional adapter.
   - An 8 GiB host-RAM tier keeps `4.71M` more tokens of evicted prefixes. It loads a 300K prefix back in about `1.5 s`; a cold 300K prefill takes `60–78 s`.
 - **Enabled features** ([Served configuration](#served-configuration))
   - DSpark speculative decoding, prefix caching with the host-RAM KV tier, fair prefill, vision inputs, reasoning (`drop_thinking=false`), and tool calls.
@@ -19,7 +19,7 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 
 ## Numbers
 
-The served configuration ran on December 5, 2026 UTC on the serving child image, with the optional rank-1 LoRA mounted and requests on the base model name. All four cards ran at PCIe Gen3 x16 and 225 W. The boot held 2,685,556 GPU KV tokens beside the 8 GiB host-RAM tier and recorded zero Xids, volatile ECC errors and rank-vote corrections through 8,066 steps per rank. Spec-Bench wall output includes prefill. Per-stream throughput uses 1,000 divided by median time per output token in milliseconds. [Notes][notes] · [Machine-readable summary][summary]
+The served configuration ran on December 5, 2026 UTC on the published image `sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76`, started by the public launcher without the adapter (`--gpu-memory-utilization 0.965`) and with empty runtime caches. All four cards ran at PCIe Gen3 x16 and 225 W. The boot held 2,235,359 GPU KV tokens beside the 8 GiB host-RAM tier and recorded zero Xids, volatile ECC errors and rank-vote corrections through 8,078 steps per rank. Spec-Bench wall output includes prefill. Per-stream throughput uses 1,000 divided by median time per output token in milliseconds. [Notes][notes] · [Machine-readable summary][summary]
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
@@ -30,9 +30,9 @@ The served configuration ran on December 5, 2026 UTC on the serving child image,
 
 | Streams | Requests | Wall output tok/s | Per-stream tok/s | Verify step, ms | TTFT p50 / p99, ms | Acceptance length |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 36 | 154.2 | 204.5 | 15.43 | 398.3 / 871.2 | 3.154 |
-| 4 | 120 | 327.4 | 93.0 | 29.79 | 257.8 / 1,792.7 | 2.772 |
-| 8 | 120 | 429.2 | 58.4 | 40.31 | 271.3 / 1,101.0 | 2.354 |
+| 1 | 36 | 160.2 | 210.4 | 14.87 | 342.5 / 842.7 | 3.130 |
+| 4 | 120 | 352.8 | 97.9 | 28.38 | 233.5 / 1,693.7 | 2.780 |
+| 8 | 120 | 488.4 | 67.1 | 40.44 | 205.8 / 917.3 | 2.713 |
 
 </details>
 
@@ -45,32 +45,31 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 
 | Streams | Aggregate decode tok/s | Mean per-stream tok/s | Step, ms | Append TTFT p50 / p99 | Accepted / step |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 293.5 | 293.5 | 16.11 | 1.96 / 1.96 s | 5.062 |
-| 4 | 661.5 | 165.4 | 29.96 | 6.47 / 9.68 s | 5.036 |
-| 8 | 744.6 | 93.1 | 38.78 | 10.96 / 23.59 s | 3.546 |
+| 1 | 288.3 | 288.3 | 16.13 | 1.96 / 1.96 s | 5.000 |
+| 4 | 622.7 | 155.7 | 30.24 | 5.74 / 8.19 s | 4.567 |
+| 8 | 772.8 | 96.6 | 35.78 | 10.09 / 20.88 s | 3.435 |
 
 | Cold input | First-token latency p50 / p99 | Input tok/s | Server decode tok/s | Streamed-chunk tok/s |
 | --- | ---: | ---: | ---: | ---: |
-| 65,536 tokens, one-token shared-cache warmup | 12.181 / 12.181 s | 5,380.2 | — | — |
-| 300,000 tokens, 64 generated (production check) | 59.964 / 59.964 s | 5,003.0 | — | 643.55 |
+| 65,536 tokens, one-token shared-cache warmup | 11.864 / 11.864 s | 5,523.9 | — | — |
+| 300,000 tokens, 64 generated (output IDs match the frozen reference) | 59.817 / 59.817 s | 5,015.3 | 274.25 | 753.55 |
 
 </details>
 
-- **Host-RAM KV tier (2026-12-05 UTC)** ([Notes][notes] · [Evidence][evidence])
+- **Sixteen sessions and 48-row kernels (2026-12-05 UTC)** ([Notes][notes])
+  - **Decode step time:** on a forced-width grid of the served daily, decode steps of 48 rows took `7.3%` less time (`3.5 ms`) and steps of 32 to 36 rows `5.6%` less. Steps of up to 24 rows, which include every single-session step, run the same kernels as before.
+  - **Daily with the adapter:** two runs on the same afternoon reached `351.3` and `353.3` Spec-Bench wall tok/s at c4 and `458.1` and `465.6` at c8, against `327.4` and `429.2` for the morning configuration. Cached code `64K + 8K` at c4 fell from `661.5` to `599.0` and `599.3` aggregate tok/s with lower acceptance (`4.43` and `4.44` against `5.04` tokens per step).
+- **Host-RAM KV tier (2026-12-05 UTC)** ([Notes][kv-notes] · [Evidence][evidence])
   - **Restores:** after only the GPU prefix cache was reset, a 300K prompt came back with `299,904` cached tokens and a `1.51 s` first token, and the oldest of five 300K prompts with `1.56 s`; each answer matched the answer given while the prefix was in GPU KV.
   - **Agent sessions:** twelve `~250K`-token sessions at concurrency 8 found every prefix cached on their second and third turns. Median third-turn wall time was `12.6 s`, against `97.6 s` when the tier stored a copy per rank.
-- **Offline quality** ([Quality receipt][quality])
+- **Offline quality (2026-12-02 UTC, same weights)** ([Quality receipt][quality])
   - **Scope:** Served model weights on `102,400` jointly finite teacher-forced positions (50 frozen rows of 2,048 tokens) against official DeepSeek-V4.1-Flash logits.
   - **Forward KL:** `0.029885` nats.
   - **Agreement and accuracy:** `93.6748%` top-1 agreement and `63.55%` next-token accuracy (official reference: `63.63%`).
-- **Terminal-Bench 4.0 (2026-12-04 UTC)** ([Notes][tb4-notes] · [Summary][tb4])
-  - **CPU tasks:** `44.4%` (`28 / 63`), with the 2 tasks that still errored counted as failures.
-  - **Full-suite lower bound:** `42.4%` (`28 / 66`). The 3 tasks that need an H100-class GPU in the task container were not run and count as failures. DeepSeek’s official FP8 result with Claude Code is `42.3%` on the full suite; the two runs differ in task coverage.
-  - **Setup:** Harbor + Claude Code CLI (`--effort max`, `n=6`) on the served weights and `fp8_ds_mla` KV cache. The 7 trials that errored before verification were re-run once; no failed task was re-run.
 
 ## Quick start
 
-Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md). [Public image GPU measurements](bench/results/2026-12-02-public-image/NOTES.md).
+Prepare the model and set your storage paths in `scripts/host.env`. The launcher pulls the pinned Linux amd64 image from GHCR on first use and serves the base model on loopback. [Host prerequisites, optional adapter and launch settings](docs/REPRODUCING.md). [Public image GPU measurements][notes].
 
 ```sh
 python3 -m pip install huggingface_hub
@@ -91,8 +90,11 @@ scripts/serve.sh --run
   - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
   - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
 - **Full decode plus piecewise mixed CUDA graphs**
-  - Full decode graphs cover `1–48` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution. Thirty-two additional FULL graphs per rank cover one through eight decode sessions at up to 48 rows when context exceeds 262,144 tokens, with 17 MiB reserved per graph so the 64 GiB card keeps over 1 GiB free after a 300K cold prefill (`1,063 MiB` at the production check). At 300K, client-arrival timing on the short, buffered stream gave 643.55 tok/s. [Production check][notes].
+  - Full decode graphs cover `1–16` requests up to `48` tokens, and the drafter's own decode graphs up to `80` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution. Thirty-two additional FULL graphs per rank cover one through eight decode sessions at up to 48 rows when context exceeds 262,144 tokens. The memory profile reserves 17 MiB per such graph plus 256 MiB, so the 64 GiB card keeps over 1 GiB free after a 300K cold prefill (`1,081 MiB` without the adapter, `1,123 MiB` with it). [Notes][notes].
   - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
+- **Adaptive verification with measured step costs**
+  - Each decode step picks a draft length of `1`, `2`, `3` or `5` from the measured acceptance and a table of step costs measured on this box at 1 to 16 decode requests ([policy](config/adaptive-verify.json)). No step verifies more than 48 decode rows, so every step stays inside the captured graphs and tuned sparse tables.
+  - The fused mHC post and pre kernel covers steps of up to 64 tokens and the bounded indexer top-k steps of up to 48 rows. On the served daily, 48-row steps took `7.3%` less time than with the 32-token and 24-row limits. [Notes][notes].
 - **Host-RAM KV tier with one copy per block**
   - vLLM's native offload keeps blocks evicted from the GPU prefix cache in an 8 GiB `/dev/shm` region inside the 52 GiB container cap, and loads them back on a prefix hit.
   - With `max_tp_shards=1` declared on the three single-head V4.1 KV specs (patch 0032), one `233,472`-byte slot per 128-token block serves all four ranks, so 8 GiB holds `4,709,376` tokens. Without it the tier stored four copies and held about `1.19M` tokens, fewer than the GPU pool.
@@ -102,10 +104,11 @@ scripts/serve.sh --run
 
 ## Progression across served configurations
 
-Reverse-chronological hardware and software milestones on the same 4× CMP 170HX box, from the host-RAM KV tier back to initial bring-up. [Serving history](docs/HISTORY.md) · [Timeline of every boot, run and measurement](https://adrienbrault.github.io/deepseek-v4.1-flash-4x-cmp170hx/)
+Reverse-chronological hardware and software milestones on the same 4× CMP 170HX box, from sixteen sessions back to initial bring-up. [Serving history](docs/HISTORY.md) · [Timeline of every boot, run and measurement](https://adrienbrault.github.io/deepseek-v4.1-flash-4x-cmp170hx/)
 
 | Date (UTC) | Milestone / configuration | Hardware and stack change | Spec-Bench c4 / c8 tok/s | Code `64K + 8K` c8 tok/s | Highlight |
 | --- | --- | --- | ---: | ---: | --- |
+| <code>2026&#8209;12&#8209;05</code> | **Sixteen sessions + 48-row kernels** | 16 decode slots, verification step costs measured on the box, fused mHC and bounded indexer up to 48 rows | **352.8 / 488.4**³ | **772.8**³ | 48-row decode steps **−7.3%** (2.24M KV without the adapter) |
 | <code>2026&#8209;12&#8209;05</code> | **Host-RAM KV tier + eight-session long-decode graphs** | 8 GiB native KV offload with one copy per block; wide FULL graphs for one to eight sessions | **327.4 / 429.2**² | **744.6**² | 300K prefix restored in **1.5 s** (2.69M GPU + 4.71M host-RAM KV) |
 | <code>2026&#8209;12&#8209;02</code> | **Public GHCR image, base-only default** | Optional LoRA disabled, GPUs in PCI order | **355.1 / 484.7** | **730.8** | 276.7 tok/s at 300K, 2.90M KV |
 | <code>2026&#8209;12&#8209;02</code> | **Long-context decode graphs** | Eight FULL graphs for small decode batches above 262K | **339.9 / 441.5** | **708.5**¹ | 300K decode **27 → 273 tok/s** (2.98M KV) |
@@ -122,7 +125,9 @@ Reverse-chronological hardware and software milestones on the same 4× CMP 170HX
 | <code>2026&#8209;10&#8209;28</code> | BAR1 P2P + true-ring | Custom BAR1 P2P driver (`SYS` P2P/IPC across all 6 pairs) and PCIe true-ring all-reduce | — | — | Direct GPU-to-GPU IPC (no host SHM) |
 | <code>2026&#8209;10&#8209;19</code> | Initial bring-up | 4× 64 GiB (74 SM), PCIe **Gen2 x4**, 175 W, `170tune` OC, NVMe RAID0 Engram (`EAQ` 2.9 bpw EXL3) | — | — | First 4-card boot (0.0626 KL) |
 
-² Measured with the optional rank-1 LoRA mounted (base model name requests). A same-day boot without the tier ran 335.5 / 428.2 and 749.0. [December 5 notes][notes].
+² Measured with the optional rank-1 LoRA mounted (base model name requests). A same-day boot without the tier ran 335.5 / 428.2 and 749.0. [December 5 notes][kv-notes].
+
+³ Published image `sha256:b3b6d521…` with the public launcher and no adapter. Two runs of the daily with the adapter on the same afternoon ran 351.3–353.3 / 458.1–465.6 and 751.0–759.0. [Notes][notes].
 
 ¹ Cached Code 64K + 8K at c8 took 37.27 ms per verify step, down from 37.67 ms. The previous profile delivered 752.2 tok/s on its first control and 722.0 tok/s on the repeat. [December 2 workload and repeated control](bench/results/2026-12-02-long-decode/NOTES.md#repeated-short-workload-control).
 
@@ -132,18 +137,18 @@ Reverse-chronological hardware and software milestones on the same 4× CMP 170HX
 
 ## Served configuration
 
-The public launcher defaults to the verified GHCR image `sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. [Launcher](scripts/serve.py) · [Model configuration](config/front-tail-model/quantization_config.json)
+The public launcher defaults to the verified GHCR image `sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. [Launcher](scripts/serve.py) · [Model configuration](config/front-tail-model/quantization_config.json)
 
-**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The adapter is not distributed with this recipe. The numbers above were measured with the adapter mounted and requests on the base model name.
+**Optional rank-1 LoRA.** Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The adapter is not distributed with this recipe. The numbers above were measured without the adapter. With it, the launcher keeps `gpu_memory_utilization=0.97`, and the served daily holds 2,538,455 GPU KV slots.
 
 | Item | Setting |
 | --- | --- |
 | Parallelism | <ul><li>TP4 / PP1</li><li>Strict per-rank NUMA CPU and memory binding (<code>0 1 2 3</code> in PCI order on the measured host)</li></ul> |
-| Request and cache | <ul><li>Enforced <code>524,288</code>-token API budget for input plus requested output (<code>1,048,576</code> engine ceiling), <code>8</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.97</code>, <code>2,685,556</code> GPU KV slots</li><li>Native host-RAM KV offload, <code>8 GiB</code> (<code>4,709,376</code> tokens, one copy per block), in a <code>12 GiB</code> <code>/dev/shm</code></li></ul> |
+| Request and cache | <ul><li>Enforced <code>524,288</code>-token API budget for input plus requested output (<code>1,048,576</code> engine ceiling), <code>16</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.965</code> without the adapter (<code>2,235,359</code> GPU KV slots), <code>0.97</code> with it (<code>2,538,455</code>)</li><li>Native host-RAM KV offload, <code>8 GiB</code> (<code>4,709,376</code> tokens, one copy per block), in a <code>12 GiB</code> <code>/dev/shm</code></li></ul> |
 | Scheduling | <ul><li>Async scheduling</li><li>Prefix caching and fair prefill</li><li><code>2,048</code>-token batch budget</li></ul> |
-| Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width (<code>c8</code> capped at <code>3</code>)</li></ul> |
+| Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width from step costs measured on this box, at most <code>48</code> decode rows per step (draft length at most <code>3</code> from 7 requests and <code>2</code> from 13)</li></ul> |
 | Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
-| GPU execution | <ul><li>Full decode CUDA graphs (<code>1–48</code>), 32 wide FULL graphs for one to eight sessions above <code>262,144</code> tokens, and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>Per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs)</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
+| GPU execution | <ul><li>Full decode CUDA graphs for <code>1–16</code> requests up to <code>48</code> tokens (drafter up to <code>80</code>), 32 wide FULL graphs for one to eight sessions above <code>262,144</code> tokens, and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>Per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs), fused mHC post and pre kernel up to <code>64</code> tokens and bounded indexer top-k up to <code>48</code> rows</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
 | Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Serves the untouched base model by default. Mounting the rank-1 LoRA via <code>ADAPTER_ROOT</code> adds the per-request <code>-abliterated</code> model and the <code>-fast</code> aliases (negligible VRAM).</li></ul> |
 
 ## Hardware
@@ -165,15 +170,14 @@ The public launcher uses PCI bus order and binds each worker to its local EPYC N
 | **tp2** | **126**<br>+105&nbsp;MHz | **80&nbsp;GiB** | **~2,170&nbsp;GB/s**<br>+108&nbsp;MHz (NDIV 68, REFRESH 6) | 225&nbsp;W | Gen3&nbsp;x16 | 640 / 512 cols |
 | **tp3** | **108**<br>+150&nbsp;MHz | **80&nbsp;GiB** | **2,236&nbsp;GB/s**<br>+162&nbsp;MHz (NDIV 70, REFRESH 24) | 225&nbsp;W | Gen3&nbsp;x16 | 640 / 512 cols |
 
-The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability. The 64 GiB card has factory-disabled FBPAs. Across layers, the capmap assigns it 384 or 512 expert columns and assigns each 80 GiB card 512 or 640. The December 5 boot reported 4.88 GiB of KV budget per rank, and model loading took 53.08 GiB on the 64 GiB card and 68.45–68.56 GiB on the 80 GiB cards.
+The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability. The 64 GiB card has factory-disabled FBPAs. Across layers, the capmap assigns it 384 or 512 expert columns and assigns each 80 GiB card 512 or 640. The December 5 public boot without the adapter reported 4.13 GiB of KV budget per rank, and model loading took 53.08 GiB on the 64 GiB card and 68.45–68.56 GiB on the 80 GiB cards.
 
 ## Method, caveats and repository map
 
 - **One run per configuration** ([Notes][notes])
-  - Headline numbers come from one 2026-12-05 UTC run on a loopback boot of the served configuration, with the optional LoRA mounted and vLLM's development endpoint enabled for the client's prefix-cache resets. The 300K row comes from the production check of the served boot.
+  - Headline numbers come from one 2026-12-05 UTC run on the published image, started by the public launcher without the adapter and with empty runtime caches. The client isolates cells with per-request cache salts. Two runs on the daily with the adapter are in the notes.
   - Temperature-zero decode does not repeat run to run on this stack, so acceptance length and the aggregate rates move between runs; a same-boot A/A left c4 and c8 step time unresolved to `±2.1–2.6%` after nine pairs.
-  - The c1 Spec-Bench cell ran for `59.75 s` against a 60-second target.
-  - The public GHCR image was not booted with the host-RAM tier; its two V4.1 model files are byte-identical to the serving child's, and the launcher mounts the patched copies.
+  - The c1 Spec-Bench cell ran for `57.51 s` against a 60-second target.
 - **Repository map**
   - **Config and launch:** [Serving config](config/served.json) · [Launcher](scripts/serve.sh) · [Model config](config/front-tail-model/quantization_config.json)
   - **Image and overlays:** [Image lineage](docker/r18g/chain.json) · [Front-and-tail native overlays](docker/front-tail) · [Build guide](docs/REPRODUCING.md)
@@ -181,9 +185,8 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
-[notes]: bench/results/2026-12-05-dram-l2/NOTES.md
-[summary]: bench/results/2026-12-05-dram-l2/summary.json
+[notes]: bench/results/2026-12-05-sixteen-sessions/NOTES.md
+[summary]: bench/results/2026-12-05-sixteen-sessions/summary.json
+[kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
 [evidence]: bench/results/2026-12-05-dram-l2/evidence.json
 [quality]: bench/results/2026-12-02-front-tail/quality.json
-[tb4]: bench/results/2026-12-04-terminal-bench-4/summary.json
-[tb4-notes]: bench/results/2026-12-04-terminal-bench-4/NOTES.md
