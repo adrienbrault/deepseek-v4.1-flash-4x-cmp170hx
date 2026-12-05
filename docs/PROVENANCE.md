@@ -2,6 +2,22 @@
 
 The December 2 deployment pins its model shard hashes, image, per-rank sparse tables and mounted overlays in the [serving plan](../config/served.json). [Build sources](../docker/front-tail) · [Model inputs and licences](../THIRD_PARTY.md).
 
+## Published image revision
+
+The GHCR image `sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f` (tags `2026-12-02-0024cb420a3f` and `latest`) carries the revision label `0024cb420a3f81e62d57999c294431958452a4e1`. On 2026-12-04 the repository history was rewritten to move the owner's private hygiene patterns out of `scripts/check-public-hygiene.sh`, so that commit is no longer on `main`. Its rewritten equivalent is `3e09786bc3f420a92e5c0b58a29a530690cc854f`. Its child `f6ea63850b735fc93621300826e24905514279ac`, the recipe revision recorded in the [public-image screen](../bench/results/2026-12-02-public-image/screen.json), is now `f9c0668353cee6d587d623cd7fa54a33a0d69ee6`. Each pair differs only in five deleted lines of `scripts/check-public-hygiene.sh`, which `.dockerignore` excludes from the build context. The image inputs have identical Git tree hashes in both commits:
+
+| Build input | Tree hash in `0024cb4` and `3e09786` |
+| --- | --- |
+| `Dockerfile` | `cc4d273653a03a03d504141b698cb9bb66ca6582` |
+| `config` | `d0a9cbafb3606f1f08fea47bbea0dc867f704ce7` |
+| `docker` | `6ad99c113dbed8c60dc149a2e9bc850cb36479d3` |
+| `patches` | `4bead12809549a970c21b22142a66117f2438aeb` |
+| `licenses` | `a9b678317860cdde7faed0b324f13c5a9a89e09f` |
+
+`LICENSE`, `NOTICE` and `THIRD_PARTY.md`, which the image also copies, are identical as well. Building from `3e09786` uses the same build context as the published image.
+
+The build-source revision `698723db6b76b5983fee38aa19c577e40c5c8186` and the seal source commit `ac8b0c0a333f683a3b96948ab57bf09a4c0b9917` cited below and in `SOURCE-INVENTORY.json` are commits in the owner's private development repository. They do not resolve on GitHub. The exported files they describe are pinned by SHA-256 in [SOURCE-INVENTORY.json](SOURCE-INVENTORY.json).
+
 ## Historical record
 
 Prepared from local source records on 2026-11-14. No upstream fetch, serving-host access, GPU run, image build, commit or publication occurred. The structure follows the existing CMP 170HX Flash-Next and two RTX 5090 recipe repositories: current serving state first, dated result directories, `scripts/` launchers, `docs/HISTORY.md`, `docs/GOTCHAS.md` and generated `docs/img/` charts.

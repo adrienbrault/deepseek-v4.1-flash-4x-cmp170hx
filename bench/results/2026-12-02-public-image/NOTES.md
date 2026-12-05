@@ -29,6 +29,10 @@ Each cold prompt ran once. At 300K, all four ranks replayed the six-row FULL gra
 
 The public run completed 8,283 vote steps per rank and allocated 79,800 fewer KV slots (2.68%). The four-equal-card configuration and the optional adapter on the published image retain CPU validation only.
 
+## Summary provenance
+
+The numeric fields of `summary.json` come from the run's raw headline report, whose SHA-256 is recorded as `source_sha256`; the raw report is not published. The `image` (registry digest), `configuration` and `profile_label` fields record the base-only public run and were written outside the committed exporter. `bench/export_headline_v3.py` checks a report against `config/served.json`, which records the adapter-enabled production profile (local image ID `sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db`, 2,978,676 KV slots), so it does not regenerate this summary. `screen.json` records the recipe revision `f6ea638`, rewritten as `f9c0668` on 2026-12-04. [Revision mapping](../../../docs/PROVENANCE.md#published-image-revision).
+
 ## GPU memory and chart sources
 
 The four workers loaded 258.57 GiB of model weights and buffers and allocated 3.24 GiB of CUDA graphs. The rounded worker KV budgets ranged from 5.18 to 5.29 GiB. Using the smallest budget on all four ranks gives about 20.72 GiB for shared KV. The remaining 21.47 GiB of nominal capacity includes other allocations, device reservations and free memory. [Per-rank counters](memory.json).
