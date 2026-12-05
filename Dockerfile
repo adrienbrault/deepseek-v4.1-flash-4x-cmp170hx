@@ -68,6 +68,7 @@ COPY docker/install_profile.py /tmp/serving-profile/
 COPY config/served.json config/adaptive-verify.json config/calibrated-depth.json config/p2-sm108.json config/p2-sm126.json /tmp/serving-profile/config/
 COPY docker/front-tail/piecewise/ /tmp/serving-profile/docker/front-tail/piecewise/
 COPY docker/front-tail/long-decode/ /tmp/serving-profile/docker/front-tail/long-decode/
+COPY docker/front-tail/kv-offload/ /tmp/serving-profile/docker/front-tail/kv-offload/
 COPY docker/front-tail/admission/ /tmp/serving-profile/docker/front-tail/admission/
 RUN python3 /tmp/serving-profile/install_profile.py /tmp/serving-profile && rm -rf /tmp/serving-profile
 COPY LICENSE NOTICE THIRD_PARTY.md /opt/dsv41/notices/

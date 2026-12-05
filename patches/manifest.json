@@ -1154,5 +1154,37 @@
       "vllm/v1/attention/backends/mla/indexer.py": "0e32a34828e49772e8b3736346ff4dc4419f166eae7844c15a80fa69e05de4f6"
     },
     "sha256": "9575ca913428da7f0200508cfe668a486a8b9d1894b36f6e4046edbfb16a6f62"
+  },
+  {
+    "file": "patches/vllm/0031-c8-long-decode-graphs.patch",
+    "purpose": "Extend the 524,288-token FULL decode graphs from one or two sessions to one through eight, and reserve 17 MiB per added graph in the memory profile.",
+    "targets": [
+      "vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
+      "vllm/v1/worker/gpu/cudagraph_utils.py",
+      "vllm/v1/worker/gpu/model_runner.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Outputs of 0030-small-long-decode-graphs.patch",
+    "base_sha256": {
+      "vllm/v1/worker/gpu/dsv41_ctx_bucket.py": "a42312a1e199581571737f8c679c4d8c0ffc7566121c8cce9ae8ecaecf391623",
+      "vllm/v1/worker/gpu/cudagraph_utils.py": "f097b376759420762de5ddc7bed61d627d6784940547ca73fc548b6f79d2aed3",
+      "vllm/v1/worker/gpu/model_runner.py": "0db9cd5646ce7523ae7148db4bfa692a528d75869b7318e7269e3b078c2a5d32"
+    },
+    "sha256": "d3694506f376a5427a678155e19e9ac34f66d5c3ee268e3c76e5e8117341f309"
+  },
+  {
+    "file": "patches/vllm/0032-replicated-mla-kv-specs.patch",
+    "purpose": "Declare max_tp_shards=1 on the three single-head DeepSeek V4.1 KV specs, as the DeepSeek V4 model does, so the host-RAM KV offload keeps one copy per block.",
+    "targets": [
+      "vllm/models/deepseek_v41/attention.py",
+      "vllm/models/deepseek_v41/compressor.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Serving tokenizer child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db (the same files as the public image sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f)",
+    "base_sha256": {
+      "vllm/models/deepseek_v41/attention.py": "ae4da91c7198879de32f88847e6f87c2627a4e1b5eb5f8888d8188acfe16c5c6",
+      "vllm/models/deepseek_v41/compressor.py": "5da254f49fbd38cedc19d9497784bb1c4bd115329d126283a2d252f0532ae114"
+    },
+    "sha256": "7de228f6cfd797fb270a6a65e58a2f091b300b5955c440897d415cbae5366fe4"
   }
 ]

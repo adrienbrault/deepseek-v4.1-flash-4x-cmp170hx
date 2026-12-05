@@ -25,33 +25,34 @@ def wide_enabled(short_enabled, max_model_len):
     if switch not in ("0", "1"):
         raise ValueError(f"invalid DSV41_CTX_BUCKET_WIDE={switch!r}")
     if switch == "1" and (not short_enabled or max_model_len != 1_048_576):
-        raise ValueError("small FULL twins require the active short bucket on the pinned 1M engine")
+        raise ValueError("c8 wide FULL twins require the active short bucket on the pinned 1M engine")
     return switch == "1"
 
 
-def small_short(desc):
+def wide_short(desc):
     return (desc.cg_mode.name == "FULL"
             and desc.indexer_context_bucket is DecodeContextBucket.SHORT
-            and desc.num_reqs in (1, 2) and 0 < desc.num_tokens <= 12
+            and desc.num_reqs is not None and 1 <= desc.num_reqs <= 8
+            and 0 < desc.num_tokens <= 48
             and desc.uniform_token_count is not None and desc.num_ubatches == 1)
 
 
-def small_wide(desc):
+def wide_twin(desc):
     return replace(desc, indexer_context_bucket=DecodeContextBucket.WIDE)
 
 
 def captured_twins(planned, graphs):
-    short = {desc for desc in planned if small_short(desc)}
-    wanted = {small_wide(desc) for desc in short}
+    short = {desc for desc in planned if wide_short(desc)}
+    wanted = {wide_twin(desc) for desc in short}
     actual = {desc for desc in graphs if desc.indexer_context_bucket is DecodeContextBucket.WIDE}
     if not wanted or not short.issubset(graphs) or actual != wanted:
-        raise RuntimeError(f"incomplete small FULL captures: {len(actual)} wide vs {len(wanted)} planned")
+        raise RuntimeError(f"incomplete c8 wide FULL captures: {len(actual)} wide vs {len(wanted)} planned")
     return len(actual)
 
 
-def select_small_twin(desc, graphs, num_reqs, num_tokens, num_active_loras):
-    if small_short(desc):
-        twin = small_wide(desc)
+def select_wide_twin(desc, graphs, num_reqs, num_tokens, num_active_loras):
+    if wide_short(desc):
+        twin = wide_twin(desc)
         if twin in graphs:
             return twin
     # Match dispatch_cg_and_sync_dp(need_eager=True), including unpadded live

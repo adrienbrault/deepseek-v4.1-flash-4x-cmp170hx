@@ -1,0 +1,142 @@
+{
+  "schema": "headline-summary/2",
+  "configuration": "front-tail-24-long-decode-512k-api",
+  "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+  "source_sha256": "7d6a0f96c2a4b1267af71ead76313bf51bd195c1472240bece724999c5cdb1e4",
+  "receipt_purpose": "fast",
+  "date_utc": "2026-12-05",
+  "start_utc": "2026-12-05T06:56:59+00:00",
+  "served_name": "deepseek-v4.1-flash-1017",
+  "publication_ready": true,
+  "hardware": {
+    "pcie": "Gen3 x16 per GPU",
+    "power_cap_w_per_gpu": 225,
+    "gpus": 4,
+    "tp": 4
+  },
+  "kv_pool_tokens": 2685556,
+  "health": {
+    "http_200": true,
+    "xids": 0,
+    "volatile_ecc": 0,
+    "rank_votes": [
+      {
+        "rank": 0,
+        "steps": 8066,
+        "corrected": 0
+      },
+      {
+        "rank": 1,
+        "steps": 8066,
+        "corrected": 0
+      },
+      {
+        "rank": 2,
+        "steps": 8066,
+        "corrected": 0
+      },
+      {
+        "rank": 3,
+        "steps": 8066,
+        "corrected": 0
+      }
+    ]
+  },
+  "protocols": {
+    "specbench": {
+      "requests_by_concurrency": [
+        36,
+        120,
+        120
+      ],
+      "strata": 6,
+      "output_tokens": 256,
+      "temperature": 0,
+      "c1_ids_sha256": "c4dc45359c43a7a8ee14794b13c9295e43579e031b52aa4186bbd71f34b645c3",
+      "parent_ids_sha256": "a0561700b57c2bac68fbdcc6c4cc4bbe9b74c94235f31d096db88984fa75b4b6"
+    },
+    "cached_code": {
+      "shared_prefix_tokens": 65536,
+      "append_tokens": 8192,
+      "output_tokens": 400,
+      "temperature": 0,
+      "seed": 15,
+      "tasks_sha256": "19546008de5db5c50ebf28542ac5da4e240f7d9da7d01af7d08508711dc1698a",
+      "corpus_sha256": "354df35349a56e3ea59d2d7744250c23e9e5926a6c34e4401fef9031fc0dfdc8"
+    }
+  },
+  "cells": {
+    "specbench-c1_36-c1": {
+      "output_tok_s": 154.24374232809208,
+      "per_stream_tok_s": 204.45869309875607,
+      "verify_step_ms": 15.425988589239285,
+      "acceptance_length": 3.1539774667121883,
+      "ttft_p50_ms": 398.3027229842264,
+      "ttft_p99_ms": 871.189729307661,
+      "duration_s": 59.74958763900213,
+      "requests": 36,
+      "output_tokens": 9216
+    },
+    "code-shared-t65536-a8192-c1": {
+      "aggregate_tok_s": 293.5406664273009,
+      "per_stream_tok_s": 293.5406664273009,
+      "step_ms": 16.1116911814763,
+      "accepted_per_step": 5.061538461538461,
+      "ttft_p50_ms": 1955.019235610962,
+      "ttft_p99_ms": 1955.019235610962,
+      "requests": 1
+    },
+    "specbench-subset-c4": {
+      "output_tok_s": 327.44809630902876,
+      "per_stream_tok_s": 93.02566716854783,
+      "verify_step_ms": 29.793496412418126,
+      "acceptance_length": 2.7715598810489324,
+      "ttft_p50_ms": 257.7612904715352,
+      "ttft_p99_ms": 1792.7208898618119,
+      "duration_s": 93.81639516697032,
+      "requests": 120,
+      "output_tokens": 30720
+    },
+    "code-shared-t65536-a8192-c4": {
+      "aggregate_tok_s": 661.4939492099413,
+      "per_stream_tok_s": 165.37348730248533,
+      "step_ms": 29.960015841892787,
+      "accepted_per_step": 5.035714285714286,
+      "ttft_p50_ms": 6470.82531452179,
+      "ttft_p99_ms": 9684.019615650177,
+      "requests": 4
+    },
+    "specbench-subset-c8": {
+      "output_tok_s": 429.23001301904884,
+      "per_stream_tok_s": 58.39850270473717,
+      "verify_step_ms": 40.30803187230375,
+      "acceptance_length": 2.353928708317363,
+      "ttft_p50_ms": 271.33739899727516,
+      "ttft_p99_ms": 1101.0190053016413,
+      "duration_s": 71.57001856400166,
+      "requests": 120,
+      "output_tokens": 30720
+    },
+    "code-shared-t65536-a8192-c8": {
+      "aggregate_tok_s": 744.6169376880674,
+      "per_stream_tok_s": 93.07711721100843,
+      "step_ms": 38.77609747427481,
+      "accepted_per_step": 3.5462962962962963,
+      "ttft_p50_ms": 10957.389235496521,
+      "ttft_p99_ms": 23586.01019859314,
+      "requests": 8
+    }
+  },
+  "cold_64k": {
+    "prompt_tokens": 65536,
+    "ttft_ms": 12180.87649345398,
+    "input_tok_s": 5380.236802763671
+  },
+  "long_300k": {
+    "prompt_tokens": 300000,
+    "output_tokens": 64,
+    "input_tok_s": 5003.001801080649,
+    "ttft_s": 59.964,
+    "decode_tok_s": 643.55
+  }
+}

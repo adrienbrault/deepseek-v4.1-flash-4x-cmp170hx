@@ -2,7 +2,7 @@
 
 Apply each component group in its listed order to its stated base. `patches/series` is the package index and `patches/manifest.json` records targets and SHA256 digests. The groups have different source roots and are not one stream to apply blindly with `git am`. Optional features present in base patches are enabled only by the served configuration. Format-patch assistant trailers have been removed from mail metadata; copyright and licence text and diff bodies are retained.
 
-The current runtime adds three ordered patches after the native parent. The tokenizer backport builds into the child image. The selector and admission patches are mounted as hash-pinned modules from the serving plan.
+The current runtime adds six ordered patches after the native parent. The tokenizer backport builds into the child image. The selector, admission, long-decode and KV-spec patches are mounted as hash-pinned modules from the serving plan.
 
 | Patch | Purpose | Base and licence |
 | --- | --- | --- |
@@ -10,6 +10,8 @@ The current runtime adds three ordered patches after the native parent. The toke
 | [0028](../patches/vllm/0028-solo-prefill.patch) | Use eager execution for solo prefill between mixed graph sizes. | Published full-and-piecewise runner, vLLM Apache-2.0. |
 | [0029](../patches/vllm/0029-api-context-budget.patch) | Enforce the combined 524,288-token admission budget on generation requests and advertise it to clients. | Tokenizer child, vLLM Apache-2.0 and original MIT budget helper. |
 | [0030](../patches/vllm/0030-small-long-decode-graphs.patch) | Capture eight FULL graphs per rank for small decode batches over 262,144 tokens, with a 524,288-token indexer bound. | Prior serving mounts plus the image indexer, Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0031](../patches/vllm/0031-c8-long-decode-graphs.patch) | Extend the 524,288-token FULL decode graphs from one or two sessions to one through eight (32 per rank) and reserve 17 MiB per added graph when the memory profile sizes the KV pool. | Outputs of 0030, Apache-2.0. [File hashes](../patches/manifest.json) |
+| [0032](../patches/vllm/0032-replicated-mla-kv-specs.patch) | Declare `max_tp_shards=1` on the three single-head DeepSeek V4.1 KV specs, as the DeepSeek V4 model in the same vLLM revision does, so the host-RAM KV offload stores one copy of each block for all four ranks. | Image files of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
 
 | order | patch | one-line purpose | target files | base and licence |
 | ---: | --- | --- | --- | --- |

@@ -2859,21 +2859,21 @@
     "origin": "vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "a42312a1e199581571737f8c679c4d8c0ffc7566121c8cce9ae8ecaecf391623"
+    "sha256": "cfdf8b16dd21c8dfb94cc84f911242be7e797bde2b76a53854e29121ff3a80b8"
   },
   {
     "file": "docker/front-tail/long-decode/vllm/v1/worker/gpu/cudagraph_utils.py",
     "origin": "vllm/v1/worker/gpu/cudagraph_utils.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "f097b376759420762de5ddc7bed61d627d6784940547ca73fc548b6f79d2aed3"
+    "sha256": "cc8583d5dd9066bc6c0a5762a0e6aad090e54dea9933f4e7a186bf4145419b6c"
   },
   {
     "file": "docker/front-tail/long-decode/vllm/v1/worker/gpu/model_runner.py",
     "origin": "vllm/v1/worker/gpu/model_runner.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "0db9cd5646ce7523ae7148db4bfa692a528d75869b7318e7269e3b078c2a5d32"
+    "sha256": "643314d89d51d291bf564373db6469f7d589fb3c24707084082e62fdfb035804"
   },
   {
     "file": "docker/front-tail/long-decode/vllm/v1/attention/backends/mla/indexer.py",
@@ -2881,6 +2881,20 @@
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
     "sha256": "1d71deb8147ea3ad19a8fa079a459b9d7afabcdbc5c4299b6de5a0d1ed99fa37"
+  },
+  {
+    "file": "docker/front-tail/kv-offload/vllm/models/deepseek_v41/attention.py",
+    "origin": "vllm/models/deepseek_v41/attention.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "6ea0b54469fff84aeab48c62dfe0db2daac8a345a9a8d624c77f5b3263047ca8"
+  },
+  {
+    "file": "docker/front-tail/kv-offload/vllm/models/deepseek_v41/compressor.py",
+    "origin": "vllm/models/deepseek_v41/compressor.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "ee79238ba1fe00665ebb871424b3940278fbc4e838947896e9c15aed0f94892e"
   },
   {
     "file": "docker/native/ring/LICENSE.FlashInfer-Apache-2.0",

@@ -131,7 +131,7 @@ from vllm.v1.worker.gpu.dsv41_ctx_bucket import (
     DecodeContextBucket,
     disabled_reason as ctx_bucket_disabled_reason,
     exceeds_short_context,
-    WIDE_DECODE_CONTEXT, captured_twins, select_small_twin, wide_enabled,
+    WIDE_DECODE_CONTEXT, captured_twins, select_wide_twin, wide_enabled,
 )
 from vllm.v1.worker.gpu.ec_connector import get_ec_connector
 from vllm.v1.worker.gpu.eplb_utils import EPLBController, step_eplb_after
@@ -1976,7 +1976,7 @@ class GPUModelRunner(LoRAModelRunnerMixin):
                 computed = self.req_states.num_computed_tokens_np[batch_req_state.idx_mapping_np]
                 scheduled = batch_req_state.num_scheduled_tokens
                 if (self.ctx_wide and not dummy_run and not is_profile and not skip_compiled
-                        and not batch_req_state.has_prefill and 1 <= num_reqs <= 2 and num_toks <= 12):
+                        and not batch_req_state.has_prefill and 1 <= num_reqs <= 8 and 0 < num_toks <= 48):
                     # An optimistic CPU bound includes all scheduled drafts and only active slots.
                     bound = int((computed + scheduled).max())
                     wide_decode = bound > SHORT_DECODE_CONTEXT
@@ -2008,8 +2008,8 @@ class GPUModelRunner(LoRAModelRunnerMixin):
         )
 
         if long_bound:
-            batch_desc = select_small_twin(batch_desc, self.cudagraph_manager.graphs, num_reqs,
-                                           num_toks, num_active_loras)
+            batch_desc = select_wide_twin(batch_desc, self.cudagraph_manager.graphs, num_reqs,
+                                          num_toks, num_active_loras)
         if batch_desc.num_tokens == 0:
             # All DP ranks have zero tokens to run.
             empty_output = self.kv_connector.no_forward(scheduler_output)

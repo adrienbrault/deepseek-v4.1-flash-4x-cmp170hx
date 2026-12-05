@@ -51,7 +51,7 @@ from vllm.v1.kv_cache_interface import KVCacheConfig
 from vllm.v1.worker.gpu.attn_utils import build_slot_mappings_by_layer
 from vllm.v1.worker.gpu.block_table import BlockTables
 from vllm.v1.worker.gpu.cp_utils import prepare_dcp_local_seq_lens
-from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket, small_short, small_wide
+from vllm.v1.worker.gpu.dsv41_ctx_bucket import DecodeContextBucket, wide_short, wide_twin
 from vllm.v1.worker.gpu.input_batch import (
     InputBatch,
     InputBuffers,
@@ -430,7 +430,7 @@ class CudaGraphManager:
             if self.wide_twins and mode == CUDAGraphMode.FULL:
                 # The profile samples the first two largest incumbent FULL graphs.
                 # Preserve their order and the request-keyed dispatch tables below.
-                descs += [small_wide(d) for d in descs if small_short(d)]
+                descs += [wide_twin(d) for d in descs if wide_short(d)]
             self._capture_descs[mode] = descs
 
         # A uniform decode batch looks up its request count among the graphs of
@@ -1149,9 +1149,14 @@ def profile_cudagraph_memory(runner: "GPUModelRunner") -> int:
             if manager.wide_twins:
                 captures = manager._capture_descs[CUDAGraphMode.FULL]
                 shorts = sum(d.indexer_context_bucket is not DecodeContextBucket.WIDE for d in captures)
+                wides = len(captures) - shorts
                 short_estimate = _extrapolate_full_graph_memory(mem_samples, shorts)
-                logger.info("HEADLINE_LONG_PROFILE added_graph_budget_bytes=%s",
-                            full_estimate - short_estimate)
+                # Reserve 17 MiB/twin (544 MiB for 32 twins) so KV sizing keeps >=1,024 MiB
+                # free VRAM on card 6658 even after a 300K cold prefill (~658 MiB activation cache).
+                extra = max(full_estimate - short_estimate, wides * 17 * 1024 * 1024)
+                full_estimate = short_estimate + extra
+                logger.info("HEADLINE_LONG_PROFILE added_graph_budget_bytes=%s wide_twins=%s",
+                            extra, wides)
             return max(measured - sum(mem_samples) + full_estimate, 0)
         finally:
             compilation_counter.num_cudagraph_captured = saved_num_cudagraph_captured
