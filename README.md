@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash on four CMP 170HX cards
 
-![DeepSeek base-only GHCR image measurements for December 2, 2026 UTC](docs/img/recipe-card-97d2226c.png)
+![DeepSeek served-configuration measurements for December 5, 2026 UTC](docs/img/recipe-card-e26fa43c.png)
 
 Serving configuration, image sources, launch settings and benchmarks for DeepSeek-V4.1-Flash-1017 on four NVIDIA CMP 170HX cards.
 
