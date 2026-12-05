@@ -4,13 +4,13 @@ Read this agreement before changing the repository. `AGENTS.md` is a symlink to 
 
 ## Scope
 
-This repository will hold the serving recipe for DeepSeek-V4.1-Flash-1017 on the 4x CMP 170HX box: image build, launcher, patch series, benchmark instruments and measurements. The box has 46 GB of host RAM, so the two Engram tables (about 203 GB) are served from NVMe. The README describes the served state; until a configuration serves, it states that no configuration is served yet.
+This repository holds the serving recipe for DeepSeek-V4.1-Flash-1017 on the 4x CMP 170HX box: image build, launcher, patch series, benchmark instruments and measurements. The box has 64 GB of host RAM and the container runs under a 52 GiB cap, so the two Engram tables (about 203 GB) are served from NVMe. The README describes the served release.
 
 ## Visibility
 
-The owner will publish this repository later. Treat its contents and every future commit as public now. Commit identity: `Adrien Brault <adrien.brault@gmail.com>`; do not substitute a noreply address. Do not push until the owner asks.
+This repository is public. Treat its contents and every commit as published. Commit identity: `Adrien Brault <adrien.brault@gmail.com>`; do not substitute a noreply address. Do not push until the owner asks.
 
-- Run `bash scripts/check-public-hygiene.sh` before every commit and `bash scripts/check-public-hygiene.sh --tree` before publication. It also reads the owner's private pattern list from `~/.config/public-hygiene/patterns` (or `$PUBLIC_HYGIENE_PATTERNS`) and fails without it. Never copy that list, or any string from it, into this repository.
+- Run `bash scripts/check-public-hygiene.sh` before every commit and `bash scripts/check-public-hygiene.sh --tree` before publication. It also reads the owner's private pattern list from `~/.config/public-hygiene/patterns` (or `$PUBLIC_HYGIENE_PATTERNS`) and fails without it. A contributor without that list runs it with `PUBLIC_HYGIENE_PATTERNS=none`, which applies the built-in patterns only. Never copy that list, or any string from it, into this repository.
 - Stage explicit paths only. Never use `git add .` or `git add -A`.
 - Keep host paths, private infrastructure references, nonpublic addresses, credentials, machine identifiers, session links and assistant attribution out of published files and commit messages. Refer to the host as "the 4x CMP 170HX box".
 - `scripts/host.env` is local and ignored. Never publish boot logs or generated benchmark text without reviewing and removing private data.
@@ -18,7 +18,7 @@ The owner will publish this repository later. Treat its contents and every futur
 
 ## README
 
-The opening sections describe the served state: introduction, `## Numbers`, `## Served configuration`, `## What the stack is`. A row not yet re-measured on the served configuration is omitted, not labelled. Promotion history belongs in `docs/HISTORY.md`, measurement analysis in `bench/results/<dir>/NOTES.md`, instrument traps in `docs/GOTCHAS.md`.
+Every section except `## Progression across served configurations` describes only the current release (owner, 2026-12-03): the introduction, `## Numbers`, `## Quick start`, `## How the configuration fits and scales`, `## Served configuration`, `## Hardware` and `## Method, caveats and repository map`. Comparisons with earlier releases belong in the progression table. A row not yet re-measured on the served configuration is omitted, not labelled. Promotion history belongs in `docs/HISTORY.md`, measurement analysis in `bench/results/<dir>/NOTES.md`, instrument traps in `docs/GOTCHAS.md`.
 
 Per-stream decode rate and a directly measured decode aggregate (sum of concurrent stream decode rates) are the preferred decode metrics. Never multiply a per-stream statistic by concurrency. Report time to first token separately.
 
