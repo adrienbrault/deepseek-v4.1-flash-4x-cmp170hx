@@ -38,15 +38,16 @@ class Serving(unittest.TestCase):
         (official / index).write_text(json.dumps({'weight_map': keys}))
         (official / 'tables').touch()
 
-    def detect(self, sizes=(81500, 64000, 81500, 81500), nodes=(2, 0, 1, 3)):
+    def detect(self, sizes=(81500, 64000, 81500, 81500), nodes=(2, 0, 1, 3), serials=None):
         inventory = []
+        serials = serials or [str(101 + i) for i in range(len(sizes))]
         for i, size in enumerate(sizes):
             bus = f'0000:{i+1:02x}:00.0'
             sys = self.root / 'bus/pci/devices' / bus
             sys.mkdir(parents=True, exist_ok=True)
             if nodes[i] is not None:
                 (sys / 'numa_node').write_text(str(nodes[i]))
-            inventory.append(f'NVIDIA CMP 170HX, 0000{bus.upper()}, {101 + i}, {size}')
+            inventory.append(f'NVIDIA CMP 170HX, 0000{bus.upper()}, {serials[i]}, {size}')
         return serve.topology('\n'.join(reversed(inventory)), self.root)
 
     def test_asymmetric_rank_order_and_52_gib(self):
@@ -122,6 +123,23 @@ class Serving(unittest.TestCase):
         self.assertTrue(any(f'src={adapter.resolve()},dst=/lora/' in s for s in args))
         self.assertTrue((self.root / 'CACHE_ROOT/cache').is_dir())
         self.assertEqual(args[args.index('--entrypoint')+1:][:3], ['vllm', serve.DEFAULT_IMAGE, 'serve'])
+
+    def test_small_card_serial_must_be_usable_and_unique(self):
+        self.assertEqual(self.detect(serials=('101', 'AB12-3', '103', '104'))[0], 'AB12-3')
+        with self.assertRaisesRegex(ValueError, 'no usable nvidia-smi serial'):
+            self.detect(serials=('101', '[N/A]', '103', '104'))
+        with self.assertRaisesRegex(ValueError, 'unique nvidia-smi serial'):
+            self.detect(serials=('102', '102', '103', '104'))
+
+    def test_base_only_profile_removes_only_lora_flags(self):
+        cmd, _ = serve.model_profile(self.plan, False)
+        self.assertNotIn('-cc.cudagraph_specialize_lora=false', cmd)
+        self.assertIn('--block-size', cmd)
+        start = self.plan['command'].index('-cc.cudagraph_specialize_lora=false')
+        plan = dict(self.plan, command=[*self.plan['command'][:start + 1], '--enforce-eager',
+                                        *self.plan['command'][start + 1:]])
+        with self.assertRaisesRegex(ValueError, 'expected only LoRA flags'):
+            serve.model_profile(plan, False)
 
     def test_reject_partial_topology_and_truncated_shard(self):
         with self.assertRaisesRegex(ValueError, 'incomplete per-GPU'):
