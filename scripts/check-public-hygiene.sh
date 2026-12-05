@@ -3,13 +3,17 @@
 # public repo: private or Tailscale addresses, local machine paths, credential-shaped strings, and the owner's private
 # list of names, kept outside this repository: one extended regular expression per line, # for comments, read from
 # $PUBLIC_HYGIENE_PATTERNS (default ~/.config/public-hygiene/patterns). Without that list the check fails.
+# Contributors without the owner's list set PUBLIC_HYGIENE_PATTERNS=none to apply the built-in patterns only.
 # CLAUDE.md lists the rules. Run before every commit; nothing can be unpublished afterwards.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 SELF=scripts/check-public-hygiene.sh
 PRIVATE="${PUBLIC_HYGIENE_PATTERNS:-$HOME/.config/public-hygiene/patterns}"
-if [ ! -r "$PRIVATE" ] || ! grep -qvE '^[[:space:]]*(#|$)' "$PRIVATE"; then
-  echo "check-public-hygiene: FAIL: no private pattern list at $PRIVATE (set PUBLIC_HYGIENE_PATTERNS)"; exit 2
+if [ "$PRIVATE" = none ]; then
+  echo "check-public-hygiene: built-in patterns only (PUBLIC_HYGIENE_PATTERNS=none)"
+elif [ ! -r "$PRIVATE" ] || ! grep -qvE '^[[:space:]]*(#|$)' "$PRIVATE"; then
+  echo "check-public-hygiene: FAIL: no private pattern list at $PRIVATE" \
+    "(set PUBLIC_HYGIENE_PATTERNS, or PUBLIC_HYGIENE_PATTERNS=none for the built-in patterns only)"; exit 2
 fi
 PATS=(
   '(^|[^0-9.])10\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'
@@ -29,12 +33,13 @@ PATS=(
   'BEGIN [A-Z ]*PRIVATE KEY'
   'xox[bpa]-[A-Za-z0-9-]{20,}'
 )
-while IFS= read -r l; do PATS+=("$l"); done < <(grep -vE '^[[:space:]]*(#|$)' "$PRIVATE")
+if [ "$PRIVATE" != none ]; then
+  while IFS= read -r l; do PATS+=("$l"); done < <(grep -vE '^[[:space:]]*(#|$)' "$PRIVATE")
+fi
 RE=$(IFS='|'; echo "${PATS[*]}")
 # Exempt: the docker bridge gateway (172.17.0.1 is the same on every host), and lines carrying a hygiene-ok marker
-# with a reason (fictional addresses inside frozen benchmark prompts), and the one published SWE-bench prediction whose
-# patch quotes Django's documentation example address 192.168.2.1 (django__django-16145, verbatim from the published predictions).
-EXEMPT='172\.17\.0\.1|hygiene-ok|"instance_id": *"django__django-16145"'
+# with a reason (fictional addresses inside frozen benchmark prompts).
+EXEMPT='172\.17\.0\.1|hygiene-ok'
 hits=0
 if [ "${1:-}" = "--tree" ] || [ "${1:-}" = "--worktree" ]; then
   while IFS= read -r -d '' f; do
