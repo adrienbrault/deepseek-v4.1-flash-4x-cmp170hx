@@ -102,7 +102,7 @@ These two patches record the historical r7 configuration derivation. The current
 
 ## vLLM 0.34.0 image series
 
-The current image uses the sequence below, derived from build-source revision `698723db6b76b5983fee38aa19c577e40c5c8186`. It reuses historical vllm-exl3 patches 0001–0009 as prerequisites. The historical vLLM patches target the earlier nightly and do not apply to the 0.34.0 base. The overlay package deltas document the baked files under `docker/r18/overlays/`; those files already incorporate the package patches. Pinned file-level base and patched hashes are in the [image recipe](../docker/r18/) and [package manifest](../patches/manifest.json).
+The current image uses the sequence below, derived from build-source revision `698723db6b76b5983fee38aa19c577e40c5c8186` in the owner's private development repository ([provenance](PROVENANCE.md#published-image-revision)). It reuses historical vllm-exl3 patches 0001–0009 as prerequisites. The historical vLLM patches target the earlier nightly and do not apply to the 0.34.0 base. The overlay package deltas document the baked files under `docker/r18/overlays/`; those files already incorporate the package patches. Pinned file-level base and patched hashes are in the [image recipe](../docker/r18/) and [package manifest](../patches/manifest.json).
 
 | Order | Patch | Purpose | Target files | Base and licence |
 | ---: | --- | --- | --- | --- |
