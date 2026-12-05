@@ -64,12 +64,18 @@ RUN bash tools/with_cuda_link_stub.sh python3 /opt/a4nx-src/build_libs.py --jobs
 COPY docker/tokenizer-special/apply.py docker/tokenizer-special/pins.json tokenizer-special/
 COPY patches/vllm/0027-tokenize-client-content-as-text.patch tokenizer-special/0001-tokenize-client-content-as-text.patch
 RUN python3 tokenizer-special/apply.py && python3 tokenizer-special/apply.py --verify
+# Rebuild the bounded indexer extension for decode steps of up to 48 rows (patch 0036). No GPU is needed.
+COPY docker/front-tail/indexer48/build.py patches/vllm/0036-bounded-indexer-48-rows.patch /tmp/indexer48/
+RUN python3 -B /tmp/indexer48/build.py /tmp/indexer48/0036-bounded-indexer-48-rows.patch && rm -rf /tmp/indexer48
 COPY docker/install_profile.py /tmp/serving-profile/
 COPY config/served.json config/adaptive-verify.json config/calibrated-depth.json config/p2-sm108.json config/p2-sm126.json /tmp/serving-profile/config/
 COPY docker/front-tail/piecewise/ /tmp/serving-profile/docker/front-tail/piecewise/
 COPY docker/front-tail/long-decode/ /tmp/serving-profile/docker/front-tail/long-decode/
 COPY docker/front-tail/kv-offload/ /tmp/serving-profile/docker/front-tail/kv-offload/
 COPY docker/front-tail/admission/ /tmp/serving-profile/docker/front-tail/admission/
+COPY docker/front-tail/c16/ /tmp/serving-profile/docker/front-tail/c16/
+COPY docker/front-tail/adaptive-verify/ /tmp/serving-profile/docker/front-tail/adaptive-verify/
+COPY docker/front-tail/mhc64/ /tmp/serving-profile/docker/front-tail/mhc64/
 RUN python3 /tmp/serving-profile/install_profile.py /tmp/serving-profile && rm -rf /tmp/serving-profile
 COPY LICENSE NOTICE THIRD_PARTY.md /opt/dsv41/notices/
 COPY licenses/ /opt/dsv41/notices/licenses/

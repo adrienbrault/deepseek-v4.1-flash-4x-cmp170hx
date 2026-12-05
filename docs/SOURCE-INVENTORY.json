@@ -2092,10 +2092,9 @@
   },
   {
     "file": "config/adaptive-verify.json",
-    "origin": "Current-r18b acceptance policy receipt",
-    "source_commit": "4994dc3599eb3d973b63a1bc0f1e7e7335ee51ac",
+    "origin": "Served sixteen-session policy with the boot-time step-cost calibration of 2026-12-05",
     "license": "MIT",
-    "sha256": "ee385684bf4d941a470b0aa95027c5f2133e72bdf2499393dc3836bd17649209"
+    "sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a"
   },
   {
     "file": "licenses/GNmac-ring-MIT.txt",
@@ -2895,6 +2894,47 @@
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
     "sha256": "ee79238ba1fe00665ebb871424b3940278fbc4e838947896e9c15aed0f94892e"
+  },
+  {
+    "file": "docker/front-tail/c16/vllm/v1/worker/gpu/cudagraph_utils.py",
+    "origin": "vllm/v1/worker/gpu/cudagraph_utils.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "a35aaa7f20e5a61d64f0d1c51658ea4c15ebcbaab3e35b03cf36a67b427d5093"
+  },
+  {
+    "file": "docker/front-tail/c16/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
+    "origin": "vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "964c64cc8299138450051eb69c82817009280ed44b1b072abc9e2b484eb3f624"
+  },
+  {
+    "file": "docker/front-tail/c16/vllm/v1/attention/backends/mla/ctx_workspace.py",
+    "origin": "vllm/v1/attention/backends/mla/ctx_workspace.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "87c6cea2d4df7d3ce0ebaafcdd0fa503f57ed9be4bfb063f60ea6040315fff77"
+  },
+  {
+    "file": "docker/front-tail/adaptive-verify/vllm/v1/core/sched/dsv41_adaptive_verify.py",
+    "origin": "vllm/v1/core/sched/dsv41_adaptive_verify.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "c596db4f5608a77cf53398e52dbd8e6f8ce9c77469392abb3e7f4cb54b49a54c"
+  },
+  {
+    "file": "docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+    "origin": "vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "da0526bf9f5abbb60a923f3b1e313499113fd6a34eaf6b6443506c0807c33859"
+  },
+  {
+    "file": "docker/front-tail/indexer48/build.py",
+    "origin": "Recipe build step for patch 0036 on the bounded indexer sources",
+    "license": "MIT",
+    "sha256": "7abee88b40c66096f454ad864911f0f5d6901d52598194f26b6185d5dc8addb2"
   },
   {
     "file": "docker/native/ring/LICENSE.FlashInfer-Apache-2.0",

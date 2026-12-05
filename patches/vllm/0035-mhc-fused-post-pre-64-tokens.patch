@@ -1,0 +1,11 @@
+--- a/vllm/model_executor/kernels/mhc/tilelang_kernels.py
++++ b/vllm/model_executor/kernels/mhc/tilelang_kernels.py
+@@ -61,7 +61,7 @@
+ # optimum is ~1-2%, while one fixed config gives up to 18% at the top of the
+ # range.
+ _FUSED_POST_PRE_N_THR = 128
+-_FUSED_POST_PRE_MAX_TOKENS = 32
++_FUSED_POST_PRE_MAX_TOKENS = 64
+ # At up to this many tokens the grid is too small to hide the latency of each
+ # thread's serial loads, so when the hidden size allows, a twice wider block
+ # over twice as many k-slices gives every thread a single pass instead of four

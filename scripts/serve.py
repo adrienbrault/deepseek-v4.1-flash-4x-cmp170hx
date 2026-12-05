@@ -21,7 +21,7 @@ INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'CACHE_ROOT',
 
 def validate_plan(plan):
     """Keep the front+tail launch settings and adaptive verification receipt aligned."""
-    if plan['definition'] != 'front-tail-24-long-decode-512k-api':
+    if plan['definition'] != 'front-tail-24-c16-512k-api':
         raise ValueError('unsupported serving export definition')
     for mount in plan['bind_inputs'].values():
         if 'sha256' in mount:
@@ -113,6 +113,8 @@ def model_profile(plan, adapter_enabled):
         # With an adapter, ablit_r7 registers draft_argmax on its behalf.
         plugins[plugins.index('dsv41_ablit_r7')] = 'dsv41_draft_argmax'
         env['VLLM_PLUGINS'] = ','.join(plugins)
+        # Without the adapter, 0.97 sizes a larger KV pool and leaves too little free memory after a 300K prompt.
+        cmd[cmd.index('--gpu-memory-utilization') + 1] = plan['base_only']['gpu_memory_utilization']
     return cmd, env
 
 

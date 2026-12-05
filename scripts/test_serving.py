@@ -134,6 +134,10 @@ class Serving(unittest.TestCase):
     def test_base_only_profile_removes_only_lora_flags(self):
         cmd, _ = serve.model_profile(self.plan, False)
         self.assertNotIn('-cc.cudagraph_specialize_lora=false', cmd)
+        self.assertEqual(cmd[cmd.index('--gpu-memory-utilization') + 1], '0.965')
+        cmd, _ = serve.model_profile(self.plan, True)
+        self.assertEqual(cmd[cmd.index('--gpu-memory-utilization') + 1], '0.97')
+        cmd, _ = serve.model_profile(self.plan, False)
         self.assertIn('--block-size', cmd)
         start = self.plan['command'].index('-cc.cudagraph_specialize_lora=false')
         plan = dict(self.plan, command=[*self.plan['command'][:start + 1], '--enforce-eager',

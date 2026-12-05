@@ -1,8 +1,8 @@
 {
   "schema": "deepseek-serving-export/1",
-  "definition": "front-tail-24-long-decode-512k-api",
-  "promoted_utc": "2026-12-02T13:14:42Z",
-  "served_as_of": "2026-12-02",
+  "definition": "front-tail-24-c16-512k-api",
+  "promoted_utc": "2026-12-05T15:07:43Z",
+  "served_as_of": "2026-12-05",
   "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
   "engine": {
     "version": "0.34.0",
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 2685556,
+    "tokens": 2538455,
     "host_ram_offload": {
       "backend": "native",
       "size_gib": 8,
@@ -188,7 +188,9 @@
     "VLLM_SM80_SPARSE_CONFIG": "/dsv41-sparse-sku/p2-sm{sm_count}.json",
     "VLLM_EXL3_MOE_TP_SMALL_CARD": "${SMALL_CARD_SERIAL}",
     "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS": "16",
-    "DSV41_CTX_BUCKET_WIDE": "1"
+    "DSV41_CTX_BUCKET_WIDE": "1",
+    "DSV41_DRAFT_GRAPH_TOKENS": "80",
+    "DSV41_GRAPH_BUDGET_EXTRA_MIB": "256"
   },
   "command": [
     "/model-view",
@@ -212,7 +214,7 @@
     "--max-model-len",
     "1048576",
     "--max-num-seqs",
-    "8",
+    "16",
     "--max-num-batched-tokens",
     "2048",
     "--gpu-memory-utilization",
@@ -263,7 +265,7 @@
     "0",
     "1",
     "3",
-    "-cc.decode_cudagraph_capture_request_sizes=[1,2,3,4,5,6,7,8]",
+    "-cc.decode_cudagraph_capture_request_sizes=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]",
     "-cc.max_decode_cudagraph_capture_tokens=48",
     "-cc.cudagraph_mode=FULL_AND_PIECEWISE",
     "-cc.prefill_cudagraph_capture_token_sizes=[64,128,256,512,1024]",
@@ -296,7 +298,7 @@
     "/configs-hav/policy.json": {
       "source": "${RECIPE_ROOT}/config/adaptive-verify.json",
       "mode": "ro",
-      "sha256": "ee385684bf4d941a470b0aa95027c5f2133e72bdf2499393dc3836bd17649209"
+      "sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a"
     },
     "/opt/dsv41-calibrated-depth.json": {
       "source": "${RECIPE_ROOT}/config/calibrated-depth.json",
@@ -330,9 +332,9 @@
       "sha256": "af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/cudagraph_utils.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/cudagraph_utils.py",
+      "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/worker/gpu/cudagraph_utils.py",
       "mode": "ro",
-      "sha256": "cc8583d5dd9066bc6c0a5762a0e6aad090e54dea9933f4e7a186bf4145419b6c"
+      "sha256": "a35aaa7f20e5a61d64f0d1c51658ea4c15ebcbaab3e35b03cf36a67b427d5093"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/models/deepseek_v41/nvidia/model.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/models/deepseek_v41/nvidia/model.py",
@@ -382,12 +384,12 @@
     "/dsv41-sparse-sku/p2-sm108.json": {
       "source": "${RECIPE_ROOT}/config/p2-sm108.json",
       "mode": "ro",
-      "sha256": "3e90349375d0dda4a0630c558d60048d46bde8e8de2d1e937cf9054f2d4dbcca"
+      "sha256": "8232ea7fbb6114ef630ddc5e51c55d393c5e5ce8ce7226db22eef73dd3fb0e65"
     },
     "/dsv41-sparse-sku/p2-sm126.json": {
       "source": "${RECIPE_ROOT}/config/p2-sm126.json",
       "mode": "ro",
-      "sha256": "f6ea7398e54a0e448119226f07ec6998a846d928b4baeb8f3ef673f3179ca207"
+      "sha256": "6ca9d2c3311c6996082b0d8fa2c0a6aca7f731293de584de28d779b969518345"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/chat_completion/protocol.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/admission/vllm/entrypoints/openai/chat_completion/protocol.py",
@@ -458,6 +460,26 @@
       "source": "${RECIPE_ROOT}/docker/front-tail/kv-offload/vllm/models/deepseek_v41/compressor.py",
       "mode": "ro",
       "sha256": "ee79238ba1fe00665ebb871424b3940278fbc4e838947896e9c15aed0f94892e"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
+      "mode": "ro",
+      "sha256": "964c64cc8299138450051eb69c82817009280ed44b1b072abc9e2b484eb3f624"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/attention/backends/mla/ctx_workspace.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/attention/backends/mla/ctx_workspace.py",
+      "mode": "ro",
+      "sha256": "87c6cea2d4df7d3ce0ebaafcdd0fa503f57ed9be4bfb063f60ea6040315fff77"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/dsv41_adaptive_verify.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/adaptive-verify/vllm/v1/core/sched/dsv41_adaptive_verify.py",
+      "mode": "ro",
+      "sha256": "c596db4f5608a77cf53398e52dbd8e6f8ce9c77469392abb3e7f4cb54b49a54c"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/kernels/mhc/tilelang_kernels.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
+      "mode": "ro",
+      "sha256": "da0526bf9f5abbb60a923f3b1e313499113fd6a34eaf6b6443506c0807c33859"
     }
   },
   "docker_options": [
@@ -487,10 +509,11 @@
   "policy": {
     "startup_warmup": true,
     "prefill_share": "half",
-    "adaptive_verify_sha256": "ee385684bf4d941a470b0aa95027c5f2133e72bdf2499393dc3836bd17649209",
+    "adaptive_verify_sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a",
     "verify_width_cap": {
       "uniform_decode_batch_min": 7,
-      "width": 3
+      "width": 3,
+      "max_rows": 48
     }
   },
   "required_assets": [
@@ -516,5 +539,8 @@
     "dual": false,
     "skip": true
   },
-  "api_session_limit_tokens": 524288
+  "api_session_limit_tokens": 524288,
+  "base_only": {
+    "gpu_memory_utilization": "0.965"
+  }
 }

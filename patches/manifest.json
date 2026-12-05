@@ -1186,5 +1186,65 @@
       "vllm/models/deepseek_v41/compressor.py": "5da254f49fbd38cedc19d9497784bb1c4bd115329d126283a2d252f0532ae114"
     },
     "sha256": "7de228f6cfd797fb270a6a65e58a2f091b300b5955c440897d415cbae5366fe4"
+  },
+  {
+    "file": "patches/vllm/0033-sixteen-session-decode.patch",
+    "purpose": "Serve up to 16 decode sessions: cap the drafter's uniform decode graphs separately (DSV41_DRAFT_GRAPH_TOKENS), add a fixed reserve to the graph memory estimate before KV sizing (DSV41_GRAPH_BUDGET_EXTRA_MIB), and admit 16 sequences to the shared context workspace.",
+    "targets": [
+      "vllm/v1/worker/gpu/cudagraph_utils.py",
+      "vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
+      "vllm/v1/attention/backends/mla/ctx_workspace.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Outputs of 0031-c8-long-decode-graphs.patch for cudagraph_utils.py; Serving tokenizer child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db (the same files as the public image sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f) for the other two files",
+    "base_sha256": {
+      "vllm/v1/worker/gpu/cudagraph_utils.py": "cc8583d5dd9066bc6c0a5762a0e6aad090e54dea9933f4e7a186bf4145419b6c",
+      "vllm/v1/worker/gpu/spec_decode/dflash/speculator.py": "0044839fe26b57016fbb5b8066fac3a4b834fa183021a471cf6366662a92f96e",
+      "vllm/v1/attention/backends/mla/ctx_workspace.py": "de8bca942b1b5d97321d7d4d78c4a742ac3c9c9058658bfd3fd00f9b4995fb70"
+    },
+    "sha256": "94d01840b305c052ebc12e740ff3901577194a9652948334689b9ba76008ca86"
+  },
+  {
+    "file": "patches/vllm/0034-adaptive-verify-row-cap-and-cost-cache.patch",
+    "purpose": "Limit each adaptive-verification step to max_rows decode rows, and optionally replace the policy's step costs with a calibration table keyed by the served stack, hardware and policy shape (VLLM_DSV41_ADAPTIVE_VERIFY_COSTS_DIR, unset in the served launch).",
+    "targets": [
+      "vllm/v1/core/sched/dsv41_adaptive_verify.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Serving tokenizer child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db (the same files as the public image sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f)",
+    "base_sha256": {
+      "vllm/v1/core/sched/dsv41_adaptive_verify.py": "e11cb65bccbe4a45097892b0bbe55203cb576fbfc4733c88ab9570b17deaddbc"
+    },
+    "sha256": "96f4b8c6dbcc3e01614dc00ff348d947f646d9eec77d7ab3fd3f70f07eabc2ef"
+  },
+  {
+    "file": "patches/vllm/0035-mhc-fused-post-pre-64-tokens.patch",
+    "purpose": "Raise the token limit of the fused mHC post and pre kernel from 32 to 64, so decode steps of 33 to 64 tokens use it.",
+    "targets": [
+      "vllm/model_executor/kernels/mhc/tilelang_kernels.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Serving tokenizer child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db (the same files as the public image sha256:67ca018867315ff6f317b79eedb996dd5ecd5abd173108344c21b807da7f592f)",
+    "base_sha256": {
+      "vllm/model_executor/kernels/mhc/tilelang_kernels.py": "1cf58ea6d51dd56f886b0a9571dc0ad9d75a0a908fd68b1c2d6d28234bd13d55"
+    },
+    "sha256": "c4c7cfc3714ecc9a75c8e53fa8560336dff02b6ab9233589338e6d6831e56ebc"
+  },
+  {
+    "file": "patches/vllm/0036-bounded-indexer-48-rows.patch",
+    "purpose": "Admit 3 to 48 rows in the bounded indexer top-k extension, register every row count from 3 to 48, and give each workspace kind one 48-row allocation that smaller row counts view as a prefix.",
+    "targets": [
+      "opt/dsv41/native/runtime/indexer/bounded.cpp",
+      "opt/qv/indexer_common.py",
+      "opt/qv/indexer_runtime.py"
+    ],
+    "license": "MIT",
+    "base": "Image files of the serving child and the public image, from docker/native/runtime/indexer and docker/r18/overlays/rootfs/opt/qv; applied to copies by docker/front-tail/indexer48/build.py",
+    "base_sha256": {
+      "opt/dsv41/native/runtime/indexer/bounded.cpp": "1117396564d6ef42ffb69d6dfcd454a9053bccdc233b69ee629b8d2b54a7c048",
+      "opt/qv/indexer_common.py": "72fca3e6e84810126790aba270dcb087048063f7dee071313ad66c40eba402e9",
+      "opt/qv/indexer_runtime.py": "d320ad21f0d632a6c77e2f635c3c401c9e533819dc82db3605704c7fdb08b642"
+    },
+    "sha256": "33873d312786bb208277e91bf32ce358baf02451964ba2221f8ba8906207cbcf"
   }
 ]

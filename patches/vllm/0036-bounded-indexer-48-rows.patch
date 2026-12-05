@@ -1,0 +1,55 @@
+--- a/opt/dsv41/native/runtime/indexer/bounded.cpp
++++ b/opt/dsv41/native/runtime/indexer/bounded.cpp
+@@ -11,7 +11,7 @@
+   TORCH_CHECK(x.is_cuda() && x.scalar_type() == at::kFloat && x.dim() == 2,
+               "expected CUDA FP32 rows x width");
+   const auto rows = x.size(0);
+-  TORCH_CHECK(rows >= 3 && rows <= 24 && x.size(1) == 262144 &&
++  TORCH_CHECK(rows >= 3 && rows <= 48 && x.size(1) == 262144 &&
+               x.is_contiguous() && x.storage_offset() == 0, "unsupported input ABI");
+   auto check = [&](const at::Tensor& t, at::ScalarType dtype, int64_t size) {
+     TORCH_CHECK(t.device() == x.device() && t.scalar_type() == dtype &&
+--- a/opt/qv/indexer_common.py
++++ b/opt/qv/indexer_common.py
+@@ -12,7 +12,7 @@
+ ROUNDS = P.parent
+ IMAGE = 'sha256:f760136967d6c4cac9f4de317e2b9a19a170d27519ddeb0ba9aad3e420ec3c27'
+ TORCH_GIT = '08187d9e0fba026dc8217405802ab5381dc88d90'
+-ROWS = (3, 4, 6, 8, 9, 12, 15, 16, 18, 21, 24)
++ROWS = tuple(range(3, 49))  # wave4b-r1: every decode row count the 48-row native ceiling admits
+ 
+ 
+ def need(ok, why):
+--- a/opt/qv/indexer_runtime.py
++++ b/opt/qv/indexer_runtime.py
+@@ -7,6 +7,7 @@
+ import functools
+ import importlib
+ import importlib.util
++import math
+ import os
+ from pathlib import Path
+ from types import CodeType, FunctionType
+@@ -90,12 +91,17 @@
+         self.t, self.op, self.on = torch, op, False
+         self.buffers, self.calls, self.fallbacks = {}, 0, 0
+         self.eligible_calls = 0
++        # wave4b-r1: one workspace per kind, sized for the largest row count; each row count takes a prefix view
++        # (storage offset 0, separate storages per kind; the op initializes its state on every call).
++        cap = max(ROWS)
++        kinds = (((512,), torch.float32), ((512,), torch.int64), ((256, 256), torch.int16), ((2,), torch.int32),
++                 ((256,), torch.int32))
++        flat = [torch.empty(cap * (2 if i == 4 else 1) * math.prod(shape), dtype=dtype, device=device)
++                for i, (shape, dtype) in enumerate(kinds)]
+         for nr in ROWS:
+-            self.buffers[nr] = tuple(torch.empty(shape, dtype=dtype, device=device) for shape, dtype in (
+-                ((nr, 512), torch.float32), ((nr, 512), torch.int64),
+-                ((nr, 256, 256), torch.int16), ((nr, 2), torch.int32),
+-                ((2, nr, 256), torch.int32)))
+-        self.bytes = sum(b.numel()*b.element_size() for row in self.buffers.values() for b in row)
++            shapes = ((nr, 512), (nr, 512), (nr, 256, 256), (nr, 2), (2, nr, 256))
++            self.buffers[nr] = tuple(f[:math.prod(s)].view(s) for f, s in zip(flat, shapes))
++        self.bytes = sum(f.numel()*f.element_size() for f in flat)
+ 
+     def install(self, glue):
+         need(not getattr(glue.run, '_indexer_bounded', False), 'duplicate token hook')
