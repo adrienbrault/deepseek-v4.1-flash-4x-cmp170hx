@@ -47,6 +47,7 @@
       "requests_by_concurrency": [
         36,
         120,
+        120,
         120
       ],
       "strata": 6,
@@ -125,6 +126,27 @@
       "ttft_p50_ms": 10093.331217765808,
       "ttft_p99_ms": 20879.03601884842,
       "requests": 8
+    },
+    "specbench-subset-c16": {
+      "output_tok_s": 549.6340127962361,
+      "per_stream_tok_s": 38.58777334496678,
+      "verify_step_ms": 61.15791454110815,
+      "acceptance_length": 2.3599477445631294,
+      "ttft_p50_ms": 338.56631300295703,
+      "ttft_p99_ms": 3834.039790853858,
+      "duration_s": 55.89173756499076,
+      "requests": 120,
+      "output_tokens": 30720
+    },
+    "code-shared-t65536-a8192-c16": {
+      "aggregate_tok_s": 973.1254938178844,
+      "per_stream_tok_s": 60.82034336361777,
+      "step_ms": 47.6787562924202,
+      "accepted_per_step": 2.9026199494949494,
+      "ttft_p50_ms": 23677.754640579224,
+      "ttft_p99_ms": 39668.12595129013,
+      "requests": 16,
+      "output_tokens_per_stream": 1600
     }
   },
   "cold_64k": {
@@ -141,6 +163,36 @@
     "client_inter_chunk_tok_s": 753.55,
     "server_after_first_tok_s": 274.2545333201319,
     "server_decode_seconds": 0.22971361398231238
+  },
+  "c16": {
+    "source_sha256": "8c40921a94b161521dfc85909269e3c9f10a478eed1e5d453fb1c4f89036d25e",
+    "receipt_purpose": "qualification",
+    "start_utc": "2026-12-05T22:20:34+00:00",
+    "kv_pool_tokens": 2235359,
+    "rank_votes": [
+      {
+        "rank": 0,
+        "steps": 1604,
+        "corrected": 0
+      },
+      {
+        "rank": 1,
+        "steps": 1604,
+        "corrected": 0
+      },
+      {
+        "rank": 2,
+        "steps": 1604,
+        "corrected": 0
+      },
+      {
+        "rank": 3,
+        "steps": 1604,
+        "corrected": 0
+      }
+    ],
+    "code_tasks": "the first 16 frozen tasks (c1, c4 and c8 use tasks 1, 2-5 and 6-13)",
+    "code_output_tokens": 1600
   },
   "profile_label": "Base only"
 }

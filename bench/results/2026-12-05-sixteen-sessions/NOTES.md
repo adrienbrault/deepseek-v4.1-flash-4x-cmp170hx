@@ -78,8 +78,21 @@ The image `sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b
 
 The cold 64K warmup took 11.864 s (5,523.9 input tok/s). The 300,000-token request took 59.817 s to its first token and returned the 64 output token IDs of the frozen reference; server counters recorded 0.2297 s for the 63 tokens after the first (274.25 tok/s). The pool held 2,235,359 GPU KV tokens with 4.13 GiB of KV budget per rank. Rank voting recorded zero corrections through 8,078 steps per rank, with zero Xids and volatile ECC errors and all links at Gen3 x16 and 225 W.
 
-Against the December 2 public image, the same protocol moved Spec-Bench c4 from 355.1 to 352.8 tok/s (verify step 27.94 to 28.38 ms) and c8 from 484.7 to 488.4 (36.18 to 40.44 ms, acceptance 2.368 to 2.713), and cached code c8 from 730.8 to 772.8 (37.16 to 35.78 ms). The headline cells stop at eight streams; the sixteen-session gain shows in the step-time grid above, where 12 and 16 decode requests verify 48 rows per step.
+Against the December 2 public image, the same protocol moved Spec-Bench c4 from 355.1 to 352.8 tok/s (verify step 27.94 to 28.38 ms) and c8 from 484.7 to 488.4 (36.18 to 40.44 ms, acceptance 2.368 to 2.713), and cached code c8 from 730.8 to 772.8 (37.16 to 35.78 ms).
+
+## Sixteen streams (22:20 UTC)
+
+The headline protocol stops at eight streams. A second boot of the published image with the same public launcher, without the adapter and with empty runtime caches, ran its two cells at c16. The client reuses the headline instrument unchanged: Spec-Bench sends the same 120-prompt subset with 256 forced tokens, and cached code shares the same 64K prefix with an 8K append per stream. The code cell uses the first sixteen tasks of the frozen task order, which contain the tasks of c1, c4 and c8, and 1,600 forced output tokens per stream. At 400 tokens the first streams finished before the last 8K append was prefilled (a trial on the served daily at 21:40 UTC), so the instrument found no interval where all sixteen streams decode together. The boot held 2,235,359 GPU KV tokens and recorded zero Xids, volatile ECC errors and rank-vote corrections through 1,604 steps per rank, with all links at Gen3 x16 and 225 W.
+
+| Cell | Wall or aggregate tok/s | Per-stream tok/s | Step, ms | Acceptance | TTFT p50 / p99 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Spec-Bench c16 | 549.6 | 38.6 | 61.16 | 2.360 | 338.6 / 3,834.0 ms |
+| Code 64K + 8K c16 (1,600 tokens) | 973.1 | 60.8 | 47.68 | 2.903 | 23.68 / 39.67 s |
+
+Against c8 of the first boot, sixteen streams raised Spec-Bench wall output from 488.4 to 549.6 tok/s (+12.5 %) and the cached-code aggregate from 772.8 to 973.1 tok/s (+25.9 %). The Spec-Bench step at c16 is derived from acceptance and median per-stream time per token, so it includes the prefill of requests that start while others decode; the cached-code step covers decode only. The 16 appends of 8K tokens took up to 39.67 s to their first token.
+
+The served daily with the adapter ran the same client at 21:44 UTC with base-name requests: Spec-Bench c16 574.8 wall tok/s, 39.5 per stream, verify step 59.63 ms, acceptance 2.356, TTFT p50 / p99 361.1 / 1,509.8 ms; cached code c16 948.8 aggregate tok/s, 59.3 per stream, step 48.61 ms, 2.888 accepted per step, append TTFT 18.16 / 33.58 s. A first daily run at 21:40 UTC measured Spec-Bench c16 at 537.1 wall tok/s (64.05 ms).
 
 ## Summary provenance
 
-`summary.json` comes from `bench/export_headline_v3.py` on the run's raw headline report, whose SHA-256 is recorded as `source_sha256`; the raw report is not published. The exporter requires the report's image to equal `config/served.json`'s `image`, the local ID of the serving child image, so it ran with a copy of the plan whose `image` was the published image's ID (the same digest as on GHCR). The 300K server timing comes from the run's metric snapshots before and after that request (`--server-300k`). `profile_label` was added after export.
+`summary.json` comes from `bench/export_headline_v3.py` on the run's raw headline report, whose SHA-256 is recorded as `source_sha256`; the raw report is not published. The exporter requires the report's image to equal `config/served.json`'s `image`, the local ID of the serving child image, so it ran with a copy of the plan whose `image` was the published image's ID (the same digest as on GHCR). The 300K server timing comes from the run's metric snapshots before and after that request (`--server-300k`). The two c16 cells come from the second boot's raw receipt (`--c16`), whose SHA-256 is recorded under `c16.source_sha256`. `profile_label` was added after export.

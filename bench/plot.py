@@ -202,9 +202,10 @@ def headline(summary):
     assert summary["schema"] in ("headline-summary/1", "headline-summary/2")
     streamlined = summary["schema"] == "headline-summary/2"
     cells = summary["cells"]
-    xs = [1, 4, 8]
-    x_pos = [0, 1, 2]
-    x_labels = ["c1", "c4", "c8"]
+    xs = [1, 4, 8] + ([16] if "specbench-subset-c16" in cells else [])
+    x_pos = list(range(len(xs)))
+    x_labels = [f"c{c}" for c in xs]
+    extra = len(xs) - 3
     hw = f'{summary["date_utc"]} UTC · TP4'
     if summary.get("hardware"):
         hw += f' · {summary["hardware"]["pcie"]} · {summary["hardware"]["power_cap_w_per_gpu"]} W/GPU'
@@ -224,7 +225,7 @@ def headline(summary):
     def style_panel(ax, title, ymax, x_right=2.35):
         ax.set_title(title, loc="left", pad=12, fontsize=10.5, fontweight="bold", color="#0f172a")
         ax.set_xticks(x_pos, x_labels)
-        ax.set_xlim(-0.32, x_right)
+        ax.set_xlim(-0.32, x_right + extra)
         ax.set_ylim(0, ymax)
         ax.spines["left"].set_visible(False)
         ax.spines["bottom"].set_color("#cbd5e1")
@@ -276,7 +277,7 @@ def headline(summary):
     plot_single(axes[0], values(keys, "output_tok_s"), ORANGE, "Wall output tok/s")
     plot_single(axes[1], values(keys, "per_stream_tok_s"), BLUE, "Per-stream decode tok/s")
     plot_ttft(axes[2], values(keys, "ttft_p50_ms"), values(keys, "ttft_p99_ms"), "TTFT, ms", fmt="{:.0f}")
-    geometry = "36 / 120 / 120 prompts" if streamlined else "120 prompts"
+    geometry = " / ".join(["36"] + ["120"] * (len(xs) - 1)) + " prompts" if streamlined else "120 prompts"
     fig.text(0.032, 0.905, "Spec-Bench — mixed prefill & decode", fontsize=13, fontweight="bold", color="#0f172a")
     fig.text(0.032, 0.842, f"{hw} · {geometry} · 256 forced tokens · wall output includes prefill",
              fontsize=9.2, color=SLATE)
@@ -292,7 +293,9 @@ def headline(summary):
         plot_ttft(axes[2], values(keys, "ttft_p50_ms", 1e-3), values(keys, "ttft_p99_ms", 1e-3),
                   "Append TTFT, s", fmt="{:.1f}s")
         fig.text(0.032, 0.905, "Cached code (64K + 8K) — steady-state decode", fontsize=13, fontweight="bold", color="#0f172a")
-        fig.text(0.032, 0.842, f"{hw} · 64K cached prefix + 8K append · 400 forced tokens · seed 15",
+        c16_tokens = cells.get("code-shared-t65536-a8192-c16", {}).get("output_tokens_per_stream")
+        tokens = f"400 forced tokens ({c16_tokens:,} at c16)" if c16_tokens else "400 forced tokens"
+        fig.text(0.032, 0.842, f"{hw} · 64K cached prefix + 8K append · {tokens} · seed 15",
                  fontsize=9.2, color=SLATE)
     else:
         contexts = ((1024, 2048, BLUE), (32768, 2048, ORANGE), (65536, 8192, TEAL))

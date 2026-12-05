@@ -19,20 +19,21 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 
 ## Numbers
 
-The served configuration ran on December 5, 2026 UTC on the published image `sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76`, started by the public launcher without the adapter (`--gpu-memory-utilization 0.965`) and with empty runtime caches. All four cards ran at PCIe Gen3 x16 and 225 W. The boot held 2,235,359 GPU KV tokens beside the 8 GiB host-RAM tier and recorded zero Xids, volatile ECC errors and rank-vote corrections through 8,078 steps per rank. Spec-Bench wall output includes prefill. Per-stream throughput uses 1,000 divided by median time per output token in milliseconds. [Notes][notes] · [Machine-readable summary][summary]
+The served configuration ran on December 5, 2026 UTC on the published image `sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76`, started by the public launcher without the adapter (`--gpu-memory-utilization 0.965`) and with empty runtime caches. All four cards ran at PCIe Gen3 x16 and 225 W. The boot held 2,235,359 GPU KV tokens beside the 8 GiB host-RAM tier and recorded zero Xids, volatile ECC errors and rank-vote corrections through 8,078 steps per rank. The c16 cells come from a second boot of the same image and launcher at 22:20 UTC, which held the same 2,235,359 GPU KV tokens and recorded zero Xids, volatile ECC errors and rank-vote corrections through 1,604 steps per rank. Spec-Bench wall output includes prefill. Per-stream throughput uses 1,000 divided by median time per output token in milliseconds. [Notes][notes] · [Machine-readable summary][summary]
 
 ![Spec-Bench throughput and time to first token](docs/img/headline-agent.svg)
 
 <details>
 <summary>Spec-Bench full table (2026-12-05 UTC)</summary>
 
-36 stratified prompts at c1 and 120 each at c4/c8, 256 forced output tokens, temperature zero, base model name (`deepseek-v4.1-flash-1017`). [Summary][summary]
+36 stratified prompts at c1 and 120 each at c4/c8/c16, 256 forced output tokens, temperature zero, base model name (`deepseek-v4.1-flash-1017`). [Summary][summary]
 
 | Streams | Requests | Wall output tok/s | Per-stream tok/s | Verify step, ms | TTFT p50 / p99, ms | Acceptance length |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 36 | 160.2 | 210.4 | 14.87 | 342.5 / 842.7 | 3.130 |
 | 4 | 120 | 352.8 | 97.9 | 28.38 | 233.5 / 1,693.7 | 2.780 |
 | 8 | 120 | 488.4 | 67.1 | 40.44 | 205.8 / 917.3 | 2.713 |
+| 16 | 120 | 549.6 | 38.6 | 61.16 | 338.6 / 3,834.0 | 2.360 |
 
 </details>
 
@@ -41,13 +42,14 @@ The served configuration ran on December 5, 2026 UTC on the published image `sha
 <details>
 <summary>Cached code 64K + 8K full table (2026-12-05 UTC)</summary>
 
-Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced output tokens, temperature zero, seed 15, one batch per cell. Decode rates and step times cover the common decode-only window; append TTFT is reported separately. [Summary][summary]
+Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced output tokens (1,600 at c16), temperature zero, seed 15, one batch per cell. Decode rates and step times cover the common decode-only window; append TTFT is reported separately. At c16 the first streams finish 400 tokens before the last append is prefilled, which leaves no window where all sixteen decode. [Summary][summary]
 
 | Streams | Aggregate decode tok/s | Mean per-stream tok/s | Step, ms | Append TTFT p50 / p99 | Accepted / step |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1 | 288.3 | 288.3 | 16.13 | 1.96 / 1.96 s | 5.000 |
 | 4 | 622.7 | 155.7 | 30.24 | 5.74 / 8.19 s | 4.567 |
 | 8 | 772.8 | 96.6 | 35.78 | 10.09 / 20.88 s | 3.435 |
+| 16 | 973.1 | 60.8 | 47.68 | 23.68 / 39.67 s | 2.903 |
 
 | Cold input | First-token latency p50 / p99 | Input tok/s | Server decode tok/s | Streamed-chunk tok/s |
 | --- | ---: | ---: | ---: | ---: |
@@ -58,7 +60,7 @@ Verified 64K shared cached prefix plus an 8K fresh append per stream, 400 forced
 
 - **Sixteen sessions and 48-row kernels (2026-12-05 UTC)** ([Notes][notes])
   - **Decode step time:** on a forced-width grid of the served daily, decode steps of 48 rows took `7.3%` less time (`3.5 ms`) and steps of 32 to 36 rows `5.6%` less. Steps of up to 24 rows, which include every single-session step, run the same kernels as before.
-  - **Daily with the adapter:** two runs on the same afternoon reached `351.3` and `353.3` Spec-Bench wall tok/s at c4 and `458.1` and `465.6` at c8, against `327.4` and `429.2` for the morning configuration. Cached code `64K + 8K` at c4 fell from `661.5` to `599.0` and `599.3` aggregate tok/s with lower acceptance (`4.43` and `4.44` against `5.04` tokens per step).
+  - **Daily with the adapter:** two runs on the same afternoon reached `351.3` and `353.3` Spec-Bench wall tok/s at c4 and `458.1` and `465.6` at c8, against `327.4` and `429.2` for the morning configuration. Cached code `64K + 8K` at c4 fell from `661.5` to `599.0` and `599.3` aggregate tok/s with lower acceptance (`4.43` and `4.44` against `5.04` tokens per step). At c16 the same daily reached `574.8` Spec-Bench wall tok/s and `948.8` cached-code aggregate tok/s (`1,600` tokens) at 21:44 UTC.
 - **Host-RAM KV tier (2026-12-05 UTC)** ([Notes][kv-notes] · [Evidence][evidence])
   - **Restores:** after only the GPU prefix cache was reset, a 300K prompt came back with `299,904` cached tokens and a `1.51 s` first token, and the oldest of five 300K prompts with `1.56 s`; each answer matched the answer given while the prefix was in GPU KV.
   - **Agent sessions:** twelve `~250K`-token sessions at concurrency 8 found every prefix cached on their second and third turns. Median third-turn wall time was `12.6 s`, against `97.6 s` when the tier stored a copy per rank.
