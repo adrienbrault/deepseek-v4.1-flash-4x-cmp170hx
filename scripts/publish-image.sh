@@ -30,6 +30,8 @@ if [[ ${DOCKER_HOST:-} == ssh://* ]]; then
   builder+=(--config "$work/anonymous")
 fi
 build_args=(--platform linux/amd64 --build-arg "IMAGE_REVISION=$revision" --build-arg "MAX_JOBS=${MAX_JOBS:-2}")
+# PROFILE_BASE=<published image by digest> rebuilds only the serving profile stage on that image.
+if [[ -n ${PROFILE_BASE:-} ]]; then build_args+=(--build-arg "PROFILE_BASE=$PROFILE_BASE"); fi
 if [[ -n ${BUILD_MEMORY:-} ]]; then build_args+=(--memory "$BUILD_MEMORY" --memory-swap "$BUILD_MEMORY"); fi
 if [[ -n ${BUILD_CPU_QUOTA:-} ]]; then build_args+=(--cpu-period 100000 --cpu-quota "$BUILD_CPU_QUOTA"); fi
 "${builder[@]}" build "${build_args[@]}" --iidfile "$work/image-id" "$work/source"

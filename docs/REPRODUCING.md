@@ -50,6 +50,12 @@ The root Dockerfile builds the SM80 native libraries from the digest-pinned publ
 docker build --platform linux/amd64 --build-arg MAX_JOBS=2 -t deepseek-cmp170hx:local .
 ```
 
+A change confined to the serving profile (the overlay files and configuration that `config/served.json` mounts from the recipe) needs only the last stage. `PROFILE_BASE` names a published image of this recipe by digest. The build then installs the profile on that image on a CPU and skips the native builds. `scripts/publish-image.sh` passes `PROFILE_BASE` through from the environment.
+
+```sh
+docker build --platform linux/amd64 --build-arg PROFILE_BASE=ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76 -t deepseek-cmp170hx:local .
+```
+
 ## Publish an image
 
 Run `scripts/publish-image.sh --build-only` to build the committed root Dockerfile for Linux amd64, verify the installed profile and both plugin configurations with GPUs hidden, and create the local date-and-revision and `latest` tags. Run `scripts/publish-image.sh` to also publish both tags to GHCR and print their common registry digest. Use `DOCKER_HOST=ssh://user@builder` to build on a remote Docker daemon. Authenticate to GHCR on the client machine. The SSH build uses an anonymous registry configuration, and the push uses the client’s Docker credential store.

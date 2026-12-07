@@ -1,4 +1,7 @@
-FROM vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484
+# PROFILE_BASE selects the image the serving profile is installed on: the full build below (default), or a
+# published image of this recipe by digest, which rebuilds only the profile stage (a thin layer, CPU only).
+ARG PROFILE_BASE=full
+FROM vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484 AS full
 USER root
 WORKDIR /opt/dsv41
 ARG MAX_JOBS=2
@@ -67,6 +70,7 @@ RUN python3 tokenizer-special/apply.py && python3 tokenizer-special/apply.py --v
 # Rebuild the bounded indexer extension for decode steps of up to 48 rows (patch 0036). No GPU is needed.
 COPY docker/front-tail/indexer48/build.py patches/vllm/0036-bounded-indexer-48-rows.patch /tmp/indexer48/
 RUN python3 -B /tmp/indexer48/build.py /tmp/indexer48/0036-bounded-indexer-48-rows.patch && rm -rf /tmp/indexer48
+FROM ${PROFILE_BASE} AS profile
 COPY docker/install_profile.py /tmp/serving-profile/
 COPY config/served.json config/adaptive-verify.json config/calibrated-depth.json config/p2-sm108.json config/p2-sm126.json /tmp/serving-profile/config/
 COPY docker/front-tail/piecewise/ /tmp/serving-profile/docker/front-tail/piecewise/
