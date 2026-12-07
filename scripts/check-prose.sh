@@ -21,7 +21,7 @@ for f in "${FILES[@]}"; do
       line = $0
       lc = tolower(line)
       if (match(lc, re)) { print f ":" NR ": mannered word: " substr(lc, RSTART, RLENGTH) "  |  " line; bad = 1 }
-      if (line ~ /(^|[^!=\[])![^=\[]/ || line ~ /![[:space:]]*$/) { print f ":" NR ": exclamation mark  |  " line; bad = 1 }
+      if (line ~ /(^|[^!=\[<])![^=\[]/ || line ~ /![[:space:]]*$/) { print f ":" NR ": exclamation mark  |  " line; bad = 1 }
       if (line !~ /^\|/ && line !~ /^    / && line !~ /`[^`]*\?[^`]*`/ && line ~ /\?([[:space:]]|\*|$)/) { print f ":" NR ": question in running text  |  " line; bad = 1 }
     }
     END { exit bad ? 1 : 0 }
