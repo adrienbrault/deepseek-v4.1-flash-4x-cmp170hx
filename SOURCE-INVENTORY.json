@@ -1,0 +1,1417 @@
+{
+  "schema": "sonde-llm/source-inventory/v1",
+  "files": [
+    {
+      "path": "docker/front-tail/a4nx-hybrid-r1/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-hybrid-r1/a4nx_tp4_hook.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-hybrid-r1/build_image.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-hybrid-r1/patch_vllm_a4nx.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-rung1-r1/BUILD-RECEIPT.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-rung1-r1/build.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-rung1-r1/build_libs.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-rung1-r1/patch_a4nx.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/a4nx-rung1-r1/vendor/",
+      "spdx": "Apache-2.0 AND MIT",
+      "upstream": "https://github.com/mattbelli/ds41-flash-3x80gb",
+      "commit": "a97a277b04b29b7d5ba1735e06602b8d9beb8ce9"
+    },
+    {
+      "path": "docker/front-tail/admission/vllm/entrypoints/serve/utils/context_budget.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/mxfp4-capmap-r1/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/mxfp4-capmap-r1/build.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/mxfp4-capmap-r1/install_decode.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/mxfp4-capmap-r1/patch_mxfp4_capmap.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/front-tail/mxfp4-v2-r1/",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/canoziia/vllm-sm80",
+      "commit": "14049d333576c1aeec232af3fc8111c295020d82"
+    },
+    {
+      "path": "docker/front-tail/native-fp4-r1/native_contract.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/install_profile.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/ring/LICENSE.FlashInfer-Apache-2.0",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/flashinfer-ai/flashinfer",
+      "commit": "775207deb34055667df89ed618fb4b06fc84de74"
+    },
+    {
+      "path": "docker/native/ring/LICENSE.GNmac-MIT",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/native/ring/extra/extra-rows.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/ring/extra/receipts/ring-gate-r2-20261110t070254z.jsonl",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/ring/extra/receipts/ring-rows-r2-20261112t044359z.jsonl",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/ring/incumbent-manifest.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/ring/policy.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/rowstore/0027-engram-batched-row-reads.patch",
+      "spdx": "MIT AND Apache-2.0",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/native/rowstore/LICENSE.GNmac-MIT",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/native/rowstore/LICENSE.vLLM-Apache-2.0",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/native/rowstore/MANIFEST.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/runtime/indexer/PYTORCH-LICENSE",
+      "spdx": "BSD-3-Clause",
+      "upstream": "https://github.com/pytorch/pytorch",
+      "commit": "08187d9e0fba026dc8217405802ab5381dc88d90"
+    },
+    {
+      "path": "docker/native/runtime/indexer/incumbent-build.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/runtime/indexer/incumbent-seal.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/native/runtime/indexer/sort.inc",
+      "spdx": "BSD-3-Clause",
+      "upstream": "https://github.com/pytorch/pytorch",
+      "commit": "08187d9e0fba026dc8217405802ab5381dc88d90"
+    },
+    {
+      "path": "docker/native/runtime/row-store-NOTICE.md",
+      "spdx": "MIT AND Apache-2.0",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/native/runtime/row_store.cpp",
+      "spdx": "MIT AND Apache-2.0",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_ablit_r7-0.1.0.dist-info/top_level.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_attn_audit-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_attn_audit-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_attn_port-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_attn_port-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_attn_port/metadata-contract.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_dispatch_fuse-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_dispatch_fuse-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_draft_argmax-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_draft_argmax-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_lora_argmax-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_lora_argmax-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_moe_stack-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_moe_stack-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_prefill_7b-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_prefill_7b-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_rowstats-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_rowstats-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_wkv_replica-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/dsv41_wkv_replica-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/overlays/vllm/models/deepseek_v41/ssd/row_store.cpp",
+      "spdx": "MIT AND Apache-2.0",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/__init__.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/ats_alias.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/bf16_madv_compat.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/cpu_offload.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/deepseek_v41.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/dequant.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/exl3.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/k78_compat.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/mixed_k_guard.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/physical_k_compat.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/prefill_policy.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/route_stats.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/runtime_policy.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/tensor_metadata.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/tensor_mixed_k.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/tp_geometry_compat.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/uva_offload.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/v41_context.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/overlays/vllm_exl3/worker_parity.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/r18/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/NOTICE.md",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/base-files.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/native/ring/flashinfer-073.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/native/ring/flashinfer-073.patch",
+      "spdx": "Apache-2.0 AND MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "docker/r18/native/ring/gate/qualify.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/native/ring/served-inputs.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/contracts.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_ablit_r7/dsv41_ablit_r7-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_ablit_r7/dsv41_ablit_r7-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_ablit_r7/dsv41_ablit_r7-0.1.0.dist-info/top_level.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_attn_audit/dsv41_attn_audit-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_attn_audit/dsv41_attn_audit-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_attn_port/dsv41_attn_port-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_attn_port/dsv41_attn_port-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_attn_port/dsv41_attn_port/metadata-contract.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_dispatch_fuse/dsv41_dispatch_fuse-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_dispatch_fuse/dsv41_dispatch_fuse-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_draft_argmax/dsv41_draft_argmax-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_draft_argmax/dsv41_draft_argmax-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_fly_names/dsv41_fly_names-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_fly_names/dsv41_fly_names-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_indexer_bounded/dsv41_indexer_bounded-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_indexer_bounded/dsv41_indexer_bounded-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_lora_argmax/dsv41_lora_argmax-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_lora_argmax/dsv41_lora_argmax-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_moe_stack/dsv41_moe_stack-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_moe_stack/dsv41_moe_stack-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_prefill_7b/dsv41_prefill_7b-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_prefill_7b/dsv41_prefill_7b-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_r7h_switch/dsv41_r7h_switch-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_r7h_switch/dsv41_r7h_switch-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_rowstats/dsv41_rowstats-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_rowstats/dsv41_rowstats-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_stack_audit/dsv41_stack_audit-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_stack_audit/dsv41_stack_audit-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_wkv_replica/dsv41_wkv_replica-0.1.0.dist-info/METADATA",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/overlays/dsv41_wkv_replica/dsv41_wkv_replica-0.1.0.dist-info/entry_points.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patched-files.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0001-lora-argmax.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0002-ablit-r7.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0003-indexer.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0004-moe-stack.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0005-prefill-qv.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/0006-fly.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlay-packages/series.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0001-engram-gap-r1.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0002-splitk-numerics-r1.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0003-moe-gap-r2.patch",
+      "spdx": "Apache-2.0 AND AGPL-3.0-only",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0004-restore-base-decoder-replay.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0005-remap-decoder-replay-lora-rows.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0006-per-request-prefill-decode-metrics.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0007-responses-speculative-decoding-metrics.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/0008-tabbyapi-usage-timing.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/overlays/series.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/patches/vllm-exl3/0010-replay-served-coop.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/r18/patches/vllm-exl3/0011-v034-plugin-and-coop-abi.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0001-Port-software-FP8-cache-conversions-on-Ampere.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0002-Port-Ampere-sparse-indexer-and-attention-paths.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0003-Port-SSD-Engram-and-pipeline-source-shadows.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0004-Port-DSpark-shard-loading-and-staged-Marlin-repacking.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0005-Port-worker-diagnostics-and-breakable-graph-stream-guard.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0006-Port-vocabulary-parallel-sampling-and-DSpark-verification.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0007-Port-SM80-mHC-kernels-and-prefill-MoE-chunking.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0008-Port-whole-request-TP4-microbatching-and-capture.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0009-Port-INT8-TP4-IPC-all-reduce-and-register-local-envs.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/0010-Port-post-r17-serving-layers.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/patches/vllm/series.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/plugin-patched-files.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/quantization_config.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/runtime/prefill-share-dispatch.txt",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "0af5991c009e0c3ff4181f026a8e7dffe1370b45"
+    },
+    {
+      "path": "docker/r18/runtime/prefill-share-methods.txt",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "0af5991c009e0c3ff4181f026a8e7dffe1370b45"
+    },
+    {
+      "path": "docker/r18/runtime/r7h-scheduler.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "0af5991c009e0c3ff4181f026a8e7dffe1370b45"
+    },
+    {
+      "path": "docker/r18/runtime/schedule-trace-methods.txt",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/runtime/serve-argv.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/series.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_core_delta.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_image_cpu.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_overlay_packages.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_plugin_replay.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_plugin_symbols.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_series.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/check_symbols.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tests/test_warmup.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/apply_overlays.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/apply_patches.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/build_inputs.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/build_native.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/build_row_store.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/build_runtime_native.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/check_api.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/check_exllama.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/check_ring_boot.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/check_tc_build.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/derive_argv.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/install_headers.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/install_overlays.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/overlay_sources.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/prefill_share.py",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "0af5991c009e0c3ff4181f026a8e7dffe1370b45"
+    },
+    {
+      "path": "docker/r18/tools/repin_overlays.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/transform_scheduler.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/verify_plugin.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/tools/with_cuda_link_stub.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/vendor/EXLLAMAV3-PROVENANCE.md",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/vendor/OVERLAY-LICENSE",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/zebgop-ops/dsv41reap-pp",
+      "commit": "8ef7511643c18ea70f839f35aead619cc880c29e"
+    },
+    {
+      "path": "docker/r18/vendor/TC-MOE-PROVENANCE.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18/vendor/VLLM-LICENSE",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18/vendor/plugin-source.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/Dockerfile.ctx-combined",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/patches/ctx/series.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/patches/overlay-packages/0009-ctx-workspace.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/patches/overlay-packages/0010-ctx-bucket-r2.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tests/check_image_cpu.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tests/ctx_test_helpers.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tests/test_ctx_integration.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tools/build_ctx_bucket.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tools/build_ctx_combined.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/01-ctx-combined/tools/ctx_receipts.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/02-hetero/Dockerfile.r18c-hetero",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/02-hetero/patches/moe-capmap/0012-capacity-aware-moe-rotation.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/r18g/02-hetero/tools/apply_hetero.py",
+      "spdx": "Apache-2.0 AND MIT",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/r18g/03-moe-capmap-1b/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/03-moe-capmap-1b/build.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/03-moe-capmap-1b/install.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/03-moe-capmap-1b/plugin.patch",
+      "spdx": "Apache-2.0 AND AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/r18g/03-moe-capmap-1b/src/moe_prefill_try.cu",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "a0c57b52376efd67c57735bc949d4bafa22ae29e"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/build.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/gates.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/install.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/patches/01-moe_prefill.cu.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/CurtisAccelerate/DeepSeekv41-Flash-EXL3-TC-MoE",
+      "commit": "88eb6e13de0ea5491579fddb195116a4176f4bc7"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/patches/02-moe_prefill_try.cu.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "a0c57b52376efd67c57735bc949d4bafa22ae29e"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/patches/03-tc_moe_hook.py.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/CurtisAccelerate/DeepSeekv41-Flash-EXL3-TC-MoE",
+      "commit": "88eb6e13de0ea5491579fddb195116a4176f4bc7"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/patches/04-layers.py.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "2ad5741ab1a278d64f33b842706a41717dfbf181"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/ptxas_report.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/src/opt/dsv41/native/runtime/prefill/moe_prefill_try.cu",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/Morrowmake/vllm-cmp170hx",
+      "commit": "a0c57b52376efd67c57735bc949d4bafa22ae29e"
+    },
+    {
+      "path": "docker/r18g/04-k4-tc-r1/tile.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/gates.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/install.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/patches/01-moe_v2.cu.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/CurtisAccelerate/DeepSeekv41-Flash-EXL3-TC-MoE",
+      "commit": "88eb6e13de0ea5491579fddb195116a4176f4bc7"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/patches/02-tc_moe_hook.py.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/CurtisAccelerate/DeepSeekv41-Flash-EXL3-TC-MoE",
+      "commit": "88eb6e13de0ea5491579fddb195116a4176f4bc7"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/pr3/gates_v2.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/pr3/install.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/pr3/lanes.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/pr3/ptxas_v2.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/ptxas_report.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/05-k4-tc-r2/tile.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/r18g/chain.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/tokenizer-special/0001-tokenize-client-content-as-text.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "6cddaa4dd48c6494433765f318ff6efcbc5e9be0"
+    },
+    {
+      "path": "docker/tokenizer-special/Dockerfile",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/tokenizer-special/README.md",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/tokenizer-special/build.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/tokenizer-special/check.sh",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/tokenizer-special/pins.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/engram/0001-fused-dequant.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/engram/0002-row-prefetch.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/engram/0003-bounded-row-cache.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/manifest.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/native/0001-ptr.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0002-rowclamp.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0003-noclamp.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0004-laneclamp.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0005-pitch.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0006-stores.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0007-fixed512.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/native/0008-fixed640.patch",
+      "spdx": "MIT",
+      "upstream": "https://github.com/GNmac-lab/deepseek-v41-flash-1017-cmp170hx",
+      "commit": "bbaf3672914eb1bbbca11de685be5f0c150f577a"
+    },
+    {
+      "path": "patches/series",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/serving/0001-r7e-eager-prefill.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/serving/0002-r7f-memory-cap.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/vllm-exl3/0001-plugin-gemv-half-param.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0002-plugin-arity-named-args.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0003-require-direct-fill-arenas.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0004-plugin-ep-offset-only-with-ep.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0005-tp-aligned-rotated-trellis-arenas.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0006-curtis-tensor-core-moe.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0007-build-cxx20-for-torch-2.14.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0008-load-reclaim-fast.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm-exl3/0009-load-strided-bounce.patch",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "patches/vllm/0001-Support-software-FP8-cache-conversions-on-Ampere.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0002-Add-an-Ampere-fallback-for-sparse-indexer-scoring.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0003-Connect-DeepSeek-V4.1-sparse-attention-on-SM80.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0004-Serve-V4.1-Engram-rows-from-bounded-SSD-storage.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0005-Forward-V4.1-shared-cache-sources-across-pipeline-cu.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0006-Load-a-private-DSpark-embedding-on-the-last-pipeline.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0007-Stage-Ampere-MXFP4-MoE-repacking-through-host-memory.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0008-Add-startup-memory-census-and-opt-in-phase-diagnosti.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0009-Serialize-auxiliary-streams-during-breakable-graph-c.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0010-Allocate-only-local-layers-in-projected-KV-cache-gro.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0011-Enable-device-trimmed-DSpark-indexer-rows-on-Ampere.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0012-Add-exact-bit-based-E4M3FN-decode-for-sparse-attenti.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0013-Add-opt-in-offline-tuned-sparse-decode-on-SM80.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0014-Add-SM80-sparse-attention-correctness-and-offline-tu.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0015-Add-opt-in-vocabulary-parallel-sampling-for-V4.1-DSp.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0016-Export-bounded-per-rank-prefill-profiles.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0017-Add-opt-in-SM80-prefill-indexer-reuse-and-fused-post.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0018-Allow-SM80-indexer-row-sharding-with-candidate-propa.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0019-Pipeline-opt-in-SM80-EXL3-prefill-compute-and-reduct.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0020-Add-opt-in-SM80-kernels-for-delayed-mHC-decode-seams.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0021-Overlap-whole-request-V4.1-TP4-verify-microbatches-w.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0022-Add-opt-in-two-shot-INT8-TP4-IPC-all-reduce-on-SM80.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0023-Apply-the-inverse-RoPE-in-the-un-tuned-sparse-decode.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0024-Fix-the-SM80-adaptive-gate-s-packed-KV-fixture.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0025-Preserve-FP32-projection-values-at-the-SM80-fused-mH.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0026-filter-dspark-unused-shards.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "df3bd094aeea829f27baa0a5282830464f601d9f"
+    },
+    {
+      "path": "patches/vllm/0027-tokenize-client-content-as-text.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "6cddaa4dd48c6494433765f318ff6efcbc5e9be0"
+    },
+    {
+      "path": "patches/vllm/0028-solo-prefill.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0031-c8-long-decode-graphs.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0032-replicated-mla-kv-specs.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0033-sixteen-session-decode.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0034-adaptive-verify-row-cap-and-cost-cache.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0035-mhc-fused-post-pre-64-tokens.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "patches/vllm/0036-bounded-indexer-48-rows.patch",
+      "spdx": "MIT"
+    },
+    {
+      "path": "patches/vllm/0037-indexer-decode-row-shard.patch",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    }
+  ]
+}
