@@ -1,8 +1,8 @@
 {
   "schema": "deepseek-serving-export/1",
-  "definition": "front-tail-24-c16-512k-api",
-  "promoted_utc": "2026-12-05T15:07:43Z",
-  "served_as_of": "2026-12-05",
+  "definition": "front-tail-24-c16-idxshard-512k-api",
+  "promoted_utc": "2026-12-07T12:15:19Z",
+  "served_as_of": "2026-12-07",
   "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
   "engine": {
     "version": "0.34.0",
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 2538455,
+    "tokens": 2537373,
     "host_ram_offload": {
       "backend": "native",
       "size_gib": 8,
@@ -190,7 +190,9 @@
     "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS": "16",
     "DSV41_CTX_BUCKET_WIDE": "1",
     "DSV41_DRAFT_GRAPH_TOKENS": "80",
-    "DSV41_GRAPH_BUDGET_EXTRA_MIB": "256"
+    "DSV41_GRAPH_BUDGET_EXTRA_MIB": "256",
+    "DSV41_INDEXER_DECODE_SHARD": "1",
+    "DSV41_INDEXER_DECODE_SHARD_MIN_ROWS": "24"
   },
   "command": [
     "/model-view",
@@ -298,7 +300,7 @@
     "/configs-hav/policy.json": {
       "source": "${RECIPE_ROOT}/config/adaptive-verify.json",
       "mode": "ro",
-      "sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a"
+      "sha256": "98cfcda5f8fb989f2978bebc3a7f939f6e710d9d6e85f8f82af2d9c26f48afb4"
     },
     "/opt/dsv41-calibrated-depth.json": {
       "source": "${RECIPE_ROOT}/config/calibrated-depth.json",
@@ -480,6 +482,11 @@
       "source": "${RECIPE_ROOT}/docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
       "mode": "ro",
       "sha256": "da0526bf9f5abbb60a923f3b1e313499113fd6a34eaf6b6443506c0807c33859"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/sparse_attn_indexer.py": {
+      "source": "${RECIPE_ROOT}/docker/front-tail/idxshard/vllm/model_executor/layers/sparse_attn_indexer.py",
+      "mode": "ro",
+      "sha256": "da8d9f8f3c64b65517d0b6e043262d2a9ab2210b8716df687f14aecade9ef2e3"
     }
   },
   "docker_options": [
@@ -509,7 +516,7 @@
   "policy": {
     "startup_warmup": true,
     "prefill_share": "half",
-    "adaptive_verify_sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a",
+    "adaptive_verify_sha256": "98cfcda5f8fb989f2978bebc3a7f939f6e710d9d6e85f8f82af2d9c26f48afb4",
     "verify_width_cap": {
       "uniform_decode_batch_min": 7,
       "width": 3,

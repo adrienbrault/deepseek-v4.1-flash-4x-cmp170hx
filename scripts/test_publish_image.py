@@ -53,7 +53,8 @@ class Publisher(unittest.TestCase):
         for folder in ('config', 'licenses', 'patches', 'docker/front-tail/admission',
                        'docker/front-tail/long-decode', 'docker/front-tail/piecewise',
                        'docker/front-tail/kv-offload', 'docker/front-tail/c16',
-                       'docker/front-tail/adaptive-verify', 'docker/front-tail/mhc64'):
+                       'docker/front-tail/adaptive-verify', 'docker/front-tail/mhc64',
+                       'docker/front-tail/idxshard'):
             dest = self.root / folder
             dest.mkdir(parents=True)
             (dest / 'fixture').touch()

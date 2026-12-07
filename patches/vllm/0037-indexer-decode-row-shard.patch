@@ -1,0 +1,207 @@
+--- a/vllm/model_executor/layers/sparse_attn_indexer.py
++++ b/vllm/model_executor/layers/sparse_attn_indexer.py
+@@ -145,7 +145,22 @@
+ _DSV41_INDEXER_BLOCK_N = int(_os.environ.get("DSV41_INDEXER_BLOCK_N", "128"))
+ _DSV41_INDEXER_SHARD_CANDIDATES = (
+     _os.environ.get("DSV41_INDEXER_SHARD_CANDIDATES", "0") == "1"
++)
++# indexer-shard-r1: decode row shard on the Ampere path (see decode_row_shard_bounds). 0 = off.
++_DSV41_INDEXER_DECODE_SHARD = _os.environ.get("DSV41_INDEXER_DECODE_SHARD", "0") == "1"
++_DSV41_INDEXER_DECODE_SHARD_MIN_ROWS = int(
++    _os.environ.get("DSV41_INDEXER_DECODE_SHARD_MIN_ROWS", "24")
++)
++if _DSV41_INDEXER_DECODE_SHARD_MIN_ROWS < 2:
++    raise ValueError("DSV41_INDEXER_DECODE_SHARD_MIN_ROWS must be at least 2")
++# Qualification only: every sharded step also computes the replicated IDs and counts
++# own-shard and remote-shard mismatches on the device (decode_row_shard_compare). Costs a
++# second scoring pass.
++_DSV41_INDEXER_DECODE_SHARD_VERIFY = (
++    _os.environ.get("DSV41_INDEXER_DECODE_SHARD_VERIFY", "0") == "1"
+ )
++if _DSV41_INDEXER_DECODE_SHARD_VERIFY and not _DSV41_INDEXER_DECODE_SHARD:
++    raise ValueError("DSV41_INDEXER_DECODE_SHARD_VERIFY requires DSV41_INDEXER_DECODE_SHARD=1")
+ if _DSV4_LOGITS_ROW_CHUNK < 0:
+     raise ValueError("DSV4_LOGITS_ROW_CHUNK must be nonnegative")
+ if _DSV41_INDEXER_BLOCK_N not in (64, 128, 256):
+@@ -637,8 +652,95 @@
+         topk_buffer[self.num_decode_tokens : end, :width] = get_tp_group().all_gatherv(
+             local, dim=0, sizes=self.sizes
+         )
++
++
++def decode_row_shard_bounds(
++    num_rows: int, world_size: int, rank: int
++) -> tuple[int, int] | None:
++    """Rows ``[start, stop)`` that ``rank`` scores in a row-sharded decode step,
++    or None when the step stays replicated: the switch is off, the group has
++    one rank, the step has fewer than the minimum rows, or its rows do not
++    split evenly (every rank's slice is the same size, so the all-gather
++    needs no padding and the bounded top-k sees at least two rows)."""
++    if (
++        not _DSV41_INDEXER_DECODE_SHARD
++        or world_size < 2
++        or num_rows < _DSV41_INDEXER_DECODE_SHARD_MIN_ROWS
++        or num_rows % world_size
++    ):
++        return None
++    rows = num_rows // world_size
++    return rank * rows, (rank + 1) * rows
++
++
++_SHARD_VERIFY: dict = {}
++
++
++def decode_row_shard_compare(
++    replicated: torch.Tensor, gathered: torch.Tensor, start: int, stop: int
++) -> torch.Tensor:
++    """[own rows differing, remote rows differing, remote rows whose ID sets differ,
++    remote IDs missing from the gathered sets]. Rows start:stop are this rank's own
++    shard, computed here from a slice of the same inputs, so they must match exactly;
++    the other rows came from the other ranks. Each row holds unique IDs >= 0 and -1
++    padding, so the duplicates of the sorted concatenation count the intersection."""
++    differs = (replicated != gathered).any(dim=1)
++    own = differs[start:stop].sum()
++    remote_rows = differs.sum() - own
++    a = replicated.sort(dim=1).values
++    b = gathered.sort(dim=1).values
++    sets_differ = (a != b).any(dim=1)
++    remote_sets = sets_differ.sum() - sets_differ[start:stop].sum()
++    both = torch.cat((a, b), dim=1).sort(dim=1).values
++    shared = ((both[:, 1:] == both[:, :-1]) & (both[:, 1:] >= 0)).sum(dim=1)
++    missing = (a >= 0).sum(dim=1) - shared
++    remote_missing = missing.sum() - missing[start:stop].sum()
++    return torch.stack((own, remote_rows, remote_sets, remote_missing))
+ 
+ 
++def _decode_row_shard_counter(device: torch.device) -> torch.Tensor:
++    """[sharded calls, rows checked, own rows differing, remote rows differing,
++    remote rows whose ID sets differ, remote IDs missing] on ``device``. It must be
++    created outside graph capture (a captured zero-fill would reset it on every
++    replay), so the first sharded step has to run eagerly (the warm-up before
++    capture does). A daemon thread logs it every 60 s through its own stream and
++    pinned memory, starting 600 s after creation so that it makes no CUDA call
++    while the boot still captures graphs."""
++    entry = _SHARD_VERIFY.get(device)
++    if entry is None:
++        import threading
++        import time
++
++        if torch.cuda.is_current_stream_capturing():
++            raise RuntimeError(
++                "DSV41_INDEXER_DECODE_SHARD_VERIFY: the first sharded step is inside a graph capture"
++            )
++        counter = torch.zeros(6, dtype=torch.int64, device=device)
++        rank = get_tp_group().rank_in_group
++
++        def report() -> None:
++            time.sleep(600)
++            # A new thread starts on device 0; the stream context needs the counter's device current.
++            torch.cuda.set_device(device)
++            host = torch.zeros(6, dtype=torch.int64, pin_memory=True)
++            stream = torch.cuda.Stream(device=device)
++            while True:
++                with torch.cuda.stream(stream):
++                    host.copy_(counter, non_blocking=True)
++                stream.synchronize()
++                calls, rows, own, remote, remote_sets, missing = host.tolist()
++                logger.warning(
++                    "DSV41_INDEXER_SHARD_VERIFY rank=%d calls=%d rows=%d own_mismatched=%d "
++                    "remote_mismatched=%d remote_set_mismatched=%d remote_ids_missing=%d",
++                    rank, calls, rows, own, remote, remote_sets, missing,
++                )
++                time.sleep(60)
++
++        threading.Thread(target=report, name="indexer-shard-verify", daemon=True).start()
++        entry = _SHARD_VERIFY[device] = counter
++    return entry
++
++
+ def _reserve_row_shard_exchange_transient(
+     topk_indices_buffer: torch.Tensor, device: torch.device
+ ) -> None:
+@@ -1289,6 +1391,85 @@
+             if use_fp4_cache
+             else padded_q_quant_decode_tokens
+         )
++        if (
++            _DSV41_INDEXER_DECODE_SHARD
++            and not candidate_write
++            and not has_prefill
++            and not needs_padded_path
++            and next_n == 1
++            and num_decode_tokens == num_padded_tokens
++            and not chunk_decode
++            and dcp_world_size == 1
++            and decode_metadata.global_seq_lens is None
++            and not use_fp4_cache
++            and padded_q_scale is None
++            and current_platform.is_cuda()
++            and not is_deep_gemm_supported()
++        ):
++            group = get_tp_group()
++            bounds = decode_row_shard_bounds(
++                num_padded_tokens, group.world_size, group.rank_in_group
++            )
++            if bounds is not None:
++                start, stop = bounds
++                # The bounded top-k takes lens and output at storage offset 0.
++                shard_lens = seq_lens[start:stop].clone()
++                logits = fp8_paged_mqa_logits_triton(
++                    padded_q_quant_cast[start:stop], kv_cache, weights[start:stop],
++                    shard_lens[:, -1].contiguous(),
++                    decode_metadata.block_table[start:stop],
++                    max_model_len=max(topk_tokens, decode_max_seq_len),
++                )
++                if candidate_blocks is not None:
++                    _apply_candidate_mask(
++                        logits,
++                        None,
++                        shard_lens.reshape(-1),
++                        candidate_blocks[start:stop],
++                        candidate_block_size,
++                        1,
++                    )
++                shard_topk = torch.full(
++                    (stop - start, topk_tokens), -1, dtype=torch.int32,
++                    device=logits.device,
++                )
++                get_indexer_topk(topk_backend)(
++                    logits, shard_lens, 1, shard_topk, topk_tokens, decode_max_seq_len
++                )
++                topk_indices_buffer[:num_padded_tokens, :topk_tokens] = (
++                    group.all_gather(shard_topk, 0)
++                )
++                if _DSV41_INDEXER_DECODE_SHARD_VERIFY:
++                    # The replicated Ampere chain below, on every row, against the gathered IDs.
++                    full = fp8_paged_mqa_logits_triton(
++                        padded_q_quant_cast, kv_cache, weights[:num_padded_tokens],
++                        seq_lens[:, -1].contiguous(), decode_metadata.block_table,
++                        max_model_len=max(topk_tokens, decode_max_seq_len),
++                    )
++                    if candidate_blocks is not None:
++                        _apply_candidate_mask(
++                            full,
++                            None,
++                            seq_lens.reshape(-1)[:num_padded_tokens],
++                            candidate_blocks[:num_padded_tokens],
++                            candidate_block_size,
++                            1,
++                        )
++                    replicated = torch.full(
++                        (num_padded_tokens, topk_tokens), -1, dtype=torch.int32,
++                        device=full.device,
++                    )
++                    get_indexer_topk(topk_backend)(
++                        full, seq_lens, 1, replicated, topk_tokens, decode_max_seq_len
++                    )
++                    counter = _decode_row_shard_counter(full.device)
++                    counter[0] += 1
++                    counter[1] += num_padded_tokens
++                    counter[2:] += decode_row_shard_compare(
++                        replicated, topk_indices_buffer[:num_padded_tokens, :topk_tokens],
++                        start, stop,
++                    )
++                return topk_indices_buffer
+         if chunk_decode:
+             assert decode_metadata.indices is not None
+             assert decode_metadata.global_seq_lens is None

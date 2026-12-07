@@ -2,7 +2,7 @@
 
 Apply each component group in its listed order to its stated base. `patches/series` is the package index and `patches/manifest.json` records targets and SHA256 digests. The groups have different source roots and are not one stream to apply blindly with `git am`. Optional features present in base patches are enabled only by the served configuration. Format-patch assistant trailers have been removed from mail metadata; copyright and licence text and diff bodies are retained.
 
-The current runtime adds ten ordered patches after the native parent. The tokenizer backport and the 48-row indexer build into the child image. The selector, admission, long-decode, KV-spec, sixteen-session, verification and mHC patches are mounted as hash-pinned modules from the serving plan.
+The current runtime adds eleven ordered patches after the native parent. The tokenizer backport and the 48-row indexer build into the child image. The selector, admission, long-decode, KV-spec, sixteen-session, verification, mHC and indexer row-shard patches are mounted as hash-pinned modules from the serving plan.
 
 | Patch | Purpose | Base and licence |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ The current runtime adds ten ordered patches after the native parent. The tokeni
 | [0034](../patches/vllm/0034-adaptive-verify-row-cap-and-cost-cache.patch) | Limit each adaptive-verification step to the policy's `max_rows` decode rows (48), choosing the widest draft length that fits, and optionally replace the policy's step costs with a keyed calibration table (unset in the served launch). | Image file of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
 | [0035](../patches/vllm/0035-mhc-fused-post-pre-64-tokens.patch) | Raise the token limit of the fused mHC post and pre kernel from 32 to 64. | Image file of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
 | [0036](../patches/vllm/0036-bounded-indexer-48-rows.patch) | Admit 3 to 48 rows in the bounded indexer top-k extension and register every row count from 3 to 48, with one 48-row workspace per kind. [`build.py`](../docker/front-tail/indexer48/build.py) applies it to copies of the image sources and rebuilds the extension with the sealed compiler flags. | Image sources from `docker/native/runtime/indexer` and `docker/r18/overlays/rootfs/opt/qv`, MIT. [File hashes](../patches/manifest.json) |
+| [0037](../patches/vllm/0037-indexer-decode-row-shard.patch) | Split pure-decode indexer steps of at least 24 rows by rows across the four ranks: each rank scores and selects the top-512 KV positions for its quarter of the rows, and an all-gather gives every rank the same lists. Set by `DSV41_INDEXER_DECODE_SHARD=1` with `DSV41_INDEXER_DECODE_SHARD_MIN_ROWS=24`. | Image file of the serving child, vLLM Apache-2.0. [File hashes](../patches/manifest.json) |
 
 | order | patch | one-line purpose | target files | base and licence |
 | ---: | --- | --- | --- | --- |

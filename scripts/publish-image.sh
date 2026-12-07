@@ -40,7 +40,7 @@ identity=$("${engine[@]}" image inspect --format '{{.Os}}/{{.Architecture}} {{in
 # Stream public test inputs from the client. A remote daemon has no access to client paths.
 tar -C "$work/source" -cf - config docker/install_profile.py \
   docker/front-tail/admission docker/front-tail/piecewise docker/front-tail/long-decode \
-  docker/front-tail/kv-offload docker/front-tail/c16 docker/front-tail/adaptive-verify docker/front-tail/mhc64 \
+  docker/front-tail/kv-offload docker/front-tail/c16 docker/front-tail/adaptive-verify docker/front-tail/mhc64 docker/front-tail/idxshard \
   scripts/test_image_profile.py scripts/check_image_registration.py scripts/serve.py |
   "${engine[@]}" run --rm -i --platform linux/amd64 --runtime runc --network none \
     --cpus 1 --memory 3g --memory-swap 3g -e NVIDIA_VISIBLE_DEVICES=void \

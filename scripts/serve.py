@@ -21,7 +21,7 @@ INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'CACHE_ROOT',
 
 def validate_plan(plan):
     """Keep the front+tail launch settings and adaptive verification receipt aligned."""
-    if plan['definition'] != 'front-tail-24-c16-512k-api':
+    if plan['definition'] != 'front-tail-24-c16-idxshard-512k-api':
         raise ValueError('unsupported serving export definition')
     for mount in plan['bind_inputs'].values():
         if 'sha256' in mount:

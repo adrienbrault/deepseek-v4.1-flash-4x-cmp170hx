@@ -76,6 +76,7 @@ COPY docker/front-tail/admission/ /tmp/serving-profile/docker/front-tail/admissi
 COPY docker/front-tail/c16/ /tmp/serving-profile/docker/front-tail/c16/
 COPY docker/front-tail/adaptive-verify/ /tmp/serving-profile/docker/front-tail/adaptive-verify/
 COPY docker/front-tail/mhc64/ /tmp/serving-profile/docker/front-tail/mhc64/
+COPY docker/front-tail/idxshard/ /tmp/serving-profile/docker/front-tail/idxshard/
 RUN python3 /tmp/serving-profile/install_profile.py /tmp/serving-profile && rm -rf /tmp/serving-profile
 COPY LICENSE NOTICE THIRD_PARTY.md /opt/dsv41/notices/
 COPY licenses/ /opt/dsv41/notices/licenses/

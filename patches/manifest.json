@@ -1246,5 +1246,18 @@
       "opt/qv/indexer_runtime.py": "d320ad21f0d632a6c77e2f635c3c401c9e533819dc82db3605704c7fdb08b642"
     },
     "sha256": "33873d312786bb208277e91bf32ce358baf02451964ba2221f8ba8906207cbcf"
+  },
+  {
+    "file": "patches/vllm/0037-indexer-decode-row-shard.patch",
+    "purpose": "Split pure-decode indexer steps of at least 24 rows (a multiple of the TP size) by rows across the four ranks on the Ampere path: each rank scores, masks and selects top-k for its quarter of the rows, and an all-gather of the int32 top-512 IDs gives every rank the same lists. Enabled by DSV41_INDEXER_DECODE_SHARD=1; an optional verify mode recomputes the replicated lists and counts own-shard and remote-shard differences.",
+    "targets": [
+      "vllm/model_executor/layers/sparse_attn_indexer.py"
+    ],
+    "license": "Apache-2.0",
+    "base": "Image file of the serving child sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+    "base_sha256": {
+      "vllm/model_executor/layers/sparse_attn_indexer.py": "204eafc49f699f0067bc22c6bcb295333a635d69ecf4e2cb245c66cbdf5038a7"
+    },
+    "sha256": "a7129dfe64819b49945af8b65ea2b41ed2b83fb28991861e1d123fc8da36c8cc"
   }
 ]

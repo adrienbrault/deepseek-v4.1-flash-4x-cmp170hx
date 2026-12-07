@@ -2092,9 +2092,9 @@
   },
   {
     "file": "config/adaptive-verify.json",
-    "origin": "Served sixteen-session policy with the boot-time step-cost calibration of 2026-12-05",
+    "origin": "Served sixteen-session policy with the boot-time step-cost calibration of 2026-12-07",
     "license": "MIT",
-    "sha256": "0991893e93ffc095454668eabba39555c15e67c0c27fdf6ddb133d45ca6ce68a"
+    "sha256": "98cfcda5f8fb989f2978bebc3a7f939f6e710d9d6e85f8f82af2d9c26f48afb4"
   },
   {
     "file": "licenses/GNmac-ring-MIT.txt",
@@ -3061,5 +3061,12 @@
     "origin": "GNmac-lab at bbaf3672914eb1bbbca11de685be5f0c150f577a and the SM80 source integration",
     "license": "MIT and Apache-2.0",
     "sha256": "cefe170e78273dedeec778f37f263b300ae67c757ba55f787b3842f5db477585"
+  },
+  {
+    "file": "docker/front-tail/idxshard/vllm/model_executor/layers/sparse_attn_indexer.py",
+    "origin": "vllm/model_executor/layers/sparse_attn_indexer.py",
+    "license": "Apache-2.0",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "sha256": "da8d9f8f3c64b65517d0b6e043262d2a9ab2210b8716df687f14aecade9ef2e3"
   }
 ]
