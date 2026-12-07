@@ -14,7 +14,7 @@ import shlex
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_IMAGE = 'ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76'
+DEFAULT_IMAGE = 'ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7588e8bf4185ac4ff733924e604dee61848948423ccfafb01206ffbb2970b965'
 INPUTS = ('MODEL_ROOT', 'OFFICIAL_ROOT', 'ADAPTER_ROOT', 'CACHE_ROOT',
           'SERVE_IMAGE', 'HOST_RAM_CAP_GIB', 'PORT')
 

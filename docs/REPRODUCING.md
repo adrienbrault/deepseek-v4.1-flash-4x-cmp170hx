@@ -23,7 +23,7 @@ The two inputs are the pinned official DeepSeek checkpoint and Matt Belli’s A4
 cp scripts/host.env.example scripts/host.env
 ```
 
-Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. Leave `SERVE_IMAGE` blank to use the published Linux amd64 image. Docker pulls it on first launch. To download it ahead of time, run `docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76`.
+Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. Leave `SERVE_IMAGE` blank to use the published Linux amd64 image. Docker pulls it on first launch. To download it ahead of time, run `docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7588e8bf4185ac4ff733924e604dee61848948423ccfafb01206ffbb2970b965`.
 
 The default exposes the base model. Set `ADAPTER_ROOT` only if you have the rank-one `wo_b` adapter and want the four published aliases. The optional adapter is external to this distribution. The default `HOST_RAM_CAP_GIB=52` bounds memory and swap for NVMe-backed Engram. Set it to `0` for an unbounded container on a larger host. Engram still reads from the official files, with host memory available for the page cache. The 8 GiB host-RAM KV tier lives in the container's 12 GiB `/dev/shm` and counts against that cap, so a fresh container holds about 15 GB of anonymous memory plus 9.3 GB of shared memory before page cache.
 

@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-07T12:15:19Z",
+  "promoted_utc": "2026-12-07T14:43:52Z",
   "served_as_of": "2026-12-07",
-  "image": "sha256:4f22494bbff3a020fb4246e1f58e5c5acc44369826d9c636b530e13047bd05db",
+  "image": "sha256:7588e8bf4185ac4ff733924e604dee61848948423ccfafb01206ffbb2970b965",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
