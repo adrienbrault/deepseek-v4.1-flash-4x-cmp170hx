@@ -149,7 +149,7 @@ Floor columns hold the floor cell's decode aggregate with its per-stream decode 
 
 <!-- sonde-llm:progression:end -->
 
-Earlier milestones on the same 4× CMP 170HX box, from sixteen sessions back to initial bring-up, measured with Spec-Bench and the cached 64K + 8K code workload. [Timeline of every boot, run and measurement](https://adrienbrault.github.io/deepseek-v4.1-flash-4x-cmp170hx/)
+Earlier milestones on the same 4× CMP 170HX box, from sixteen sessions back to initial bring-up, measured with Spec-Bench and the cached 64K + 8K code workload.
 
 | Date (UTC) | Milestone / configuration | Hardware and stack change | Spec-Bench c4 / c8 tok/s | Code `64K + 8K` c8 tok/s | Highlight |
 | --- | --- | --- | ---: | ---: | --- |
