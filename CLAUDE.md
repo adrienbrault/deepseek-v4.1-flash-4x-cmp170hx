@@ -18,7 +18,7 @@ This repository is public. Treat its contents and every commit as published. Com
 
 ## README
 
-Every section except `## Progression across served configurations` describes only the current release (owner, 2026-12-03): the introduction, `## Numbers`, `## Quick start`, `## How the configuration fits and scales`, `## Served configuration`, `## Hardware` and `## Method, caveats and repository map`. Comparisons with earlier releases belong in the progression table. A row not yet re-measured on the served configuration is omitted, not labelled. Promotion history belongs in `docs/HISTORY.md`, measurement analysis in `bench/results/<dir>/NOTES.md`, instrument traps in `docs/GOTCHAS.md`.
+Every section except `## Changes, configs, and patches applied` and `## Progression across served configurations` describes only the current release (owner, 2026-12-03): the introduction, `## Numbers`, `## Quick start`, `## Hardware` and `## Method, caveats and repository map`. Full launch settings and how the configuration fits live in `docs/CONFIGURATION.md`. Comparisons with earlier releases belong in the changes list and the progression table. A row not yet re-measured on the served configuration is omitted, not labelled. Promotion history belongs in `docs/HISTORY.md`, measurement analysis in `bench/results/<dir>/NOTES.md`, instrument traps in `docs/GOTCHAS.md`.
 
 Per-stream decode rate and a directly measured decode aggregate (sum of concurrent stream decode rates) are the preferred decode metrics. Never multiply a per-stream statistic by concurrency. Report time to first token separately.
 
