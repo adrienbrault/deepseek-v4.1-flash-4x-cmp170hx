@@ -41,7 +41,12 @@ RE=$(IFS='|'; echo "${PATS[*]}")
 # with a reason (fictional addresses inside frozen benchmark prompts).
 EXEMPT='172\.17\.0\.1|hygiene-ok'
 hits=0
-if [ "${1:-}" = "--tree" ] || [ "${1:-}" = "--worktree" ]; then
+if [ "${1:-}" = "--history" ]; then
+  # Every commit, including old ones GitHub still serves by SHA after a rewrite.
+  out=$(git log --all -p -U0 --format='COMMIT %H' \
+    | grep -aE "$RE" | grep -avE "$EXEMPT" | head -200)
+  [ -n "$out" ] && { echo "$out"; hits=1; }
+elif [ "${1:-}" = "--tree" ] || [ "${1:-}" = "--worktree" ]; then
   while IFS= read -r -d '' f; do
     [ -f "$f" ] || continue
     [ "$f" = "$SELF" ] || [ "$f" = "CLAUDE.md" ] && continue
