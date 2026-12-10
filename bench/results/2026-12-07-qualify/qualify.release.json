@@ -1,0 +1,4 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "description": "Serving profile as one image layer, decode indexer split across ranks"
+}

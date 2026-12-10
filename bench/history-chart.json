@@ -1,0 +1,67 @@
+{
+  "title": "DeepSeek V4.1 Flash · 4 × CMP 170HX",
+  "ttft_concurrency": 8,
+  "aggregate_concurrency": 8,
+  "releases": [
+    {
+      "source": "2026-11-16-current-r7f-headline/cached-code.legacy.json",
+      "label": "r7f",
+      "legacy": true,
+      "sha256": "sha256:edd6efdde2345bccab5e6aa8678eba8d3902b41b5312a1d379d494b6707b55ae",
+      "floor_method": "Cached code · 64K prefix + 8K append"
+    },
+    {
+      "source": "2026-11-24-current-r18b-headline/cached-code.legacy.json",
+      "label": "r18b",
+      "legacy": true,
+      "sha256": "sha256:ccb80301db43478ea036362512e5643ca824a67f6fdb721344bdb5158a441b19"
+    },
+    {
+      "source": "2026-12-02-front-tail/cached-code.legacy.json",
+      "label": "Front-tail",
+      "legacy": true,
+      "sha256": "sha256:9636cddd20de87d45d0504fea7137520c141ffe91f8a8a6c595bf91cca32d8ed"
+    },
+    {
+      "source": "2026-12-02-512k-api/cached-code.legacy.json",
+      "label": "512K API",
+      "legacy": true,
+      "sha256": "sha256:4e81fc08fb96eed33314dd4fa3b1465179cbc82bc8a8f0083dc6d6b1d01cfa8f"
+    },
+    {
+      "source": "2026-12-02-long-decode/cached-code.legacy.json",
+      "label": "Long graphs",
+      "legacy": true,
+      "sha256": "sha256:ba7302899680db4066ff96a6480a8a1cde0120e4fe775968654b833faa2a4d9d"
+    },
+    {
+      "source": "2026-12-02-public-image/cached-code.legacy.json",
+      "label": "Public image",
+      "legacy": true,
+      "sha256": "sha256:ebf0cacad943ff37af962f473dd174e35e249ea17b945f5ac36c8b9807152ed7"
+    },
+    {
+      "source": "2026-12-05-dram-l2/cached-code.legacy.json",
+      "label": "RAM tier",
+      "legacy": true,
+      "sha256": "sha256:3729c565813b335d425144de75e287b289cace3ad31b906e22ade60fc0601fe5"
+    },
+    {
+      "source": "2026-12-05-sixteen-sessions/cached-code.legacy.json",
+      "label": "16 sessions",
+      "legacy": true,
+      "sha256": "sha256:de9c4b9bd8f2dd2e0b9c4017a3b3723667eea8e21c2574309b19e35f3c424388"
+    },
+    {
+      "source": "2026-12-07-qualify/qualify.json",
+      "label": "Dec 7",
+      "sha256": "sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f",
+      "floor_method": "Fresh writing and reasoning prompts"
+    },
+    {
+      "source": "2026-12-10-indexer-12/qualify.json",
+      "label": "Dec 10",
+      "sha256": "sha256:9865229c2ceb4c10f16279e58e4720dc90912fc7d22a25a3c116d0807174d0d2"
+    }
+  ]
+}

@@ -173,15 +173,36 @@ Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) ·
 
 ## Progression across served configurations
 
-Newest first. Rows come from sonde-llm qualify receipts; earlier milestones, measured with Spec-Bench and the cached 64K + 8K code workload, are in the collapsible table. [Serving history](docs/HISTORY.md)
+![DeepSeek serving history from November 16 to December 10, with decode at 1, 4, 8 and 16 streams, time to first token, prefill and GPU KV capacity](docs/img/release-history.svg)
+
+Hollow points show cached code with a 64K prefix and an 8K append. The December 7 and 10 runs used fresh writing and reasoning prompts and recorded median decode speed per stream. The break in the chart marks the workload change. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
+
+The December 10 measurement covers a 12-row threshold for sharding the decode indexer. The quick start and headline numbers above describe the December 7 configuration. [December 10 receipt](bench/results/2026-12-10-indexer-12/qualify.json) · [Serving history](docs/HISTORY.md)
 
 <!-- sonde-llm:progression:start variant=base -->
 
-| Release | Floor c1 | Floor c4 | Floor c8 | Floor c16 | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Description |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| **thin-4dd8318ce0e3**<br>`26-12-07` | 187.2 (183.1) | 369.3 (91.4) | 481.8 (56.2) | 619.3 (39.0) | 0.73<br>1.08 | 4.4k | 2.54M | Serving profile as one image layer, decode indexer split across ranks ([Qualify][qualify-json] · [Notes][notes]) |
+| Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **thin-15950dea268a**<br>`26-12-10` | 181.3 (183.8) | 381.5 (91.6) | 481.4 (61.1) | 590.8 (36.8) | 0.67<br>0.88 | 4.21k | 2.54M | `9865229c` | Decode indexer sharded from 12 rows, down from 24 |
+| **thin-4dd8318ce0e3**<br>`26-12-07` | 187.2 (183.1) | 369.3 (91.4) | 481.8 (56.2) | 619.3 (39.0) | 0.73<br>1.08 | 4.49k | 2.54M | `ba56a8d1` | Serving profile as one image layer, decode indexer split across ranks |
 
-Floor columns hold decode aggregate with per-stream p50 in parentheses (`tok/s`); Prefill is mean appended prefill (`tok/s`) across the depth ramp; TTFT is p50.
+<details>
+<summary>Earlier measurements, before qualification receipts (8)</summary>
+
+| Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **16-sessions**<br>`26-12-05` | 288.3 | 622.7 | 772.8 | 973.1 | 1.96<br>23.7 | — | 2.24M | — | — |
+| **RAM-tier**<br>`26-12-05` | 293.5 | 661.5 | 744.6 | — | 1.96<br>— | — | 2.69M | — | — |
+| **Public-image**<br>`26-12-02` | 341.1 | 663.0 | 730.8 | — | 1.92<br>— | — | 2.90M | — | — |
+| **Long-graphs**<br>`26-12-02` | 336.8 | 693.6 | 708.5 | — | 1.98<br>— | — | 2.98M | — | — |
+| **512K-API**<br>`26-12-02` | 289.7 | 571.5 | 752.2 | — | 2.00<br>— | — | 2.98M | — | — |
+| **Front-tail**<br>`26-12-02` | 323.1 | 604.1 | 709.7 | — | 1.95<br>— | — | 2.98M | — | — |
+| **r18b**<br>`26-11-24` | 260.6 | 398.7 | 456.3 | — | 2.59<br>— | — | — | — | — |
+| **r7f**<br>`26-11-16` | 265.6 | 387.6 | 404.3 | — | 2.71<br>— | — | — | — | — |
+
+</details>
+
+Release is the release label, else the image tag, above the date measured (UTC). Floor columns hold the floor cell's decode aggregate with its per-stream decode p50 in parentheses (tok/s); TTFT is the p50 at each concurrency its header lists, in seconds. Prefill is the mean appended prefill rate over the ramp steps on a cached prefix (tok/s), or the mean cold prefill rate, marked cold, without them. KV pool is the served pool in tokens. Receipt is the first eight hex digits of the receipt file's hash.
 
 <!-- sonde-llm:progression:end -->
 

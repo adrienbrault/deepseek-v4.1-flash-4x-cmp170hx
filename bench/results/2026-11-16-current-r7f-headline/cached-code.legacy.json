@@ -1,0 +1,27 @@
+{
+  "schema": "sonde-llm/legacy-summary/v1",
+  "measured_utc": "2026-11-16T22:16:23Z",
+  "model": "deepseek-v4.1-flash-1017",
+  "release": "r7f",
+  "source": "bench/results/2026-11-16-current-r7f-headline/summary.json",
+  "floor": [
+    {
+      "concurrency": 1,
+      "decode_aggregate_tok_s": 265.5742930181681,
+      "ttft_s_p50": 2.712602138519287,
+      "ttft_s_p99": 2.712602138519287
+    },
+    {
+      "concurrency": 4,
+      "decode_aggregate_tok_s": 387.58011839369914,
+      "ttft_s_p50": 6.622212171554565,
+      "ttft_s_p99": 9.885422673225403
+    },
+    {
+      "concurrency": 8,
+      "decode_aggregate_tok_s": 404.3488696930675,
+      "ttft_s_p50": 11.28655219078064,
+      "ttft_s_p99": 19.581407680511475
+    }
+  ]
+}

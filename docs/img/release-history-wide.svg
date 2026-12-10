@@ -1,0 +1,303 @@
+<svg data-source-sha256="spec=sha256:398ae34b67a53209e7412c2f3e2309d7c998be80aa86285bbc74aa889867ce12 row1=sha256:edd6efdde2345bccab5e6aa8678eba8d3902b41b5312a1d379d494b6707b55ae row2=sha256:ccb80301db43478ea036362512e5643ca824a67f6fdb721344bdb5158a441b19 row3=sha256:9636cddd20de87d45d0504fea7137520c141ffe91f8a8a6c595bf91cca32d8ed row4=sha256:4e81fc08fb96eed33314dd4fa3b1465179cbc82bc8a8f0083dc6d6b1d01cfa8f row5=sha256:ba7302899680db4066ff96a6480a8a1cde0120e4fe775968654b833faa2a4d9d row6=sha256:ebf0cacad943ff37af962f473dd174e35e249ea17b945f5ac36c8b9807152ed7 row7=sha256:3729c565813b335d425144de75e287b289cace3ad31b906e22ade60fc0601fe5 row8=sha256:de9c4b9bd8f2dd2e0b9c4017a3b3723667eea8e21c2574309b19e35f3c424388 row9=sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f row10=sha256:9865229c2ceb4c10f16279e58e4720dc90912fc7d22a25a3c116d0807174d0d2" font-family="DejaVu Sans, Arial, sans-serif" height="900" role="img" viewBox="0 0 1280 720" width="1600" xmlns="http://www.w3.org/2000/svg">
+<title>DeepSeek V4.1 Flash · 4 × CMP 170HX</title>
+<desc>Release measurements in chronological order. Each data point has an exact-value tooltip.</desc>
+<rect fill="#0e151f" height="100%" width="100%"/>
+<text fill="#f0f3f6" font-size="31" font-weight="700" x="18" y="37">DeepSeek V4.1 Flash · 4 × CMP 170HX</text>
+<text fill="#afc0d3" font-size="14" x="18" y="62">10 measurements  ·  2026-11-16 – 2026-12-10 UTC</text>
+<text fill="#f0f3f6" font-size="14" font-weight="700" text-anchor="end" x="1262" y="62">Latest values · Dec 10</text>
+<g>
+<rect fill="#151f2c" height="268.32" rx="12" stroke="#293649" width="1244" x="18" y="78"/>
+<text fill="#f0f3f6" font-size="24" font-weight="700" x="38" y="107">Per-stream decode</text>
+<text fill="#afc0d3" font-size="13" x="38" y="127">Median output tokens/s per stream</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="1100" y1="320.3" y2="320.3"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="323.8">0</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="1100" y1="279" y2="279"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="282.5">50</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="1100" y1="237.7" y2="237.7"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="241.2">100</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="1100" y1="196.3" y2="196.3"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="199.8">150</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="1100" y1="155" y2="155"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="158.5">200</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="338.3">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="187.1" y="338.3">r18b</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="301.2" y="338.3">Front-tail</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="415.3" y="338.3">512K API</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="529.5" y="338.3">Long graphs</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="643.6" y="338.3">Public image</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="757.7" y="338.3">RAM tier</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="871.8" y="338.3">16 sessions</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="985.9" y="338.3">Dec 7</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1100" y="338.3">Dec 10</text>
+<text fill="#f2c487" font-size="12" x="73" y="147">Cached code · 64K prefix + 8K append</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="928.9" x2="928.9" y1="155" y2="320.3">
+<title>Fresh writing and reasoning prompts</title>
+</line>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="921.3695475260416" y="155"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="928.9" y="166.5">1</text>
+<circle cx="985.9" cy="169" fill="#65dfc5" r="2.6" stroke="#65dfc5" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Per-stream decode c1: 183.082</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.8" x1="985.9" x2="1100" y1="169" y2="168.4"/>
+<circle cx="1100" cy="168.4" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Per-stream decode c1: 183.775</title>
+</circle>
+<circle cx="985.9" cy="244.8" fill="#8db7ff" r="2.6" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Per-stream decode c4: 91.353</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.8" x1="985.9" x2="1100" y1="244.8" y2="244.6"/>
+<circle cx="1100" cy="244.6" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Per-stream decode c4: 91.583</title>
+</circle>
+<circle cx="985.9" cy="273.8" fill="#ffbd77" r="2.6" stroke="#ffbd77" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Per-stream decode c8: 56.226</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.8" x1="985.9" x2="1100" y1="273.8" y2="269.8"/>
+<circle cx="1100" cy="269.8" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Per-stream decode c8: 61.101</title>
+</circle>
+<circle cx="985.9" cy="288.1" fill="#d5a5f5" r="2.6" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Per-stream decode c16: 38.979</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.8" x1="985.9" x2="1100" y1="288.1" y2="289.9"/>
+<circle cx="1100" cy="289.9" fill="#d5a5f5" r="4" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Per-stream decode c16: 36.778</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="1.2" x1="1104" x2="1113" y1="168.4" y2="168.4"/>
+<text fill="#65dfc5" font-size="15" font-weight="700" x="1117" y="173.4">1 stream · 184</text>
+<line stroke="#8db7ff" stroke-width="1.2" x1="1104" x2="1113" y1="244.6" y2="244.6"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="1117" y="249.6">4 streams · 92</text>
+<line stroke="#ffbd77" stroke-width="1.2" x1="1104" x2="1113" y1="269.8" y2="269.8"/>
+<text fill="#ffbd77" font-size="15" font-weight="700" x="1117" y="274.8">8 streams · 61</text>
+<line stroke="#d5a5f5" stroke-width="1.2" x1="1104" x2="1113" y1="289.9" y2="289.9"/>
+<text fill="#d5a5f5" font-size="15" font-weight="700" x="1117" y="294.9">16 streams · 37</text>
+</g>
+<g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="358.32"/>
+<text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="387.3">Aggregate decode</text>
+<text fill="#afc0d3" font-size="13" x="34" y="407.3">Measured output tokens/s · 8 streams</text>
+<circle cx="37.5" cy="425.32" fill="#65dfc5" r="3.5"/>
+<text fill="#65dfc5" font-size="15" font-weight="700" x="47" y="430.3">481</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="498.2" y2="498.2"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="501.7">200</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="479.9" y2="479.9"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="483.4">400</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="461.6" y2="461.6"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="465.1">600</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="443.3" y2="443.3"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="446.8">800</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="516.2">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="184.9" y="516.2">512K API</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="296.8" y="516.2">RAM tier</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="516.2">Dec 10</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="352.7" x2="352.7" y1="443.3" y2="498.2">
+<title>Fresh writing and reasoning prompts</title>
+</line>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="345.2222222222223" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="352.7" y="454.8">1</text>
+<circle cx="73" cy="479.5" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r7f · 2026-11-16 UTC · Aggregate decode : 404.3488696930675</title>
+</circle>
+<circle cx="110.3" cy="474.7" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>r18b · 2026-11-24 UTC · Aggregate decode : 456.3</title>
+</circle>
+<circle cx="147.6" cy="451.6" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>Front-tail · 2026-12-02 UTC · Aggregate decode : 709.7180755460632</title>
+</circle>
+<circle cx="184.9" cy="447.7" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>512K API · 2026-12-02 UTC · Aggregate decode : 752.1531067263004</title>
+</circle>
+<circle cx="222.2" cy="451.7" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>Long graphs · 2026-12-02 UTC · Aggregate decode : 708.4909888559671</title>
+</circle>
+<circle cx="259.5" cy="449.6" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>Public image · 2026-12-02 UTC · Aggregate decode : 730.8176326730821</title>
+</circle>
+<circle cx="296.8" cy="448.4" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>RAM tier · 2026-12-05 UTC · Aggregate decode : 744.6169376880674</title>
+</circle>
+<circle cx="334.1" cy="445.8" fill="#151f2c" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>16 sessions · 2026-12-05 UTC · Aggregate decode : 772.7642581682892</title>
+</circle>
+<circle cx="371.4" cy="472.4" fill="#65dfc5" r="2.1" stroke="#65dfc5" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Aggregate decode : 481.757</title>
+</circle>
+<line stroke="#65dfc5" stroke-width="2.1" x1="371.4" x2="408.7" y1="472.4" y2="472.4"/>
+<circle cx="408.7" cy="472.4" fill="#65dfc5" r="4" stroke="#65dfc5" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Aggregate decode : 481.41</title>
+</circle>
+</g>
+<g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="358.32"/>
+<text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="387.3">Time to first token</text>
+<text fill="#afc0d3" font-size="13" x="452.7" y="407.3">Milliseconds · 8 streams</text>
+<circle cx="456.1666666666667" cy="425.32" fill="#ffbd77" r="3.5"/>
+<text fill="#ffbd77" font-size="15" font-weight="700" x="465.7" y="430.3">p50  781</text>
+<circle cx="544.9415690104167" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="554.4" y="430.3">p99  3,876</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="498.2" y2="498.2"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="501.7">0</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="479.9" y2="479.9"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="483.4">10k</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="461.6" y2="461.6"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="465.1">20k</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="443.3" y2="443.3"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="446.8">30k</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="491.7" y="516.2">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="603.6" y="516.2">512K API</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="715.4" y="516.2">RAM tier</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="827.3" y="516.2">Dec 10</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="771.4" x2="771.4" y1="443.3" y2="498.2">
+<title>Fresh writing and reasoning prompts</title>
+</line>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="763.8888888888889" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="771.4" y="454.8">1</text>
+<circle cx="491.7" cy="477.5" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r7f · 2026-11-16 UTC · Time to first token p50: 11286.55219078064</title>
+</circle>
+<circle cx="529" cy="472.6" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>r18b · 2026-11-24 UTC · Time to first token p50: 14000</title>
+</circle>
+<circle cx="566.3" cy="478.7" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>Front-tail · 2026-12-02 UTC · Time to first token p50: 10622.33579158783</title>
+</circle>
+<circle cx="603.6" cy="479.3" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>512K API · 2026-12-02 UTC · Time to first token p50: 10325.583696365356</title>
+</circle>
+<circle cx="640.9" cy="478.8" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>Long graphs · 2026-12-02 UTC · Time to first token p50: 10603.817343711853</title>
+</circle>
+<circle cx="678.1" cy="480.4" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>Public image · 2026-12-02 UTC · Time to first token p50: 9742.403745651245</title>
+</circle>
+<circle cx="715.4" cy="478.1" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>RAM tier · 2026-12-05 UTC · Time to first token p50: 10957.389235496521</title>
+</circle>
+<circle cx="752.7" cy="479.7" fill="#151f2c" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>16 sessions · 2026-12-05 UTC · Time to first token p50: 10093.331217765808</title>
+</circle>
+<circle cx="790" cy="496.8" fill="#ffbd77" r="2.1" stroke="#ffbd77" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Time to first token p50: 726</title>
+</circle>
+<line stroke="#ffbd77" stroke-width="2.1" x1="790" x2="827.3" y1="496.8" y2="496.7"/>
+<circle cx="827.3" cy="496.7" fill="#ffbd77" r="4" stroke="#ffbd77" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Time to first token p50: 781</title>
+</circle>
+<circle cx="491.7" cy="462.4" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>r7f · 2026-11-16 UTC · Time to first token p99: 19581.407680511475</title>
+</circle>
+<circle cx="566.3" cy="458.3" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Front-tail · 2026-12-02 UTC · Time to first token p99: 21822.410171031952</title>
+</circle>
+<circle cx="603.6" cy="458.9" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>512K API · 2026-12-02 UTC · Time to first token p99: 21493.54418516159</title>
+</circle>
+<circle cx="640.9" cy="457.9" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Long graphs · 2026-12-02 UTC · Time to first token p99: 22036.42508506775</title>
+</circle>
+<circle cx="678.1" cy="461.1" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Public image · 2026-12-02 UTC · Time to first token p99: 20262.391777038574</title>
+</circle>
+<circle cx="715.4" cy="455" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>RAM tier · 2026-12-05 UTC · Time to first token p99: 23586.01019859314</title>
+</circle>
+<circle cx="752.7" cy="460" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>16 sessions · 2026-12-05 UTC · Time to first token p99: 20879.03601884842</title>
+</circle>
+<circle cx="790" cy="491.1" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Time to first token p99: 3876</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="790" x2="827.3" y1="491.1" y2="491.1"/>
+<circle cx="827.3" cy="491.1" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Time to first token p99: 3876</title>
+</circle>
+</g>
+<g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="855.3333333333334" y="358.32"/>
+<text fill="#f0f3f6" font-size="18" font-weight="700" x="871.3" y="387.3">Prefill throughput</text>
+<text fill="#afc0d3" font-size="13" x="871.3" y="407.3">Mean input tokens/s · cached appends when measured</text>
+<circle cx="874.8333333333334" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="884.3" y="430.3">4,212</text>
+<line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="498.2" y2="498.2"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="501.7">4.2k</text>
+<line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="479.9" y2="479.9"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="483.4">4.3k</text>
+<line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="461.6" y2="461.6"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="465.1">4.4k</text>
+<line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="443.3" y2="443.3"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="446.8">4.5k</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="910.3" y="516.2">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1022.2" y="516.2">512K API</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1134.1" y="516.2">RAM tier</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="1246" y="516.2">Dec 10</text>
+<line stroke="#f2c487" stroke-dasharray="3 5" stroke-width="1" x1="1190.1" x2="1190.1" y1="443.3" y2="498.2">
+<title>Qualification receipt begins</title>
+</line>
+<rect fill="#443a2b" height="15" rx="4" width="15" x="1182.5555555555557" y="443.32"/>
+<text fill="#f2c487" font-size="10.5" font-weight="700" text-anchor="middle" x="1190.1" y="454.8">2</text>
+<circle cx="1208.7" cy="446" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Prefill throughput : 4485.286000000001</title>
+</circle>
+<circle cx="1246" cy="496" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Prefill throughput : 4212.0617142857145</title>
+</circle>
+</g>
+<g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="536.16"/>
+<text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="565.2">KV capacity</text>
+<text fill="#afc0d3" font-size="13" x="34" y="585.2">Million GPU KV tokens</text>
+<circle cx="37.5" cy="603.16" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="47" y="608.2">2.54M</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="676" y2="676"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="679.5">2</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="665" y2="665"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="668.5">2.25</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="654.1" y2="654.1"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="657.6">2.5</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="643.1" y2="643.1"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="646.6">2.75</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="632.1" y2="632.1"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="635.6">3</text>
+<line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="621.2" y2="621.2"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="624.7">3.25</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="73" y="694">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="184.9" y="694">512K API</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="296.8" y="694">RAM tier</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="408.7" y="694">Dec 10</text>
+<circle cx="147.6" cy="633.2" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Front-tail · 2026-12-02 UTC · KV capacity : 2.976513</title>
+</circle>
+<circle cx="184.9" cy="632.9" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>512K API · 2026-12-02 UTC · KV capacity : 2.983123</title>
+</circle>
+<circle cx="222.2" cy="633.1" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Long graphs · 2026-12-02 UTC · KV capacity : 2.978676</title>
+</circle>
+<circle cx="259.5" cy="636.6" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Public image · 2026-12-02 UTC · KV capacity : 2.898876</title>
+</circle>
+<circle cx="296.8" cy="645.9" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>RAM tier · 2026-12-05 UTC · KV capacity : 2.685556</title>
+</circle>
+<circle cx="334.1" cy="665.7" fill="#151f2c" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>16 sessions · 2026-12-05 UTC · KV capacity : 2.235359</title>
+</circle>
+<circle cx="371.4" cy="652.4" fill="#8db7ff" r="2.1" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · KV capacity : 2.537373</title>
+</circle>
+<line stroke="#8db7ff" stroke-width="2.1" x1="371.4" x2="408.7" y1="652.4" y2="652.4"/>
+<circle cx="408.7" cy="652.4" fill="#8db7ff" r="4" stroke="#8db7ff" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · KV capacity : 2.537373</title>
+</circle>
+</g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="536.16"/>
+<text fill="#f0f3f6" font-size="16" font-weight="700" x="452.7" y="562.2">Benchmark changes</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="572.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="584.7">1</text>
+<text fill="#f0f3f6" font-size="13" x="475.7" y="584.2">Dec 7 · Fresh writing and reasoning prompts</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="596.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="608.7">2</text>
+<text fill="#f0f3f6" font-size="13" x="475.7" y="608.2">Dec 7 · Qualification receipt begins</text>
+<text fill="#afc0d3" font-size="12" x="452.7" y="632.2">Hollow historical points are legacy summaries. Their</text>
+<text fill="#afc0d3" font-size="12" x="452.7" y="649.2">benchmark is identified in the recipe.</text>
+</svg>

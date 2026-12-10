@@ -1,0 +1,4 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "description": "Decode indexer sharded from 12 rows, down from 24"
+}
