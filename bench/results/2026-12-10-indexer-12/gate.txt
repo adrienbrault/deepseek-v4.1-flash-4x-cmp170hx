@@ -1,0 +1,9 @@
+PASS [cliff/long-concurrency] N14 runtime: tokens/s while all streams decode, one 266810-token stream among 16: 174.9 vs 873.9 short-only (ratio 0.20, floor 0.14); the long stream itself 11.0
+PASS [cliff/deep-prefix-reuse] N04 runtime: N14's 266810-token prompt resent after its stream ended: warm TTFT 1.10 s vs 57.01 s cold (ratio 0.019, limit 0.5 x cold); usage: 266752 of 266810 prompt tokens cached
+PASS [cliff/deep-needle] N12 runtime: code stated at 10 % depth of 266814 prompt tokens: answer "2143"
+PASS [cliff/mixed-prefill] N15 runtime: 15 decode stream(s) during a 32984-token cold prefill (10.3s): gap p99 411 ms (max 2000), longest 412 ms (stall at 10s)
+PASS [cliff/prefill-contention] N15 runtime: one decode stream beside a 61877-token cold prefill (17.5s): 4.2 steps/s during it vs 65.2 before (0.06x; floor 0.045)
+PASS [cliff/telemetry] N16,N04 runtime: preemptions during the run: 0; warm-turn prefix hit rate 0.970; KV usage after 0.2 %
+PASS [cliff/gpu-health] N16 runtime: VRAM free >= 1024 MiB on every GPU during the deep prefill and after the run, same GPUs after, no uncorrected ECC errors, no Xids, lowest VRAM free over 86 sample(s) during the deep prefill: GPU 0 1053 MiB, GPU 1 1651 MiB, GPU 2 1505 MiB, GPU 3 1477 MiB
+PASS [cliff/host-memory] N16 runtime: host RAM available 32555 MiB before, 32344 MiB after; swap used 419 MiB before, 418 MiB after
+PASS: 90 pass, 0 fail, 0 warn, 0 skip (212.688s)

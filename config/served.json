@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-07T14:43:52Z",
-  "served_as_of": "2026-12-07",
-  "image": "sha256:7588e8bf4185ac4ff733924e604dee61848948423ccfafb01206ffbb2970b965",
+  "promoted_utc": "2026-12-10T14:10:08Z",
+  "served_as_of": "2026-12-10",
+  "image": "sha256:036040aa46f6fbb1e69b9ff11244e80ddb629c3854412f0a60e551e42b0ed4eb",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -192,7 +192,7 @@
     "DSV41_DRAFT_GRAPH_TOKENS": "80",
     "DSV41_GRAPH_BUDGET_EXTRA_MIB": "256",
     "DSV41_INDEXER_DECODE_SHARD": "1",
-    "DSV41_INDEXER_DECODE_SHARD_MIN_ROWS": "24"
+    "DSV41_INDEXER_DECODE_SHARD_MIN_ROWS": "12"
   },
   "command": [
     "/model-view",
@@ -356,7 +356,7 @@
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/model_runner.py",
       "mode": "ro",
-      "sha256": "643314d89d51d291bf564373db6469f7d589fb3c24707084082e62fdfb035804"
+      "sha256": "65fc4cc2db7d923b98b7cf626cb9b4714e6a3a2f52a81b79dabd8d6aff45b88e"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/dsv41_ctx_bucket.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
@@ -476,7 +476,7 @@
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/dsv41_adaptive_verify.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/adaptive-verify/vllm/v1/core/sched/dsv41_adaptive_verify.py",
       "mode": "ro",
-      "sha256": "c596db4f5608a77cf53398e52dbd8e6f8ce9c77469392abb3e7f4cb54b49a54c"
+      "sha256": "1511f58c5f530edb6e29192227011d657dce28ea40eabda555953dd6d268bbb9"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/kernels/mhc/tilelang_kernels.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",

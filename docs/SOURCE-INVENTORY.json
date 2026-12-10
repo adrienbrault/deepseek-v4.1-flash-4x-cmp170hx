@@ -1395,7 +1395,7 @@
     "origin": "r18/kit/overlays/dsv41_wkv_replica/dsv41_wkv_replica/replica.py",
     "source_commit": "698723db6b76b5983fee38aa19c577e40c5c8186",
     "license": "Apache-2.0",
-    "sha256": "9a19c587c9c059f8132d910272ed052e3fa781143cf893bdec810daae025614e"
+    "sha256": "aafc5211a2e662644e4bc16d211f3b8049ff7d99f824fcc961bee8f3c82811de"
   },
   {
     "file": "docker/r18/overlays/dsv41_wkv_replica/dsv41_wkv_replica/reviewed.py",
@@ -1717,7 +1717,7 @@
     "origin": "r18/kit/patches/vllm-exl3/0011-v034-plugin-and-coop-abi.patch",
     "source_commit": "698723db6b76b5983fee38aa19c577e40c5c8186",
     "license": "AGPL-3.0-only",
-    "sha256": "47c3767a5ab95a89ffcdc68c2b55ead108b16f81e76efa59c8401d0ba7b4a0db"
+    "sha256": "0fa7afb6b4307431b71e27e5ce2275c40a2ffa3f4b1e971b5be43764cdaa8a9d"
   },
   {
     "file": "docker/r18/patches/vllm/0001-Port-software-FP8-cache-conversions-on-Ampere.patch",
@@ -1787,7 +1787,7 @@
     "origin": "r18/kit/patches/vllm/0010-Port-post-r17-serving-layers.patch",
     "source_commit": "698723db6b76b5983fee38aa19c577e40c5c8186",
     "license": "Apache-2.0",
-    "sha256": "b0956cbe3bf8a8ba8a51590be737b2d7c59638f2a74e3125d780da5037869f04"
+    "sha256": "7e8d145b2de5a9662a1fbddbb7d20fc30ea7b076b476b4a6d99e20965bc013b4"
   },
   {
     "file": "docker/r18/patches/vllm/series.json",
@@ -2696,7 +2696,7 @@
     "file": "docker/front-tail/piecewise/runner.py",
     "origin": "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py",
     "license": "Apache-2.0",
-    "sha256": "b9670034113b9a51bd267d7ddc00b73b2cc2d58d3d25afe189f742ad10c709b4"
+    "sha256": "028285318b18bf35278bc7dfd3ee84ede8620e5c2fce3525f42636c53d0a55aa"
   },
   {
     "file": "docker/front-tail/piecewise/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",
@@ -2775,7 +2775,7 @@
     "origin": "vllm/v1/worker/gpu/model_runner.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "134af8fb394e88e10e6b16e87107ed8060fe37af4ffa377eef089d247472f9a3"
+    "sha256": "5609d4c84fe8a4a10993f39091b539fe037cb6c8730f830568fce17a60883d34"
   },
   {
     "file": "docker/front-tail/admission/vllm/entrypoints/launchers/api_server/app_state.py",
@@ -2872,7 +2872,7 @@
     "origin": "vllm/v1/worker/gpu/model_runner.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "643314d89d51d291bf564373db6469f7d589fb3c24707084082e62fdfb035804"
+    "sha256": "65fc4cc2db7d923b98b7cf626cb9b4714e6a3a2f52a81b79dabd8d6aff45b88e"
   },
   {
     "file": "docker/front-tail/long-decode/vllm/v1/attention/backends/mla/indexer.py",
@@ -2921,7 +2921,7 @@
     "origin": "vllm/v1/core/sched/dsv41_adaptive_verify.py",
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
-    "sha256": "c596db4f5608a77cf53398e52dbd8e6f8ce9c77469392abb3e7f4cb54b49a54c"
+    "sha256": "1511f58c5f530edb6e29192227011d657dce28ea40eabda555953dd6d268bbb9"
   },
   {
     "file": "docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",

@@ -4,7 +4,7 @@ Full launch settings of the served release. [scripts/serve.sh](../scripts/serve.
 
 ## Image and model view
 
-The public launcher defaults to the GHCR image `ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7588e8bf4185ac4ff733924e604dee61848948423ccfafb01206ffbb2970b965` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. The image installs the serving profile as one layer on the December 5 published image, which builds on `vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484`. [Launcher](../scripts/serve.py) · [Model configuration](../config/front-tail-model/quantization_config.json) · [Dockerfile](../Dockerfile)
+The public launcher defaults to the GHCR image `ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:036040aa46f6fbb1e69b9ff11244e80ddb629c3854412f0a60e551e42b0ed4eb` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. The image installs the serving profile as one layer on the December 5 published image, which builds on `vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484`. [Launcher](../scripts/serve.py) · [Model configuration](../config/front-tail-model/quantization_config.json) · [Dockerfile](../Dockerfile)
 
 ## Optional rank-1 LoRA
 
@@ -32,19 +32,19 @@ Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model
   - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
 - **Full decode plus piecewise mixed CUDA graphs**
   - Full decode graphs cover `1–16` requests up to `48` tokens, and the drafter's own decode graphs up to `80` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution.
-  - Thirty-two additional FULL graphs per rank cover one through eight decode sessions at up to 48 rows when context exceeds 262,144 tokens. The memory profile reserves 17 MiB per such graph plus 256 MiB, so the 64 GiB card keeps over 1 GiB free during long prefills (`1,069 MiB` lowest during a 269K cold prefill on the December 7 qualify boot, with the adapter). [Gate report][gate-txt]
+  - Thirty-two additional FULL graphs per rank cover one through eight decode sessions at up to 48 rows when context exceeds 262,144 tokens. The memory profile reserves 17 MiB per such graph plus 256 MiB, so the 64 GiB card keeps over 1 GiB free during long prefills (`1,053 MiB` lowest during a 267K cold prefill on the December 10 qualify boot, with the adapter). [Gate report][gate-txt]
   - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
 - **Adaptive verification with measured step costs**
   - Each decode step picks a draft length of `1`, `2`, `3` or `5` from the measured acceptance and a table of step costs measured on this box at 1 to 16 decode requests ([policy](../config/adaptive-verify.json)). No step verifies more than 48 decode rows, so every step stays inside the captured graphs and tuned sparse tables.
   - The fused mHC post and pre kernel covers steps of up to 64 tokens and the bounded indexer top-k steps of up to 48 rows. On the served daily, 48-row steps took `7.3%` less time than with the 32-token and 24-row limits. [December 5 notes][notes-1205]
 - **Decode indexer split across the four cards**
-  - From 24 decode rows, each rank scores and selects the top-512 KV positions for a quarter of the rows, and an all-gather gives every rank the same lists ([patch 0037](../patches/vllm/0037-indexer-decode-row-shard.patch)). Steps below 24 rows, which include every single-session step, run the replicated indexer as before.
+  - From 12 decode rows, each rank scores and selects the top-512 KV positions for a quarter of the rows, and an all-gather gives every rank the same lists ([patch 0037](../patches/vllm/0037-indexer-decode-row-shard.patch)). Steps below 12 rows, which include every single-session step, run the replicated indexer as before.
 - **Host-RAM KV tier with one copy per block**
   - vLLM's native offload keeps blocks evicted from the GPU prefix cache in an 8 GiB `/dev/shm` region inside the 52 GiB container cap, and loads them back on a prefix hit.
   - With `max_tp_shards=1` declared on the three single-head V4.1 KV specs (patch 0032), one `233,472`-byte slot per 128-token block serves all four ranks, so 8 GiB holds `4,709,376` tokens. Without it the tier stored four copies and held about `1.19M` tokens, fewer than the GPU pool.
 - **PCIe Gen3 true-ring, NVMe Engram and rank voting**
   - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
-  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections at 20,000 steps on the December 7 qualify boot).
+  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections at 20,731 steps on the December 10 qualify boot).
 
 ## Host and OS tuning
 
@@ -52,5 +52,5 @@ Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model
 - **BIOS:** UEFI-only (CSM off), Above 4G Decoding on (64 GiB BAR1 per card), Determinism Slider set to Performance, cTDP `170 W`.
 - **Placement:** strict per-rank NUMA CPU and memory binding (one TP worker per EPYC die) and PCIe Gen3 boot walk.
 
-[gate-txt]: ../bench/results/2026-12-07-qualify/gate.txt
+[gate-txt]: ../bench/results/2026-12-10-indexer-12/gate.txt
 [notes-1205]: ../bench/results/2026-12-05-sixteen-sessions/NOTES.md

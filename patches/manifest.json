@@ -598,7 +598,7 @@
     ],
     "license": "AGPL-3.0-only",
     "base": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe after 0010",
-    "sha256": "47c3767a5ab95a89ffcdc68c2b55ead108b16f81e76efa59c8401d0ba7b4a0db"
+    "sha256": "0fa7afb6b4307431b71e27e5ce2275c40a2ffa3f4b1e971b5be43764cdaa8a9d"
   },
   {
     "file": "docker/r18/patches/vllm/0001-Port-software-FP8-cache-conversions-on-Ampere.patch",
@@ -755,7 +755,7 @@
     ],
     "license": "Apache-2.0",
     "base": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca with preceding core patches",
-    "sha256": "b0956cbe3bf8a8ba8a51590be737b2d7c59638f2a74e3125d780da5037869f04"
+    "sha256": "7e8d145b2de5a9662a1fbddbb7d20fc30ea7b076b476b4a6d99e20965bc013b4"
   },
   {
     "file": "docker/r18/patches/overlays/0001-engram-gap-r1.patch",

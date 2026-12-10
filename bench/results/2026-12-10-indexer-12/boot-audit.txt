@@ -1,0 +1,8 @@
+boot-audit: vllm 0.34.0, 2042 lines, timestamped
+weights_s         195.56  68.56 GiB
+autotune_s        489.05
+cuda_graphs_s      72.00  1.66 GiB
+engine_init_s     218.79
+ready_s           533.65
+kv pool        2537373 tokens (1 pool(s)), 4.63 GiB, 2.42x at 1048576 tokens per request; KV groups [32, 32, 32, 32, 128, 8]
+PASS: 0 warn, 2 info flag(s)
