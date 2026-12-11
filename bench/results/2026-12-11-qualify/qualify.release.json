@@ -1,0 +1,4 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "description": "Candidate-only decode/prefill readers, WIDE top-k, 4-way block-split indexer, c1 Markov drafter"
+}

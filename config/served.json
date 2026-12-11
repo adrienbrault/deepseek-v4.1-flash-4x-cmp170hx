@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-10T14:10:08Z",
-  "served_as_of": "2026-12-10",
-  "image": "sha256:036040aa46f6fbb1e69b9ff11244e80ddb629c3854412f0a60e551e42b0ed4eb",
+  "promoted_utc": "2026-12-11T15:51:38Z",
+  "served_as_of": "2026-12-11",
+  "image": "sha256:8558471587ebd29211a245cb224b07e656a44ac726c4c11767cfa806c52c5df8",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -192,7 +192,14 @@
     "DSV41_DRAFT_GRAPH_TOKENS": "80",
     "DSV41_GRAPH_BUDGET_EXTRA_MIB": "256",
     "DSV41_INDEXER_DECODE_SHARD": "1",
-    "DSV41_INDEXER_DECODE_SHARD_MIN_ROWS": "12"
+    "DSV41_INDEXER_DECODE_SHARD_MIN_ROWS": "12",
+    "DSV41_INDEXER_SPARSE_READER": "1",
+    "DSV41_WIDE_TOPK": "1",
+    "DSV41_PREFILL_CANDIDATE_READER": "1",
+    "DSV41_C1_MARKOV": "greedy",
+    "DSV41_BLOCK_SPLIT_INDEXER": "1",
+    "VLLM_DSV41_AV_DEPTH_TABLE": "/etc/dsv41-av-depth.json",
+    "VLLM_DSV41_AV_DEPTH_SWITCH": "/run/dsv41-avcal/av-depth"
   },
   "command": [
     "/model-view",
@@ -374,14 +381,12 @@
       "sha256": "01ff2659fa794ea1410f7096e8d69da811b7f149f570418f5837313492037e45"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_draft_argmax/hooks.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/dsv41_draft_argmax/hooks.py",
-      "mode": "ro",
-      "sha256": "446fc146b0cdad8a5da81b11cdb68316efc27cd3cf4cf17aebda41fcd32320fa"
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/dsv41_draft_argmax/hooks.py",
+      "sha256": "4f6e4a1dc08bbe60196f55eb1a55e403e326bcb50eee6bfc57b2bd41feb3bac3"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_rowstats/hooks.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/dsv41_rowstats/hooks.py",
-      "mode": "ro",
-      "sha256": "cb97d4d6785727131608065ac074d847ae4fd7614b1b7a2372b74c92df776a46"
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/dsv41_rowstats/hooks.py",
+      "sha256": "79a01140c5e50181008a5152b0d4e5b7b6dd3a6539a9833bb7e7a57ee60a00c5"
     },
     "/dsv41-sparse-sku/p2-sm108.json": {
       "source": "${RECIPE_ROOT}/config/p2-sm108.json",
@@ -474,9 +479,8 @@
       "sha256": "87c6cea2d4df7d3ce0ebaafcdd0fa503f57ed9be4bfb063f60ea6040315fff77"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/dsv41_adaptive_verify.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/adaptive-verify/vllm/v1/core/sched/dsv41_adaptive_verify.py",
-      "mode": "ro",
-      "sha256": "1511f58c5f530edb6e29192227011d657dce28ea40eabda555953dd6d268bbb9"
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/avdepth/dsv41_adaptive_verify.py",
+      "sha256": "9ecf91b8bf383f50ef11f0a9454b4dc36dfa17a4556857889b74d0ada67f469d"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/kernels/mhc/tilelang_kernels.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/mhc64/vllm/model_executor/kernels/mhc/tilelang_kernels.py",
@@ -484,9 +488,44 @@
       "sha256": "da0526bf9f5abbb60a923f3b1e313499113fd6a34eaf6b6443506c0807c33859"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/sparse_attn_indexer.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/idxshard/vllm/model_executor/layers/sparse_attn_indexer.py",
-      "mode": "ro",
-      "sha256": "da8d9f8f3c64b65517d0b6e043262d2a9ab2210b8716df687f14aecade9ef2e3"
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/bsi/sparse_attn_indexer.py",
+      "sha256": "6c07b74ee166e680ace50ae10630b314937ed5c0854f9016357951ed8c7fbcdd"
+    },
+    "/etc/dsv41-av-depth.json": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/avdepth/av-depth-table.json",
+      "sha256": "a8c8d4342ce3a9b3e898840c10087ce3aac3c660b30c253d71d6e625f500f22d"
+    },
+    "/opt/indexer-wide/_dsv41_wide_topk_sm80.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/stack/_dsv41_wide_topk_sm80.so",
+      "sha256": "2ed118ba39ec1c4b4b7a15cd540088151a3a5d5caf8d8a821f0741cc231dd9ae"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_c1_markov.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/dsv41_c1_markov.py",
+      "sha256": "654ea2a76c88b6ea6905a9512da31d07bfab757da1195aadf9e9b0e9ddf456ab"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_indexer_bounded/__init__.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/stack/bounded_with_wide.py",
+      "sha256": "de9b8c65f1baa43e81bd4409acb7d89d71a64dee79348040b6dbe63c57fd9b20"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_indexer_sparse.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/stack/dsv41_indexer_sparse.py",
+      "sha256": "453b05d8150e7d7720bc8f1fb5385cbc5c60ee23cef3ad0283c88457224b55af"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_prefill_candidate_reader.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/stack/dsv41_prefill_candidate_reader.py",
+      "sha256": "a5f843abe79cd26457223885f1e73fc8bd8c16c7270c30e52402137634a179cd"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_wide_topk.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/stack/dsv41_wide_topk.py",
+      "sha256": "a959d7f72f9028f9ab477e5dd8c2e56acd17bb7522296b91c101458f44a31d9d"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py",
+      "sha256": "e066245d0d4bce3d19a5e58b90ffa9dc79d1b3baf389fe1a5ec4d53905cf8abc"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_block_split.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/bsi/dsv41_block_split.py",
+      "sha256": "364395d32cd91b33247a5c4b9c5a66f4b6265c8d1db964c20bbeaf499ef85c7d"
     }
   },
   "docker_options": [

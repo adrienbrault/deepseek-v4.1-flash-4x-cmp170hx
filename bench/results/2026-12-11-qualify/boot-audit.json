@@ -1,0 +1,109 @@
+{
+  "schema": "sonde-llm/boot-audit/v1",
+  "tool": {
+    "name": "sonde-llm",
+    "version": "0.1.0"
+  },
+  "engine": "vllm",
+  "version": "0.34.0",
+  "lines": 2118,
+  "timestamps": true,
+  "ready": true,
+  "phases": {
+    "weights_s": 191.69,
+    "compile_s": null,
+    "warmup_s": null,
+    "autotune_s": 489.4,
+    "cuda_graphs_s": 78.0,
+    "engine_init_s": 227.87,
+    "ready_s": 538.31
+  },
+  "weights_gib": 68.56,
+  "cuda_graphs_gib": 1.6,
+  "kv": {
+    "tokens": 2535090,
+    "pools": 1,
+    "memory_gib": 4.63,
+    "max_concurrency": 2.42,
+    "per_request_tokens": 1048576,
+    "max_seq_len": 1048576,
+    "group_sizes": [
+      32,
+      32,
+      32,
+      32,
+      128,
+      8
+    ]
+  },
+  "compile": {
+    "cache": "none",
+    "graphs_compiled": 0,
+    "graphs_compile_s": 0.0,
+    "graphs_loaded": 0
+  },
+  "flags": [
+    {
+      "id": "unknown-env",
+      "need": "N10",
+      "severity": "info",
+      "count": 43,
+      "line": 315,
+      "detail": "Unknown vLLM environment variable detected: VLLM_DSV41_INT8_PREFILL_BLOCK",
+      "values": [
+        "VLLM_DSV41_INT8_PREFILL_BLOCK",
+        "VLLM_SM80_SPARSE_DECODE",
+        "VLLM_EXL3_TRELLIS_ARENA",
+        "VLLM_EXL3_MODEL_DIR",
+        "VLLM_DSV41_AV_DEPTH_SWITCH",
+        "VLLM_DSV41_ADAPTIVE_VERIFY_FORCE_FILE",
+        "VLLM_DSV41_INT8_PREFILL_AG",
+        "VLLM_EXL3_MOE_KERNEL",
+        "VLLM_DSV41_MXFP4_V2",
+        "VLLM_EXL3_MOE_TP_ROTATE",
+        "VLLM_EXL3_TC_PREFILL_ROWS",
+        "VLLM_DSV41_ADAPTIVE_VERIFY_COSTS_DIR",
+        "VLLM_DSV41_FAIR_PREFILL",
+        "VLLM_EXL3_COOP_KERNEL",
+        "VLLM_EXL3_COOP",
+        "VLLM_DSV41_PREFILL_SHARE",
+        "VLLM_DSV4_DSPARK_FILTER_SHARDS",
+        "VLLM_DSV41_INT8_PREFILL_CTAS",
+        "VLLM_DSV41_AV_DEPTH_TABLE",
+        "VLLM_DSV41_INT8_PREFILL_MIN_ROWS",
+        "VLLM_DSV41_INT8_PREFILL_AR",
+        "VLLM_DSV41_AVCAL_PROFILE_KEY",
+        "VLLM_SM80_SPARSE_CONFIG",
+        "VLLM_EXL3_TC_MOE_PREFILL",
+        "VLLM_EXL3_TC_MOE_V2",
+        "VLLM_DSV41_INT8_PREFILL_MAX_ROWS",
+        "VLLM_EXL3_COOP_EARLY",
+        "VLLM_EXL3_LOAD_RECLAIM_FAST",
+        "VLLM_DSV41_MOE_ROW_MASK",
+        "VLLM_EXL3_ARENA_PRESCAN",
+        "VLLM_EXL3_MOE_TP_ALIGN",
+        "VLLM_EXL3_LOAD_STRIDED_BOUNCE",
+        "VLLM_EXL3_MOE_TP_SMALL_CARD",
+        "VLLM_EXL3_PREFETCH",
+        "VLLM_EXL3_COOP_PREP",
+        "VLLM_DSV41_ADAPTIVE_VERIFY_POLICY",
+        "VLLM_DSV41_INT8_PREFILL_SCHEDULE",
+        "VLLM_DSV41_FAIR_PREFILL_SPLIT",
+        "VLLM_EXL3_MOE_TP_SMALL_384_LAYERS",
+        "VLLM_EXL3_PREFETCH_LOOKAHEAD_MB",
+        "VLLM_EXL3_REQUIRE_ARENA_PRESCAN",
+        "VLLM_MXFP4_MOE_CAPMAP",
+        "VLLM_DSV41_FAIR_PREFILL_MIN_TOKENS"
+      ]
+    },
+    {
+      "id": "allreduce-fallback",
+      "need": "N17",
+      "severity": "info",
+      "count": 4,
+      "line": 445,
+      "detail": "FlashInfer All Reduce is disabled because it is not supported for world_size=4."
+    }
+  ],
+  "status": "PASS"
+}

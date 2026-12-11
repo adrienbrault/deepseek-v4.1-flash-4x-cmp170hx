@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-10](docs/img/recipe-card-2dfd20ee.png)
+![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-11](docs/img/recipe-card-b0fcef58.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -25,7 +25,7 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 - **Window and KV pool** ([Boot audit][boot-audit] · [Gate report][gate-txt])
   - **524,288** tokens per request (input plus requested output)
   - **16** concurrent slots
-  - **2,537,373** FP8 MLA KV tokens on the GPUs (4.84× window) plus **4,709,376** in an 8 GiB host-RAM tier
+  - **2,519,827** FP8 MLA KV tokens on the GPUs (4.81× window) plus **4,709,376** in an 8 GiB host-RAM tier
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DSpark speculative decoding (up to 5 drafts, verification width from step costs measured on the box)
   - Prefix caching with the host-RAM KV tier, fair prefill
@@ -33,7 +33,7 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 
 ## Numbers
 
-Measured on 2026-12-10 UTC at a `225 W` cap per card (`T=0`, thinking off), with the optional rank-1 adapter mounted and every request on the base model name. [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt] · [Notes][notes]
+Measured on 2026-12-11 UTC at a `225 W` cap per card (`T=0`, thinking off), with the optional rank-1 adapter mounted and every request on the base model name. [Qualify receipt][qualify-json] · [Full table][qualify-txt] · [Gate report][gate-txt] · [Notes][notes]
 
 Benchmarks bracket coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (64K cached-code prompts, where speculative acceptance peaks).
 
@@ -43,41 +43,41 @@ Benchmarks bracket coding-agent throughput between a **floor** (uncached writing
 </p>
 
 <details>
-<summary>Fresh prompts and cached code full table (2026-12-10 UTC)</summary>
+<summary>Fresh prompts and cached code full table (2026-12-11 UTC)</summary>
 
-**Fresh prompts (floor cells):** ~2,095-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~64K cached code prompts per stream, 2,048 forced output tokens. [Full table][qualify-txt]
+**Fresh prompts (floor cells):** ~2,114-token uncached writing and reasoning prompts, 1,024 forced output tokens (`floor-long@c16` mixes one long cached stream into the 16 concurrent streams). **Cached code (ceiling cells):** ~64K cached code prompts per stream, 2,048 forced output tokens. [Full table][qualify-txt]
 
-| Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) | Step (ms) | Tokens per step |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 183.8 | 181.3 | 161.8 | 0.67 / 0.79 | 15.65 | 2.86 |
-| Fresh prompts | 4 | 40 | 91.6 | 381.5 | 342.0 | 0.79 / 2.37 | 23.77 | 2.77 |
-| Fresh prompts | 8 | 40 | 61.1 | 481.4 | 427.5 | 0.78 / 3.88 | 30.73 | 2.40 |
-| Fresh prompts | 16 | 40 | 36.8 | 590.8 | 519.5 | 0.88 / 7.48 | 47.17 | 2.26 |
-| Fresh + 1 long stream | 16 | 44 | 14.5 | 216.7 | 211.8 | 1.05 / 7.06 | 146.26 | 2.38 |
-| Cached code (`64K`) | 1 | 1 | 276.0 | 276.0 | 256.1 | 0.58 / 0.58 | 16.37 | 4.52 |
-| Cached code (`64K`) | 16 | 16 | 62.3 | 998.4 | 914.5 | 2.03 / 3.56 | 43.28 | 2.78 |
+| Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fresh prompts | 1 | 12 | 160.8 | 170.2 | 151.1 | 0.8 / 0.9 |
+| Fresh prompts | 4 | 40 | 90.2 | 366.9 | 329.8 | 0.8 / 2.3 |
+| Fresh prompts | 8 | 40 | 58.7 | 462.6 | 419.4 | 0.8 / 4.0 |
+| Fresh prompts | 16 | 40 | 36.3 | 601.0 | 522.0 | 1.2 / 7.9 |
+| Fresh + 1 long stream | 16 | 44 | 16.4 | 248.2 | 238.0 | 1.1 / 7.1 |
+| Cached code (`64K`) | 1 | 1 | 293.9 | 293.9 | 269.9 | 0.6 / 0.6 |
+| Cached code (`64K`) | 16 | 16 | 61.5 | 988.5 | 913.1 | 2.0 / 3.2 |
 
-Per-stream p50 is the median rate from a request's first to last output frame. Aggregate decode sums the rates of the streams decoding together and is never a per-stream rate multiplied by concurrency. Burst is every generated token over the cell's wall time, prefill and queueing included. Step is the engine's median decode step; tokens per step is the mean number of output tokens per step.
+Per-stream p50 is the median rate from a request's first to last output frame. Aggregate decode sums the rates of the streams decoding together and is never a per-stream rate multiplied by concurrency. Burst is every generated token over the cell's wall time, prefill and queueing included.
 
 </details>
 
 <details>
-<summary>Prefill and decode at depth full table (2026-12-10 UTC)</summary>
+<summary>Prefill and decode at depth full table (2026-12-11 UTC)</summary>
 
-One prompt grown in doubling steps from 4K to 513K tokens, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens at one stream. [Full table][qualify-txt]
+One prompt grown in doubling steps from 4K to 501K tokens, each a prefix of the next, so each step prefills only the appended tokens; each step then decodes 256 tokens at one stream. [Full table][qualify-txt]
 
-| Prompt tokens | Cached | Appended | TTFT (s) | Appended tok/s | Decode (tok/s) | Step (ms) | Tokens per step |
-| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4,086 | 0 | 4,086 | 0.94 | 4,331 | 145.4 | 15.80 | 2.31 |
-| 8,203 | 3,968 | 4,235 | 1.18 | 3,588 | 148.1 | 15.71 | 2.33 |
-| 16,387 | 8,192 | 8,195 | 1.96 | 4,179 | 134.1 | 15.92 | 2.12 |
-| 32,760 | 16,384 | 16,376 | 3.63 | 4,516 | 140.1 | 15.75 | 2.21 |
-| 65,451 | 32,640 | 32,811 | 6.98 | 4,702 | 149.1 | 16.02 | 2.39 |
-| 130,970 | 65,408 | 65,562 | 14.00 | 4,684 | 131.8 | 16.53 | 2.17 |
-| 261,922 | 130,944 | 130,978 | 30.13 | 4,347 | 132.7 | 17.13 | 2.27 |
-| 512,513 | 261,888 | 250,625 | 72.25 | 3,469 | 144.8 | 19.29 | 2.78 |
+| Prompt | TTFT (s) | Appended tok/s | Decode (tok/s) |
+| --- | ---: | ---: | ---: |
+| 4K | 1.1 | 3,928.4 | 161.4 |
+| 8K | 1.3 | 3,097.1 | 136.6 |
+| 16K | 2.0 | 4,163.3 | 151.3 |
+| 32K | 3.6 | 4,544.1 | 153.2 |
+| 64K | 7.1 | 4,603.2 | 170.3 |
+| 128K | 14.2 | 4,594.3 | 137.1 |
+| 256K | 30.2 | 4,333.4 | 153.9 |
+| 501K | 70.9 | 3,525.8 | 152.4 |
 
-Appended prefill holds **3,469–4,702 tok/s** from 4K to 513K context with decode steps at **15.71–19.29 ms**. A cold `266,810`-token prompt reached first token in **57.0 s** (`4,680 tok/s`, [Gate report][gate-txt]).
+Appended prefill holds **3,097–4,603 tok/s** from 4K to 501K context, and single-stream decode holds **153.9 tok/s** at 256K and **152.4 tok/s** at 501K ([Full table][qualify-txt]).
 
 </details>
 
@@ -108,8 +108,8 @@ Teacher-forced forward KL (nats, lower is better), top-1 agreement and next-toke
   - **1.51 s** to restore a 300K prefix from host RAM (`299,904` cached tokens, matching the GPU control; `60–78 s` cold)
   - Twelve 250K sessions at c8 hit **100%** prefix cache on turns 2 and 3 (median turn-3 wall **12.6 s** vs `97.6 s` without single-copy offload)
 - **Verification gate** ([Gate report][gate-txt])
-  - **90 / 90** strict checks passed on the qualify boot: tool calls, reasoning history, vision inputs, the 16-agent replay, mid-stream cancellation, prefix-cache reuse, long-context concurrency, and GPU and host health
-  - **0** rank-vote corrections at 20,731 steps, with zero Xids and volatile ECC errors during the run
+  - **90 / 90** strict checks passed on the qualify boot (0 fail, 0 warn): tool calls, reasoning history, vision inputs, the 16-agent replay, mid-stream cancellation, prefix-cache reuse, long-context concurrency, and GPU and host health (lowest free VRAM **1,117 MiB** on the 64 GiB card during the 300K deep prefill)
+  - **0** rank-vote corrections across 21,161 steps per rank, with zero Xids and volatile ECC errors during the run
 
 ## Quick start
 
@@ -119,7 +119,7 @@ Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unl
 python3 -m pip install huggingface_hub
 scripts/prepare-model.sh /data/deepseek        # official + A4NX shards, SHA-256 verified
 cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
-docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:036040aa46f6fbb1e69b9ff11244e80ddb629c3854412f0a60e551e42b0ed4eb
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8558471587ebd29211a245cb224b07e656a44ac726c4c11767cfa806c52c5df8
 scripts/serve.sh --check
 scripts/serve.sh --run                          # listens on 127.0.0.1:8001
 ```
@@ -132,7 +132,10 @@ To rebuild the image, mount the optional adapter or change launch settings, see 
 
 Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) · [patches](docs/PATCHES.md) · [all switches](docs/CONFIGURATION.md) · [history](docs/HISTORY.md)):
 
-- **Decode indexer sharding from 12 rows (2026-12-10)** ([Qualification][notes] · [Published image](bench/results/2026-12-10-indexer-12/publish.json))
+- **Deep-context indexer stack + 4-way block-split indexer (2026-12-11)** ([Qualify notes][notes] · [Published image](bench/results/2026-12-11-qualify/publish.json))
+  - Speed: mixed 16-stream long-context floor **216.7 → 248.2 tok/s** (+14.5%), single-stream 256K decode **132.7 → 153.9 tok/s** (+16.0%), 501K decode **144.8 → 152.4 tok/s** (+5.2%)
+  - Features: candidate-only decode and prefill indexer readers, native WIDE-bucket top-512 selector, exact 4-way block-split indexer with transient workspaces, c1 greedy Markov drafter, dark depth-aware verification table; KV pool **2.52M** (90/90 strict gate, 1,117 MiB min free on the 64 GiB card)
+- **Decode indexer sharding from 12 rows (2026-12-10)** ([December 10 notes](bench/results/2026-12-10-indexer-12/NOTES.md) · [Published image](bench/results/2026-12-10-indexer-12/publish.json))
   - The four ranks split evenly divisible decode batches from 12 rows, down from 24
 - **Thin profile image + decode indexer split (2026-12-07)** ([December 7 notes](bench/results/2026-12-07-qualify/NOTES.md) · [Patch 0037](patches/vllm/0037-indexer-decode-row-shard.patch))
   - Speed: decode steps of 24–48 rows **−1.8 to −3.6 ms** (5–7%) at 59K context; single-session steps unchanged
@@ -185,6 +188,7 @@ The December 10 measurement covers a 12-row threshold for sharding the decode in
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **thin-dba125623d34**<br>`26-12-11` | 170.2 (160.8) | 366.9 (90.2) | 462.6 (58.7) | 601.0 (36.3) | 0.76<br>1.20 | 4.12k | 2.54M | `bae93960` | Candidate-only decode/prefill readers, WIDE top-k, 4-way block-split indexer, c1 Markov drafter |
 | **thin-15950dea268a**<br>`26-12-10` | 181.3 (183.8) | 381.5 (91.6) | 481.4 (61.1) | 590.8 (36.8) | 0.67<br>0.88 | 4.21k | 2.54M | `9865229c` | Decode indexer sharded from 12 rows, down from 24 |
 | **thin-4dd8318ce0e3**<br>`26-12-07` | 187.2 (183.1) | 369.3 (91.4) | 481.8 (56.2) | 619.3 (39.0) | 0.73<br>1.08 | 4.49k | 2.54M | `ba56a8d1` | Serving profile as one image layer, decode indexer split across ranks |
 
@@ -261,7 +265,7 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 ## Method, caveats and repository map
 
 - **Method** ([Notes][notes] · [Benchmark archive](bench/results))
-  - `## Numbers` comes from one 2026-12-10 UTC qualify run of sonde-llm 0.1.0 on the served image, started by the serving stack's own launcher with the rank-1 adapter mounted and every request on the base model name. The same receipt fed the image's promotion and this README's numbers, charts, card and progression row.
+  - `## Numbers` comes from one 2026-12-11 UTC qualify run of sonde-llm 0.1.0 on the served image, started by the serving stack's own launcher with the rank-1 adapter mounted and every request on the base model name. The same receipt fed the image's promotion and this README's numbers, charts, card and progression row.
 - **Public launcher**
   - The base-only launcher passed its input and command checks on the target hardware. The December 10 qualification used the serving stack’s launcher with the adapter mounted ([Reproducing](docs/REPRODUCING.md)).
 - **Prefill ramp and fresh prompts**
@@ -274,11 +278,11 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
-[notes]: bench/results/2026-12-10-indexer-12/NOTES.md
-[qualify-json]: bench/results/2026-12-10-indexer-12/qualify.json
-[qualify-txt]: bench/results/2026-12-10-indexer-12/qualify.txt
-[gate-txt]: bench/results/2026-12-10-indexer-12/gate.txt
-[boot-audit]: bench/results/2026-12-10-indexer-12/boot-audit.txt
+[notes]: bench/results/2026-12-11-qualify/NOTES.md
+[qualify-json]: bench/results/2026-12-11-qualify/qualify.json
+[qualify-txt]: bench/results/2026-12-11-qualify/qualify.txt
+[gate-txt]: bench/results/2026-12-11-qualify/gate.txt
+[boot-audit]: bench/results/2026-12-11-qualify/boot-audit.txt
 [notes-1205]: bench/results/2026-12-05-sixteen-sessions/NOTES.md
 [kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
 [evidence]: bench/results/2026-12-05-dram-l2/evidence.json

@@ -2,6 +2,14 @@
   "schema": "sonde-llm/source-inventory/v1",
   "files": [
     {
+      "path": "docker/depth-levers-r1/avdepth/av-depth-table.json",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/depth-levers-r1/stack/_dsv41_wide_topk_sm80.so",
+      "spdx": "MIT"
+    },
+    {
       "path": "docker/front-tail/a4nx-hybrid-r1/Dockerfile",
       "spdx": "MIT"
     },
