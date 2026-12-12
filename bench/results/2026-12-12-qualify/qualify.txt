@@ -1,0 +1,22 @@
+cell               ok  err early decode p50 decode agg     burst   prefill  ttft p50  ttft p99
+floor@c1           12    0     0      167.4      165.1     148.7         —       0.7       0.9
+floor@c4           40    0     0       97.0      394.1     349.0         —       0.8       2.5
+floor@c8           40    0     0       60.3      487.7     430.7         —       0.8       4.1
+floor@c16          40    0     0       38.3      626.2     541.1         —       1.1       7.8
+floor-long@c16     42    0     0       15.0      242.0     220.9         —       1.1       6.8
+ceiling@c1          1    0     0      304.3      304.3     284.8         —       0.5       0.5
+ceiling@c16        16    0     0       66.5     1063.8     978.8         —       1.9       3.2
+prefill@4k          1    0     0      177.0          —         —    4232.3       1.0       1.0
+prefill@8k          1    0     0      147.6          —         —    3178.0       1.3       1.3
+prefill@16k         1    0     0      136.6          —         —    4064.6       2.0       2.0
+prefill@32k         1    0     0      150.6          —         —    4391.3       3.7       3.7
+prefill@64k         1    0     0      163.1          —         —    4853.8       6.8       6.8
+prefill@128k        1    0     0      168.1          —         —    4954.4      13.2      13.2
+prefill@256k        1    0     0      174.5          —         —    4565.5      28.7      28.7
+prefill@501k        1    0     0      168.8          —         —    3716.6      67.3      67.3
+WARN [bench/determinism] N12 runtime: two identical greedy requests differ (token_ids:sha256:a1e1dd46571d94715768c0800725440cd6306e412fc33ae8137a81027fdb9204 after token_ids:sha256:2659e3ef13abe4139f4b371370b6c96a7aef4d4fadfaf13ff90e233b8af24f69) (evidence: token_ids); advisory by the profile (bench.determinism_advisory: Greedy decode on this server does not repeat, even one request alone on the idle server: on 2026-12-05 three identical temperature-0 requests split at characters 119-704 on near-tie words. The source is not located (DSpark adaptive verify, prefix-cache hit against cold prefill, or the A4NX/MXFP4 hybrid kernels); its investigation is deferred.)
+     fix: Greedy output changed between identical requests or against the recorded reference: look for batch-variant kernels, a changed checkpoint or quantization, or a sampler that ignores temperature 0. Record a new bench.reference_digest only after the change is understood.
+     {"determinism":{"digest":"token_ids:sha256:2659e3ef13abe4139f4b371370b6c96a7aef4d4fadfaf13ff90e233b8af24f69","evidence":"token_ids","repeat_identical":false,"reference":null,"matches_reference":null,"advisory":"Greedy decode on this server does not repeat, even one request alone on the idle server: on 2026-12-05 three identical temperature-0 requests split at characters 119-704 on near-tie words. The source is not located (DSpark adaptive verify, prefix-cache hit against cold prefill, or the A4NX/MXFP4 hybrid kernels); its investigation is deferred."},"runs":[{"t_submit":936.477,"wall_s":1.439
+by category: correctness 1 warn
+WARN: 0 pass, 0 fail, 1 warn, 0 skip (944.996s)
+receipt: qualify.json

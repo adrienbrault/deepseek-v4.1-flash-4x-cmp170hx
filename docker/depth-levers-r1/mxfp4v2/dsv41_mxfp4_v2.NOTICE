@@ -1,0 +1,9 @@
+mxfp4_decode_v2.cu is from canoziia/vllm-sm80, checkout
+14049d333576c1aeec232af3fc8111c295020d82 (source revision a7eb0dd382b55a6441ceb76d6f815377ea8fa1fc).
+Path: models/deepseek-v4.1-flash/native/dsv4_moe/mxfp4_decode_v2.cu
+Upstream SHA-256: 50b24ff7f48839692a9ed84eb1bd849adef3404e1897e2c922771eb099734f15
+License: Apache-2.0 (see LICENSE).
+Local changes use the parent Marlin padding in TP4 weight and scale addresses,
+validate those physical shapes and check CUDA launch errors.
+The capacity-aware TP4 overlay also instantiates the 384, 512 and 640 column
+decode shapes using unpadded Marlin banks.

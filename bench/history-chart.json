@@ -62,6 +62,16 @@
       "source": "2026-12-10-indexer-12/qualify.json",
       "label": "Dec 10",
       "sha256": "sha256:9865229c2ceb4c10f16279e58e4720dc90912fc7d22a25a3c116d0807174d0d2"
+    },
+    {
+      "source": "2026-12-11-qualify/qualify.json",
+      "label": "Dec 11",
+      "sha256": "sha256:bae9396074905612199c273fad7f2f20b348c0b2fe3631a67d673f467339b496"
+    },
+    {
+      "source": "2026-12-12-qualify/qualify.json",
+      "label": "Dec 12",
+      "sha256": "sha256:483578d40ee1ef7997e92a862e151fc6c2b1c69a2674b2865257ccc2cdcc1d74"
     }
   ]
 }

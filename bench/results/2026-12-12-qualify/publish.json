@@ -1,0 +1,10 @@
+{
+  "schema": "sonde-llm/publish/v1",
+  "image_id": "sha256:9ae4ed61b13ce126c8eb834a3a60bc21a3186c035b90e591224ae716cb79b496",
+  "tags": [
+    "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:2026-12-12-6473df9ea00a",
+    "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:latest"
+  ],
+  "repo_digest": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:9ae4ed61b13ce126c8eb834a3a60bc21a3186c035b90e591224ae716cb79b496",
+  "pushed": true
+}

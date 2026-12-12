@@ -3068,5 +3068,63 @@
     "license": "Apache-2.0",
     "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
     "sha256": "da8d9f8f3c64b65517d0b6e043262d2a9ab2210b8716df687f14aecade9ef2e3"
+  },
+  {
+    "file": "docker/depth-levers-r1/dense/_dsv41_dense_mxfp8_r5.so",
+    "origin": "Original SM80 AOT dense MXFP8 GEMM extension",
+    "license": "MIT",
+    "sha256": "c016e0838d1d6af66dd05f247d66fc7d4f9eeea21b20a411c4e07cab907ddea4"
+  },
+  {
+    "file": "docker/depth-levers-r1/dense/dsv41_dense_mxfp8_r3.py",
+    "origin": "Original SM80 dense MXFP8 GEMM runtime loader",
+    "license": "MIT",
+    "sha256": "3a900411f2c7dafa58644c4aa7cc62e427f29842f296a04c9e7c7b56eba6bf80"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r1.so",
+    "origin": "canoziia/vllm-sm80 SM80 MXFP4 decode extension with capmapped width specialization",
+    "license": "Apache-2.0",
+    "sha256": "9efa1cfd2161abe80386d787be1de9e3549aec51758084202919d156fa64b140",
+    "upstream_commit": "14049d333576c1aeec232af3fc8111c295020d82"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/deepseek_v41.py",
+    "origin": "vllm/model_executor/models/deepseek_v41.py",
+    "license": "Apache-2.0",
+    "sha256": "172094e1b7c9b90d21180441e3bd668f08faab5d933a4d89a586089262e86f6f",
+    "upstream_commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_contract.py",
+    "origin": "Original capmapped MXFP4 decode contract helper",
+    "license": "MIT",
+    "sha256": "eecdbc6cfd8b30e29da4def612695e0758509b8eb7b5fd9cf113d6995399c6fd"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2.LICENSE",
+    "origin": "Apache-2.0 license text for canoziia/vllm-sm80",
+    "license": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream_commit": "14049d333576c1aeec232af3fc8111c295020d82"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2.NOTICE",
+    "origin": "Upstream attribution notice for canoziia/vllm-sm80",
+    "license": "Apache-2.0",
+    "sha256": "3028c5cd9c74c0cd105e3b3a0bfd6b1d1b278c8becc69e5a0ac3a394a0cab0a6",
+    "upstream_commit": "14049d333576c1aeec232af3fc8111c295020d82"
+  },
+  {
+    "file": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2_runtime.py",
+    "origin": "Original SM80 MXFP4 decode runtime wrapper",
+    "license": "MIT",
+    "sha256": "60fb1dc9d0d45ec1132630b78c1d8ca47374814ffc1c69119eeb27be6973970c"
+  },
+  {
+    "file": "docker/depth-levers-r1/topk/_dsv41_topk_u64.so",
+    "origin": "Original SM80 AOT packed-uint64 bitonic/merge4 top-512 selector extension",
+    "license": "MIT",
+    "sha256": "c466cce5f59370b2c916fc2dcb89faaa16f7f078c8eb170bbd460416460b5a2e"
   }
 ]

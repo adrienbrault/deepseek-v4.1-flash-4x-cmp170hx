@@ -551,8 +551,68 @@ def run_decode_block_split(
         num_stages=2,
     )
 
-    # 1. Exact top-512 indices merge across TP ranks.
-    local_top = torch.topk(ws.local_keys, topk, dim=-1, largest=True, sorted=True).values
+    # Optional SM80 uint64 radix-select + 4-way sorted merge (`topk-u64-r1`).
+    try:
+        import dsv41_topk_u64 as _u64
+        _has_u64 = _u64.load_extension(auto_build=False) is not None
+    except Exception:
+        _u64 = None
+        _has_u64 = False
+
+    def _select_sorted(keys: "torch.Tensor", k: int) -> "torch.Tensor":
+        if _has_u64 and _u64 is not None and keys.is_cuda and 1 <= k <= 2048:
+            return _u64.radix_select_u64(keys, k, sorted=True)
+        return torch.topk(keys, k, dim=-1, largest=True, sorted=True).values
+
+    def _merge_gathered(gathered: "torch.Tensor", k: int) -> "torch.Tensor":
+        if _has_u64 and _u64 is not None and gathered.is_cuda and world_size == 4 and gathered.shape[-1] == k:
+            return _u64.merge4_sorted_u64(gathered.transpose(0, 1), k)
+        return torch.topk(
+            gathered.transpose(0, 1).reshape(rows, world_size * gathered.shape[-1]),
+            k,
+            dim=-1,
+            largest=True,
+            sorted=True,
+        ).values
+
+    # 1. Exact top-512 indices (+ optional Layer 20 candidate publication).
+    local_top = _select_sorted(ws.local_keys, topk)
+
+    if candidate_blocks_out is not None and mode == "graph_m512":
+        assert (
+            ws.global_sub_ids is not None
+            and ws.sub_keys_buf is not None
+        )
+        local_sub_blocks = active_local_width // candidate_block_size
+        sub_u32 = (
+            ws.local_keys[:, :active_local_width]
+            .view(rows, local_sub_blocks, candidate_block_size)
+            >> 31
+        ).max(dim=-1).values
+        vis = context_lens.to(torch.int64).unsqueeze(1)
+        pinned = (vis > 0) & (ws.global_sub_ids == ((vis - 1) // candidate_block_size))
+        sub_u32 = torch.where(pinned, sub_u32.new_full((), POS_INF_U32), sub_u32)
+        valid_sub = sub_u32 > NEG_INF_U32
+        sub_keys = torch.where(
+            valid_sub,
+            (sub_u32 << 31) | (COL_MASK - ws.global_sub_ids),
+            torch.zeros_like(sub_u32),
+        )
+        ws.sub_keys_buf[:, :local_sub_blocks].copy_(sub_keys)
+        local_top_sub = _select_sorted(ws.sub_keys_buf, cand_k)
+
+        # Fused single all_gather for [local_top (512), local_top_sub (2048)] -> [world, rows, 2560].
+        packed = torch.cat((local_top, local_top_sub), dim=-1)
+        gathered_both = torch.empty(
+            (world_size, rows, topk + cand_k), dtype=torch.int64, device=local_top.device
+        )
+        _tp_all_gather(tp_group, gathered_both, packed)
+        merged_keys = _merge_gathered(gathered_both[:, :, :topk], topk)
+        merged_cand = _merge_gathered(gathered_both[:, :, topk:], cand_k)
+        topk_indices_out.copy_(_unpack_keys_to_int32(merged_keys))
+        candidate_blocks_out.copy_(_unpack_keys_to_int32(merged_cand))
+        return topk_indices_out
+
     if mode == "graph_m256":
         q_idx = topk // world_size - 1
         _tp_all_gather(tp_group, ws.q128_gathered, local_top[:, q_idx])
@@ -566,16 +626,10 @@ def run_decode_block_split(
     else:
         _tp_all_gather(tp_group, ws.gathered_topk, local_top)
 
-    merged_keys = torch.topk(
-        ws.gathered_topk.transpose(0, 1).reshape(rows, world_size * gather_m),
-        topk,
-        dim=-1,
-        largest=True,
-        sorted=True,
-    ).values
+    merged_keys = _merge_gathered(ws.gathered_topk, topk)
     topk_indices_out.copy_(_unpack_keys_to_int32(merged_keys))
 
-    # 2. Layer 20 candidate publication (`candidate_write=True`), exact max-per-subblock + pin.
+    # 2. Layer 20 candidate publication (`candidate_write=True`, non-graph_m512 fallback).
     if candidate_blocks_out is not None:
         assert (
             ws.global_sub_ids is not None
@@ -598,17 +652,9 @@ def run_decode_block_split(
             torch.zeros_like(sub_u32),
         )
         ws.sub_keys_buf[:, :local_sub_blocks].copy_(sub_keys)
-        local_top_sub = torch.topk(
-            ws.sub_keys_buf, cand_k, dim=-1, largest=True, sorted=True
-        ).values
+        local_top_sub = _select_sorted(ws.sub_keys_buf, cand_k)
         _tp_all_gather(tp_group, ws.gathered_cand, local_top_sub)
-        merged_cand = torch.topk(
-            ws.gathered_cand.transpose(0, 1).reshape(rows, world_size * cand_k),
-            cand_k,
-            dim=-1,
-            largest=True,
-            sorted=True,
-        ).values
+        merged_cand = _merge_gathered(ws.gathered_cand, cand_k)
         candidate_blocks_out.copy_(_unpack_keys_to_int32(merged_cand))
 
     return topk_indices_out

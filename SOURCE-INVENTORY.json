@@ -6,7 +6,51 @@
       "spdx": "MIT"
     },
     {
+      "path": "docker/depth-levers-r1/dense/_dsv41_dense_mxfp8_r5.so",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/depth-levers-r1/dense/dsv41_dense_mxfp8_r3.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r1.so",
+      "upstream": "https://github.com/canoziia/vllm-sm80",
+      "commit": "14049d333576c1aeec232af3fc8111c295020d82",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/deepseek_v41.py",
+      "upstream": "https://github.com/vllm-project/vllm",
+      "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_contract.py",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2.LICENSE",
+      "upstream": "https://github.com/canoziia/vllm-sm80",
+      "commit": "14049d333576c1aeec232af3fc8111c295020d82",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2.NOTICE",
+      "upstream": "https://github.com/canoziia/vllm-sm80",
+      "commit": "14049d333576c1aeec232af3fc8111c295020d82",
+      "spdx": "Apache-2.0"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2_runtime.py",
+      "spdx": "MIT"
+    },
+    {
       "path": "docker/depth-levers-r1/stack/_dsv41_wide_topk_sm80.so",
+      "spdx": "MIT"
+    },
+    {
+      "path": "docker/depth-levers-r1/topk/_dsv41_topk_u64.so",
       "spdx": "MIT"
     },
     {
