@@ -1,4 +1,4 @@
-<svg data-source-sha256="spec=sha256:3c3b2e17efe0a205dcd8034c90be05e19b7a111d9a0de0b708bd3b160b9165b7 row1=sha256:4b5947c4e4b1aa6d7961d6c4edff6c37a1ea9d98a4605cb264ca9c146250f4e8 row2=sha256:ed7cbb5b17f157dc34887ef40f11578c5213f55e1841791ccd3df049853f6be3 row3=sha256:7d7b2b9049212c7a1016ec0aaedaab053127b502ce49bee4ffeffcc33596f0b6 row4=sha256:e12f2effd6beb15d76732c0a2e4b1fcdc0a99f7063a25e8e86b366dc8b5cbd93 row5=sha256:d086c1f2133c0598ede31111f2e912e2e999159bbf447c426cf5387d1deaca6f row6=sha256:07bdfb6b9afe3f49c08cd4e135fcb6d17045f9f4d18164be87b725fa126eb176 row7=sha256:fe76bd012d33453edb80bdea8e75437a5f875e62b4f34e335325979a1369c826 row8=sha256:c02ffa3f7d9dc5768327b0d356333f3fce52ac7092da6baf1d862e475fa14c8a row9=sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f row10=sha256:9865229c2ceb4c10f16279e58e4720dc90912fc7d22a25a3c116d0807174d0d2 row11=sha256:bae9396074905612199c273fad7f2f20b348c0b2fe3631a67d673f467339b496 row12=sha256:483578d40ee1ef7997e92a862e151fc6c2b1c69a2674b2865257ccc2cdcc1d74 row13=sha256:d96ad3ad0fb72103ab44400ef141ead7c235c57c644b60ca760983589a7a17df" font-family="DejaVu Sans, Arial, sans-serif" height="900" role="img" viewBox="0 0 1280 720" width="1600" xmlns="http://www.w3.org/2000/svg">
+<svg data-source-sha256="spec=sha256:f9a64644a6dd5cd596d9ef428b752389bcd3616d8d614a955913385b7f17db1e row1=sha256:73925637ac96b4865fd9665efb939adf51fdf97a28eff0dc94df68f5a76d7ed1 row2=sha256:54091d8392f41e0371418d29e5793a50a2541b5151cc98bc3741a9e7d62f087c row3=sha256:fb7c94aafb4038f6238cc4155ea83587e7d1af8fb0743510b8c4eceead15d253 row4=sha256:2f7634a37986efded0960778de85b38762974d23483ac1f5397648e17c20c4a1 row5=sha256:df550262916ca09dc89cede8a985261370f70d22e26c7eda59e2dff13edae0f0 row6=sha256:11360cd3d8edb5e6181a535b52c32a8a3c73753578b7ad2231d65e0ef7c51e0b row7=sha256:d7cc69fc2e842eb9ec07dadd69f5a5132dca05341d8423a4b39170f52a737837 row8=sha256:f15d291570335179d656f3723b4209afd7c31a7d6a3d5bfcc8181ed696796f23 row9=sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f row10=sha256:9865229c2ceb4c10f16279e58e4720dc90912fc7d22a25a3c116d0807174d0d2 row11=sha256:bae9396074905612199c273fad7f2f20b348c0b2fe3631a67d673f467339b496 row12=sha256:483578d40ee1ef7997e92a862e151fc6c2b1c69a2674b2865257ccc2cdcc1d74 row13=sha256:d96ad3ad0fb72103ab44400ef141ead7c235c57c644b60ca760983589a7a17df" font-family="DejaVu Sans, Arial, sans-serif" height="900" role="img" viewBox="0 0 1280 720" width="1600" xmlns="http://www.w3.org/2000/svg">
 <title>DeepSeek V4.1 Flash · 4 × CMP 170HX</title>
 <desc>Release measurements in chronological order. Each data point has an exact-value tooltip.</desc>
 <rect fill="#0e151f" height="100%" width="100%"/>
@@ -564,18 +564,80 @@
 <title>FITQ 3.0 · 2026-12-12 UTC · KV capacity : 3.441372</title>
 </circle>
 </g>
+<g>
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="536.16"/>
-<text fill="#f0f3f6" font-size="16" font-weight="700" x="452.7" y="562.2">Benchmark changes</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="572.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="584.7">1</text>
-<text fill="#f0f3f6" font-size="13" x="475.7" y="584.2">Front-tail · Cold 64K prefill (Gen3, 225 W; Front-tail</text>
-<text fill="#f0f3f6" font-size="13" x="475.7" y="601.2">est.)</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="606.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="618.7">2</text>
-<text fill="#f0f3f6" font-size="13" x="475.7" y="618.2">Dec 7 · Fresh writing and reasoning prompts</text>
-<rect fill="#443a2b" height="17" rx="4" width="17" x="452.6666666666667" y="623.16"/>
-<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="461.2" y="635.7">3</text>
-<text fill="#f0f3f6" font-size="13" x="475.7" y="635.2">Dec 7 · Cached append ramp (qualify)</text>
-<text fill="#afc0d3" font-size="12" x="452.7" y="652.2">Hollow historical points are legacy summaries. Their</text>
-<text fill="#afc0d3" font-size="12" x="452.7" y="669.2">benchmark is identified in the recipe.</text>
+<text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="565.2">Divergence from reference</text>
+<text fill="#afc0d3" font-size="13" x="452.7" y="585.2">Mean KL · nats · lower is better</text>
+<circle cx="456.1666666666667" cy="603.16" fill="#d5a5f5" r="3.5"/>
+<text fill="#d5a5f5" font-size="15" font-weight="700" x="465.7" y="608.2">0.0321</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="676" y2="676"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="679.5">0.02</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="657.7" y2="657.7"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="661.2">0.04</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="639.4" y2="639.4"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="642.9">0.06</text>
+<line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="621.2" y2="621.2"/>
+<text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="624.7">0.08</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="491.7" y="694">r7f</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="603.6" y="694">Long graphs</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="715.4" y="694">Dec 7</text>
+<text fill="#afc0d3" font-size="12" text-anchor="middle" x="827.3" y="694">FITQ 3.0</text>
+<circle cx="491.7" cy="637.1" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>r7f · 2026-11-16 UTC · Divergence from reference : 0.0626</title>
+</circle>
+<circle cx="519.6" cy="637.1" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>r18b · 2026-11-24 UTC · Divergence from reference : 0.0626</title>
+</circle>
+<circle cx="547.6" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Front-tail · 2026-12-02 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="575.6" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>512K API · 2026-12-02 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="603.6" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Long graphs · 2026-12-02 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="631.5" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Public image · 2026-12-02 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="659.5" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>RAM tier · 2026-12-05 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="687.5" cy="667" fill="#151f2c" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>16 sessions · 2026-12-05 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<circle cx="715.4" cy="667" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 7 · 2026-12-07 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.1" x1="715.4" x2="743.4" y1="667" y2="667"/>
+<circle cx="743.4" cy="667" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 10 · 2026-12-10 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.1" x1="743.4" x2="771.4" y1="667" y2="667"/>
+<circle cx="771.4" cy="667" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 11 · 2026-12-11 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.1" x1="771.4" x2="799.4" y1="667" y2="667"/>
+<circle cx="799.4" cy="667" fill="#d5a5f5" r="2.1" stroke="#d5a5f5" stroke-width="1.3">
+<title>Dec 12 · 2026-12-12 UTC · Divergence from reference : 0.0299</title>
+</circle>
+<line stroke="#d5a5f5" stroke-width="2.1" x1="799.4" x2="827.3" y1="667" y2="664.9"/>
+<circle cx="827.3" cy="664.9" fill="#d5a5f5" r="4" stroke="#d5a5f5" stroke-width="1.3">
+<title>FITQ 3.0 · 2026-12-12 UTC · Divergence from reference : 0.0321</title>
+</circle>
+</g>
+<rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="855.3333333333334" y="536.16"/>
+<text fill="#f0f3f6" font-size="16" font-weight="700" x="871.3" y="562.2">Benchmark changes</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="572.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="584.7">1</text>
+<text fill="#f0f3f6" font-size="13" x="894.3" y="584.2">Front-tail · Cold 64K prefill (Gen3, 225 W; Front-tail</text>
+<text fill="#f0f3f6" font-size="13" x="894.3" y="601.2">est.)</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="606.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="618.7">2</text>
+<text fill="#f0f3f6" font-size="13" x="894.3" y="618.2">Dec 7 · Fresh writing and reasoning prompts</text>
+<rect fill="#443a2b" height="17" rx="4" width="17" x="871.3333333333334" y="623.16"/>
+<text fill="#f2c487" font-size="11.5" font-weight="700" text-anchor="middle" x="879.8" y="635.7">3</text>
+<text fill="#f0f3f6" font-size="13" x="894.3" y="635.2">Dec 7 · Cached append ramp (qualify)</text>
+<text fill="#afc0d3" font-size="12" x="871.3" y="652.2">Hollow historical points are legacy summaries. Their</text>
+<text fill="#afc0d3" font-size="12" x="871.3" y="669.2">benchmark is identified in the recipe.</text>
 </svg>

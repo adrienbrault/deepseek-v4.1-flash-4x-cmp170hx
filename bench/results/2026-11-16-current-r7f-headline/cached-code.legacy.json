@@ -29,5 +29,6 @@
   ],
   "prefill_tok_s": 3680.0,
   "kv_pool_tokens": 1586372,
-  "description": "Cached code 64K+8K (mean per-stream); cold 8K prefill (3,680 tok/s) and KV pool (1,586,372) carried from identical r7e kernels"
+  "description": "Cached code 64K+8K (mean per-stream); cold 8K prefill (3,680 tok/s) and KV pool (1,586,372) carried from identical r7e kernels",
+  "mean_kl": 0.0626
 }
