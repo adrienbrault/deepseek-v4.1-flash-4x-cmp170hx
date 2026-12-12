@@ -596,7 +596,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/vllm_exl3/exl3.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/exl3.py",
-      "sha256": "27c618cbe6d3cdceb6967dd58779ae4955ad425cff60ea43eb3d248b481445c7"
+      "sha256": "acab5b60a38d7db6327017d7ee49c19444384d06dcb89770ab90f2d3e4262e50"
     }
   },
   "docker_options": [

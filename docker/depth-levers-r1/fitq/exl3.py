@@ -3962,7 +3962,7 @@ class Exl3MoEMethod(FusedMoEMethodBase):
                     if getattr(owner_mod, "_a4nx_saw_cb4", False):
                         raise RuntimeError("Mixed A4NX and FITQ markers in one layer")
                     owner_mod._fitq_syav_layer = True
-                    _a4c["fitq_syav"] = _a4c.get("fitq", 0) + 1
+                    _a4c["fitq_syav"] = _a4c.get("fitq_syav", 0) + 1
                 elif _mv == _A4NX_MARKER:
                     if getattr(owner_mod, "_fitq_syav_layer", False):
                         raise RuntimeError("Mixed A4NX and FITQ markers in one layer")
