@@ -3,7 +3,7 @@
   "definition": "front-tail-24-c16-idxshard-512k-api",
   "promoted_utc": null,
   "served_as_of": "2026-12-12",
-  "image": "sha256:9ae4ed61b13ce126c8eb834a3a60bc21a3186c035b90e591224ae716cb79b496",
+  "image": "sha256:31ea47c7ddc6d9993dfa39e006cc31de1dcbdbd3c57fb2649c7de6fe52b0e0d9",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 2529682,
+    "tokens": 3441372,
     "host_ram_offload": {
       "backend": "native",
       "size_gib": 8,

@@ -1,0 +1,92 @@
+status=FAIL counts={'pass': 86, 'fail': 1, 'warn': 0, 'skip': 0} elapsed_s=1006.559
+PASS [preflight/vision-served] N01 vision served=true, expected=true
+PASS [preflight/image-history-cap] N02 image cap=999; must exceed min_images=64
+PASS [preflight/prefix-caching] N04 Explicit prefix caching required
+PASS [preflight/cached-token-usage] N03 cached_tokens must reach the client
+PASS [preflight/tool-call-parser] N08 --tool-call-parser=deepseek_v41; expected=deepseek_v41
+PASS [preflight/reasoning-parser] N07 --reasoning-parser=deepseek_v41; expected=deepseek_v41
+PASS [preflight/auto-tools] N08 Automatic tool selection must be enabled
+PASS [preflight/day0-kv-dtype] N17 --kv-cache-dtype=fp8_ds_mla (8 bits or fewer)
+PASS [preflight/day0-async-scheduling] N17 --async-scheduling=true
+PASS [preflight/day0-chunked-prefill] N17 chunked prefill left to the engine default (on)
+PASS [preflight/day0-allreduce] N17 accepted by the profile: vLLM's own custom all-reduce refuses more than two PCIe GPUs; TP4 all-reduce runs on the true-ring kernel, gated per boot by the release's ring gate. (without it WARN: --disable-custom-all-reduce with tensor parallel 4 over PCIe: all-reduce falls back to NCCL)
+PASS [preflight/day0-cuda-graphs] N17 no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+PASS [preflight/day0-compile-cache] N17 cache root /root/.cache/vllm is in mount /srv/dsv41-r18/runtime/31ea47c7ddc6d9993dfa39e006cc31de1dcbdbd3c57fb2649c7de6fe52b0e0d9/cache:/root/.cache, keyed by the image digest 31ea47c7ddc6
+PASS [preflight/day0-triton-cache] N17 TRITON_CACHE_DIR unset; default /root/.triton is inside mount /srv/dsv41-r18/runtime/31ea47c7ddc6d9993dfa39e006cc31de1dcbdbd3c57fb2649c7de6fe52b0e0d9/triton:/root/.triton
+PASS [preflight/day0-reasoning-history] N17 --reasoning-parser deepseek_v41; profile reasoning_history=all
+PASS [preflight/context-margin] N09 client window 507904 + margin 16384 <= server 1048576
+PASS [preflight/agent-capacity] N11 configured slots=16; need=16
+PASS [preflight/serving-port] N10 listener 18001; expected port 18001
+PASS [discovery/models] N10 model deepseek-v4.1-flash-1017 listed; max_model_len Some(524288)
+PASS [live/raw-paris] N12 Known answer and nondegenerate decode
+PASS [live/raw-apollo] N12 Known answer and nondegenerate decode
+PASS [live/raw-fib] N12 Known answer and nondegenerate decode
+PASS [live/chat-mult] N12 Known answer and nondegenerate decode
+PASS [live/chat-canberra] N12 Known answer and nondegenerate decode
+PASS [live/chat-reverse] N12 Known answer and nondegenerate decode
+PASS [live/stop-sequence] N12 finished on stop right before STOP_HERE: " brown fox "
+PASS [live/image-read] N01 Generated red PNG must be read correctly
+PASS [live/image-history] N02 Whole conversation with 65 distinct screenshots (min_images 64 + 1) accepted and read (TTFT 6.03 s)
+PASS [live/image-ingest] N02 16 x 1280x800 screenshots: cold 4.93 s TTFT (308 ms/img), warm 0.32 s TTFT (20 ms/img, 10496 cached)
+PASS [live/prefix-cache] N03,N04 Warm TTFT < 0.7 x cold; cached_tokens >= 0.9 x prompt_tokens; both produced output; warm output differs from cold on text: first divergence at char 30 (lengths 208 vs 198): cold "." vs warm " ", text from char 30: cold "ecord 10. Need copy exac" vs warm "ecord 10 as written. Nee"; prompt 17542 tokens (69 cache pages)
+PASS [live/prefix-append] N04 appended TTFT < 0.7 x cold; cached_tokens >= 0.9 x the prefix; appended turn TTFT 0.473 s against cold 2.791 s (0.169 x); cached 16128 of 16142 prefix tokens; 12 appended tokens
+PASS [live/effort-and-reasoning] N05,N07 Every declared effort changes chat prompt_token_ids (return_token_ids) (aliases rendering alike: [["high", "xhigh"]])
+PASS [live/tools-json] N08 Structured read_file arguments, id and tool_calls finish required
+PASS [live/tools-stream] N08 Structured read_file arguments, id and tool_calls finish required
+PASS [live/tools-literal-tags] N08 write_file content kept byte for byte: "a </think> b <tool_call> c"
+PASS [live/reasoning-history] N13 reasoning_history=all, client field=reasoning_content, request=stream
+tool loop (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+plain earlier turn (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+tool loop before new user (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+canary token check: tokenizer parity proven
+PASS [live/stream-usage] N03 SSE usage block and first token required
+PASS [live/long-visible-answer] N06,N07 Visible substantive answer after reasoning; no chained repetition at temperature 0.6
+PASS [live/messages-thinking] N18 answer "391", thinking block present, reasoning tags in text: false
+PASS [live/messages-tool-use] N18 tool_use read_file input {"path": "README.md"} (stop_reason Some("tool_use"))
+PASS [live/messages-cache-read] N18 resend of a 3475-token cacheable system prompt: cache_read_input_tokens 3456 (first send 0)
+PASS [replay/agent1.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent8.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent13.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent14.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent12.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent15.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent4.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent10.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent7.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent5.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent6.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent11.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent3.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent9.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent2.turn0] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent0.tool0] N02,N08,N11 Whole history includes 0 screenshots; structured tool call
+PASS [replay/agent0.tool1] N02,N08,N11 Whole history includes 1 screenshots; structured tool call
+PASS [replay/agent0.tool2] N02,N08,N11 Whole history includes 2 screenshots; structured tool call
+PASS [replay/agent0.tool3] N02,N08,N11 Whole history includes 3 screenshots; structured tool call
+PASS [replay/agent0.tool4] N02,N08,N11 Whole history includes 4 screenshots; structured tool call
+PASS [replay/agent0.tool5] N02,N08,N11 Whole history includes 5 screenshots; structured tool call
+PASS [replay/agent12.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent7.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent10.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent15.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent5.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent13.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent2.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent8.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent9.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent11.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent14.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent1.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent6.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent4.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/agent3.turn1] N11,N12 Concurrent growing second-agent conversation
+PASS [replay/deep-context] N09,N11,N12 Prompt must reach 102400 actual tokens; tokenizer count=Some(103394); visible known answer required
+PASS [replay/agent-overlap] N11 Requests from distinct agents must overlap in wall time
+PASS [replay/midstream-cancel] N11 Close the response after its first generated delta, before finish
+PASS [replay/after-cancel] N11 Server must complete a new turn after disconnect
+PASS [replay/session-metrics] N04,N11 21 turn(s) reused the prefix cache; follow-up cache classes: 6 full, 15 partial, 0 miss, 0 unreported of 21; client-side rates: decode excludes time to first token, aggregate is generated tokens over the session's wall time
+PASS [cliff/mixed-prefill] N15 15 decode stream(s) during a 32711-token cold prefill (10.4s): gap p99 483 ms (max 2000), longest 615 ms (stall at 10s)
+PASS [cliff/prefill-contention] N15 one decode stream beside a 61231-token cold prefill (16.9s): 4.4 steps/s during it vs 71.8 before (0.06x; floor 0.045)
+PASS [cliff/telemetry] N16,N04 preemptions during the run: 0; warm-turn prefix hit rate 0.989; KV usage after 0.1 %
+FAIL [cliff/gpu-health] N16 GPU 0 free 915 MiB < 1024; GPU 1 free 899 MiB < 1024; GPU 2 free 781 MiB < 1024; GPU 3 free 385 MiB < 1024; GPU 0 free fell to 59 MiB < 1024 during the deep prefill; GPU 1 free fell to 133 MiB < 1024 during the deep prefill; GPU 2 free fell to 13 MiB < 1024 during the deep prefill; GPU 3 free fell to 81 MiB < 1024 during the deep prefill; lowest VRAM free over 138 sample(s) during the deep prefill: GPU 0 59 MiB, GPU 1 133 MiB, GPU 2 13 MiB, GPU 3 81 MiB
+PASS [cliff/host-memory] N16 host RAM available 32910 MiB before, 32401 MiB after; swap used 392 MiB before, 390 MiB after

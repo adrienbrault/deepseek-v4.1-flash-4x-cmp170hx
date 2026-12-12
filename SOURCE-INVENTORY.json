@@ -1464,6 +1464,36 @@
       "spdx": "Apache-2.0",
       "upstream": "https://github.com/vllm-project/vllm",
       "commit": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/_a4nx_tp4_i384_C.so",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/mattbelli/ds41-flash-3x80gb",
+      "commit": "61da9572ea42a32255b7088f278bc368b07b29c4"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/_a4nx_tp4_i512_C.so",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/mattbelli/ds41-flash-3x80gb",
+      "commit": "61da9572ea42a32255b7088f278bc368b07b29c4"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/_a4nx_tp4_i640_C.so",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/mattbelli/ds41-flash-3x80gb",
+      "commit": "61da9572ea42a32255b7088f278bc368b07b29c4"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/a4nx_tp4_hook.py",
+      "spdx": "Apache-2.0",
+      "upstream": "https://github.com/mattbelli/ds41-flash-3x80gb",
+      "commit": "61da9572ea42a32255b7088f278bc368b07b29c4"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/exl3.py",
+      "spdx": "AGPL-3.0-only",
+      "upstream": "https://github.com/vcruz305/vllm-exl3",
+      "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
     }
   ]
 }

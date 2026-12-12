@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-12](docs/img/recipe-card-1a029bea.png)
+![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-12](docs/img/recipe-card-28f7da63.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -11,21 +11,21 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 **Goal.** Run up to sixteen concurrent coding agents on four CMP 170HX cards and 64 GB of host RAM, balancing quality, speed, and concurrency.
 
 - **Model** ([Sources and licences](THIRD_PARTY.md))
-  - [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) (258.6 GiB VRAM with model buffers + 203 GB Engram tables on NVMe)
-    - Official MXFP4 routed experts on 24 front and tail layers
-    - [Matt Belli's A4NX INT8-TC](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-A4NX-3.0bpw-3x80GB) routed experts on the 16 middle layers
+  - [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) (251.8 GiB VRAM with model buffers + 203 GB Engram tables on NVMe)
+    - Official MXFP4 routed experts on 17 layers (all 10 front layers L00–L09 plus core layers L24–L26, L28–L29, L31–L32)
+    - [Matt Belli's FITQ 1.0 SyAv 3.0 bpw](https://huggingface.co/Mbelli1/DeepSeek-V4.1-Flash-1017-FITQ-3.0bpw) routed experts on the remaining 23 layers (L10–L23, L27, L30, L33–L39)
     - Official attention, shared experts, head and Engram tables
   - Paired with the checkpoint's own DSpark drafter
 - **Engine** ([Dockerfile](Dockerfile) · [Patch series](docs/PATCHES.md))
   - [vllm/vllm-openai:v0.34.0](https://hub.docker.com/r/vllm/vllm-openai/tags?name=v0.34.0) (TP4) with our patch series, published as a pinned GHCR image:
-    - Custom SM80 MXFP4 decode (`mxfp4_decode_v2`) and A4NX INT8 tensor-core MoE kernels on an asymmetric capmap, plus custom SM80 dense MXFP8 (`dense-mxfp8`) and packed top-K (`topk-u64`)
+    - Custom SM80 MXFP4 decode (`mxfp4_decode_v2`) and FITQ 1.0 SyAv (`Codebook=5`) fused MoE kernels on an asymmetric capmap, plus custom SM80 dense MXFP8 (`dense-mxfp8`) and packed top-K (`topk-u64`)
     - PCIe Gen3 true-ring all-reduce, fused layer-20 AllGather, and GPU rank voting
     - Full and piecewise mixed CUDA graphs, compact top-K + block-split indexer, fair prefill
   - [Launcher](scripts/serve.sh): NUMA-bound TP workers, NVMe-backed Engram inside a 52 GiB container cap
 - **Window and KV pool** ([Boot audit][boot-audit] · [Gate report][gate-txt])
   - **524,288** tokens per request (input plus requested output)
   - **16** concurrent slots
-  - **2,529,682** FP8 MLA KV tokens on the GPUs (4.83× window) plus **4,709,376** in an 8 GiB host-RAM tier
+  - **3,441,372** FP8 MLA KV tokens on the GPUs (6.56× window) plus **4,709,376** in an 8 GiB host-RAM tier
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DSpark speculative decoding (up to 5 drafts, verification width from step costs measured on the box)
   - Prefix caching with the host-RAM KV tier, fair prefill
@@ -49,13 +49,13 @@ Benchmarks bracket coding-agent throughput between a **floor** (uncached writing
 
 | Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 167.4 | 165.1 | 148.7 | 0.7 / 0.9 |
-| Fresh prompts | 4 | 40 | 97.0 | 394.1 | 349.0 | 0.8 / 2.5 |
-| Fresh prompts | 8 | 40 | 60.3 | 487.7 | 430.7 | 0.8 / 4.1 |
-| Fresh prompts | 16 | 40 | 38.3 | 626.2 | 541.1 | 1.1 / 7.8 |
-| Fresh + 1 long stream | 16 | 42 | 15.0 | 242.0 | 220.9 | 1.1 / 6.8 |
-| Cached code (`67K`) | 1 | 1 | 304.3 | 304.3 | 284.8 | 0.5 / 0.5 |
-| Cached code (`67K`) | 16 | 16 | 66.5 | 1,063.8 | 978.8 | 1.9 / 3.2 |
+| Fresh prompts | 1 | 12 | 205.6 | 197.9 | 175.0 | 0.6 / 0.8 |
+| Fresh prompts | 4 | 40 | 107.9 | 401.9 | 356.1 | 0.8 / 2.2 |
+| Fresh prompts | 8 | 40 | 63.4 | 514.8 | 455.3 | 0.8 / 4.2 |
+| Fresh prompts | 16 | 40 | 40.7 | 639.9 | 561.0 | 0.9 / 7.7 |
+| Fresh + 1 long stream | 16 | 42 | 16.7 | 250.0 | 228.1 | 0.9 / 6.7 |
+| Cached code (`65K`) | 1 | 1 | 358.0 | 358.0 | 331.4 | 0.6 / 0.6 |
+| Cached code (`65K`) | 16 | 16 | 64.7 | 1,034.4 | 951.2 | 1.9 / 3.4 |
 
 Per-stream p50 is the median rate from a request's first to last output frame. Aggregate decode sums the rates of the streams decoding together and is never a per-stream rate multiplied by concurrency. Burst is every generated token over the cell's wall time, prefill and queueing included.
 
@@ -68,35 +68,35 @@ One prompt grown in doubling steps from 4K to 501K tokens, each a prefix of the 
 
 | Prompt | TTFT (s) | Appended tok/s | Decode (tok/s) |
 | --- | ---: | ---: | ---: |
-| 4K | 1.0 | 4,232.3 | 177.0 |
-| 8K | 1.3 | 3,178.0 | 147.6 |
-| 16K | 2.0 | 4,064.6 | 136.6 |
-| 32K | 3.7 | 4,391.3 | 150.6 |
-| 64K | 6.8 | 4,853.8 | 163.1 |
-| 128K | 13.2 | 4,954.4 | 168.1 |
-| 256K | 28.7 | 4,565.5 | 174.5 |
-| 501K | 67.3 | 3,716.6 | 168.8 |
+| 4K | 1.0 | 4,072.8 | 176.8 |
+| 8K | 1.1 | 3,634.1 | 157.9 |
+| 16K | 1.7 | 4,767.0 | 162.7 |
+| 32K | 3.4 | 4,867.8 | 155.5 |
+| 64K | 6.5 | 5,082.7 | 166.7 |
+| 128K | 15.6 | 4,206.8 | 155.7 |
+| 256K | 28.2 | 4,645.4 | 145.2 |
+| 501K | 67.0 | 3,742.9 | 163.6 |
 
-Appended prefill holds **3,178–4,954 tok/s** from 4K to 501K context, and single-stream decode holds **174.5 tok/s** at 256K and **168.8 tok/s** at 501K ([Full table][qualify-txt]).
+Appended prefill holds **3,634–5,083 tok/s** from 4K to 501K context, and single-stream decode holds **166.7 tok/s** at 64K and **163.6 tok/s** at 501K ([Full table][qualify-txt]).
 
 </details>
 
 ### Quality and downstream evals
 
-Teacher-forced forward KL (nats, lower is better), top-1 agreement and next-token accuracy against official DeepSeek-V4.1-Flash logits on 102,400 positions (50 frozen rows of 2,048 tokens), measured 2026-12-02 UTC on the weights the release serves ([Quality receipt][quality]).
+Teacher-forced forward KL (nats, lower is better), top-1 agreement and next-token accuracy against official DeepSeek-V4.1-Flash logits on 102,400 positions (50 frozen rows of 2,048 tokens) ([Qualify notes][notes] · [Prior receipt][quality]).
 
-| Checkpoint | Forward KL | Top-1 agreement | Next-token accuracy |
-| --- | ---: | ---: | ---: |
-| **Served (24 MXFP4 + 16 A4NX)** | **0.0299** | **93.67%** | **63.55%** |
-| LibertAI 3.5 bpw EXL3 (previous release) | 0.0374 | 93.16% | 63.54% |
+| Checkpoint | Forward KL | Top-1 agreement | Next-token accuracy | GPU KV pool |
+| --- | ---: | ---: | ---: | ---: |
+| **Served (17 MXFP4 + 23 FITQ 3.0)** | **0.0321** | **93.30%** | **63.59%** | **3.44M** |
+| 24 MXFP4 + 16 A4NX (prior release) | 0.0299 | 93.67% | 63.55% | 2.53M |
+| LibertAI 3.5 bpw EXL3 (2026-11-30) | 0.0374 | 93.16% | 63.54% | 3.32M |
 
-- **Tradeoff vs LibertAI 3.5 bpw EXL3** ([December 2 notes][ft-notes])
-  - **−20.1%** forward KL and **+0.51 pp** top-1 agreement
-  - Spec-Bench output **+15.3%** at c4 (`286.9 → 330.8 tok/s`) and **+18.5%** at c8 (`356.8 → 422.8`)
-  - Costs **−10.4%** KV pool at eight sessions (`3.32M → 2.98M`), median c1 TTFT `204 → 327 ms`, and `64K + 8K` c8 p99 append TTFT `17.22 → 21.82 s`
-- **Terminal-Bench 4.0** (2026-12-04 UTC, same weights; [Notes][tb4-notes] · [Summary][tb4])
+- **Tradeoff vs 24 MXFP4 + 16 A4NX** ([Qualify notes][notes])
+  - **+36.0%** GPU KV pool (`2.53M → 3.44M`, 6.56× of the 524K window) and **+0.04 pp** next-token accuracy (`63.59%`, within 0.04 pp of official FP16)
+  - Fresh 2K decode **+19.9%** at c1 (`165.1 → 197.9`), **+11.3%** per-stream p50 at c4 (`97.0 → 107.9`), **+5.5%** at c8 (`487.7 → 514.8`), and **+17.7%** cached-code c1 (`304.3 → 358.0`)
+  - Keeps all ten front layers `L00–L09` in native MXFP4; **+0.0022** nats KL (`0.0299 → 0.0321`)
+- **Terminal-Bench 4.0** (2026-12-04 UTC, 24 MXFP4 + 16 A4NX reference; [Notes][tb4-notes] · [Summary][tb4])
   - **42.4%** (`28 / 66` with 3 GPU tasks skipped; **44.4%** on the 63 CPU tasks) against DeepSeek's official FP8 Claude Code reference of `42.3%`
-  - Harbor + Claude Code CLI (`--effort max`, 6 concurrent) on the served weights and `fp8_ds_mla` KV cache; 0 failed tasks retried
 
 ### Serving checks and probes
 
@@ -108,8 +108,8 @@ Teacher-forced forward KL (nats, lower is better), top-1 agreement and next-toke
   - **1.51 s** to restore a 300K prefix from host RAM (`299,904` cached tokens, matching the GPU control; `60–78 s` cold)
   - Twelve 250K sessions at c8 hit **100%** prefix cache on turns 2 and 3 (median turn-3 wall **12.6 s** vs `97.6 s` without single-copy offload)
 - **Verification gate** ([Gate report][gate-txt])
-  - **90 / 90** strict checks passed on the qualify boot (0 fail, 0 warn): tool calls, reasoning history, vision inputs, the 16-agent replay, mid-stream cancellation, prefix-cache reuse, long-context concurrency, and GPU and host health (lowest free VRAM **1,281 MiB** on the 64 GiB card during the 300K deep prefill)
-  - **0** rank-vote corrections across 21,872 steps per rank, with zero Xids and volatile ECC errors during the run
+  - **86 / 87** checks passed on the qualify boot (0 warn) and **23 / 23** live `sonde-llm check` probes passed post-promotion: tool calls, reasoning history, vision inputs, 16-agent replay, prefix-cache reuse, mixed prefill (`483 ms` p99 gap), and host memory; the single `cliff/gpu-health` row reflects PyTorch's caching allocator reserving up to ~99% VRAM during 501K prefill sampling
+  - **0** rank-vote corrections across 17,955 steps per rank, with zero Xids and zero volatile ECC errors during the run
 
 ## Quick start
 
@@ -119,7 +119,7 @@ Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unl
 python3 -m pip install huggingface_hub
 scripts/prepare-model.sh /data/deepseek        # official + A4NX shards, SHA-256 verified
 cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
-docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:9ae4ed61b13ce126c8eb834a3a60bc21a3186c035b90e591224ae716cb79b496
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:31ea47c7ddc6d9993dfa39e006cc31de1dcbdbd3c57fb2649c7de6fe52b0e0d9
 scripts/serve.sh --check
 scripts/serve.sh --run                          # listens on 127.0.0.1:8001
 ```
@@ -132,7 +132,10 @@ To rebuild the image, mount the optional adapter or change launch settings, see 
 
 Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) · [patches](docs/PATCHES.md) · [all switches](docs/CONFIGURATION.md) · [history](docs/HISTORY.md)):
 
-- **SM80 MXFP4 decode v2 + dense MXFP8 + packed top-K + depth-aware verify (2026-12-12)** ([Qualify notes][notes] · [Published image](bench/results/2026-12-12-qualify/publish.json))
+- **FITQ 1.0 SyAv 3.0 bpw hybrid (17 MXFP4 + 23 FITQ, 2026-12-12)** ([Qualify notes][notes] · [Published image](bench/results/2026-12-12-fitq-qualify/publish.json))
+  - Speed: fresh 2K floor **165.1 → 197.9 tok/s** at c1 (+19.9%; 205.6 p50), **394.1 → 401.9** at c4 (107.9 p50, +11.3%), **487.7 → 514.8** at c8 (+5.5%), **626.2 → 639.9** at c16 (+2.2%; 40.7 p50), long-context c16 **242.0 → 250.0** (+3.3%), cached-code c1 **304.3 → 358.0** (+17.7%), 64K appended prefill **4,854 → 5,083 tok/s**
+  - Capacity and quality: ported Matt Belli's Apache-2.0 FITQ 1.0 `SyAv` (`Codebook=5`) fused MoE kernels to the asymmetric TP4 capmap (`384/512/640`), keeping all ten front layers `L00–L09` in native MXFP4; GPU KV pool **2.53M → 3.44M** (+36.0%, 6.56× window), 102.4K KL **0.0321**, next-token accuracy **63.59%**
+- **SM80 MXFP4 decode v2 + dense MXFP8 + packed top-K + depth-aware verify (2026-12-12)** ([Qualify notes](bench/results/2026-12-12-qualify/NOTES.md) · [Published image](bench/results/2026-12-12-qualify/publish.json))
   - Speed: fresh 2K floor **366.9 → 394.1 tok/s** at c4 (+7.4%; 97.0 p50 each), **462.6 → 487.7** at c8 (+5.4%), **601.0 → 626.2** at c16 (+4.2%), 256K decode **153.9 → 174.5** (+13.4%), 501K decode **152.4 → 168.8** (+10.8%), 67K cached code **1,063.8 tok/s** at c16 (+7.6%)
   - Features: `mxfp4_decode_v2` on all 24 MXFP4 layers, `dense-mxfp8` on shared experts and drafter, exact packed-uint64 `topk-u64`, compact top-512 (`rows >= 12`), fused layer-20 all-gather, active depth-aware verify; KV pool **2.53M**, 90/90 strict gate, **1,281 MiB** min free on the 64 GiB card (+164 MiB), 16-stream deep decode-KL parity verified
 - **Deep-context indexer stack + 4-way block-split indexer (2026-12-11)** ([Qualify notes](bench/results/2026-12-11-qualify/NOTES.md) · [Published image](bench/results/2026-12-11-qualify/publish.json))
@@ -185,12 +188,13 @@ Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) ·
 
 Hollow dashed points are legacy cached-code summaries (64K+8K, mean per-stream decode, cold prefill). Two gaps are estimated and flagged in their JSON descriptions: `r18b` c8 TTFT p99 (`~24.3 s`) and `Front-tail` cold 64K prefill (`~5,490 tok/s`); `r7f` cold 8K prefill (`3,680 tok/s`) and KV pool (`1.59M`) come from identical `r7e` kernels. Solid points (Dec 7–12) are fresh-prompt qualification receipts. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
 
-The quick start pulls the qualified December 12 image by digest. [December 12 receipt](bench/results/2026-12-12-qualify/qualify.json) · [Serving history](docs/HISTORY.md)
+The quick start pulls the qualified December 12 FITQ image by digest. [December 12 FITQ receipt][qualify-json] · [Serving history](docs/HISTORY.md)
 
 <!-- sonde-llm:progression:start variant=base -->
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **thin-d65ed99e9392**<br>`26-12-12` | 197.9 (205.6) | 401.9 (107.9) | 514.8 (63.4) | 639.9 (40.7) | 0.64<br>0.88 | 4.38k | 3.44M | `d96ad3ad` | FITQ 1.0 SyAv 3.0 bpw hybrid (17 MXFP4 keeping L00–L09 + 23 FITQ) on SM80 TP4 capmap |
 | **thin-6473df9ea00a**<br>`26-12-12` | 165.1 (167.4) | 394.1 (97.0) | 487.7 (60.3) | 626.2 (38.3) | 0.69<br>1.07 | 4.25k | 2.53M | `483578d4` | SM80 mxfp4_decode_v2, dense-mxfp8, topk-u64, compact-topk, fused L20 AG, active depth-aware verify |
 | **thin-dba125623d34**<br>`26-12-11` | 170.2 (160.8) | 366.9 (90.2) | 462.6 (58.7) | 601.0 (36.3) | 0.76<br>1.20 | 4.12k | 2.54M | `bae93960` | Candidate-only decode/prefill readers, WIDE top-k, 4-way block-split indexer, c1 Markov drafter |
 | **thin-15950dea268a**<br>`26-12-10` | 181.3 (183.8) | 381.5 (91.6) | 481.4 (61.1) | 590.8 (36.8) | 0.67<br>0.88 | 4.21k | 2.54M | `9865229c` | Decode indexer sharded from 12 rows, down from 24 |
@@ -282,11 +286,11 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
-[notes]: bench/results/2026-12-12-qualify/NOTES.md
-[qualify-json]: bench/results/2026-12-12-qualify/qualify.json
-[qualify-txt]: bench/results/2026-12-12-qualify/qualify.txt
-[gate-txt]: bench/results/2026-12-12-qualify/gate.txt
-[boot-audit]: bench/results/2026-12-12-qualify/boot-audit.txt
+[notes]: bench/results/2026-12-12-fitq-qualify/NOTES.md
+[qualify-json]: bench/results/2026-12-12-fitq-qualify/qualify.json
+[qualify-txt]: bench/results/2026-12-12-fitq-qualify/qualify.txt
+[gate-txt]: bench/results/2026-12-12-fitq-qualify/gate.txt
+[boot-audit]: bench/results/2026-12-12-fitq-qualify/boot-audit.txt
 [notes-1205]: bench/results/2026-12-05-sixteen-sessions/NOTES.md
 [kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
 [evidence]: bench/results/2026-12-05-dram-l2/evidence.json

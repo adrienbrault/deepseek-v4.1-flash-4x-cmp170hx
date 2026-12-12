@@ -75,6 +75,11 @@
       "source": "2026-12-12-qualify/qualify.json",
       "label": "Dec 12",
       "sha256": "sha256:483578d40ee1ef7997e92a862e151fc6c2b1c69a2674b2865257ccc2cdcc1d74"
+    },
+    {
+      "source": "2026-12-12-fitq-qualify/qualify.json",
+      "label": "FITQ 3.0",
+      "sha256": "sha256:d96ad3ad0fb72103ab44400ef141ead7c235c57c644b60ca760983589a7a17df"
     }
   ]
 }
