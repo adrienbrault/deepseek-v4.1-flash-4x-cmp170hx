@@ -366,7 +366,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/model_runner.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/model_runner.py",
-      "sha256": "65fc4cc2db7d923b98b7cf626cb9b4714e6a3a2f52a81b79dabd8d6aff45b88e"
+      "sha256": "643314d89d51d291bf564373db6469f7d589fb3c24707084082e62fdfb035804"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/dsv41_ctx_bucket.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/long-decode/vllm/v1/worker/gpu/dsv41_ctx_bucket.py",

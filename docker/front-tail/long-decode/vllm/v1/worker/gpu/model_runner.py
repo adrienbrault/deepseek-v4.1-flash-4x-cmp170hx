@@ -2756,7 +2756,7 @@ def sort_batch_req_ids(
     return sorted(num_tokens_per_req, key=key)
 
 
-# --- r18g garble: TP-rank agreement check (infra/dsv41/rounds/r18g-garble-r1/rankcheck) ---
+# --- r18g garble: TP-rank agreement check (opera/dsv41/rounds/r18g-garble-r1/rankcheck) ---
 def _dsv41_rank_check_mode():
     import os
     return os.environ.get("DSV41_RANK_CHECK", "0") in ("1", "2", "3")
@@ -2838,7 +2838,7 @@ def _dsv41_rank_vote(runner, group, gathered, sampled, num_sampled, num_rejected
         bad = runner._dsv41_rank_vote_bad = torch.zeros((), dtype=torch.int64, device=ids.device)
         runner._dsv41_rank_vote_odd = torch.zeros(world, dtype=torch.int64, device=ids.device)
         runner._dsv41_rank_vote_seen = 0
-        # once: each rank's PCI bus number, so a correction names the card (e.g. 0x22 = card 3494 on the host)
+        # once: each rank's PCI bus number, so a correction names the card (e.g. 0x22 = card 3494 on opera)
         try:
             bus = int(torch.cuda.get_device_properties(ids.device).pci_bus_id)
         except Exception:  # warn-only monitor: never raise
