@@ -27,8 +27,10 @@ across TP ranks: each rank runs the Markov loop only for the requests it owns
 (the same owners as verification), see ``_sample_sequential_sharded``.
 """
 
+from pathlib import Path
 from typing import Any
 
+import json
 import os
 
 import torch
@@ -54,6 +56,107 @@ from vllm.v1.worker.gpu.spec_decode.dflash.speculator import DFlashSpeculator
 from vllm.v1.worker.gpu.spec_decode.dspark.utils import load_dspark_model
 
 logger = init_logger(__name__)
+
+DRAFT_CAP_SWITCH = "VLLM_DSV41_DRAFT_CAP_TO_POLICY"
+
+
+def _max_reachable_k(policy: Any, b: int, cost_tables: list[Any]) -> int:
+    """Largest verify width k in policy.k_choices that can ever be chosen at batch b.
+
+    For k' < k, E(p, k) / E(p, k') <= (k + 1) / (k' + 1) for all p in [0, 1].
+    Thus if cost(b, k) / cost(b, k') > (k + 1) / (k' + 1) in every cost table
+    (base policy and every depth bucket), k is strictly dominated by k' and can
+    never be selected by AdaptiveVerify.choose().
+    """
+    if b < policy.min_batch:
+        return policy.max_k
+    row_cap = policy.row_cap(b)
+    candidates = [k for k in policy.k_choices if k <= row_cap]
+    if not candidates:
+        return policy.k_choices[0]
+    reachable = [candidates[0]]
+    for k in candidates[1:]:
+        dominated_everywhere = True
+        for tbl in cost_tables:
+            cost_k = tbl.step_ms(b, k)
+            dominated = any(
+                cost_k * (k_prev + 1) > tbl.step_ms(b, k_prev) * (k + 1)
+                for k_prev in candidates
+                if k_prev < k
+            )
+            if not dominated:
+                dominated_everywhere = False
+                break
+        if not dominated_everywhere:
+            reachable.append(k)
+    return max(reachable)
+
+
+def compute_draft_cap_schedule(
+    max_num_reqs: int,
+    num_speculative_steps: int,
+    *,
+    policy_path: str | None = None,
+    depth_table_path: str | None = None,
+) -> tuple[int, ...]:
+    """Return 1-indexed per-batch-size draft step caps (length max_num_reqs + 1).
+
+    Reads VLLM_DSV41_ADAPTIVE_VERIFY_POLICY (and VLLM_DSV41_AV_DEPTH_TABLE if set)
+    and returns the widest legal/non-dominated verify width K for each batch size
+    b in 1..max_num_reqs, clamped to [1, num_speculative_steps].
+    """
+    uncapped = (num_speculative_steps,) * (max_num_reqs + 1)
+    if policy_path is None:
+        policy_path = os.environ.get("VLLM_DSV41_ADAPTIVE_VERIFY_POLICY", "").strip()
+    if not policy_path:
+        logger.warning(
+            "%s=1 but VLLM_DSV41_ADAPTIVE_VERIFY_POLICY is unset; keeping full draft width %d.",
+            DRAFT_CAP_SWITCH,
+            num_speculative_steps,
+        )
+        return uncapped
+    from vllm.v1.core.sched import dsv41_adaptive_verify as av
+
+    raw_policy = json.loads(Path(policy_path).read_text())
+    policy = av.parse_policy(raw_policy, max_num_reqs, num_speculative_steps, policy_path)
+    cost_tables = [policy]
+    if depth_table_path is None:
+        depth_table_path = os.environ.get("VLLM_DSV41_AV_DEPTH_TABLE", "").strip()
+    if depth_table_path:
+        depth = av.load_depth_table(
+            depth_table_path, raw_policy, max_num_reqs, num_speculative_steps
+        )
+        cost_tables.extend(depth.costs)
+    schedule = [num_speculative_steps]
+    for b in range(1, max_num_reqs + 1):
+        cap_k = _max_reachable_k(policy, b, cost_tables)
+        schedule.append(max(1, min(num_speculative_steps, cap_k)))
+    return tuple(schedule)
+
+
+def compute_capture_query_lens(
+    schedule: tuple[int, ...],
+    max_num_reqs: int,
+    full_steps: int,
+    *,
+    row_mask_active: bool = False,
+) -> dict[int, int]:
+    """Map each required uniform draft query length to its max captured request count.
+
+    When VLLM_DSV41_MOE_ROW_MASK is active, dsv41_row_mask.check_off_above_cap()
+    verifies FULL graph coverage for n in 1..min(8, max_num_reqs) at width
+    full_steps, so full_steps is ensured up to min(8, max_num_reqs).
+    """
+    lens: dict[int, int] = {}
+    for b in range(1, max_num_reqs + 1):
+        k = schedule[b]
+        if b > lens.get(k, 0):
+            lens[k] = b
+    if row_mask_active:
+        min_full_reqs = min(8, max_num_reqs)
+        if lens.get(full_steps, 0) < min_full_reqs:
+            lens[full_steps] = min_full_reqs
+    return dict(sorted(lens.items()))
 
 
 class DSparkSpeculator(DFlashSpeculator):
@@ -90,6 +193,32 @@ class DSparkSpeculator(DFlashSpeculator):
             torch.arange(self.max_num_reqs, dtype=torch.int64, device=device)
             * self.num_query_per_req
         )
+        self._draft_cap_enabled: bool = False
+        self._draft_cap_schedule: tuple[int, ...] = (
+            (self.num_speculative_steps,) * (self.max_num_reqs + 1)
+        )
+        self._anchor_idx_by_steps: dict[int, torch.Tensor] = {
+            self.num_speculative_steps: self._anchor_idx
+        }
+        if (
+            os.environ.get(DRAFT_CAP_SWITCH, "0") == "1"
+            and self.sample_from_anchor
+        ):
+            schedule = compute_draft_cap_schedule(
+                self.max_num_reqs,
+                self.num_speculative_steps,
+            )
+            if any(k < self.num_speculative_steps for k in schedule[1:]):
+                self._draft_cap_enabled = True
+                self._draft_cap_schedule = schedule
+                for k in sorted(set(schedule[1:])):
+                    if k not in self._anchor_idx_by_steps:
+                        self._anchor_idx_by_steps[k] = (
+                            torch.arange(
+                                self.max_num_reqs, dtype=torch.int64, device=device
+                            )
+                            * self._query_len_for_steps(k)
+                        )
 
         # Reduced-vocab probabilistic drafting only; set in load_draft_model.
         self._d2t_scatter_index: torch.Tensor | None = None
@@ -110,6 +239,42 @@ class DSparkSpeculator(DFlashSpeculator):
         self._legacy_markov_sampling = (
             vllm_config.model_config.hf_text_config.model_type == "deepseek_v41"
         )
+
+    def _draft_steps_for_reqs(self, num_reqs: int) -> int:
+        if not self._draft_cap_enabled or num_reqs <= 0:
+            return self.num_speculative_steps
+        return self._draft_cap_schedule[min(num_reqs, self.max_num_reqs)]
+
+    def _decode_query_lens_for_capture(self) -> dict[int, int]:
+        if not self._draft_cap_enabled:
+            return {self.num_query_per_req: self.max_num_reqs}
+        row_mask_active = bool(os.environ.get("VLLM_DSV41_MOE_ROW_MASK", ""))
+        lens = compute_capture_query_lens(
+            self._draft_cap_schedule,
+            self.max_num_reqs,
+            self.num_speculative_steps,
+            row_mask_active=row_mask_active,
+        )
+        logger.info(
+            "DSV41_DRAFT_CAP_READY enabled=1 schedule=%s capture_query_lens=%s",
+            ",".join(
+                f"{b}:{self._draft_cap_schedule[b]}"
+                for b in range(1, self.max_num_reqs + 1)
+            ),
+            lens,
+        )
+        return lens
+
+    def _active_steps_for_tokens(self, num_reqs: int, num_tokens_padded: int) -> int:
+        if not self._draft_cap_enabled or num_reqs <= 0:
+            return self.num_speculative_steps
+        if num_tokens_padded % num_reqs != 0:
+            return self.num_speculative_steps
+        q = num_tokens_padded // num_reqs
+        steps = q if self.sample_from_anchor else q - 1
+        if 1 <= steps <= self.num_speculative_steps and steps in self._anchor_idx_by_steps:
+            return steps
+        return self.num_speculative_steps
 
     def load_model(self, target_model: torch.nn.Module) -> None:
         super().load_model(target_model)
@@ -358,10 +523,10 @@ class DSparkSpeculator(DFlashSpeculator):
             self.input_buffers.input_ids[self._anchor_idx[:num_reqs]],
             self.sample_idx_mapping[:num_sample].view(num_reqs, n_spec),
             self.sample_pos[:num_sample].view(num_reqs, n_spec),
-            self.draft_tokens[:num_reqs],
+            self.draft_tokens[:num_reqs, :n_spec],
         )
         if confidence is not None:
-            self.draft_token_confidence_probs[:num_reqs] = confidence
+            self.draft_token_confidence_probs[:num_reqs, :n_spec] = confidence
 
     def _sample_markov_chain(
         self,
@@ -519,9 +684,9 @@ class DSparkSpeculator(DFlashSpeculator):
 
         # Write the output draft tokens and confidences.
         packed = gathered[gathered_src_idxs]
-        self.draft_tokens[:num_reqs] = packed[:, :n_spec]
+        self.draft_tokens[:num_reqs, :n_spec] = packed[:, :n_spec]
         if confidence is not None:
-            self.draft_token_confidence_probs[:num_reqs] = (
+            self.draft_token_confidence_probs[:num_reqs, :n_spec] = (
                 packed[:, n_spec:].int().view(torch.float32)
             )
 
@@ -576,7 +741,7 @@ class DSparkSpeculator(DFlashSpeculator):
                 sample_hidden,
                 torch.stack(confidence_markov_embeds, dim=1).flatten(0, 1),
             )
-            self.draft_token_confidence_probs[:num_reqs] = confidence.view(
+            self.draft_token_confidence_probs[:num_reqs, :n_spec] = confidence.view(
                 num_reqs, n_spec
             )
 
@@ -599,14 +764,30 @@ class DSparkSpeculator(DFlashSpeculator):
             num_tokens_across_dp,
             cudagraph_runtime_mode,
         )
-        if num_reqs == 1 and self._dsv41_c1_markov:
-            from dsv41_c1_markov import sample_c1
+        active_steps = self._active_steps_for_tokens(num_reqs, num_tokens_padded)
+        saved_steps = self.num_speculative_steps
+        saved_anchor_idx = self._anchor_idx
+        if active_steps != saved_steps:
+            self.num_speculative_steps = active_steps
+            self._anchor_idx = self._anchor_idx_by_steps[active_steps]
+        try:
+            if num_reqs == 1 and self._dsv41_c1_markov:
+                from dsv41_c1_markov import sample_c1
 
-            sample_c1(self, self.model, get_tp_group(), head_hidden,
-                      sampled=self._dsv41_c1_markov == "gumbel")
-        elif self._sharded_sequential_comm is not None:
-            self._sample_sequential_sharded(num_reqs, head_hidden)
-        else:
-            self._sample_sequential(num_reqs, head_hidden)
+                sample_c1(self, self.model, get_tp_group(), head_hidden,
+                          sampled=self._dsv41_c1_markov == "gumbel")
+            elif self._sharded_sequential_comm is not None:
+                self._sample_sequential_sharded(num_reqs, head_hidden)
+            else:
+                self._sample_sequential(num_reqs, head_hidden)
+        finally:
+            if active_steps != saved_steps:
+                self.num_speculative_steps = saved_steps
+                self._anchor_idx = saved_anchor_idx
+        if active_steps < saved_steps:
+            # Fill trailing columns with valid token id 0 (never -1) so an
+            # async step that shrinks batch size across a cap boundary never
+            # feeds a negative token id into embed_tokens.
+            self.draft_tokens[:num_reqs, active_steps:].zero_()
         if _dsv41_row_mask.draft_features(num_reqs):
             _dsv41_row_mask.publish(self, num_reqs)

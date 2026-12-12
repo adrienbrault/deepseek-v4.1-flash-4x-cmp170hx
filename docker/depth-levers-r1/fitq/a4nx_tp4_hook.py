@@ -21,6 +21,7 @@ an A4NX/FITQ layer never falls back to EXL3 mul1 kernels.
 """
 from __future__ import annotations
 
+import json
 import logging
 import os
 import re
@@ -42,9 +43,9 @@ CODEBOOK = CODEBOOK_A4NX        # backward-compatible alias
 SUPPORTED_WIDTHS = (640, 512, 384)
 VALID_ACTS = ("i8", "i8b", "fp16")
 VALID_VARIANTS_BY_WIDTH: dict[int, tuple[str, ...]] = {
-    640: ("t1c4", "base"),
-    512: ("t2c4", "t1c4", "base"),
-    384: ("t1c4", "base"),
+    640: ("t1c4", "t1c6", "t1d1c4", "t1d4c4", "base"),
+    512: ("t2c4", "t2c6", "t1c4", "t1c6", "t1d1c4", "t1d4c4", "t2d1c4", "t2d4c4", "t4c4", "base"),
+    384: ("t1c4", "t1c6", "t1d1c4", "t1d4c4", "t3c4", "base"),
 }
 DEFAULT_VARIANT_BY_WIDTH: dict[int, str] = {
     640: "t1c4",
@@ -65,9 +66,55 @@ RATE_KEYS = RATE_KEYS_A4NX      # backward-compatible alias
 
 _OPS_BY_WIDTH: dict[int, Any] = {}
 _MODE_BY_WIDTH: dict[int, tuple[str, str]] = {}
+_DISPATCH_TABLE: dict[int, list[tuple[int, str]]] | None = None
 _WS: dict[int, Any] = {}
 _BUILT: list[dict[str, Any]] = []
 _BUILT_FITQ: list[int | str] = []
+
+
+def _load_dispatch_table(env: dict[str, str] | None = None) -> dict[int, list[tuple[int, str]]]:
+    """Load optional per-(I, M) decode dispatch table JSON from A4NX_DISPATCH_TABLE."""
+    global _DISPATCH_TABLE
+    if _DISPATCH_TABLE is not None and env is None:
+        return _DISPATCH_TABLE
+    e = os.environ if env is None else env
+    raw_path = e.get("A4NX_DISPATCH_TABLE", "").strip()
+    parsed: dict[int, list[tuple[int, str]]] = {}
+    if raw_path:
+        p = Path(raw_path)
+        if not p.is_file():
+            raise RuntimeError(f"A4NX TP4: A4NX_DISPATCH_TABLE file not found: {p}")
+        data = json.loads(p.read_text(encoding="utf-8"))
+        dec = data.get("decode", {})
+        for wk, row_map in dec.items():
+            w = int(wk)
+            if w not in VALID_VARIANTS_BY_WIDTH:
+                continue
+            allowed = VALID_VARIANTS_BY_WIDTH[w]
+            entries: list[tuple[int, str]] = []
+            for mk, var in row_map.items():
+                if var not in allowed:
+                    raise RuntimeError(
+                        f"A4NX TP4: dispatch table variant {var!r} invalid for I={w} (allowed: {allowed})"
+                    )
+                entries.append((int(mk), str(var)))
+            entries.sort(key=lambda pair: pair[0])
+            parsed[w] = entries
+    if env is None:
+        _DISPATCH_TABLE = parsed
+    return parsed
+
+
+def select_decode_variant(width: int, rows: int, default_variant: str, table: dict[int, list[tuple[int, str]]] | None = None) -> str:
+    """Pick the calibrated decode variant for (width, rows), choosing the smallest table M >= rows (or largest M)."""
+    tbl = _load_dispatch_table() if table is None else table
+    entries = tbl.get(width)
+    if not entries:
+        return default_variant
+    for m_key, var in entries:
+        if rows <= m_key:
+            return var
+    return entries[-1][1]
 
 
 def lib_dir() -> Path:
@@ -370,6 +417,8 @@ def build(layer, inners, *, torch_mod=None) -> None:
         "inter": inter,
         "act": act,
         "variant": variant,
+        "active_variant": variant,
+        "dispatch_table": _load_dispatch_table(),
         "ptrs": ptrs.to(device),
         "meta": meta.to(device),
         "emap": emap.to(device=device, dtype=torch_mod.int32),
@@ -428,7 +477,12 @@ def build(layer, inners, *, torch_mod=None) -> None:
 
 
 def _launch(st: dict[str, Any], x2d, ids, w, *, torch_mod=None):
-    """Graph-safe kernel launch: zero set_modes calls, zero host syncs."""
+    """Graph-safe kernel launch: zero host-device syncs.
+
+    If A4NX_DISPATCH_TABLE is configured, updates the host atomic decode variant
+    before launching so each captured CUDA graph for batch size M records the
+    optimal lossless kernel for that (I, M).
+    """
     if torch_mod is None:
         import torch as torch_mod
 
@@ -436,9 +490,18 @@ def _launch(st: dict[str, Any], x2d, ids, w, *, torch_mod=None):
     out = torch_mod.empty_like(x2d)
     ops = st["ops"]
     if rows <= st["decode_max"]:
+        tbl = st.get("dispatch_table")
+        if tbl and st["inter"] in tbl:
+            want = select_decode_variant(st["inter"], rows, st["variant"], tbl)
+            if want != st.get("active_variant"):
+                ops.set_modes(st["act"], want)
+                st["active_variant"] = want
         fn = ops.moe_out_decode_tc
         st["calls"]["decode"] += 1
     elif rows <= st["prefill_max"]:
+        if st.get("active_variant") != st["variant"]:
+            ops.set_modes(st["act"], st["variant"])
+            st["active_variant"] = st["variant"]
         fn = ops.moe_out_prefill
         st["calls"]["prefill"] += 1
     else:
@@ -488,8 +551,10 @@ def stats() -> dict[str, Any]:
 
 
 def _reset_for_tests() -> None:
+    global _DISPATCH_TABLE
     _OPS_BY_WIDTH.clear()
     _MODE_BY_WIDTH.clear()
+    _DISPATCH_TABLE = None
     _WS.clear()
     _BUILT.clear()
     _BUILT_FITQ.clear()

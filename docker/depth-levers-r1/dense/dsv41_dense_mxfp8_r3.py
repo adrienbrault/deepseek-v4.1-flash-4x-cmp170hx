@@ -349,8 +349,17 @@ def install_model(model, kernel_cls, rank, *, standalone=True, attention_cls=Non
 
 def _get_drafter_model(worker):
     runner = getattr(worker, "model_runner", None)
-    drafter = getattr(runner, "drafter", None)
-    return getattr(drafter, "model", None)
+    if runner is None:
+        return None
+    for attr in ("speculator", "drafter"):
+        holder = getattr(runner, attr, None)
+        model = getattr(holder, "model", None)
+        if model is not None:
+            return model
+    get_draft_model = getattr(runner, "get_draft_model", None)
+    if callable(get_draft_model):
+        return get_draft_model()
+    return None
 
 
 def _enable_model(worker):

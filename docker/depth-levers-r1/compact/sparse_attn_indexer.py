@@ -195,6 +195,16 @@ if _DSV41_COMPACT_READER_TOPK_RAW not in ("0", "1"):
 _DSV41_COMPACT_READER_TOPK = _DSV41_COMPACT_READER_TOPK_RAW == "1"
 if _DSV41_COMPACT_READER_TOPK:
     import dsv41_compact_topk as _compact_reader_topk
+_VLLM_DSV41_INDEXER_PACKED_AG_RAW = _os.environ.get(
+    "VLLM_DSV41_INDEXER_PACKED_AG", "0"
+)
+if _VLLM_DSV41_INDEXER_PACKED_AG_RAW not in ("0", "1"):
+    raise ValueError(
+        f"invalid VLLM_DSV41_INDEXER_PACKED_AG={_VLLM_DSV41_INDEXER_PACKED_AG_RAW!r}"
+    )
+_VLLM_DSV41_INDEXER_PACKED_AG = _VLLM_DSV41_INDEXER_PACKED_AG_RAW == "1"
+if _VLLM_DSV41_INDEXER_PACKED_AG:
+    import dsv41_indexer_packed_ag as _packed_ag_indexer
 if _DSV4_LOGITS_ROW_CHUNK < 0:
     raise ValueError("DSV4_LOGITS_ROW_CHUNK must be nonnegative")
 if _DSV41_INDEXER_BLOCK_N not in (64, 128, 256):
@@ -1482,9 +1492,35 @@ def sparse_attn_indexer(
                 candidate_block_size, decode_max_seq_len,
             )
         )
+        _packed_ag_l20 = (
+            _VLLM_DSV41_INDEXER_PACKED_AG
+            and candidate_write
+            and candidate_blocks is not None
+            and not _DSV41_INDEXER_DECODE_SHARD_VERIFY
+            and _packed_ag_indexer.l20_packed_enabled()
+        )
+        _packed_ag_skip_reader = (
+            _VLLM_DSV41_INDEXER_PACKED_AG
+            and _packed_ag_indexer.should_skip_reader_row_shard(
+                is_sparse_reader=(
+                    sparse_reader and _DSV41_INDEXER_SPARSE_READER == "1"
+                ),
+                compact_enabled=_DSV41_COMPACT_READER_TOPK,
+                compact_eligible_full_batch=(
+                    _DSV41_COMPACT_READER_TOPK
+                    and _compact_reader_topk.should_use_compact_topk(
+                        num_padded_tokens,
+                        max(topk_tokens, decode_max_seq_len),
+                        topk_tokens,
+                    )
+                ),
+                verify_mode=_DSV41_INDEXER_DECODE_SHARD_VERIFY,
+            )
+        )
         if (
             _DSV41_INDEXER_DECODE_SHARD
-            and not candidate_write
+            and (not candidate_write or _packed_ag_l20)
+            and not _packed_ag_skip_reader
             and not has_prefill
             and not needs_padded_path
             and next_n == 1
@@ -1498,11 +1534,103 @@ def sparse_attn_indexer(
             and not is_deep_gemm_supported()
         ):
             group = get_tp_group()
-            bounds = decode_row_shard_bounds(
-                num_padded_tokens, group.world_size, group.rank_in_group
-            )
+            if _VLLM_DSV41_INDEXER_PACKED_AG:
+                plan = _packed_ag_indexer.plan_decode_row_shard(
+                    num_padded_tokens,
+                    group.world_size,
+                    group.rank_in_group,
+                    _DSV41_INDEXER_DECODE_SHARD_MIN_ROWS,
+                    allow_ragged=(
+                        _packed_ag_indexer.ragged_enabled()
+                        and not _DSV41_INDEXER_DECODE_SHARD_VERIFY
+                    ),
+                )
+                bounds = (plan.start, plan.stop) if plan is not None else None
+            else:
+                plan = None
+                bounds = decode_row_shard_bounds(
+                    num_padded_tokens, group.world_size, group.rank_in_group
+                )
             if bounds is not None:
                 start, stop = bounds
+                if plan is not None and _packed_ag_l20:
+                    cand_k = candidate_blocks.shape[1]
+                    if plan.valid_rows == 0:
+                        shard_topk = None
+                        shard_cands = None
+                    else:
+                        (
+                            q_shard,
+                            w_shard,
+                            shard_lens,
+                            bt_shard,
+                            eff_rows,
+                        ) = _packed_ag_indexer.pad_shard_inputs_for_min2(
+                            padded_q_quant_cast[start:stop],
+                            weights[start:stop],
+                            seq_lens[start:stop].clone(),
+                            decode_metadata.block_table[start:stop],
+                            plan,
+                        )
+                        logits = fp8_paged_mqa_logits_triton(
+                            q_shard,
+                            kv_cache,
+                            w_shard,
+                            shard_lens[:, -1].contiguous(),
+                            bt_shard,
+                            max(topk_tokens, decode_max_seq_len),
+                        )
+                        shard_cands = torch.full(
+                            (eff_rows, cand_k),
+                            -1,
+                            dtype=torch.int32,
+                            device=logits.device,
+                        )
+                        _select_candidate_blocks(
+                            logits,
+                            None,
+                            shard_lens.reshape(-1),
+                            cand_k,
+                            candidate_block_size,
+                            shard_cands,
+                            1,
+                            score_dtype=(
+                                torch.float32
+                                if topk_backend in ("auto", "cooperative", "persistent")
+                                else None
+                            ),
+                        )
+                        shard_topk = torch.full(
+                            (eff_rows, topk_tokens),
+                            -1,
+                            dtype=torch.int32,
+                            device=logits.device,
+                        )
+                        get_indexer_topk(topk_backend)(
+                            logits,
+                            shard_lens,
+                            1,
+                            shard_topk,
+                            topk_tokens,
+                            decode_max_seq_len,
+                        )
+                    packed = _packed_ag_indexer.pack_topk_and_candidates(
+                        shard_topk,
+                        shard_cands,
+                        plan,
+                        topk_tokens,
+                        cand_k,
+                        device=topk_indices_buffer.device,
+                    )
+                    _packed_ag_indexer.all_gather_packed_rows(
+                        group,
+                        packed,
+                        plan,
+                        topk_indices_buffer[:num_padded_tokens, :topk_tokens],
+                        candidate_blocks[:num_padded_tokens, :cand_k],
+                        topk_width=topk_tokens,
+                    )
+                    return topk_indices_buffer
                 sparse_reader = sparse_reader and (
                     _DSV41_INDEXER_SPARSE_GATE == "0"
                     or decode_max_seq_len >= _DSV41_INDEXER_SPARSE_GATE_MIN_WIDTH
@@ -1513,6 +1641,7 @@ def sparse_attn_indexer(
                     and not _DSV41_INDEXER_DECODE_SHARD_VERIFY
                     and sparse_reader
                     and _DSV41_INDEXER_SPARSE_READER == "1"
+                    and (plan is None or not plan.is_ragged)
                     and _compact_reader_topk.should_use_compact_topk(
                         stop - start, max(topk_tokens, decode_max_seq_len), topk_tokens
                     )
@@ -1527,50 +1656,115 @@ def sparse_attn_indexer(
                         candidate_blocks[start:stop],
                         layer_idx=_compact_reader_topk.parse_layer_idx(k_cache_prefix),
                     )
+                    if plan is not None:
+                        packed = _packed_ag_indexer.pack_topk_and_candidates(
+                            shard_topk, None, plan, topk_tokens
+                        )
+                        _packed_ag_indexer.all_gather_packed_rows(
+                            group,
+                            packed,
+                            plan,
+                            topk_indices_buffer[:num_padded_tokens, :topk_tokens],
+                            None,
+                            topk_width=topk_tokens,
+                        )
+                    else:
+                        topk_indices_buffer[:num_padded_tokens, :topk_tokens] = (
+                            group.all_gather(shard_topk, 0)
+                        )
+                    return topk_indices_buffer
+                # The bounded top-k takes lens and output at storage offset 0.
+                if plan is not None and plan.valid_rows == 0:
+                    shard_topk = None
+                else:
+                    if plan is not None and plan.needs_min2_pad:
+                        (
+                            q_shard,
+                            w_shard,
+                            shard_lens,
+                            bt_shard,
+                            eff_rows,
+                        ) = _packed_ag_indexer.pad_shard_inputs_for_min2(
+                            padded_q_quant_cast[start:stop],
+                            weights[start:stop],
+                            seq_lens[start:stop].clone(),
+                            decode_metadata.block_table[start:stop],
+                            plan,
+                        )
+                        cand_shard = (
+                            torch.cat(
+                                (candidate_blocks[start:stop], candidate_blocks[start:stop]),
+                                dim=0,
+                            )
+                            if candidate_blocks is not None
+                            else None
+                        )
+                    else:
+                        q_shard = padded_q_quant_cast[start:stop]
+                        w_shard = weights[start:stop]
+                        shard_lens = seq_lens[start:stop].clone()
+                        bt_shard = decode_metadata.block_table[start:stop]
+                        eff_rows = stop - start
+                        cand_shard = (
+                            candidate_blocks[start:stop]
+                            if candidate_blocks is not None
+                            else None
+                        )
+                    if sparse_reader and _DSV41_INDEXER_SPARSE_READER == "1":
+                        logits = _sparse_reader.sparse_paged_mqa_logits(
+                            q_shard, kv_cache, w_shard,
+                            shard_lens[:, -1].contiguous(),
+                            bt_shard,
+                            max(topk_tokens, decode_max_seq_len),
+                            cand_shard,
+                        )
+                    else:
+                        score = (
+                            _sparse_reader.paired_paged_mqa_logits
+                            if sparse_reader else fp8_paged_mqa_logits_triton
+                        )
+                        logits = score(
+                            q_shard, kv_cache, w_shard,
+                            shard_lens[:, -1].contiguous(),
+                            bt_shard,
+                            max(topk_tokens, decode_max_seq_len),
+                        )
+                        if cand_shard is not None:
+                            _apply_candidate_mask(
+                                logits,
+                                None,
+                                shard_lens.reshape(-1),
+                                cand_shard,
+                                candidate_block_size,
+                                1,
+                            )
+                    shard_topk = torch.full(
+                        (eff_rows, topk_tokens), -1, dtype=torch.int32,
+                        device=logits.device,
+                    )
+                    get_indexer_topk(topk_backend)(
+                        logits, shard_lens, 1, shard_topk, topk_tokens, decode_max_seq_len
+                    )
+                if plan is not None:
+                    packed = _packed_ag_indexer.pack_topk_and_candidates(
+                        shard_topk,
+                        None,
+                        plan,
+                        topk_tokens,
+                        device=topk_indices_buffer.device,
+                    )
+                    _packed_ag_indexer.all_gather_packed_rows(
+                        group,
+                        packed,
+                        plan,
+                        topk_indices_buffer[:num_padded_tokens, :topk_tokens],
+                        None,
+                        topk_width=topk_tokens,
+                    )
+                else:
                     topk_indices_buffer[:num_padded_tokens, :topk_tokens] = (
                         group.all_gather(shard_topk, 0)
                     )
-                    return topk_indices_buffer
-                # The bounded top-k takes lens and output at storage offset 0.
-                shard_lens = seq_lens[start:stop].clone()
-                if sparse_reader and _DSV41_INDEXER_SPARSE_READER == "1":
-                    logits = _sparse_reader.sparse_paged_mqa_logits(
-                        padded_q_quant_cast[start:stop], kv_cache, weights[start:stop],
-                        shard_lens[:, -1].contiguous(),
-                        decode_metadata.block_table[start:stop],
-                        max(topk_tokens, decode_max_seq_len),
-                        candidate_blocks[start:stop],
-                    )
-                else:
-                    score = (
-                        _sparse_reader.paired_paged_mqa_logits
-                        if sparse_reader else fp8_paged_mqa_logits_triton
-                    )
-                    logits = score(
-                        padded_q_quant_cast[start:stop], kv_cache, weights[start:stop],
-                        shard_lens[:, -1].contiguous(),
-                        decode_metadata.block_table[start:stop],
-                        max(topk_tokens, decode_max_seq_len),
-                    )
-                    if candidate_blocks is not None:
-                        _apply_candidate_mask(
-                            logits,
-                            None,
-                            shard_lens.reshape(-1),
-                            candidate_blocks[start:stop],
-                            candidate_block_size,
-                            1,
-                        )
-                shard_topk = torch.full(
-                    (stop - start, topk_tokens), -1, dtype=torch.int32,
-                    device=logits.device,
-                )
-                get_indexer_topk(topk_backend)(
-                    logits, shard_lens, 1, shard_topk, topk_tokens, decode_max_seq_len
-                )
-                topk_indices_buffer[:num_padded_tokens, :topk_tokens] = (
-                    group.all_gather(shard_topk, 0)
-                )
                 if _DSV41_INDEXER_DECODE_SHARD_VERIFY:
                     # The replicated Ampere chain below, on every row, against the gathered IDs.
                     full = fp8_paged_mqa_logits_triton(

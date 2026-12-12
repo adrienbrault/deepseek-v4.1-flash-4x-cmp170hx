@@ -1494,6 +1494,11 @@
       "spdx": "AGPL-3.0-only",
       "upstream": "https://github.com/vcruz305/vllm-exl3",
       "commit": "3c60e6b45b5ec9e845b07aa70b4f974819010ffe"
+    },
+    {
+      "path": "docker/depth-levers-r1/fitq/dispatch_table.json",
+      "spdx": "MIT",
+      "origin": "original"
     }
   ]
 }

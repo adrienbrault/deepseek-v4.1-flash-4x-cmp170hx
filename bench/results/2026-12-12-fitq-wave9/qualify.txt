@@ -1,0 +1,69 @@
+## deepseek-v4.1-flash-4x-cmp170hx
+
+Measured 2026-12-12 with sonde-llm 0.1.0 in qualify mode.
+
+### Headline
+
+| Headline | Value |
+| --- | ---: |
+| 1 agent · fresh prompts | 196.3 tok/s |
+| 1 agent · cached code | 306.7 tok/s |
+| 1 agent · first token | 771 ms |
+| 16 agents · fresh prompts, summed | 662.8 tok/s |
+| 16 agents · fresh prompts, each | 42.7 tok/s |
+| 16 agents · first token | 1.27 s |
+| Cold prefill · 4K | 4,057.5 tok/s |
+| Append prefill · 8K | 3,661.4 tok/s |
+| Append prefill · 16K | 4,383.9 tok/s |
+| Append prefill · 32K | 4,914.8 tok/s |
+| Append prefill · 64K | 5,048.6 tok/s |
+| Append prefill · 128K | 4,283.9 tok/s |
+| Append prefill · 256K | 4,531.2 tok/s |
+| Append prefill · 501K | 3,720.3 tok/s |
+
+One-agent rates are per-stream decode p50 at one stream; the summed rate is the decode aggregate of the floor cell with the most streams, and each is its per-stream p50. First token is TTFT p50. These are the numbers of card-data.json, rounded the same way.
+
+### Numbers
+
+| Cell | Depth | Requests | Errors | Prompt tokens p50 | Long prompt tokens | Cached tokens p50 | Max tokens | Generated p50 | Early stops | Decode p50 (tok/s) | Decode p10 (tok/s) | Decode aggregate (tok/s) | Burst, end to end (tok/s) | TTFT p50 (s) | TTFT p99 (s) | Step p50 (ms) | Tokens per step | Prefill (tok/s) | Peak KV (%) | Preemptions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Floor · 1 stream | — | 12 | 0 | 2,114 | — | — | 1,024 | 1,024 | 0 | 196.3 | 147.3 | 198.4 | 172.7 | 0.77 | 0.91 | 14.1 | 2.83 | — | 1.0 | 0 |
+| Floor · 4 streams | — | 40 | 0 | 2,108 | — | — | 1,024 | 1,024 | 0 | 96.3 | 78.2 | 405.8 | 357.4 | 0.81 | 2.33 | 22.3 | 2.79 | — | 2.1 | 0 |
+| Floor · 8 streams | — | 40 | 0 | 2,109 | — | — | 1,024 | 1,024 | 0 | 64.9 | 51.5 | 530.2 | 462.6 | 0.82 | 4.46 | 27.9 | 2.44 | — | 2.7 | 0 |
+| Floor · 16 streams | — | 40 | 0 | 2,110 | — | — | 1,024 | 1,024 | 0 | 42.7 | 34.8 | 662.8 | 579.4 | 1.27 | 7.79 | 40.4 | 2.27 | — | 3.9 | 0 |
+| Floor + long context · 16 streams | — | 42 | 0 | 2,108 | 267,561 | — | 1,024 | 1,024 | 0 | 16.0 | 12.7 | 248.1 | 235.7 | 1.08 | 6.76 | 131.7 | 2.30 | — | 11.0 | 0 |
+| Ceiling · 1 stream | — | 1 | 0 | 63,192 | — | — | 2,048 | 2,048 | 0 | 306.7 | 306.7 | 306.7 | 281.3 | 0.60 | 0.60 | 14.6 | 4.47 | — | 1.8 | 0 |
+| Ceiling · 16 streams | — | 16 | 0 | 62,640 | — | — | 2,048 | 2,048 | 0 | 70.3 | 68.5 | 1,142.5 | 1,053.3 | 1.80 | 3.13 | 36.7 | 2.71 | — | 29.1 | 0 |
+| Cold prefill · 4K | 4K | 1 | 0 | 4,134 | — | — | 256 | 256 | 0 | 185.1 | — | — | — | 1.02 | 1.02 | 14.3 | 2.64 | 4,057.5 | 1.9 | 0 |
+| Append prefill · 8K | 8K | 1 | 0 | 8,210 | — | 4,096 | 256 | 256 | 0 | 155.5 | — | — | — | 1.12 | 1.12 | 14.0 | 2.19 | 3,661.4 | 2.0 | 0 |
+| Append prefill · 16K | 16K | 1 | 0 | 16,417 | — | 8,192 | 256 | 256 | 0 | 158.3 | — | — | — | 1.88 | 1.88 | 14.1 | 2.23 | 4,383.9 | 2.3 | 0 |
+| Append prefill · 32K | 32K | 1 | 0 | 32,919 | — | 16,384 | 256 | 256 | 0 | 157.0 | — | — | — | 3.36 | 3.36 | 14.2 | 2.23 | 4,914.8 | 2.7 | 0 |
+| Append prefill · 64K | 64K | 1 | 0 | 65,781 | — | 32,896 | 256 | 256 | 0 | 169.2 | — | — | — | 6.51 | 6.51 | 14.1 | 2.37 | 5,048.6 | 3.6 | 0 |
+| Append prefill · 128K | 128K | 1 | 0 | 131,772 | — | 65,664 | 256 | 256 | 0 | 170.6 | — | — | — | 15.4 | 15.4 | 14.3 | 2.44 | 4,283.9 | 5.4 | 0 |
+| Append prefill · 256K | 256K | 1 | 0 | 263,459 | — | 131,712 | 256 | 256 | 0 | 167.6 | — | — | — | 29.1 | 29.1 | 14.7 | 2.46 | 4,531.2 | 8.9 | 0 |
+| Append prefill · 501K | 501K | 1 | 0 | 515,130 | — | 263,424 | 256 | 256 | 0 | 185.5 | — | — | — | 67.7 | 67.7 | 14.9 | 2.72 | 3,720.3 | 15.7 | 0 |
+
+Decode p50 and p10 are per-stream rates: the tokens after the first over the time from a request's first to its last output frame. Decode aggregate sums the rates of the streams decoding together, averaged over the time as many streams as the cell runs decoded at once. Burst is every generated token over the cell's wall time, prefill and queueing included: an end-to-end figure, not a decode rate. TTFT is the time to the first output frame. Early stops are answers that ended before max tokens.
+
+Peak KV is the highest KV-cache usage the server's metrics reported while the cell ran; preemptions is the growth of its preemption counter from just before the cell to just after it. A cell that preempted recomputed the evicted requests inside its own time, so its rates read lower at the same step time.
+
+### Gates
+
+- gate: **PASS** (87 pass, 0 fail, 0 warn, 0 skip)
+
+Every gate row passed.
+
+### Determinism
+
+The same greedy request gave **different** output on repeat in this run (compared by token IDs, digest `token_ids:sha256:87b83a31803b6aa740f90b65bd15893061d48420204e8259d7a1bf107e1f15ba`). No reference digest was given. The profile declares greedy determinism advisory on this engine: Greedy decode on this server does not repeat, even one request alone on the idle server: on 2026-12-05 three identical temperature-0 requests split at characters 119-704 on near-tie words. The source is not located (DSpark adaptive verify, prefix-cache hit against cold prefill, or the A4NX/MXFP4 hybrid kernels); its investigation is deferred..
+
+### Provenance
+
+- Tool: sonde-llm 0.1.0
+- Created: `2026-12-12T16:59:14Z`
+- Model: deepseek-v4.1-flash-1017
+- Max context: 524,288 tokens
+- Image: `deepseek-v4.1-flash-4x-cmp170hx:thin-4dd8318ce0e3`
+- Digest: `deepseek-v4.1-flash-4x-cmp170hx@sha256:1a0b1baa3a08605f2ac8434044662ca2b5fac8e1e28047f91e928463db2b8159`
+- Hardware: NVIDIA CMP 170HX (65,536 MiB, 225 W) · 3 × NVIDIA CMP 170HX (81,920 MiB, 225 W) · 4x NVIDIA CMP 170HX (3x 80 GiB + 1x 64 GiB HBM2e), PCIe Gen3 x16, 225 W cap per card · AMD EPYC 7371 (16 cores), 64 GB DDR4-2667, Engram tables on NVMe RAID0 · Daily configuration: optional rank-1 LoRA mounted, requests on the base model name
+- Vision ingestion (16 × 1280×800): cold 5.50 s TTFT (344 ms/img), warm 0.33 s TTFT (21 ms/img, 10,496 cached tokens)

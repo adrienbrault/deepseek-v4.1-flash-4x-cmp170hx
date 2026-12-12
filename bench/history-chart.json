@@ -85,6 +85,12 @@
       "label": "FITQ 3.0",
       "sha256": "sha256:d96ad3ad0fb72103ab44400ef141ead7c235c57c644b60ca760983589a7a17df",
       "kl_nats": 0.0321
+    },
+    {
+      "source": "2026-12-12-fitq-wave9/qualify.json",
+      "label": "FITQ r2",
+      "sha256": "sha256:ebe11c94ae5ad32c8576f65baedbe89cd47caea388144b255c3f86d40315d73c",
+      "kl_nats": 0.0321
     }
   ]
 }

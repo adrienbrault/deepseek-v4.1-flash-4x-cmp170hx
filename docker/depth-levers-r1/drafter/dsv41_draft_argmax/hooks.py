@@ -33,7 +33,7 @@ import sys
 TARGET = 'vllm.v1.worker.gpu.spec_decode.dspark.speculator'
 ROW_MASK = 'vllm.utils.dsv41_row_mask'
 # The exact sources whose dense greedy branch shard.sample_sequential mirrors.
-PINS = {'vllm.v1.worker.gpu.spec_decode.dspark.speculator': 'e066245d0d4bce3d19a5e58b90ffa9dc79d1b3baf389fe1a5ec4d53905cf8abc',
+PINS = {'vllm.v1.worker.gpu.spec_decode.dspark.speculator': 'bb7e7e49117ec363e2dc067d148dc4101fd5d01dd58973ee92fcb16fdf0cd62a',
  'vllm.utils.dsv41_row_mask': 'af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3'}
 SWITCH = 'DSV41_DRAFT_SHARD_ARGMAX'
 MIN_REQS_ENV = 'DSV41_DRAFT_SHARD_ARGMAX_MIN_REQS'

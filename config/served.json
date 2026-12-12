@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": null,
+  "promoted_utc": "2026-12-12T17:24:00Z",
   "served_as_of": "2026-12-12",
-  "image": "sha256:31ea47c7ddc6d9993dfa39e006cc31de1dcbdbd3c57fb2649c7de6fe52b0e0d9",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:1a0b1baa3a08605f2ac8434044662ca2b5fac8e1e28047f91e928463db2b8159",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 3441372,
+    "tokens": 3475503,
     "host_ram_offload": {
       "backend": "native",
       "size_gib": 8,
@@ -203,7 +203,12 @@
     "VLLM_DSV41_DENSE_MXFP8": "1",
     "VLLM_DSV41_DENSE_MXFP8_SPLIT": "1",
     "DSV41_COMPACT_READER_TOPK": "1",
-    "VLLM_DSV41_DENSE_MXFP8_DRAFTER": "1"
+    "VLLM_DSV41_DENSE_MXFP8_DRAFTER": "1",
+    "A4NX_DISPATCH_TABLE": "/etc/dsv41-fitq-dispatch.json",
+    "VLLM_DSV41_INDEXER_PACKED_AG": "1",
+    "VLLM_DSV41_DRAFT_CAP_TO_POLICY": "1",
+    "DSV41_RING_DMA_FIX_SWITCH": "/run/dsv41-avcal/ring-dma-fix",
+    "DSV41_RING_DMA_FIX": "8:drafter"
   },
   "command": [
     "/model-view",
@@ -345,9 +350,9 @@
       "sha256": "af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/cudagraph_utils.py": {
-      "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/worker/gpu/cudagraph_utils.py",
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/ringdma/cudagraph_utils.py",
       "mode": "ro",
-      "sha256": "a35aaa7f20e5a61d64f0d1c51658ea4c15ebcbaab3e35b03cf36a67b427d5093"
+      "sha256": "21f4ba5f2a0e84a1070f622265804d8bffb5007139540fdfe712200b2b8a10a8"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/models/deepseek_v41/nvidia/model.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/piecewise/vllm/models/deepseek_v41/nvidia/model.py",
@@ -385,11 +390,11 @@
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_draft_argmax/hooks.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/dsv41_draft_argmax/hooks.py",
-      "sha256": "4f6e4a1dc08bbe60196f55eb1a55e403e326bcb50eee6bfc57b2bd41feb3bac3"
+      "sha256": "97f1f648859bd1e8d2635090da9fd79806ade952224393876e2f42a1eea568a8"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_rowstats/hooks.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/dsv41_rowstats/hooks.py",
-      "sha256": "79a01140c5e50181008a5152b0d4e5b7b6dd3a6539a9833bb7e7a57ee60a00c5"
+      "sha256": "ba7b696ad033811456dbbdaf05c716fc296dfce7a8fefeae4c990f8d83bc2af4"
     },
     "/dsv41-sparse-sku/p2-sm108.json": {
       "source": "${RECIPE_ROOT}/config/p2-sm108.json",
@@ -474,7 +479,7 @@
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/worker/gpu/spec_decode/dflash/speculator.py",
       "mode": "ro",
-      "sha256": "964c64cc8299138450051eb69c82817009280ed44b1b072abc9e2b484eb3f624"
+      "sha256": "6f06bbcfd0b12d183d3f45cfac2a97414da36ddc793e2629af1a4848f32dec88"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/attention/backends/mla/ctx_workspace.py": {
       "source": "${RECIPE_ROOT}/docker/front-tail/c16/vllm/v1/attention/backends/mla/ctx_workspace.py",
@@ -492,7 +497,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/sparse_attn_indexer.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/compact/sparse_attn_indexer.py",
-      "sha256": "5a5684a3d2ed0fb1d42fc0242b897af8f33e1e533766a3c71485a30377ce7ece"
+      "sha256": "f6dd488c0877c2805be132436561b61cc2df65a645cf62bb80fdc9d2a3408f4c"
     },
     "/etc/dsv41-av-depth.json": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/avdepth/av-depth-table.json",
@@ -524,7 +529,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/drafter/vllm/v1/worker/gpu/spec_decode/dspark/speculator.py",
-      "sha256": "e066245d0d4bce3d19a5e58b90ffa9dc79d1b3baf389fe1a5ec4d53905cf8abc"
+      "sha256": "bb7e7e49117ec363e2dc067d148dc4101fd5d01dd58973ee92fcb16fdf0cd62a"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_block_split.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/bsi/dsv41_block_split.py",
@@ -536,7 +541,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_dense_mxfp8_r3.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/dense/dsv41_dense_mxfp8_r3.py",
-      "sha256": "3a900411f2c7dafa58644c4aa7cc62e427f29842f296a04c9e7c7b56eba6bf80"
+      "sha256": "61bcc287232dddacd6a457fb3c37de79c556cb3486d96c0902a045a676c81406"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_compact_topk.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/compact/dsv41_compact_topk.py",
@@ -580,23 +585,35 @@
     },
     "/opt/a4nx-tp4/a4nx_tp4_hook.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/a4nx_tp4_hook.py",
-      "sha256": "f7aeb9dd0795f4c01c4dd1c1c9f19bde98cbc4cf709a1e3f025f2e760b3155ad"
+      "sha256": "5ec7e4c494e39dbaef0523d29313438a25f3991ede3b19d691066c019309e3ea"
     },
     "/opt/a4nx-tp4/lib/_a4nx_tp4_i384_C.so": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i384_C.so",
-      "sha256": "ecced30b227abbff812fcb9585a83c691a096712e22d30841ea84e1ddcf31016"
+      "sha256": "2babd0bbf775a5d2bfd77e6a92eaaaf94e42460277e57486dc275754bd1528d4"
     },
     "/opt/a4nx-tp4/lib/_a4nx_tp4_i512_C.so": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i512_C.so",
-      "sha256": "42b75343b77b2f08e3c9d67591b12274c6a87b93696007d86dd8834a55574d9c"
+      "sha256": "8e544c9a5263b072cb8b92f250871474f08cb32aacc5c0ccb61fb92bbfc37c4f"
     },
     "/opt/a4nx-tp4/lib/_a4nx_tp4_i640_C.so": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i640_C.so",
-      "sha256": "274a0fe2303927287390dd551899ae21156bb6488fde9bfc0250a70fda8e154a"
+      "sha256": "16de9d8018addcb8b91bed443223e0e49c3c677bbce2af7b869a23be5e60f1e9"
     },
     "/usr/local/lib/python3.12/dist-packages/vllm_exl3/exl3.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/exl3.py",
       "sha256": "acab5b60a38d7db6327017d7ee49c19444384d06dcb89770ab90f2d3e4262e50"
+    },
+    "/etc/dsv41-fitq-dispatch.json": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/dispatch_table.json",
+      "sha256": "cb6ae1ed72efc9ed4541405c06fec96acece69841419cb0c3c298f6d8dbe63b6"
+    },
+    "/usr/local/lib/python3.12/dist-packages/dsv41_indexer_packed_ag.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/compact/dsv41_indexer_packed_ag.py",
+      "sha256": "687a57acf804e272be663f1fcb0eb9ee2c7eacaed94ae9a6f97bf7027529a4a0"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/ring_dma_fix.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/ringdma/ring_dma_fix.py",
+      "sha256": "c55320fe434456df7c2af2a36503a15d1a0908c16cf387f060403a1aea122cdc"
     }
   },
   "docker_options": [

@@ -45,7 +45,7 @@ DECISION = 'dsv41_depth.decision'
 POLICY = 'dsv41_depth.policy'
 # The exact sources the equivalence argument in lean.py reads (moe-gap-r2 stage-r18 overlay).
 PINS = {'vllm.utils.dsv41_row_mask': 'af019c3959abb91bb67dfee531c014eadd9052cd1aef2552d6c0f0c18865d0c3',
- 'vllm.v1.worker.gpu.spec_decode.dspark.speculator': 'e066245d0d4bce3d19a5e58b90ffa9dc79d1b3baf389fe1a5ec4d53905cf8abc',
+ 'vllm.v1.worker.gpu.spec_decode.dspark.speculator': 'bb7e7e49117ec363e2dc067d148dc4101fd5d01dd58973ee92fcb16fdf0cd62a',
  'dsv41_depth.decision': 'fc4c8c4fa261123b15741373c35632ca6e7a00f9065dded35137fe4a7f6cfa72',
  'dsv41_depth.policy': 'decdf7bc2a059823571503a8b6edf358dd19c14db5d01174c8bf2e73760fe4e3'}
 WRAPPED = ('configure_drafter', 'record_top1', 'publish', 'begin_target')

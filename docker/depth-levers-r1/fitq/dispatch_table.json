@@ -1,0 +1,527 @@
+{
+  "schema": "fitq-tp4-dispatch-table/1",
+  "timestamp_utc": "2026-12-12T14:36:03Z",
+  "gpu": "NVIDIA CMP 170HX",
+  "sm_count": 108,
+  "all_exact_ok": true,
+  "decode": {
+    "384": {
+      "1": "t1d4c4",
+      "2": "t1c4",
+      "4": "t1c4",
+      "6": "t1c4",
+      "8": "t3c4",
+      "12": "t1c4",
+      "16": "t1c6",
+      "20": "t3c4",
+      "24": "t1c6",
+      "30": "t1c6",
+      "32": "t1c6",
+      "48": "t1c6",
+      "64": "t1c6"
+    },
+    "512": {
+      "1": "base",
+      "2": "base",
+      "4": "base",
+      "6": "base",
+      "8": "base",
+      "12": "t2c4",
+      "16": "base",
+      "20": "t2c4",
+      "24": "t2c4",
+      "30": "t2c4",
+      "32": "t4c4",
+      "48": "t4c4",
+      "64": "t2c6"
+    },
+    "640": {
+      "1": "base",
+      "2": "base",
+      "4": "base",
+      "6": "base",
+      "8": "base",
+      "12": "base",
+      "16": "base",
+      "20": "t1d4c4",
+      "24": "t1d4c4",
+      "30": "t1d4c4",
+      "32": "t1d4c4",
+      "48": "base",
+      "64": "base"
+    }
+  },
+  "prefill": {
+    "384": {
+      "128": "base",
+      "256": "t1c4",
+      "512": "t1c4",
+      "1024": "t1c4",
+      "2048": "t1c4"
+    },
+    "512": {
+      "128": "t2c4",
+      "256": "t2c4",
+      "512": "t2c4",
+      "1024": "t2c4",
+      "2048": "t2c4"
+    },
+    "640": {
+      "128": "base",
+      "256": "t1c4",
+      "512": "t1c4",
+      "1024": "t1c4",
+      "2048": "base"
+    }
+  },
+  "summary": {
+    "decode": {
+      "384": {
+        "1": {
+          "best_variant": "t1d4c4",
+          "best_us": 63.49,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 77.82,
+          "r2_same_variant_us": 67.07,
+          "speedup_vs_r1_pct": 18.41
+        },
+        "2": {
+          "best_variant": "t1c4",
+          "best_us": 72.7,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 83.97,
+          "r2_same_variant_us": 72.7,
+          "speedup_vs_r1_pct": 13.42
+        },
+        "4": {
+          "best_variant": "t1c4",
+          "best_us": 84.99,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 107.52,
+          "r2_same_variant_us": 84.99,
+          "speedup_vs_r1_pct": 20.95
+        },
+        "6": {
+          "best_variant": "t1c4",
+          "best_us": 96.26,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 118.78,
+          "r2_same_variant_us": 96.26,
+          "speedup_vs_r1_pct": 18.96
+        },
+        "8": {
+          "best_variant": "t3c4",
+          "best_us": 105.47,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 149.5,
+          "r2_same_variant_us": 108.54,
+          "speedup_vs_r1_pct": 29.45
+        },
+        "12": {
+          "best_variant": "t1c4",
+          "best_us": 134.14,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 186.37,
+          "r2_same_variant_us": 134.14,
+          "speedup_vs_r1_pct": 28.02
+        },
+        "16": {
+          "best_variant": "t1c6",
+          "best_us": 156.67,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 220.16,
+          "r2_same_variant_us": 158.21,
+          "speedup_vs_r1_pct": 28.84
+        },
+        "20": {
+          "best_variant": "t3c4",
+          "best_us": 172.03,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 253.95,
+          "r2_same_variant_us": 179.2,
+          "speedup_vs_r1_pct": 32.26
+        },
+        "24": {
+          "best_variant": "t1c6",
+          "best_us": 201.73,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 287.74,
+          "r2_same_variant_us": 203.78,
+          "speedup_vs_r1_pct": 29.89
+        },
+        "30": {
+          "best_variant": "t1c6",
+          "best_us": 238.59,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 330.75,
+          "r2_same_variant_us": 245.25,
+          "speedup_vs_r1_pct": 27.86
+        },
+        "32": {
+          "best_variant": "t1c6",
+          "best_us": 257.02,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 360.45,
+          "r2_same_variant_us": 270.34,
+          "speedup_vs_r1_pct": 28.69
+        },
+        "48": {
+          "best_variant": "t1c6",
+          "best_us": 322.56,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 458.75,
+          "r2_same_variant_us": 338.94,
+          "speedup_vs_r1_pct": 29.69
+        },
+        "64": {
+          "best_variant": "t1c6",
+          "best_us": 372.22,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 534.53,
+          "r2_same_variant_us": 416.77,
+          "speedup_vs_r1_pct": 30.36
+        }
+      },
+      "512": {
+        "1": {
+          "best_variant": "base",
+          "best_us": 61.44,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 71.68,
+          "r2_same_variant_us": 86.02,
+          "speedup_vs_r1_pct": 14.29
+        },
+        "2": {
+          "best_variant": "base",
+          "best_us": 69.63,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 76.8,
+          "r2_same_variant_us": 90.11,
+          "speedup_vs_r1_pct": 9.34
+        },
+        "4": {
+          "best_variant": "base",
+          "best_us": 89.09,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 91.14,
+          "r2_same_variant_us": 94.72,
+          "speedup_vs_r1_pct": 2.25
+        },
+        "6": {
+          "best_variant": "base",
+          "best_us": 108.54,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 118.78,
+          "r2_same_variant_us": 123.9,
+          "speedup_vs_r1_pct": 8.62
+        },
+        "8": {
+          "best_variant": "base",
+          "best_us": 126.98,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 131.07,
+          "r2_same_variant_us": 126.98,
+          "speedup_vs_r1_pct": 3.12
+        },
+        "12": {
+          "best_variant": "t2c4",
+          "best_us": 159.74,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 173.06,
+          "r2_same_variant_us": 159.74,
+          "speedup_vs_r1_pct": 7.7
+        },
+        "16": {
+          "best_variant": "base",
+          "best_us": 188.42,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 205.82,
+          "r2_same_variant_us": 193.54,
+          "speedup_vs_r1_pct": 8.45
+        },
+        "20": {
+          "best_variant": "t2c4",
+          "best_us": 211.97,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 225.28,
+          "r2_same_variant_us": 211.97,
+          "speedup_vs_r1_pct": 5.91
+        },
+        "24": {
+          "best_variant": "t2c4",
+          "best_us": 248.83,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 273.41,
+          "r2_same_variant_us": 248.83,
+          "speedup_vs_r1_pct": 8.99
+        },
+        "30": {
+          "best_variant": "t2c4",
+          "best_us": 289.79,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 317.44,
+          "r2_same_variant_us": 289.79,
+          "speedup_vs_r1_pct": 8.71
+        },
+        "32": {
+          "best_variant": "t4c4",
+          "best_us": 301.06,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 328.7,
+          "r2_same_variant_us": 303.62,
+          "speedup_vs_r1_pct": 8.41
+        },
+        "48": {
+          "best_variant": "t4c4",
+          "best_us": 384.0,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 419.84,
+          "r2_same_variant_us": 386.05,
+          "speedup_vs_r1_pct": 8.54
+        },
+        "64": {
+          "best_variant": "t2c6",
+          "best_us": 465.92,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 494.59,
+          "r2_same_variant_us": 506.88,
+          "speedup_vs_r1_pct": 5.8
+        }
+      },
+      "640": {
+        "1": {
+          "best_variant": "base",
+          "best_us": 63.49,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 66.56,
+          "r2_same_variant_us": 83.97,
+          "speedup_vs_r1_pct": 4.61
+        },
+        "2": {
+          "best_variant": "base",
+          "best_us": 77.82,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 87.04,
+          "r2_same_variant_us": 108.54,
+          "speedup_vs_r1_pct": 10.59
+        },
+        "4": {
+          "best_variant": "base",
+          "best_us": 99.33,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 115.71,
+          "r2_same_variant_us": 121.86,
+          "speedup_vs_r1_pct": 14.16
+        },
+        "6": {
+          "best_variant": "base",
+          "best_us": 117.76,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 139.26,
+          "r2_same_variant_us": 146.43,
+          "speedup_vs_r1_pct": 15.44
+        },
+        "8": {
+          "best_variant": "base",
+          "best_us": 147.46,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 167.94,
+          "r2_same_variant_us": 165.89,
+          "speedup_vs_r1_pct": 12.19
+        },
+        "12": {
+          "best_variant": "base",
+          "best_us": 181.25,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 216.06,
+          "r2_same_variant_us": 197.63,
+          "speedup_vs_r1_pct": 16.11
+        },
+        "16": {
+          "best_variant": "base",
+          "best_us": 232.45,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 267.26,
+          "r2_same_variant_us": 239.62,
+          "speedup_vs_r1_pct": 13.02
+        },
+        "20": {
+          "best_variant": "t1d4c4",
+          "best_us": 265.22,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 304.13,
+          "r2_same_variant_us": 266.24,
+          "speedup_vs_r1_pct": 12.79
+        },
+        "24": {
+          "best_variant": "t1d4c4",
+          "best_us": 299.01,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 358.91,
+          "r2_same_variant_us": 317.44,
+          "speedup_vs_r1_pct": 16.69
+        },
+        "30": {
+          "best_variant": "t1d4c4",
+          "best_us": 357.38,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 419.84,
+          "r2_same_variant_us": 390.14,
+          "speedup_vs_r1_pct": 14.88
+        },
+        "32": {
+          "best_variant": "t1d4c4",
+          "best_us": 404.48,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 429.06,
+          "r2_same_variant_us": 417.79,
+          "speedup_vs_r1_pct": 5.73
+        },
+        "48": {
+          "best_variant": "base",
+          "best_us": 531.46,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 567.3,
+          "r2_same_variant_us": 533.5,
+          "speedup_vs_r1_pct": 6.32
+        },
+        "64": {
+          "best_variant": "base",
+          "best_us": 596.99,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 697.86,
+          "r2_same_variant_us": 623.62,
+          "speedup_vs_r1_pct": 14.45
+        }
+      }
+    },
+    "prefill": {
+      "384": {
+        "128": {
+          "best_variant": "base",
+          "best_us": 632.83,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 731.14,
+          "r2_same_variant_us": 664.58,
+          "speedup_vs_r1_pct": 13.45
+        },
+        "256": {
+          "best_variant": "t1c4",
+          "best_us": 726.02,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 885.76,
+          "r2_same_variant_us": 726.02,
+          "speedup_vs_r1_pct": 18.03
+        },
+        "512": {
+          "best_variant": "t1c4",
+          "best_us": 808.96,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 829.44,
+          "r2_same_variant_us": 808.96,
+          "speedup_vs_r1_pct": 2.47
+        },
+        "1024": {
+          "best_variant": "t1c4",
+          "best_us": 1062.91,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 1071.1,
+          "r2_same_variant_us": 1062.91,
+          "speedup_vs_r1_pct": 0.76
+        },
+        "2048": {
+          "best_variant": "t1c4",
+          "best_us": 1588.22,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 1711.1,
+          "r2_same_variant_us": 1588.22,
+          "speedup_vs_r1_pct": 7.18
+        }
+      },
+      "512": {
+        "128": {
+          "best_variant": "t2c4",
+          "best_us": 773.12,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 792.58,
+          "r2_same_variant_us": 773.12,
+          "speedup_vs_r1_pct": 2.46
+        },
+        "256": {
+          "best_variant": "t2c4",
+          "best_us": 850.94,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 822.27,
+          "r2_same_variant_us": 850.94,
+          "speedup_vs_r1_pct": -3.49
+        },
+        "512": {
+          "best_variant": "t2c4",
+          "best_us": 908.29,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 947.2,
+          "r2_same_variant_us": 908.29,
+          "speedup_vs_r1_pct": 4.11
+        },
+        "1024": {
+          "best_variant": "t2c4",
+          "best_us": 1201.15,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 1159.17,
+          "r2_same_variant_us": 1201.15,
+          "speedup_vs_r1_pct": -3.62
+        },
+        "2048": {
+          "best_variant": "t2c4",
+          "best_us": 1760.26,
+          "r1_baseline_variant": "t2c4",
+          "r1_baseline_us": 1745.92,
+          "r2_same_variant_us": 1760.26,
+          "speedup_vs_r1_pct": -0.82
+        }
+      },
+      "640": {
+        "128": {
+          "best_variant": "base",
+          "best_us": 962.56,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 989.18,
+          "r2_same_variant_us": 1027.07,
+          "speedup_vs_r1_pct": 2.69
+        },
+        "256": {
+          "best_variant": "t1c4",
+          "best_us": 1114.11,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 1070.08,
+          "r2_same_variant_us": 1114.11,
+          "speedup_vs_r1_pct": -4.11
+        },
+        "512": {
+          "best_variant": "t1c4",
+          "best_us": 1141.76,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 1184.77,
+          "r2_same_variant_us": 1141.76,
+          "speedup_vs_r1_pct": 3.63
+        },
+        "1024": {
+          "best_variant": "t1c4",
+          "best_us": 1436.67,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 1464.32,
+          "r2_same_variant_us": 1436.67,
+          "speedup_vs_r1_pct": 1.89
+        },
+        "2048": {
+          "best_variant": "base",
+          "best_us": 2088.96,
+          "r1_baseline_variant": "t1c4",
+          "r1_baseline_us": 2068.48,
+          "r2_same_variant_us": 2280.45,
+          "speedup_vs_r1_pct": -0.99
+        }
+      }
+    }
+  }
+}
