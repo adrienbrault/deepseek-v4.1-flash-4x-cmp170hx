@@ -203,8 +203,7 @@
     "VLLM_DSV41_DENSE_MXFP8": "1",
     "VLLM_DSV41_DENSE_MXFP8_SPLIT": "1",
     "DSV41_COMPACT_READER_TOPK": "1",
-    "VLLM_DSV41_DENSE_MXFP8_DRAFTER": "1",
-    "VLLM_DSV41_MLA_BMM": "1"
+    "VLLM_DSV41_DENSE_MXFP8_DRAFTER": "1"
   },
   "command": [
     "/model-view",
@@ -555,9 +554,13 @@
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/topk/_dsv41_topk_u64.so",
       "sha256": "c466cce5f59370b2c916fc2dcb89faaa16f7f078c8eb170bbd460416460b5a2e"
     },
+    "/usr/local/lib/python3.12/dist-packages/_dsv41_mxfp4_v2_r1.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r1.so",
+      "sha256": "9efa1cfd2161abe80386d787be1de9e3549aec51758084202919d156fa64b140"
+    },
     "/usr/local/lib/python3.12/dist-packages/dsv41_mxfp4_v2_runtime.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2_runtime.py",
-      "sha256": "20d18154e47b13a54df605558c86d5dade71688ca0d32dd6101983aa4f0b5df2"
+      "sha256": "60fb1dc9d0d45ec1132630b78c1d8ca47374814ffc1c69119eeb27be6973970c"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_mxfp4_contract.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_contract.py",
@@ -574,22 +577,6 @@
     "/usr/local/lib/python3.12/dist-packages/vllm_exl3/deepseek_v41.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/deepseek_v41.py",
       "sha256": "172094e1b7c9b90d21180441e3bd668f08faab5d933a4d89a586089262e86f6f"
-    },
-    "/usr/local/lib/python3.12/dist-packages/_dsv41_mxfp4_v2_r2.so": {
-      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r2.so",
-      "sha256": "82582e44a5de0083621e292ef49a965fb3310bfbe29925d63ccf41bb36b3a672"
-    },
-    "/usr/local/lib/python3.12/dist-packages/dsv41_mla_bmm.py": {
-      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mlabmm/dsv41_mla_bmm.py",
-      "sha256": "fab91a50e8efefdb0ac929eef692e46da1496a15f88c71e80dec16e1bc7655b3"
-    },
-    "/usr/local/lib/python3.12/dist-packages/_dsv41_mla_bmm.so": {
-      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mlabmm/_dsv41_mla_bmm.so",
-      "sha256": "8dc332f8049edba26ae6548d999014464ab6048af83cafe3efa07bcd65a085ce"
-    },
-    "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/attention/mla_attention.py": {
-      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mlabmm/mla_attention.py",
-      "sha256": "1dce1edf7d31c1e0aea7f0ff318010aa9540f2e44f59fd5ebb6d1b9ce196ebc1"
     }
   },
   "docker_options": [
