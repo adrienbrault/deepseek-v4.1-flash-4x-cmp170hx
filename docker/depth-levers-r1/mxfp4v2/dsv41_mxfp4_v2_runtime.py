@@ -1,4 +1,4 @@
-"""Decode on the loaded native Marlin banks inside the modular MoE kernel (r2)."""
+"""Decode on the loaded native Marlin banks inside the modular MoE kernel."""
 
 from functools import lru_cache, wraps
 import os
@@ -10,69 +10,38 @@ BLOCK, DQ, LIMIT = 8, 3, 10.0
 
 @lru_cache(maxsize=1)
 def load_ops(torch):
-    torch.ops.load_library(str(Path(__file__).with_name("_dsv41_mxfp4_v2_r2.so")))
+    torch.ops.load_library(str(Path(__file__).with_name("_dsv41_mxfp4_v2_r1.so")))
     ops = torch.ops._dsv4_moe2
     if ops.abi() != 1:
         raise RuntimeError("unexpected _dsv4_moe2 ABI")
     return ops
 
 
-def select_w13_cfg(rows, width):
-    """Measured-optimal (cfg13, ks13) dispatch for CMP 170HX (108 SM).
-
-    Keeps r1 dynks3 (cfg13=11, KS=5) wherever it beats r2, and switches to r2
-    PAIRED_GU KS=1 only on shapes where 24-layer CUDA-graph microbench won:
-      - width=640: M in [16..17, 19..28] -> cfg13=13 (ks1_cr4: +778us@16, +191us@24)
-                   M >= 29               -> cfg13=14 (ks1_cr2: +177us@30, +564us@32)
-      - width=384: M in [29..30]         -> cfg13=13 (ks1_cr4: +677us@30)
-    """
-    if rows == 1:
-        return 4, 4
-    if width >= 576:
-        if rows in (16, 17) or (19 <= rows <= 28):
-            return 13, 1
-        if rows >= 29:
-            return 14, 1
-        return 11, 5
-    if 29 <= rows <= 30:
-        return 13, 1
-    return 11, 5
-
-
-def select_w2_cfg(rows):
-    if rows in (4, 6, 7, 8):
-        return 11
-    if rows in (5, 10, 24) or rows > 32:
-        return 12
-    return 13
-
-
-def decode(torch, ops, x, ids, weights, w13, w2, s13, s2, workspace, output, width,
-           cfg13_override=None):
+def decode(torch, ops, x, ids, weights, w13, w2, s13, s2, workspace, output, width):
     rows = x.shape[0]
     slots = rows * TOPK
-    cfg13, ks13 = select_w13_cfg(rows, width) if cfg13_override is None else cfg13_override
-    cfg2 = select_w2_cfg(rows)
+    cfg13, ks13 = (4, 4) if rows == 1 else (11, 5)
+    if rows in (4, 6, 7, 8):
+        cfg2 = 11
+    elif rows in (5, 10, 24) or rows > 32:
+        cfg2 = 12
+    else:
+        cfg2 = 13
     fuse_sum = rows <= 32
 
-    # Transient per-call buffers on the current stream (zero retained VRAM).
-    # ops.align_zero zeroes ctr and sync inside the align CTA (0 cudaMemsetAsync).
+    # These buffers belong to this call on the current stream. Zeroing the
+    # counters is captured along with the launches when vLLM records a graph.
     integers = dict(device=x.device, dtype=torch.int32)
     routing = (torch.empty(slots * BLOCK, **integers), torch.empty(slots, **integers),
                torch.empty(1, **integers))
-    ctr = torch.empty(2, **integers)
-    if ks13 == 1:
-        sync_len = 128 if fuse_sum else 0
-        part = torch.empty(0, device=x.device, dtype=torch.float32)
-    else:
-        sync_len = 128 + slots * (width // 64)
-        part = torch.empty((ks13, slots, 2 * width), device=x.device, dtype=torch.float32)
-    sync = torch.empty(sync_len, **integers)
+    ctr = torch.zeros(2, **integers)
+    sync = torch.zeros(128 + slots * (width // 64), **integers)
+    part = torch.empty((ks13, slots, 2 * width), device=x.device, dtype=torch.float32)
     h = torch.empty((slots, width), device=x.device, dtype=x.dtype)
     # Like Marlin, use workspace2 for W2 rows. The final output can alias workspace13.
     w2_out = workspace.view(-1)[:slots * HIDDEN].view(slots, HIDDEN)
 
-    ops.align_zero(ids, EXPERTS, BLOCK, *routing, ctr, sync)
+    ops.align(ids, EXPERTS, BLOCK, *routing)
     args = (*routing, weights.view(-1), TOPK, slots)
     ops.gemm(x, w13, s13, *args, HIDDEN, 2 * width, True, cfg13, DQ,
              True, LIMIT, 0, ctr, sync, part, h)

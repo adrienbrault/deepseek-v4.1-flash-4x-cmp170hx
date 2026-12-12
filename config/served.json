@@ -577,6 +577,26 @@
     "/usr/local/lib/python3.12/dist-packages/vllm_exl3/deepseek_v41.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/deepseek_v41.py",
       "sha256": "172094e1b7c9b90d21180441e3bd668f08faab5d933a4d89a586089262e86f6f"
+    },
+    "/opt/a4nx-tp4/a4nx_tp4_hook.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/a4nx_tp4_hook.py",
+      "sha256": "f7aeb9dd0795f4c01c4dd1c1c9f19bde98cbc4cf709a1e3f025f2e760b3155ad"
+    },
+    "/opt/a4nx-tp4/lib/_a4nx_tp4_i384_C.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i384_C.so",
+      "sha256": "ecced30b227abbff812fcb9585a83c691a096712e22d30841ea84e1ddcf31016"
+    },
+    "/opt/a4nx-tp4/lib/_a4nx_tp4_i512_C.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i512_C.so",
+      "sha256": "42b75343b77b2f08e3c9d67591b12274c6a87b93696007d86dd8834a55574d9c"
+    },
+    "/opt/a4nx-tp4/lib/_a4nx_tp4_i640_C.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/_a4nx_tp4_i640_C.so",
+      "sha256": "274a0fe2303927287390dd551899ae21156bb6488fde9bfc0250a70fda8e154a"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm_exl3/exl3.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/fitq/exl3.py",
+      "sha256": "b0f57e4c568d03a9f75bfe41d1ff9631a2c1972d9edfd5ae5da909ce5b6977a9"
     }
   },
   "docker_options": [
