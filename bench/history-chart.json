@@ -1,5 +1,5 @@
 {
-  "title": "DeepSeek V4.1 Flash · 4 × CMP 170HX",
+  "title": "DeepSeek V4.1 Flash \u00b7 4 \u00d7 CMP 170HX",
   "ttft_concurrency": 8,
   "aggregate_concurrency": 8,
   "releases": [
@@ -7,56 +7,59 @@
       "source": "2026-11-16-current-r7f-headline/cached-code.legacy.json",
       "label": "r7f",
       "legacy": true,
-      "sha256": "sha256:edd6efdde2345bccab5e6aa8678eba8d3902b41b5312a1d379d494b6707b55ae",
-      "floor_method": "Cached code · 64K prefix + 8K append"
+      "sha256": "sha256:4b5947c4e4b1aa6d7961d6c4edff6c37a1ea9d98a4605cb264ca9c146250f4e8",
+      "floor_method": "Cached code \u00b7 64K prefix + 8K append",
+      "prefill_method": "Cold 8K/60K prefill (Gen2, 175 W)"
     },
     {
       "source": "2026-11-24-current-r18b-headline/cached-code.legacy.json",
       "label": "r18b",
       "legacy": true,
-      "sha256": "sha256:ccb80301db43478ea036362512e5643ca824a67f6fdb721344bdb5158a441b19"
+      "sha256": "sha256:ed7cbb5b17f157dc34887ef40f11578c5213f55e1841791ccd3df049853f6be3"
     },
     {
       "source": "2026-12-02-front-tail/cached-code.legacy.json",
       "label": "Front-tail",
       "legacy": true,
-      "sha256": "sha256:9636cddd20de87d45d0504fea7137520c141ffe91f8a8a6c595bf91cca32d8ed"
+      "sha256": "sha256:7d7b2b9049212c7a1016ec0aaedaab053127b502ce49bee4ffeffcc33596f0b6",
+      "prefill_method": "Cold 64K prefill (Gen3, 225 W; Front-tail est.)"
     },
     {
       "source": "2026-12-02-512k-api/cached-code.legacy.json",
       "label": "512K API",
       "legacy": true,
-      "sha256": "sha256:4e81fc08fb96eed33314dd4fa3b1465179cbc82bc8a8f0083dc6d6b1d01cfa8f"
+      "sha256": "sha256:e12f2effd6beb15d76732c0a2e4b1fcdc0a99f7063a25e8e86b366dc8b5cbd93"
     },
     {
       "source": "2026-12-02-long-decode/cached-code.legacy.json",
       "label": "Long graphs",
       "legacy": true,
-      "sha256": "sha256:ba7302899680db4066ff96a6480a8a1cde0120e4fe775968654b833faa2a4d9d"
+      "sha256": "sha256:d086c1f2133c0598ede31111f2e912e2e999159bbf447c426cf5387d1deaca6f"
     },
     {
       "source": "2026-12-02-public-image/cached-code.legacy.json",
       "label": "Public image",
       "legacy": true,
-      "sha256": "sha256:ebf0cacad943ff37af962f473dd174e35e249ea17b945f5ac36c8b9807152ed7"
+      "sha256": "sha256:07bdfb6b9afe3f49c08cd4e135fcb6d17045f9f4d18164be87b725fa126eb176"
     },
     {
       "source": "2026-12-05-dram-l2/cached-code.legacy.json",
       "label": "RAM tier",
       "legacy": true,
-      "sha256": "sha256:3729c565813b335d425144de75e287b289cace3ad31b906e22ade60fc0601fe5"
+      "sha256": "sha256:fe76bd012d33453edb80bdea8e75437a5f875e62b4f34e335325979a1369c826"
     },
     {
       "source": "2026-12-05-sixteen-sessions/cached-code.legacy.json",
       "label": "16 sessions",
       "legacy": true,
-      "sha256": "sha256:de9c4b9bd8f2dd2e0b9c4017a3b3723667eea8e21c2574309b19e35f3c424388"
+      "sha256": "sha256:c02ffa3f7d9dc5768327b0d356333f3fce52ac7092da6baf1d862e475fa14c8a"
     },
     {
       "source": "2026-12-07-qualify/qualify.json",
       "label": "Dec 7",
       "sha256": "sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f",
-      "floor_method": "Fresh writing and reasoning prompts"
+      "floor_method": "Fresh writing and reasoning prompts",
+      "prefill_method": "Cached append ramp (qualify)"
     },
     {
       "source": "2026-12-10-indexer-12/qualify.json",

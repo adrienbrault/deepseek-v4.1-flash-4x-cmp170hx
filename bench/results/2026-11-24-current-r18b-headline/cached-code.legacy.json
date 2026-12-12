@@ -8,17 +8,24 @@
     {
       "concurrency": 1,
       "decode_aggregate_tok_s": 260.6,
-      "ttft_s_p50": 2.59
+      "ttft_s_p50": 2.59,
+      "decode_tok_s_mean": 260.6
     },
     {
       "concurrency": 4,
       "decode_aggregate_tok_s": 398.7,
-      "ttft_s_p50": 7.92
+      "ttft_s_p50": 7.92,
+      "decode_tok_s_mean": 99.7
     },
     {
       "concurrency": 8,
       "decode_aggregate_tok_s": 456.3,
-      "ttft_s_p50": 14.0
+      "ttft_s_p50": 14.0,
+      "decode_tok_s_mean": 57.0,
+      "ttft_s_p99": 24.3
     }
-  ]
+  ],
+  "prefill_tok_s": 3738.2,
+  "kv_pool_tokens": 2483207,
+  "description": "Cached code 64K+8K (mean per-stream); cold 60K prefill from 2026-11-23 r18b curve (3,738.2 tok/s); c8 TTFT p99 (~24.3 s) estimated from r7f Gen2 p99/p50 ratio (1.735x)"
 }

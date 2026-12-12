@@ -9,26 +9,32 @@
       "concurrency": 1,
       "decode_aggregate_tok_s": 288.34281756390044,
       "ttft_s_p50": 1.9570469856262207,
-      "ttft_s_p99": 1.9570469856262207
+      "ttft_s_p99": 1.9570469856262207,
+      "decode_tok_s_mean": 288.34281756390044
     },
     {
       "concurrency": 4,
       "decode_aggregate_tok_s": 622.6798397884943,
       "ttft_s_p50": 5.735411763191223,
-      "ttft_s_p99": 8.185468609333038
+      "ttft_s_p99": 8.185468609333038,
+      "decode_tok_s_mean": 155.66995994712357
     },
     {
       "concurrency": 8,
       "decode_aggregate_tok_s": 772.7642581682892,
       "ttft_s_p50": 10.093331217765808,
-      "ttft_s_p99": 20.87903601884842
+      "ttft_s_p99": 20.87903601884842,
+      "decode_tok_s_mean": 96.59553227103615
     },
     {
       "concurrency": 16,
       "decode_aggregate_tok_s": 973.1254938178844,
       "ttft_s_p50": 23.677754640579224,
-      "ttft_s_p99": 39.66812595129013
+      "ttft_s_p99": 39.66812595129013,
+      "decode_tok_s_mean": 60.82034336361777
     }
   ],
-  "kv_pool_tokens": 2235359
+  "kv_pool_tokens": 2235359,
+  "prefill_tok_s": 5523.9,
+  "description": "Cached code 64K+8K (mean per-stream); cold 64K prefill measured (5,523.9 tok/s)"
 }

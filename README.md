@@ -183,7 +183,7 @@ Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) ·
 
 ![DeepSeek serving history from November 16 to December 12, with decode at 1, 4, 8 and 16 streams, time to first token, prefill and GPU KV capacity](docs/img/release-history.svg)
 
-Hollow points show cached code with a 64K prefix and an 8K append. The December 7–12 runs used fresh writing and reasoning prompts and recorded median decode speed per stream. The break in the chart marks the workload change. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
+Hollow dashed points are legacy cached-code summaries (64K+8K, mean per-stream decode, cold prefill). Two gaps are estimated and flagged in their JSON descriptions: `r18b` c8 TTFT p99 (`~24.3 s`) and `Front-tail` cold 64K prefill (`~5,490 tok/s`); `r7f` cold 8K prefill (`3,680 tok/s`) and KV pool (`1.59M`) come from identical `r7e` kernels. Solid points (Dec 7–12) are fresh-prompt qualification receipts. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
 
 The quick start pulls the qualified December 12 image by digest. [December 12 receipt](bench/results/2026-12-12-qualify/qualify.json) · [Serving history](docs/HISTORY.md)
 
@@ -201,14 +201,14 @@ The quick start pulls the qualified December 12 image by digest. [December 12 re
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| **16-sessions**<br>`26-12-05` | 288.3 | 622.7 | 772.8 | 973.1 | 1.96<br>23.7 | — | 2.24M | — | — |
-| **RAM-tier**<br>`26-12-05` | 293.5 | 661.5 | 744.6 | — | 1.96<br>— | — | 2.69M | — | — |
-| **Public-image**<br>`26-12-02` | 341.1 | 663.0 | 730.8 | — | 1.92<br>— | — | 2.90M | — | — |
-| **Long-graphs**<br>`26-12-02` | 336.8 | 693.6 | 708.5 | — | 1.98<br>— | — | 2.98M | — | — |
-| **512K-API**<br>`26-12-02` | 289.7 | 571.5 | 752.2 | — | 2.00<br>— | — | 2.98M | — | — |
-| **Front-tail**<br>`26-12-02` | 323.1 | 604.1 | 709.7 | — | 1.95<br>— | — | 2.98M | — | — |
-| **r18b**<br>`26-11-24` | 260.6 | 398.7 | 456.3 | — | 2.59<br>— | — | — | — | — |
-| **r7f**<br>`26-11-16` | 265.6 | 387.6 | 404.3 | — | 2.71<br>— | — | — | — | — |
+| **16-sessions**<br>`26-12-05` | 288.3 (288.3) | 622.7 (155.7) | 772.8 (96.6) | 973.1 (60.8) | 1.96<br>23.7 | 5.52k | 2.24M | — | Cold 64K prefill measured |
+| **RAM-tier**<br>`26-12-05` | 293.5 (293.5) | 661.5 (165.4) | 744.6 (93.1) | — | 1.96<br>— | 5.38k | 2.69M | — | Cold 64K prefill measured |
+| **Public-image**<br>`26-12-02` | 341.1 (341.1) | 663.0 (165.7) | 730.8 (91.4) | — | 1.92<br>— | 5.60k | 2.90M | — | Cold 64K prefill measured |
+| **Long-graphs**<br>`26-12-02` | 336.8 (336.8) | 693.6 (173.4) | 708.5 (88.6) | — | 1.98<br>— | 5.56k | 2.98M | — | Cold 64K prefill measured |
+| **512K-API**<br>`26-12-02` | 289.7 (289.7) | 571.5 (142.9) | 752.2 (94.0) | — | 2.00<br>— | 5.42k | 2.98M | — | Cold 64K prefill measured |
+| **Front-tail**<br>`26-12-02` | 323.1 (323.1) | 604.1 (151.0) | 709.7 (88.7) | — | 1.95<br>— | ~5.49k (est.) | 2.98M | — | Cold 64K prefill est. from same-day 512K-API & Long-graphs |
+| **r18b**<br>`26-11-24` | 260.6 (260.6) | 398.7 (99.7) | 456.3 (57.0) | — | 2.59<br>— | 3.74k | 2.48M | — | Cold 60K prefill from Nov 23 curve; c8 TTFT p99 ~24.3 s (est.) |
+| **r7f**<br>`26-11-16` | 265.6 (265.6) | 387.6 (96.9) | 404.3 (50.5) | — | 2.71<br>— | 3.68k | 1.59M | — | Cold 8K prefill & KV carried from identical r7e kernels |
 
 </details>
 
