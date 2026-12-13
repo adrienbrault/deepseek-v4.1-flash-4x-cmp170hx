@@ -1,0 +1,5 @@
+{
+  "schema": "sonde-llm/release-note/v1",
+  "release": "thin-37554ad-4d",
+  "description": "4:drafter ring-DMA pacing unlocked by prep-graph decode capture, register-direct MXFP4 r3, repetition detection"
+}

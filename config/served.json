@@ -208,7 +208,7 @@
     "VLLM_DSV41_INDEXER_PACKED_AG": "1",
     "VLLM_DSV41_DRAFT_CAP_TO_POLICY": "1",
     "DSV41_RING_DMA_FIX_SWITCH": "/run/dsv41-avcal/ring-dma-fix",
-    "DSV41_RING_DMA_FIX": "8:drafter",
+    "DSV41_RING_DMA_FIX": "4:drafter",
     "VLLM_DSV41_REPETITION_DETECTION": "2,32,16",
     "DSV41_PREP_GRAPH": "1"
   },

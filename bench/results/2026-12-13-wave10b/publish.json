@@ -1,0 +1,7 @@
+{
+  "published_utc": "2026-12-13T07:43:30Z",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:2026-12-13-37554ad",
+  "latest": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:latest",
+  "digest": "sha256:eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07",
+  "receipt": "bench/results/2026-12-13-wave10/qualify.json"
+}
