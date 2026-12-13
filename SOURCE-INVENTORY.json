@@ -1499,6 +1499,12 @@
       "path": "docker/depth-levers-r1/fitq/dispatch_table.json",
       "spdx": "MIT",
       "origin": "original"
+    },
+    {
+      "path": "docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r3.so",
+      "upstream": "https://github.com/canoziia/vllm-sm80",
+      "commit": "14049d333576c1aeec232af3fc8111c295020d82",
+      "spdx": "Apache-2.0"
     }
   ]
 }

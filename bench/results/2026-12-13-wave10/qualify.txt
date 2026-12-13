@@ -1,0 +1,17 @@
+KV pool: 3474422 tokens
+
+floor@c1          p50= 199.5  agg=  204.0  burst=  179.1  ttft_p50=0.71s  ttft_p99=0.78s  step= 14.15ms
+floor@c4          p50= 104.1  agg=  388.8  burst=  349.6  ttft_p50=0.81s  ttft_p99=2.33s  step= 22.15ms
+floor@c8          p50=  67.8  agg=  528.8  burst=  465.8  ttft_p50=0.81s  ttft_p99=3.84s  step= 28.36ms
+floor@c16         p50=  42.6  agg=  680.1  burst=  584.6  ttft_p50=0.84s  ttft_p99=7.50s  step= 40.31ms
+floor-long@c16    p50=  17.5  agg=  260.3  burst=  246.8  ttft_p50=1.07s  ttft_p99=7.14s  step=126.60ms
+ceiling@c1        p50= 310.7  agg=  310.7  burst=  286.6  ttft_p50=0.56s  ttft_p99=0.56s  step= 14.63ms
+ceiling@c16       p50=  73.3  agg= 1168.6  burst= 1068.7  ttft_p50=1.86s  ttft_p99=3.25s  step= 36.16ms
+prefill@4k        ttft=  0.00s  prefill= 3514.4 tok/s  decode=   0.0 tok/s
+prefill@8k        ttft=  0.00s  prefill= 3505.0 tok/s  decode=   0.0 tok/s
+prefill@16k       ttft=  0.00s  prefill= 4249.1 tok/s  decode=   0.0 tok/s
+prefill@32k       ttft=  0.00s  prefill= 4604.0 tok/s  decode=   0.0 tok/s
+prefill@64k       ttft=  0.00s  prefill= 4770.8 tok/s  decode=   0.0 tok/s
+prefill@128k      ttft=  0.00s  prefill= 4732.7 tok/s  decode=   0.0 tok/s
+prefill@256k      ttft=  0.00s  prefill= 4402.7 tok/s  decode=   0.0 tok/s
+prefill@501k      ttft=  0.00s  prefill= 3551.1 tok/s  decode=   0.0 tok/s

@@ -17,6 +17,20 @@ def load_ops(torch):
     return ops
 
 
+@lru_cache(maxsize=1)
+def load_ops_r3(torch):
+    if os.environ.get("VLLM_DSV41_MXFP4_V2_R3", "1") != "1":
+        return None
+    p = Path(__file__).with_name("_dsv41_mxfp4_v2_r3.so")
+    if not p.exists():
+        return None
+    torch.ops.load_library(str(p))
+    ops = torch.ops._dsv4_moe2_r3
+    if ops.abi() != 1:
+        raise RuntimeError("unexpected _dsv4_moe2_r3 ABI")
+    return ops
+
+
 def decode(torch, ops, x, ids, weights, w13, w2, s13, s2, workspace, output, width):
     rows = x.shape[0]
     slots = rows * TOPK
@@ -41,12 +55,19 @@ def decode(torch, ops, x, ids, weights, w13, w2, s13, s2, workspace, output, wid
     # Like Marlin, use workspace2 for W2 rows. The final output can alias workspace13.
     w2_out = workspace.view(-1)[:slots * HIDDEN].view(slots, HIDDEN)
 
+    ops_r3 = load_ops_r3(torch)
+    # R3 register-direct (SMEM=0, 0 spills, 100% bit-exact) wins on W2 for all
+    # rows (1..48) and on W13 for rows >= 16 or width != 640; keep R1 on W13
+    # width=640 for rows <= 12 to avoid any c1/c2 regression.
+    w13_ops = ops_r3 if (ops_r3 is not None and (rows >= 16 or width != 640)) else ops
+    w2_ops = ops_r3 if ops_r3 is not None else ops
+
     ops.align(ids, EXPERTS, BLOCK, *routing)
     args = (*routing, weights.view(-1), TOPK, slots)
-    ops.gemm(x, w13, s13, *args, HIDDEN, 2 * width, True, cfg13, DQ,
-             True, LIMIT, 0, ctr, sync, part, h)
-    ops.gemm(h, w2, s2, *args, width, HIDDEN, False, cfg2, DQ,
-             fuse_sum, 0.0, 1, ctr, sync, w2_out, output if fuse_sum else w2_out[:0])
+    w13_ops.gemm(x, w13, s13, *args, HIDDEN, 2 * width, True, cfg13, DQ,
+                 True, LIMIT, 0, ctr, sync, part, h)
+    w2_ops.gemm(h, w2, s2, *args, width, HIDDEN, False, cfg2, DQ,
+                fuse_sum, 0.0, 1, ctr, sync, w2_out, output if fuse_sum else w2_out[:0])
     if not fuse_sum:
         torch.sum(w2_out.view(rows, TOPK, HIDDEN), dim=1, out=output)
 
@@ -99,7 +120,8 @@ def wrap_expert_apply(torch, ops, experts, layer, silu, scales):
         ):
             decode(torch, ops, x, topk_ids, topk_weights, w1, w2, *scales, workspace2, output, width)
             if report_dispatch:
-                print(f"MXFP4_V2_DISPATCH name={layer.layer_name} width={width} rows={rows}", flush=True)
+                r3_on = int(load_ops_r3(torch) is not None)
+                print(f"MXFP4_V2_DISPATCH name={layer.layer_name} width={width} rows={rows} r3={r3_on}", flush=True)
                 report_dispatch = False
             return
         return original(output, x, w1, w2, topk_weights, topk_ids, activation,

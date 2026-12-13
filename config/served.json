@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-12T17:24:00Z",
-  "served_as_of": "2026-12-12",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:1a0b1baa3a08605f2ac8434044662ca2b5fac8e1e28047f91e928463db2b8159",
+  "promoted_utc": "2026-12-13T05:09:48Z",
+  "served_as_of": "2026-12-13",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -208,7 +208,9 @@
     "VLLM_DSV41_INDEXER_PACKED_AG": "1",
     "VLLM_DSV41_DRAFT_CAP_TO_POLICY": "1",
     "DSV41_RING_DMA_FIX_SWITCH": "/run/dsv41-avcal/ring-dma-fix",
-    "DSV41_RING_DMA_FIX": "8:drafter"
+    "DSV41_RING_DMA_FIX": "8:drafter",
+    "VLLM_DSV41_REPETITION_DETECTION": "2,32,16",
+    "DSV41_PREP_GRAPH": "1"
   },
   "command": [
     "/model-view",
@@ -565,7 +567,7 @@
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_mxfp4_v2_runtime.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_v2_runtime.py",
-      "sha256": "60fb1dc9d0d45ec1132630b78c1d8ca47374814ffc1c69119eeb27be6973970c"
+      "sha256": "d49f48c78517d8283d4f0fd70fea8dee2fba5edac789846c362225fcf450bf91"
     },
     "/usr/local/lib/python3.12/dist-packages/dsv41_mxfp4_contract.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/dsv41_mxfp4_contract.py",
@@ -614,6 +616,26 @@
     "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/ring_dma_fix.py": {
       "source": "${RECIPE_ROOT}/docker/depth-levers-r1/ringdma/ring_dma_fix.py",
       "sha256": "c55320fe434456df7c2af2a36503a15d1a0908c16cf387f060403a1aea122cdc"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/utils.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/repdetect/sched_utils.py",
+      "sha256": "66d9c61447119d62ec5aca27c9cb9ace1414cf4e86dfb4e403554c58049b4302"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/anthropic/serving.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/repdetect/anthropic_serving.py",
+      "sha256": "d6c6a02015a9d7b16f64490198354538232d35be6aa9dc4a12ef33facb399f83"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/prep_graph.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/prepgraph/prep_graph.py",
+      "sha256": "9fc130f57e731e6ca515113e385fef4bc3592b002ecf9d7099b42f1e782a302b"
+    },
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/worker/gpu/attn_utils.py": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/prepgraph/attn_utils.py",
+      "sha256": "f49ca98c309f2294f17129966b288be64a7e6f80a5e61441821aba02a2c29704"
+    },
+    "/usr/local/lib/python3.12/dist-packages/_dsv41_mxfp4_v2_r3.so": {
+      "source": "${RECIPE_ROOT}/docker/depth-levers-r1/mxfp4v2/_dsv41_mxfp4_v2_r3.so",
+      "sha256": "6d4610e553c21765535784453463b2225920c861b3bae30cde5c423bb895eb13"
     }
   },
   "docker_options": [
