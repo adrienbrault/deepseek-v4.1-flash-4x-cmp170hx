@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-9a3fc34f.png)
+![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-dc975a6f.png)
 
 <!-- sonde-llm:card:end -->
 
