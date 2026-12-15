@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-dc975a6f.png)
+![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-df1f8570.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -83,14 +83,17 @@ Appended prefill holds **3,629–4,861 tok/s** from 4K to 501K context, and sing
 
 ### Quality and downstream evals
 
-Held-out full-vocabulary `fitq eval` of the standalone all-`t3` (`3.0 bpw`) [AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw) checkpoint against official `deepseek-ai/DeepSeek-V4.1-Flash-1214` across 52,259 scored tokens (48 documents × 2,048 tokens across 6 domains, A8 rotated INT8 activations; the served hybrid keeps 17 sensitive layers in native MXFP4 on top of these `t3` weights):
+Held-out full-vocabulary `fitq eval` against official `deepseek-ai/DeepSeek-V4.1-Flash-1214` across 52,259 scored tokens (48 documents × 2,048 tokens across 6 domains, A8 rotated INT8 activations), comparing our served `17 MXFP4 + 23 FITQ 3.0` hybrid directly against the standalone all-`t3` ([AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw)) checkpoint:
 
 | Checkpoint | Forward KL (mean / macro) | Top-1 / Top-5 | HC Flips (`p >= 0.90`) | Perplexity (`dPPL`) | GPU KV pool |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **Served (1214 17 MXFP4 + 23 FITQ 3.0)** | pending | pending | pending | pending | **3.17M** |
+| **Served (1214 17 MXFP4 + 23 FITQ 3.0)** | **0.0079 / 0.0063** | **97.34% / 99.97%** | **0.0032% (`1 / 31,221`)** | **2.551 (`+0.09%`)** | **3.17M** |
 | 1214 FITQ 1.0 `t3` (all-40L standalone) | 0.0134 / 0.0107 | 96.57% / 99.95% | 0.0096% (`3 / 31,235`) | 2.554 (`+0.16%`) | — |
 | 1017 17 MXFP4 + 23 FITQ 3.0 (prior checkpoint) | 0.0321 | 93.30% | — | — | 3.47M |
 | 1017 24 MXFP4 + 16 A4NX (earlier release) | 0.0299 | 93.67% | — | — | 2.53M |
+
+- **Hybrid vs standalone `t3`:** keeping the 17 sensitive layers (`L00–09`, `L24–26`, `L28–29`, `L31–32`) in native MXFP4 cuts forward KL by **−41.5%** (`0.0134 → 0.0079`), raises Top-1 agreement to **97.34%** (`code` **0.00229** KL / **99.10%** Top-1; `stem` **0.00262**; `agentic` **0.00488**), and leaves **1** high-confidence flip out of 31,221 (`0` flips across `code`, `stem`, `agentic`, `chat`, and `multilingual`).
+- **Live vLLM end-to-end check (`sonde-llm kl`, 8 frozen prompts, 1,648 tokens, top-20):** **0.0226 nats** mean KL / **94.72%** Top-1 (`code` **0.0118** / **96.73%**) against official `1214` (includes cross-engine vLLM `a4nx` + $H_8$ pre-rotate + FP8 MLA KV + pos-1 prompt boundary differences).
 
 - **Terminal-Bench 4.0** (2026-12-04 UTC, 1017 24 MXFP4 + 16 A4NX reference; [Notes][tb4-notes] · [Summary][tb4])
   - **42.4%** (`28 / 66` with 3 GPU tasks skipped; **44.4%** on the 63 CPU tasks) against DeepSeek's official FP8 Claude Code reference of `42.3%`
