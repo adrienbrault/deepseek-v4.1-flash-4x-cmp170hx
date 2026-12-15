@@ -1,0 +1,92 @@
+status: PASS counts: {'pass': 87, 'fail': 0, 'warn': 0, 'skip': 0} elapsed_s: 982.2
+  PASS vision-served: vision served=true, expected=true
+  PASS image-history-cap: image cap=999; must exceed min_images=64
+  PASS prefix-caching: Explicit prefix caching required
+  PASS cached-token-usage: cached_tokens must reach the client
+  PASS tool-call-parser: --tool-call-parser=deepseek_v41; expected=deepseek_v41
+  PASS reasoning-parser: --reasoning-parser=deepseek_v41; expected=deepseek_v41
+  PASS auto-tools: Automatic tool selection must be enabled
+  PASS day0-kv-dtype: --kv-cache-dtype=fp8_ds_mla (8 bits or fewer)
+  PASS day0-async-scheduling: --async-scheduling=true
+  PASS day0-chunked-prefill: chunked prefill left to the engine default (on)
+  PASS day0-allreduce: accepted by the profile: vLLM's own custom all-reduce refuses more than two PCIe GPUs; TP4 all-reduce runs on the true-ring kernel, gated per boot by the release's ring gate. (without it WARN: --disable-custom-all-reduce with tensor parallel 4 over PCIe: all-reduce falls back to NCCL)
+  PASS day0-cuda-graphs: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+  PASS day0-compile-cache: cache root /root/.cache/vllm is in mount /srv/dsv41-r18/runtime/8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b/cache:/root/.cache, keyed by the image digest 8302d53c02f9
+  PASS day0-triton-cache: TRITON_CACHE_DIR unset; default /root/.triton is inside mount /srv/dsv41-r18/runtime/8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b/triton:/root/.triton
+  PASS day0-reasoning-history: --reasoning-parser deepseek_v41; profile reasoning_history=all
+  PASS context-margin: client window 507904 + margin 16384 <= server 1048576
+  PASS agent-capacity: configured slots=16; need=16
+  PASS serving-port: listener 18001; expected port 18001
+  PASS models: model deepseek-v4.1-flash-1214 listed; max_model_len Some(524288)
+  PASS raw-paris: Known answer and nondegenerate decode
+  PASS raw-apollo: Known answer and nondegenerate decode
+  PASS raw-fib: Known answer and nondegenerate decode (body cut by max_tokens; judged on a retry that stops at the next top-level statement)
+  PASS chat-mult: Known answer and nondegenerate decode
+  PASS chat-canberra: Known answer and nondegenerate decode
+  PASS chat-reverse: Known answer and nondegenerate decode
+  PASS stop-sequence: finished on stop right before STOP_HERE: " brown fox "
+  PASS image-read: Generated red PNG must be read correctly
+  PASS image-history: Whole conversation with 65 distinct screenshots (min_images 64 + 1) accepted and read (TTFT 5.86 s)
+  PASS image-ingest: 16 x 1280x800 screenshots: cold 5.00 s TTFT (313 ms/img), warm 0.29 s TTFT (18 ms/img, 10496 cached)
+  PASS prefix-cache: Warm TTFT < 0.7 x cold; cached_tokens >= 0.9 x prompt_tokens; both produced output; warm output differs from cold on text: first divergence at char 137 (lengths 218 vs 192): cold " " vs warm "\0", text from char 137: cold "ng else. Ensure exact pu" vs warm "ng else.⏎Record 10, batc"; prompt 16842 tokens (66 cache pages)
+  PASS prefix-append: appended TTFT < 0.7 x cold; cached_tokens >= 0.9 x the prefix; appended turn TTFT 0.434 s against cold 3.065 s (0.142 x); cached 17536 of 17542 prefix tokens; 12 appended tokens
+  PASS effort-and-reasoning: Every declared effort changes chat prompt_token_ids (return_token_ids) (aliases rendering alike: [["high", "xhigh"]])
+  PASS tools-json: Structured read_file arguments, id and tool_calls finish required
+  PASS tools-stream: Structured read_file arguments, id and tool_calls finish required
+  PASS tools-literal-tags: write_file content kept byte for byte: "a </think> b <tool_call> c"
+  PASS reasoning-history: reasoning_history=all, client field=reasoning_content, request=stream
+tool loop (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+plain earlier turn (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+tool loop before new user (expected to render): reasoning_content=renders (+121 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +121
+canary token check: tokenizer parity proven
+  PASS stream-usage: SSE usage block and first token required
+  PASS long-visible-answer: Visible substantive answer after reasoning; no chained repetition at temperature 0.6
+  PASS messages-thinking: answer "391", thinking block present, reasoning tags in text: false
+  PASS messages-tool-use: tool_use read_file input {"path": "README.md"} (stop_reason Some("tool_use"))
+  PASS messages-cache-read: resend of a 3453-token cacheable system prompt: cache_read_input_tokens 3328 (first send 0)
+  PASS agent14.turn0: Concurrent growing second-agent conversation
+  PASS agent13.turn0: Concurrent growing second-agent conversation
+  PASS agent11.turn0: Concurrent growing second-agent conversation
+  PASS agent1.turn0: Concurrent growing second-agent conversation
+  PASS agent3.turn0: Concurrent growing second-agent conversation
+  PASS agent5.turn0: Concurrent growing second-agent conversation
+  PASS agent15.turn0: Concurrent growing second-agent conversation
+  PASS agent2.turn0: Concurrent growing second-agent conversation
+  PASS agent10.turn0: Concurrent growing second-agent conversation
+  PASS agent8.turn0: Concurrent growing second-agent conversation
+  PASS agent7.turn0: Concurrent growing second-agent conversation
+  PASS agent12.turn0: Concurrent growing second-agent conversation
+  PASS agent9.turn0: Concurrent growing second-agent conversation
+  PASS agent4.turn0: Concurrent growing second-agent conversation
+  PASS agent6.turn0: Concurrent growing second-agent conversation
+  PASS agent0.tool0: Whole history includes 0 screenshots; structured tool call
+  PASS agent0.tool1: Whole history includes 1 screenshots; structured tool call
+  PASS agent0.tool2: Whole history includes 2 screenshots; structured tool call
+  PASS agent0.tool3: Whole history includes 3 screenshots; structured tool call
+  PASS agent0.tool4: Whole history includes 4 screenshots; structured tool call
+  PASS agent0.tool5: Whole history includes 5 screenshots; structured tool call
+  PASS agent4.turn1: Concurrent growing second-agent conversation
+  PASS agent11.turn1: Concurrent growing second-agent conversation
+  PASS agent5.turn1: Concurrent growing second-agent conversation
+  PASS agent10.turn1: Concurrent growing second-agent conversation
+  PASS agent1.turn1: Concurrent growing second-agent conversation
+  PASS agent15.turn1: Concurrent growing second-agent conversation
+  PASS agent14.turn1: Concurrent growing second-agent conversation
+  PASS agent6.turn1: Concurrent growing second-agent conversation
+  PASS agent2.turn1: Concurrent growing second-agent conversation
+  PASS agent12.turn1: Concurrent growing second-agent conversation
+  PASS agent9.turn1: Concurrent growing second-agent conversation
+  PASS agent8.turn1: Concurrent growing second-agent conversation
+  PASS agent13.turn1: Concurrent growing second-agent conversation
+  PASS agent3.turn1: Concurrent growing second-agent conversation
+  PASS agent7.turn1: Concurrent growing second-agent conversation
+  PASS deep-context: Prompt must reach 102400 actual tokens; tokenizer count=Some(103366); visible known answer required
+  PASS agent-overlap: Requests from distinct agents must overlap in wall time
+  PASS midstream-cancel: Close the response after its first generated delta, before finish
+  PASS after-cancel: Server must complete a new turn after disconnect
+  PASS session-metrics: 21 turn(s) reused the prefix cache; follow-up cache classes: 7 full, 14 partial, 0 miss, 0 unreported of 21; client-side rates: decode excludes time to first token, aggregate is generated tokens over the session's wall time
+  PASS mixed-prefill: 15 decode stream(s) during a 32930-token cold prefill (7.4s): gap p99 337 ms (max 2000), longest 456 ms (stall at 10s)
+  PASS prefill-contention: one decode stream beside a 61637-token cold prefill (12.9s): 5.8 steps/s during it vs 71.1 before (0.08x; floor 0.045)
+  PASS telemetry: preemptions during the run: 0; warm-turn prefix hit rate 0.982; KV usage after 0.1 %
+  PASS gpu-health: VRAM free >= 8 MiB on every GPU during the deep prefill and after the run, same GPUs after, no uncorrected ECC errors, no Xids, lowest VRAM free over 143 sample(s) during the deep prefill: GPU 0 95 MiB, GPU 1 165 MiB, GPU 2 29 MiB, GPU 3 111 MiB
+  PASS host-memory: host RAM available 32948 MiB before, 31797 MiB after; swap used 219 MiB before, 219 MiB after
