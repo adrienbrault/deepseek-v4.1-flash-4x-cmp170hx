@@ -109,7 +109,14 @@
       "label": "1214 FITQ",
       "sha256": "sha256:d6abfeb71bc9dac63949b3dc34d5d59567e64be90f3538a9b7a1fa2c2fb29e4e",
       "floor_method": "DeepSeek-V4.1-Flash-1214 (FITQ 1.0 t3)",
-      "kl_nats": 0.0134
+      "kl_nats": 0.0079
+    },
+    {
+      "source": "2026-12-15-dsv41-1214-10split/qualify.json",
+      "label": "1214 10-split",
+      "sha256": "sha256:7b372b5c1f06cc7237a5c265cc123f031f502c41610a0abe046fba32a0c68560",
+      "floor_method": "DeepSeek-V4.1-Flash-1214 (10 MXFP4 + 30 FITQ)",
+      "kl_nats": 0.0097
     }
   ],
   "allow_mixed_models": true
