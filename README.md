@@ -87,7 +87,8 @@ Held-out full-vocabulary `fitq eval` of the standalone all-`t3` (`3.0 bpw`) [Adr
 
 | Checkpoint | Forward KL (mean / macro) | Top-1 / Top-5 | HC Flips (`p >= 0.90`) | Perplexity (`dPPL`) | GPU KV pool |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **1214 FITQ 1.0 `t3` (all-`t3` lower bound)** | **0.0134 / 0.0107** | **96.57% / 99.95%** | **0.0096%** (`3 / 31,235`) | **2.554** (`+0.16%`) | **3.17M** (served 17-MXFP4 hybrid) |
+| **Served (1214 17 MXFP4 + 23 FITQ 3.0)** | pending | pending | pending | pending | **3.17M** |
+| 1214 FITQ 1.0 `t3` (all-40L standalone) | 0.0134 / 0.0107 | 96.57% / 99.95% | 0.0096% (`3 / 31,235`) | 2.554 (`+0.16%`) | — |
 | 1017 17 MXFP4 + 23 FITQ 3.0 (prior checkpoint) | 0.0321 | 93.30% | — | — | 3.47M |
 | 1017 24 MXFP4 + 16 A4NX (earlier release) | 0.0299 | 93.67% | — | — | 2.53M |
 
