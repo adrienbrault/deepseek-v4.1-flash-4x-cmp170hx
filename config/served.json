@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-13T05:09:48Z",
-  "served_as_of": "2026-12-13",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07",
+  "promoted_utc": "2026-12-15T11:30:00Z",
+  "served_as_of": "2026-12-15",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -35,7 +35,7 @@
     ]
   },
   "kv_pool": {
-    "tokens": 3475503,
+    "tokens": 3166519,
     "host_ram_offload": {
       "backend": "native",
       "size_gib": 8,
@@ -44,10 +44,8 @@
     }
   },
   "served_names": [
-    "deepseek-v4.1-flash-1017",
-    "deepseek-v4.1-flash-1017-fast",
-    "deepseek-v4.1-flash-1017-abliterated",
-    "deepseek-v4.1-flash-1017-abliterated-fast"
+    "deepseek-v4.1-flash-1214",
+    "deepseek-v4.1-flash-1214-fast"
   ],
   "environment": {
     "VLLM_LOGGING_LEVEL": "INFO",

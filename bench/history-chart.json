@@ -103,6 +103,14 @@
       "label": "4:drafter",
       "sha256": "sha256:4f25726f5c5ebeefcbaa2799449ee41e4eab79c81067d01b051fc91b272b2da6",
       "kl_nats": 0.0321
+    },
+    {
+      "source": "2026-12-15-dsv41-1214/qualify.json",
+      "label": "1214 FITQ",
+      "sha256": "sha256:d6abfeb71bc9dac63949b3dc34d5d59567e64be90f3538a9b7a1fa2c2fb29e4e",
+      "floor_method": "DeepSeek-V4.1-Flash-1214 (FITQ 1.0 t3)",
+      "kl_nats": 0.0134
     }
-  ]
+  ],
+  "allow_mixed_models": true
 }

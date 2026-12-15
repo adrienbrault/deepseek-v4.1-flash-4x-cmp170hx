@@ -113,14 +113,14 @@ Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unl
 
 ```sh
 python3 -m pip install huggingface_hub
-scripts/prepare-model.sh /data/deepseek        # official + A4NX shards, SHA-256 verified
+scripts/prepare-model.sh /data/deepseek        # official MXFP4 + FITQ 3.0 bpw shards, SHA-256 verified
 cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
 docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b
 scripts/serve.sh --check
 scripts/serve.sh --run                          # listens on 127.0.0.1:8001
 ```
 
-To rebuild the image, mount the optional adapter or change launch settings, see [docs/REPRODUCING.md](docs/REPRODUCING.md).
+To rebuild the image or change launch settings, see [docs/REPRODUCING.md](docs/REPRODUCING.md).
 
 **Agent clients must send each assistant turn’s `reasoning_content` back alongside its content and tool calls.** The server sets `drop_thinking=false` by default to retain prior reasoning turns in multi-turn agent loops.
 
@@ -164,11 +164,11 @@ Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) ·
 
 ## Progression across served configurations
 
-![DeepSeek serving history from November 16 to December 13, with decode at 1, 4, 8 and 16 streams, time to first token, prefill and GPU KV capacity](docs/img/release-history.svg)
+![DeepSeek serving history from November 16 to December 15, with decode at 1, 4, 8 and 16 streams, time to first token, prefill and GPU KV capacity](docs/img/release-history.svg)
 
-Hollow dashed points are legacy cached-code summaries (64K+8K, mean per-stream decode, cold prefill). Two gaps are estimated and flagged in their JSON descriptions: `r18b` c8 TTFT p99 (`~24.3 s`) and `Front-tail` cold 64K prefill (`~5,490 tok/s`); `r7f` cold 8K prefill (`3,680 tok/s`) and KV pool (`1.59M`) come from identical `r7e` kernels. Solid points (Dec 7–13) are fresh-prompt qualification receipts. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
+Hollow dashed points are legacy cached-code summaries (64K+8K, mean per-stream decode, cold prefill). Two gaps are estimated and flagged in their JSON descriptions: `r18b` c8 TTFT p99 (`~24.3 s`) and `Front-tail` cold 64K prefill (`~5,490 tok/s`); `r7f` cold 8K prefill (`3,680 tok/s`) and KV pool (`1.59M`) come from identical `r7e` kernels. Solid points (Dec 7–15) are fresh-prompt qualification receipts. [Wide PNG](docs/img/release-history-wide.png) · [Wide SVG](docs/img/release-history-wide.svg) · [Chart inputs](bench/history-chart.json)
 
-The quick start pulls the qualified December 13 Wave 10 image by digest. [December 13 Wave 10 receipt][qualify-json] · [Serving history](docs/HISTORY.md)
+The quick start pulls the qualified December 15 1214 image by digest. [December 15 receipt][qualify-json] · [Serving history](docs/HISTORY.md)
 
 <!-- sonde-llm:progression:start variant=base -->
 
@@ -264,7 +264,7 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 ## Method, caveats and repository map
 
 - **Method** ([Notes][notes] · [Benchmark archive](bench/results))
-  - `## Numbers` comes from one 2026-12-13 UTC qualify run of sonde-llm 0.1.0 on the served image, started by the serving stack's own launcher with the rank-1 adapter mounted and every request on the base model name. The same receipt fed the image's promotion and this README's numbers, charts, card and progression row.
+  - `## Numbers` comes from one 2026-12-15 UTC qualify run of sonde-llm 0.1.0 on the served image (base model, no LoRA adapter). The same receipt fed the image's promotion and this README's numbers, charts, card and progression row.
 - **Public launcher**
   - The base-only launcher passed its input and command checks on the target hardware. The December 10 qualification used the serving stack’s launcher with the adapter mounted ([Reproducing](docs/REPRODUCING.md)).
 - **Prefill ramp and fresh prompts**
