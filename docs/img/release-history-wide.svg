@@ -318,8 +318,8 @@
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="387.3">Aggregate decode</text>
 <text fill="#afc0d3" font-size="13" x="34" y="407.3">Measured output tokens/s · 8 streams</text>
-<circle cx="37.5" cy="425.32" fill="#65dfc5" r="3.5"/>
-<text fill="#65dfc5" font-size="15" font-weight="700" x="47" y="430.3">567</text>
+<circle cx="370.5362955729167" cy="425.32" fill="#65dfc5" r="3.5"/>
+<text fill="#65dfc5" font-size="15" font-weight="700" x="380" y="430.3">567</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="498.2" y2="498.2"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="501.7">200</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="479.9" y2="479.9"/>
@@ -416,10 +416,10 @@
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="387.3">Time to first token</text>
 <text fill="#afc0d3" font-size="13" x="452.7" y="407.3">Milliseconds · 8 streams</text>
-<circle cx="456.1666666666667" cy="425.32" fill="#ffbd77" r="3.5"/>
-<text fill="#ffbd77" font-size="15" font-weight="700" x="465.7" y="430.3">p50  579</text>
-<circle cx="544.9415690104167" cy="425.32" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="554.4" y="430.3">p99  3,139</text>
+<circle cx="640.9720052083334" cy="425.32" fill="#ffbd77" r="3.5"/>
+<text fill="#ffbd77" font-size="15" font-weight="700" x="650.5" y="430.3">p50  579</text>
+<circle cx="736.7469075520834" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="746.2" y="430.3">p99  3,139</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="498.2" y2="498.2"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="501.7">0</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="479.9" y2="479.9"/>
@@ -590,8 +590,8 @@
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="855.3333333333334" y="358.32"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="871.3" y="387.3">Prefill throughput</text>
 <text fill="#afc0d3" font-size="13" x="871.3" y="407.3">Input tokens/s · method by benchmark</text>
-<circle cx="874.8333333333334" cy="425.32" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="884.3" y="430.3">4,567</text>
+<circle cx="1193.55810546875" cy="425.32" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="1203.1" y="430.3">4,567</text>
 <line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="498.2" y2="498.2"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="903.3" y="501.7">3k</text>
 <line stroke="#344355" stroke-width="0.8" x1="910.3" x2="1246" y1="479.9" y2="479.9"/>
@@ -692,8 +692,8 @@
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="18" y="536.16"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="34" y="565.2">KV capacity</text>
 <text fill="#afc0d3" font-size="13" x="34" y="585.2">Million GPU KV tokens</text>
-<circle cx="37.5" cy="603.16" fill="#8db7ff" r="3.5"/>
-<text fill="#8db7ff" font-size="15" font-weight="700" x="47" y="608.2">4.53M</text>
+<circle cx="352.8263346354167" cy="603.16" fill="#8db7ff" r="3.5"/>
+<text fill="#8db7ff" font-size="15" font-weight="700" x="362.3" y="608.2">4.53M</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="676" y2="676"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="66" y="679.5">1</text>
 <line stroke="#344355" stroke-width="0.8" x1="73" x2="408.7" y1="662.3" y2="662.3"/>
@@ -788,8 +788,8 @@
 <rect fill="#151f2c" height="165.84" rx="12" stroke="#293649" width="406.6666666666667" x="436.6666666666667" y="536.16"/>
 <text fill="#f0f3f6" font-size="18" font-weight="700" x="452.7" y="565.2">Divergence from reference</text>
 <text fill="#afc0d3" font-size="13" x="452.7" y="585.2">Mean KL · nats · lower is better</text>
-<circle cx="456.1666666666667" cy="603.16" fill="#d5a5f5" r="3.5"/>
-<text fill="#d5a5f5" font-size="15" font-weight="700" x="465.7" y="608.2">0.0097</text>
+<circle cx="765.3479817708334" cy="603.16" fill="#d5a5f5" r="3.5"/>
+<text fill="#d5a5f5" font-size="15" font-weight="700" x="774.8" y="608.2">0.0097</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="676" y2="676"/>
 <text fill="#afc0d3" font-size="11" text-anchor="end" x="484.7" y="679.5">0</text>
 <line stroke="#344355" stroke-width="0.8" x1="491.7" x2="827.3" y1="662.3" y2="662.3"/>
