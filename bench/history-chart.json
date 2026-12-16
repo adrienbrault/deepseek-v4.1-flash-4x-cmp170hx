@@ -117,6 +117,13 @@
       "sha256": "sha256:7b372b5c1f06cc7237a5c265cc123f031f502c41610a0abe046fba32a0c68560",
       "floor_method": "DeepSeek-V4.1-Flash-1214 (10 MXFP4 + 30 FITQ)",
       "kl_nats": 0.0097
+    },
+    {
+      "source": "2026-12-15-dsv41-1214-10split-fused/qualify.json",
+      "label": "Fused H8",
+      "sha256": "sha256:0211480e87f5cb6fae1eeb506bb66c76178306ea259a0da18392fad5e8f5d7e9",
+      "floor_method": "DeepSeek-V4.1-Flash-1214 (10-split + fused SM80 H8)",
+      "kl_nats": 0.0097
     }
   ],
   "allow_mixed_models": true

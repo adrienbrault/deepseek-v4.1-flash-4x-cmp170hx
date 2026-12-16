@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-0eca59c0.png)
+![Recipe card: deepseek-v4.1-flash-4x-cmp170hx, measured 2026-12-15](docs/img/recipe-card-89424764.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -25,7 +25,7 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 - **Window and KV pool** ([Boot audit][boot-audit] · [Gate report][gate-txt])
   - **524,288** tokens per request (input plus requested output)
   - **16** concurrent slots
-  - **4,585,371** FP8 MLA KV tokens on the GPUs (8.75× window) plus **4,709,376** in an 8 GiB host-RAM L2 tier and **~43.5M** in a 74 GiB persistent NVMe L3 tier
+  - **4,530,689** FP8 MLA KV tokens on the GPUs (8.64× window) plus **4,709,376** in an 8 GiB host-RAM L2 tier and **~43.5M** in a 74 GiB persistent NVMe L3 tier
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DSpark speculative decoding (up to 5 drafts, verification width from step costs measured on the box)
   - Prefix caching with the host-RAM and NVMe KV tiers, fair prefill
@@ -49,13 +49,13 @@ Benchmarks bracket coding-agent throughput between a **floor** (uncached writing
 
 | Workload | Streams | Requests | Per-stream p50 (tok/s) | Aggregate decode (tok/s) | Burst (tok/s) | TTFT p50 / p99 (s) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fresh prompts | 1 | 12 | 225.2 | 213.4 | 186.7 | 0.7 / 0.8 |
-| Fresh prompts | 4 | 40 | 108.2 | 421.0 | 381.1 | 0.6 / 2.1 |
-| Fresh prompts | 8 | 40 | 70.0 | 539.4 | 480.2 | 0.6 / 3.7 |
-| Fresh prompts | 16 | 40 | 43.6 | 692.6 | 610.3 | 1.0 / 6.8 |
-| Fresh + 1 long stream | 16 | 42 | 17.7 | 274.7 | 257.5 | 0.9 / 12.5 |
-| Cached code (`65K`) | 1 | 1 | 341.9 | 341.9 | 309.4 | 0.6 / 0.6 |
-| Cached code (`65K`) | 16 | 16 | 71.6 | 1,157.2 | 1,064.9 | 1.8 / 3.1 |
+| Fresh prompts | 1 | 12 | 210.6 | 211.4 | 188.0 | 0.6 / 0.7 |
+| Fresh prompts | 4 | 40 | 107.8 | 430.1 | 393.9 | 0.6 / 1.7 |
+| Fresh prompts | 8 | 40 | 71.0 | 567.4 | 504.6 | 0.6 / 3.1 |
+| Fresh prompts | 16 | 40 | 42.2 | 660.3 | 565.2 | 0.9 / 6.4 |
+| Fresh + 1 long stream | 16 | 43 | 18.9 | 286.9 | 271.5 | 0.9 / 5.8 |
+| Cached code (`65K`) | 1 | 1 | 318.5 | 318.5 | 291.9 | 0.6 / 0.6 |
+| Cached code (`65K`) | 16 | 16 | 68.6 | 1,116.5 | 1,025.2 | 1.7 / 3.3 |
 
 Per-stream p50 is the median rate from a request's first to last output frame. Aggregate decode sums the rates of the streams decoding together and is never a per-stream rate multiplied by concurrency. Burst is every generated token over the cell's wall time, prefill and queueing included.
 
@@ -68,16 +68,16 @@ One prompt grown in doubling steps from 4K to 501K tokens, each a prefix of the 
 
 | Prompt | TTFT (s) | Appended tok/s | Decode (tok/s) |
 | --- | ---: | ---: | ---: |
-| 4K | 1.1 | 3,699.0 | 155.7 |
-| 8K | 1.0 | 4,088.2 | 145.4 |
-| 16K | 1.9 | 4,377.3 | 165.5 |
-| 32K | 3.5 | 4,751.1 | 157.2 |
-| 64K | 6.7 | 4,948.9 | 169.9 |
-| 128K | 13.4 | 4,940.8 | 183.0 |
-| 256K | 29.1 | 4,548.6 | 150.8 |
-| 501K | 69.1 | 3,653.6 | 163.9 |
+| 4K | 0.9 | 4,484.8 | 166.7 |
+| 8K | 1.1 | 3,713.2 | 150.5 |
+| 16K | 1.8 | 4,424.7 | 157.2 |
+| 32K | 3.3 | 4,929.7 | 171.6 |
+| 64K | 6.2 | 5,238.7 | 170.3 |
+| 128K | 12.6 | 5,183.6 | 166.9 |
+| 256K | 27.7 | 4,709.1 | 161.4 |
+| 501K | 66.1 | 3,769.3 | 187.6 |
 
-Appended prefill holds **3,654–4,949 tok/s** from 4K to 501K context, and single-stream decode holds **183.0 tok/s** at 128K and **163.9 tok/s** at 501K ([Qualify receipt][qualify-json]).
+Appended prefill holds **3,713–5,239 tok/s** from 4K to 501K context, and single-stream decode holds **170.3 tok/s** at 64K and **187.6 tok/s** at 501K ([Qualify receipt][qualify-json]).
 
 </details>
 
@@ -120,7 +120,7 @@ Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unl
 python3 -m pip install huggingface_hub
 scripts/prepare-model.sh /data/deepseek        # official MXFP4 + FITQ 3.0 bpw shards, SHA-256 verified
 cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
-docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:d64421d48b7a91029c86cf42ab983198682135e7f07459253bb352a30e15fd5f
 scripts/serve.sh --check
 scripts/serve.sh --run                          # listens on 127.0.0.1:8001
 ```
@@ -133,7 +133,9 @@ To rebuild the image or change launch settings, see [docs/REPRODUCING.md](docs/R
 
 Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) · [patches](docs/PATCHES.md) · [all switches](docs/CONFIGURATION.md) · [history](docs/HISTORY.md)):
 
-- **1214 `10-split` (`10 MXFP4 + 30 FITQ 3.0`, 2026-12-15)** ([Qualify receipt][qualify-json])
+- **Fused SM80 CUDA `rot_in=1024` `H_8` pre-rotate (`sha256:d64421d4`, 2026-12-15)** ([Qualify receipt][qualify-json])
+  - Kernel & speed: replaced the 4-op PyTorch `einsum` pre-rotate across all 30 FITQ layers with a single coalesced SM80 butterfly kernel (`librot1024_h8.so`, 12.2–15.2× faster in microbench), cutting decode `step_ms_p50` by **−2.0% to −5.4%** (`floor@c4` **430.1**, `c8` **567.4** `+5.2%`, `floor-long@c16` **286.9** `+4.4%` with TTFT p99 **12.5 → 5.8 s**), pushing prefill to **5,239 tok/s** at 64K and **5,184** at 128K, and lifting 501K decode to **187.6 tok/s** (`+14.5%`); **86/86** PASS (incl. repeatable determinism, `0` warn, `4.53M` GPU KV)
+- **1214 `10-split` (`10 MXFP4 + 30 FITQ 3.0`, 2026-12-15)** ([Qualify receipt](bench/results/2026-12-15-dsv41-1214-10split/qualify.json))
   - Capacity & speed: trimming MXFP4 to the 10 highest-sensitivity layers (`L00–03, L09, L24–26, L28–29`) cut GPU weights from `251.8 → 238.3 GiB`, expanded GPU KV **3.17M → 4.59M** (**+44.8%**, `8.75×` 512K window), and beat `17 MXFP4` on every qualify cell (`floor@c1` **213.4**, `c4` **421.0**, `c8` **539.4**, `c16` **692.6** `+9.2%`, `ceiling@c1` **341.9** `+14.0%`, `ceiling@c16` **1,157.2**, `prefill@64K` **4,949 tok/s**, `501K` decode **163.9 tok/s**) with **85/85** strict gate PASS (`0` warn, `0` Xids, `0` ECC)
   - Quality: `0.00974` Forward KL (`0.00764` macro), `97.05%` Top-1 / `99.97%` Top-5, **`0 / 31,237`** high-confidence flips across all 17 sub-domains
 - **DeepSeek-V4.1-Flash-1214 + FITQ 1.0 `t3` (`rot_in=1024`) overlay (2026-12-15)** ([Qualify notes][notes] · [Published image](bench/results/2026-12-15-dsv41-1214/publish.json))
@@ -182,6 +184,7 @@ The quick start pulls the qualified December 15 1214 image by digest. [December 
 
 | Release | Floor c1 (tok/s) | Floor c4 (tok/s) | Floor c8 (tok/s) | Floor c16 (tok/s) | TTFT (s)<br>c1<br>c16 | Prefill | KV pool | Receipt | Description |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| **1214-fused-h8**<br>`26-12-15` | 211.4 (210.6) | 430.1 (107.8) | 567.4 (71.0) | 660.3 (42.2) | 0.57<br>0.91 | 4.56k | 4.53M | `0211480e` | Fused SM80 CUDA `rot_in=1024` `H_8` kernel on `10-split` (`5,239` prefill, `187.6` 501K decode, `86/86` PASS) |
 | **1214-10split**<br>`26-12-15` | 213.4 (225.2) | 421.0 (108.2) | 539.4 (70.0) | 692.6 (43.6) | 0.74<br>0.96 | 4.38k | 4.59M | `7b372b5c` | DeepSeek-V4.1-Flash-1214 `10-split` (10 MXFP4 + 30 FITQ 3.0 `rot_in=1024`), `0.0097` KL / `0` HC flips |
 | **1214-rot1024**<br>`26-12-15` | 206.7 (226.2) | 401.9 (102.9) | 527.2 (67.2) | 634.0 (40.6) | 0.71<br>1.03 | 4.27k | 3.17M | `d6abfeb7` | DeepSeek-V4.1-Flash-1214 (17 MXFP4 + 23 FITQ 3.0 `rot_in=1024`), exact `H_8` pre-rotate overlay on Wave 10b |
 | **thin-37554ad-4d**<br>`26-12-13` | 207.4 (219.8) | 416.5 (101.9) | 554.0 (69.6) | 689.2 (43.4) | 0.71<br>1.03 | 4.38k | 3.47M | `4f25726f` | 4:drafter ring-DMA pacing unlocked by prep-graph decode capture, register-direct MXFP4 r3, repetition detection |
@@ -287,10 +290,10 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
 [notes]: bench/results/2026-12-15-dsv41-1214/NOTES.md
-[qualify-json]: bench/results/2026-12-15-dsv41-1214-10split/qualify.json
+[qualify-json]: bench/results/2026-12-15-dsv41-1214-10split-fused/qualify.json
 [qualify-txt]: bench/results/2026-12-13-wave10b/qualify.txt
-[gate-txt]: bench/results/2026-12-15-dsv41-1214-10split/gate.json
-[boot-audit]: bench/results/2026-12-15-dsv41-1214-10split/boot-audit.json
+[gate-txt]: bench/results/2026-12-15-dsv41-1214-10split-fused/gate.json
+[boot-audit]: bench/results/2026-12-15-dsv41-1214-10split-fused/boot-audit.json
 [notes-1205]: bench/results/2026-12-05-sixteen-sessions/NOTES.md
 [kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
 [evidence]: bench/results/2026-12-05-dram-l2/evidence.json
