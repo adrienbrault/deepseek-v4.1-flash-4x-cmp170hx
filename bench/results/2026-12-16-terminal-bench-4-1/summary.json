@@ -1,0 +1,638 @@
+{
+  "date_utc": "2026-12-16T11:53:07.290211+00:00",
+  "benchmark": "terminal-bench/terminal-bench@4.1.0",
+  "harness": "harbor 0.28.0 + claude-code (--effort max, auto-compact 400K@60%)",
+  "model": "deepseek-v4.1-flash-1214 (10-MXFP4 + 30-FITQ-t3 + fused SM80 H_8, sha256:d64421d4)",
+  "cpu_tasks_total": 63,
+  "full_suite_total_incl_3_gpu": 66,
+  "pass": 34,
+  "fail": 29,
+  "err": 0,
+  "agent_timeouts": 2,
+  "cpu_pass_rate": 0.5397,
+  "non_timeout_pass_rate": 0.5574,
+  "full_suite_lower_bound": 0.5152,
+  "compacted_tasks": 46,
+  "compacted_pass": 25,
+  "infra_retries_applied": [
+    {
+      "task": "cargo-flight-dispatch",
+      "from_exc": "RewardFileNotFoundError",
+      "reward": 0.0
+    },
+    {
+      "task": "cumulative-layout-shift",
+      "from_exc": "RuntimeError",
+      "reward": 0.0
+    },
+    {
+      "task": "freight-dispatch-shift",
+      "from_exc": "NetworkConnectionError",
+      "reward": 0.0
+    },
+    {
+      "task": "html-js-filter",
+      "from_exc": "RewardFileNotFoundError",
+      "reward": 0.0
+    },
+    {
+      "task": "layout-config-recreation2",
+      "from_exc": "NetworkConnectionError",
+      "reward": 1.0
+    },
+    {
+      "task": "embedding-drift-monitor",
+      "from_exc": "RewardFileNotFoundError",
+      "reward": 1.0
+    },
+    {
+      "task": "retro-console-soc",
+      "from_exc": "NonZeroAgentExitCodeError",
+      "reward": 1.0
+    }
+  ],
+  "soak_telemetry": {
+    "wall_time": "10h18m",
+    "prompt_tokens_total": 1226247904,
+    "prefix_cache_hits_total": 1209203712,
+    "prefix_cache_hit_rate": 0.9861,
+    "generation_tokens_total": 20900064,
+    "requests_stop": 10355,
+    "requests_length": 290,
+    "requests_error": 0,
+    "requests_abort": 0,
+    "requests_repetition": 0,
+    "kv_preemptions": 0,
+    "gpu_xids": 0,
+    "gpu_volatile_ecc": 0
+  },
+  "tasks": [
+    {
+      "task": "atrx-vep-crispr",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 97,
+      "duration_s": 5587,
+      "output_tokens": 227384,
+      "compactions": 1
+    },
+    {
+      "task": "batched-eval-parity",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 62,
+      "duration_s": 5225,
+      "output_tokens": 169002,
+      "compactions": 1
+    },
+    {
+      "task": "biped-contact-dynamics",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 137,
+      "duration_s": 14102,
+      "output_tokens": 419868,
+      "compactions": 2
+    },
+    {
+      "task": "bun-sourcemap-leak",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 19,
+      "duration_s": 845,
+      "output_tokens": 32591,
+      "compactions": 0
+    },
+    {
+      "task": "cad-model",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 176,
+      "duration_s": 11766,
+      "output_tokens": 345587,
+      "compactions": 1
+    },
+    {
+      "task": "cargo-flight-dispatch",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 19,
+      "duration_s": 1009,
+      "output_tokens": 40222,
+      "compactions": 0
+    },
+    {
+      "task": "coq-block-bound",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 160,
+      "duration_s": 8170,
+      "output_tokens": 190276,
+      "compactions": 1
+    },
+    {
+      "task": "ctr-optimization",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 6,
+      "duration_s": 308,
+      "output_tokens": 12343,
+      "compactions": 2
+    },
+    {
+      "task": "cumulative-layout-shift",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 217,
+      "duration_s": 7627,
+      "output_tokens": 190736,
+      "compactions": 2
+    },
+    {
+      "task": "data-anonymization",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 56,
+      "duration_s": 5687,
+      "output_tokens": 129104,
+      "compactions": 0
+    },
+    {
+      "task": "distributed-dedup",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 118,
+      "duration_s": 8522,
+      "output_tokens": 240504,
+      "compactions": 1
+    },
+    {
+      "task": "embedding-drift-monitor",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 27,
+      "duration_s": 691,
+      "output_tokens": 51366,
+      "compactions": 0
+    },
+    {
+      "task": "fin-saccr-rwa",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 117,
+      "duration_s": 8167,
+      "output_tokens": 201164,
+      "compactions": 1
+    },
+    {
+      "task": "foodstuff-beta-activity",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 44,
+      "duration_s": 8115,
+      "output_tokens": 251157,
+      "compactions": 1
+    },
+    {
+      "task": "formal-crypto",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 76,
+      "duration_s": 5841,
+      "output_tokens": 173529,
+      "compactions": 1
+    },
+    {
+      "task": "freecad-impeller",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 38,
+      "duration_s": 3064,
+      "output_tokens": 94862,
+      "compactions": 0
+    },
+    {
+      "task": "freecad-platform-drawing",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 95,
+      "duration_s": 3356,
+      "output_tokens": 95482,
+      "compactions": 0
+    },
+    {
+      "task": "freecad-spring-clip",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 113,
+      "duration_s": 5671,
+      "output_tokens": 329648,
+      "compactions": 1
+    },
+    {
+      "task": "freight-dispatch-shift",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 112,
+      "duration_s": 10985,
+      "output_tokens": 470734,
+      "compactions": 2
+    },
+    {
+      "task": "glycan-ms2-elucidation",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 138,
+      "duration_s": 13986,
+      "output_tokens": 558090,
+      "compactions": 3
+    },
+    {
+      "task": "gsea-proteomics",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 80,
+      "duration_s": 3869,
+      "output_tokens": 94632,
+      "compactions": 0
+    },
+    {
+      "task": "heat-pump-warranty",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 87,
+      "duration_s": 7871,
+      "output_tokens": 246190,
+      "compactions": 1
+    },
+    {
+      "task": "hof-topology-interpenetration",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 97,
+      "duration_s": 9075,
+      "output_tokens": 246250,
+      "compactions": 1
+    },
+    {
+      "task": "html-js-filter",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 47,
+      "duration_s": 5179,
+      "output_tokens": 188969,
+      "compactions": 1
+    },
+    {
+      "task": "interleaved-vigenere",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 116,
+      "duration_s": 5987,
+      "output_tokens": 135661,
+      "compactions": 0
+    },
+    {
+      "task": "intrastat-meldung",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 104,
+      "duration_s": 3813,
+      "output_tokens": 103077,
+      "compactions": 1
+    },
+    {
+      "task": "ks-solver-cpp",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 41,
+      "duration_s": 4243,
+      "output_tokens": 151498,
+      "compactions": 0
+    },
+    {
+      "task": "kv-live-surgery",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 154,
+      "duration_s": 9991,
+      "output_tokens": 262126,
+      "compactions": 1
+    },
+    {
+      "task": "lake-temp-glm",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 87,
+      "duration_s": 9287,
+      "output_tokens": 170768,
+      "compactions": 1
+    },
+    {
+      "task": "layout-config-recreation",
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "turns": null,
+      "duration_s": null,
+      "output_tokens": null,
+      "compactions": 5
+    },
+    {
+      "task": "layout-config-recreation2",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 187,
+      "duration_s": 5843,
+      "output_tokens": 155229,
+      "compactions": 1
+    },
+    {
+      "task": "legacy-utility-triage",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 242,
+      "duration_s": 9502,
+      "output_tokens": 163229,
+      "compactions": 1
+    },
+    {
+      "task": "live-database-cutover",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 235,
+      "duration_s": 16640,
+      "output_tokens": 406396,
+      "compactions": 1
+    },
+    {
+      "task": "medical-claims-processing",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 180,
+      "duration_s": 8374,
+      "output_tokens": 191628,
+      "compactions": 1
+    },
+    {
+      "task": "mp-checkpoint-consolidation",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 45,
+      "duration_s": 2451,
+      "output_tokens": 98106,
+      "compactions": 0
+    },
+    {
+      "task": "music-harmony",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 129,
+      "duration_s": 12069,
+      "output_tokens": 496960,
+      "compactions": 2
+    },
+    {
+      "task": "mvcc-lsm-compaction",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 13,
+      "duration_s": 780,
+      "output_tokens": 29122,
+      "compactions": 0
+    },
+    {
+      "task": "nextjs-performance",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 62,
+      "duration_s": 4264,
+      "output_tokens": 94755,
+      "compactions": 0
+    },
+    {
+      "task": "ontology-kg-querying",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 68,
+      "duration_s": 4713,
+      "output_tokens": 135011,
+      "compactions": 1
+    },
+    {
+      "task": "payments-pipeline-fix",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 109,
+      "duration_s": 7955,
+      "output_tokens": 171709,
+      "compactions": 1
+    },
+    {
+      "task": "photonic-waveguide-routing",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 72,
+      "duration_s": 15122,
+      "output_tokens": 706158,
+      "compactions": 2
+    },
+    {
+      "task": "pretrain-shard-corruption",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 378,
+      "duration_s": 16836,
+      "output_tokens": 749799,
+      "compactions": 5
+    },
+    {
+      "task": "production-planning",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 30,
+      "duration_s": 5406,
+      "output_tokens": 145268,
+      "compactions": 0
+    },
+    {
+      "task": "protein-autointerp-disulfide",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 100,
+      "duration_s": 5625,
+      "output_tokens": 184252,
+      "compactions": 1
+    },
+    {
+      "task": "react-lead-form",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 57,
+      "duration_s": 2799,
+      "output_tokens": 97084,
+      "compactions": 0
+    },
+    {
+      "task": "retro-console-soc",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 82,
+      "duration_s": 4133,
+      "output_tokens": 377420,
+      "compactions": 1
+    },
+    {
+      "task": "risk-scorer-replay",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 110,
+      "duration_s": 8182,
+      "output_tokens": 195360,
+      "compactions": 1
+    },
+    {
+      "task": "roy-polymorph-cn",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 38,
+      "duration_s": 3662,
+      "output_tokens": 102919,
+      "compactions": 0
+    },
+    {
+      "task": "rs-archive-clone",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 483,
+      "duration_s": 12394,
+      "output_tokens": 845265,
+      "compactions": 3
+    },
+    {
+      "task": "satb-audio-transcription",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 156,
+      "duration_s": 11255,
+      "output_tokens": 296381,
+      "compactions": 1
+    },
+    {
+      "task": "session-window-debug",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 33,
+      "duration_s": 3898,
+      "output_tokens": 107234,
+      "compactions": 0
+    },
+    {
+      "task": "sglang-qwen-burst",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 427,
+      "duration_s": 14209,
+      "output_tokens": 326621,
+      "compactions": 4
+    },
+    {
+      "task": "shadow-relay",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 351,
+      "duration_s": 22816,
+      "output_tokens": 677505,
+      "compactions": 4
+    },
+    {
+      "task": "sound-change-cascade",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 167,
+      "duration_s": 17800,
+      "output_tokens": 453281,
+      "compactions": 2
+    },
+    {
+      "task": "takens-embedding-lean",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 879,
+      "duration_s": 18431,
+      "output_tokens": 1010832,
+      "compactions": 10
+    },
+    {
+      "task": "telecom-entity-resolution",
+      "reward": 0.0,
+      "exception": "AgentTimeoutError",
+      "turns": null,
+      "duration_s": null,
+      "output_tokens": null,
+      "compactions": 7
+    },
+    {
+      "task": "uefi-bootkit",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 476,
+      "duration_s": 18492,
+      "output_tokens": 504543,
+      "compactions": 5
+    },
+    {
+      "task": "vba-userform-port",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 146,
+      "duration_s": 9611,
+      "output_tokens": 214783,
+      "compactions": 1
+    },
+    {
+      "task": "vf2-speedup-networkx",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 173,
+      "duration_s": 11272,
+      "output_tokens": 339360,
+      "compactions": 1
+    },
+    {
+      "task": "vllm-deepseek-streaming",
+      "reward": 0.0,
+      "exception": null,
+      "turns": 407,
+      "duration_s": 18000,
+      "output_tokens": 418847,
+      "compactions": 4
+    },
+    {
+      "task": "vpp-loss-divergence",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 193,
+      "duration_s": 3914,
+      "output_tokens": 130168,
+      "compactions": 1
+    },
+    {
+      "task": "wal-recovery-ordering",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 24,
+      "duration_s": 1765,
+      "output_tokens": 69767,
+      "compactions": 0
+    },
+    {
+      "task": "wdm-design",
+      "reward": 1.0,
+      "exception": null,
+      "turns": 144,
+      "duration_s": 3026,
+      "output_tokens": 141341,
+      "compactions": 1
+    }
+  ]
+}
