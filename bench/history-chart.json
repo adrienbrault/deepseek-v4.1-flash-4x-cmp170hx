@@ -108,7 +108,7 @@
       "source": "2026-12-15-dsv41-1214/qualify.json",
       "label": "1214 FITQ",
       "sha256": "sha256:d6abfeb71bc9dac63949b3dc34d5d59567e64be90f3538a9b7a1fa2c2fb29e4e",
-      "floor_method": "1214 checkpoint (KL: fitq eval 52.3K A8, BF16 KV; not directly comparable to 1017 vLLM FP8-KV KL)",
+      "kl_method": "fitq eval 52.3K A8 (BF16 KV)",
       "kl_nats": 0.0079
     },
     {
