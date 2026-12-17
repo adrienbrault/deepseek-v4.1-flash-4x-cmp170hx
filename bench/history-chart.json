@@ -122,6 +122,12 @@
       "label": "Fused H8",
       "sha256": "sha256:0211480e87f5cb6fae1eeb506bb66c76178306ea259a0da18392fad5e8f5d7e9",
       "kl_nats": 0.0097
+    },
+    {
+      "source": "2026-12-17-dsv41-1214-wave1/qualify.json",
+      "label": "Wave 1",
+      "sha256": "sha256:3de15414c2324ab846adc9bbfbe185edd06da5cd7ce2fa622b98bd2d25acb0ef",
+      "kl_nats": 0.0097
     }
   ],
   "allow_mixed_models": true

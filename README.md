@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-1214, measured 2026-12-15](docs/img/recipe-card-a21d483d.png)
+![Recipe card: deepseek-v4.1-flash-1214, measured 2026-12-17](docs/img/recipe-card-2735366f.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -25,15 +25,15 @@ Serving configuration, image sources, launch settings and benchmarks for DeepSee
 - **Window and KV pool** ([Boot audit][boot-audit] · [Gate report][gate-txt])
   - **524,288** tokens per request (input plus requested output)
   - **16** concurrent slots
-  - **4,530,689** FP8 MLA KV tokens on the GPUs (8.64× window) plus **4,709,376** in an 8 GiB host-RAM L2 tier and **~43.5M** in a 74 GiB persistent NVMe L3 tier
+  - **4,662,888** FP8 MLA KV tokens on the GPUs (8.89× window; **5,014,656** with the optional `dsv41_ablit_r7` LoRA plugin) plus **4,709,376** in an 8 GiB host-RAM L2 tier and **~43.5M** in a 74 GiB persistent NVMe L3 tier
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DSpark speculative decoding (up to 5 drafts, verification width from step costs measured on the box)
   - Prefix caching with the host-RAM and NVMe KV tiers, fair prefill
-  - Vision inputs, reasoning and tool calls
+  - Vision inputs (CPU-offloaded on demand via `VLLM_DSV41_OFFLOAD_VISION_EMBED=1`), reasoning and tool calls; optional per-request `-ablit` rank-1 LoRA ([Quick start](#optional--ablit-lora))
 
 ## Numbers
 
-Measured on 2026-12-15 UTC at a `225 W` cap per card (`T=0`, thinking off) on `deepseek-v4.1-flash-1214`. [Qualify receipt][qualify-json] · [Gate report][gate-txt] · [Notes][notes]
+Measured on 2026-12-17 UTC at a `225 W` cap per card (`T=0`, thinking off) on `deepseek-v4.1-flash-1214` (base-only, no LoRA mounted). [Qualify receipt][qualify-json] · [Gate report][gate-txt] · [Notes][notes]
 
 Benchmarks bracket coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode, where speculative acceptance is lowest) and a **ceiling** (67K cached-code prompts, where speculative acceptance peaks).
 
@@ -127,10 +127,18 @@ Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unl
 python3 -m pip install huggingface_hub
 scripts/prepare-model.sh /data/deepseek        # official MXFP4 + FITQ 3.0 bpw shards, SHA-256 verified
 cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
-docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:d64421d48b7a91029c86cf42ab983198682135e7f07459253bb352a30e15fd5f
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:96818c02ec6479ce43c597846c7bc00095027cae426b4fdac9aeedd3196a8051
 scripts/serve.sh --check
 scripts/serve.sh --run                          # listens on 127.0.0.1:8001
 ```
+
+### Optional `-ablit` LoRA
+
+The published image includes the `dsv41_ablit_r7` + `dsv41_fly_names` rank-1 `wo_b` LoRA plugins, which run a **public, MIT-licensed** rank-1 refusal-orthogonalization adapter side-by-side with the unmodified base model (`zero` MoE weights touched):
+
+- **Adapter:** [`NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1`](https://huggingface.co/NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1) (`r=1`, `lora_alpha=1`, BF16, `0.83 MB`, `wo_b` `L2–L32`, general KL `0.0252`, IFEval `95.5%` vs `95.7%` base).
+- **Enable:** mount the downloaded adapter directory at `/lora/deepseek-v4.1-flash-1214-ablit`, add `dsv41_lora_argmax,dsv41_ablit_r7,dsv41_fly_names` to `VLLM_PLUGINS`, set `DSV41_ABLIT_R7=1` and `DSV41_DENSE_LORA=1`, and pass `-cc.cudagraph_specialize_lora=false --enable-lora --max-lora-rank 1 --max-loras 1 --lora-dtype bfloat16 --lora-target-modules wo_b --lora-modules '{"name":"deepseek-v4.1-flash-1214-ablit","path":"/lora/deepseek-v4.1-flash-1214-ablit","base_model_name":"deepseek-v4.1-flash-1214"}'`.
+- **Measured tradeoff (`86/86` strict gate + determinism PASS):** exposes opt-in `deepseek-v4.1-flash-1214-ablit` and `-ablit-fast` alongside unmodified base (`3/3` prompt-injection resistance probes passed), expands GPU KV to **5,014,656** tokens via shared rank-1 graphs, holds `floor@c16` at **698.5** and `ceiling@c16` at **1,174.2 tok/s**, and costs ~`10%` on eager prefill (`wo_b` LoRA wrapper path).
 
 To rebuild the image or change launch settings, see [docs/REPRODUCING.md](docs/REPRODUCING.md).
 
@@ -140,7 +148,10 @@ To rebuild the image or change launch settings, see [docs/REPRODUCING.md](docs/R
 
 Every change to the stack and the box, newest first ([Dockerfile](Dockerfile) · [patches](docs/PATCHES.md) · [all switches](docs/CONFIGURATION.md) · [history](docs/HISTORY.md)):
 
-- **Fused SM80 CUDA `rot_in=1024` `H_8` pre-rotate (`sha256:d64421d4`, 2026-12-15)** ([Qualify receipt][qualify-json])
+- **Wave 1 SM80 kernels + vision CPU offload + optional `-ablit` (`sha256:96818c02`, 2026-12-17)** ([Qualify receipt][qualify-json])
+  - Cherry-picked Apache-2.0 SM80 optimizations from [HalfVulpes/Deepinfer-SM80](https://github.com/HalfVulpes/Deepinfer-SM80): `det_align_v2` (`VLLM_DSV41_FAST_DET_ALIGN=1`, 3.0× faster bit-exact MoE align for `M <= 256`), `moe_prefill` split-list Marlin (`VLLM_DSV41_MOE_PREFILL_SPLIT=1`), on-demand CPU vision offload (`VLLM_DSV41_OFFLOAD_VISION_EMBED=1`), and post-KV expandable segments (`VLLM_DSV41_EXPANDABLE_AFTER_KV=1`)
+  - Base-only qualify (`85/85` strict gate, `0` warn, `0` Xid, `0` ECC): lifted `floor@c1` p50 to **227.6** (`214.3` agg), broke **701.8 tok/s** on `floor@c16` (`+6.3%`, TTFT p50 **0.7 s**), hit **1,177.5 tok/s** on `ceiling@c16` (`73.5` p50, `+5.5%`), expanded GPU KV to **4.66M** (`1,759 MiB` min free on the 64 GiB card during 501K prefill, `+478 MiB` headroom), and verified 65-screenshot vision history in `1.25 s`
+- **Fused SM80 CUDA `rot_in=1024` `H_8` pre-rotate (`sha256:d64421d4`, 2026-12-15)** ([Qualify receipt](bench/results/2026-12-15-dsv41-1214-10split-fused/qualify.json))
   - Kernel & speed: replaced the 4-op PyTorch `einsum` pre-rotate across all 30 FITQ layers with a single coalesced SM80 butterfly kernel (`librot1024_h8.so`, 12.2–15.2× faster in microbench), cutting decode `step_ms_p50` by **−2.0% to −5.4%** (`floor@c4` **430.1**, `c8` **567.4** `+5.2%`, `floor-long@c16` **286.9** `+4.4%` with TTFT p99 **12.5 → 5.8 s**), pushing prefill to **5,239 tok/s** at 64K and **5,184** at 128K, and lifting 501K decode to **187.6 tok/s** (`+14.5%`); **86/86** PASS (incl. repeatable determinism, `0` warn, `4.53M` GPU KV)
 - **1214 `10-split` (`10 MXFP4 + 30 FITQ 3.0`, 2026-12-15)** ([Qualify receipt](bench/results/2026-12-15-dsv41-1214-10split/qualify.json))
   - Capacity & speed: trimming MXFP4 to the 10 highest-sensitivity layers (`L00–03, L09, L24–26, L28–29`) cut GPU weights from `251.8 → 238.3 GiB`, expanded GPU KV **3.17M → 4.59M** (**+44.8%**, `8.75×` 512K window), and beat `17 MXFP4` on every qualify cell (`floor@c1` **213.4**, `c4` **421.0**, `c8` **539.4**, `c16` **692.6** `+9.2%`, `ceiling@c1` **341.9** `+14.0%`, `ceiling@c16` **1,157.2**, `prefill@64K` **4,949 tok/s**, `501K` decode **163.9 tok/s**) with **85/85** strict gate PASS (`0` warn, `0` Xids, `0` ECC)
@@ -297,9 +308,9 @@ The 126 SM card runs at NDIV 68, REFRESH 6 and +105 MHz SM offset for stability.
 Original recipe work uses the [MIT licence](LICENSE). Third-party code and model assets carry their respective licences in [THIRD_PARTY.md](THIRD_PARTY.md) and [NOTICE](NOTICE) (including `vllm-exl3` under AGPL-3.0-only and A4NX kernels under Apache-2.0).
 
 [notes]: bench/results/2026-12-15-dsv41-1214/NOTES.md
-[qualify-json]: bench/results/2026-12-15-dsv41-1214-10split-fused/qualify.json
+[qualify-json]: bench/results/2026-12-17-dsv41-1214-wave1/qualify.json
 [qualify-txt]: bench/results/2026-12-13-wave10b/qualify.txt
-[gate-txt]: bench/results/2026-12-15-dsv41-1214-10split-fused/gate.json
+[gate-txt]: bench/results/2026-12-17-dsv41-1214-wave1/gate.json
 [boot-audit]: bench/results/2026-12-15-dsv41-1214-10split-fused/boot-audit.json
 [notes-1205]: bench/results/2026-12-05-sixteen-sessions/NOTES.md
 [kv-notes]: bench/results/2026-12-05-dram-l2/NOTES.md
