@@ -2,7 +2,7 @@
 
 <!-- sonde-llm:card:start variant=base -->
 
-![Recipe card: deepseek-v4.1-flash-1214, measured 2026-12-17](docs/img/recipe-card-2735366f.png)
+![Recipe card: deepseek-v4.1-flash-1214, measured 2026-12-17](docs/img/recipe-card-68cea695.png)
 
 <!-- sonde-llm:card:end -->
 
@@ -83,21 +83,19 @@ Appended prefill holds **3,713–5,239 tok/s** from 4K to 501K context, and sing
 
 ### Quality and downstream evals
 
-Held-out full-vocabulary `fitq eval` against official `deepseek-ai/DeepSeek-V4.1-Flash-1214` across 52,259 scored tokens (48 documents × 2,048 tokens across 6 domains, A8 rotated INT8 activations), comparing our served `10-split` (`10 MXFP4 + 30 FITQ 3.0`) hybrid against `17 MXFP4 + 23 FITQ 3.0` and the standalone all-`t3` ([AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw)) checkpoint:
+End-to-end live-server **`sonde-llm kl`** against official `deepseek-ai/DeepSeek-V4.1-Flash-1214` (1,648 positions across `code`, `math`, `prose`, `structured`, top-20, measuring the actual served vLLM stack including `a4nx` + fused SM80 `H_8` + `fp8_ds_mla` KV cache), alongside weight-only `fitq eval` (52,259 tokens, 6 domains, BF16 KV; [HF quant card](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw)):
 
-| Checkpoint | Harness / KV | Forward KL (mean / macro) | Top-1 / Top-5 | HC Flips (`p >= 0.90`) | Perplexity (`dPPL`) | GPU KV pool |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| **Served (`10-split`: 10 MXFP4 + 30 FITQ 3.0)** | `fitq eval` 52.3K A8 (BF16 KV) | **0.0097 / 0.0076** | **97.05% / 99.97%** | **0.0000% (`0 / 31,237`)** | **2.553 (`+0.15%`)** | **4.53M** |
-| 1214 17 MXFP4 + 23 FITQ 3.0 (earlier 1214 mix) | `fitq eval` 52.3K A8 (BF16 KV) | 0.0079 / 0.0063 | 97.34% / 99.97% | 0.0032% (`1 / 31,221`) | 2.551 (`+0.09%`) | 3.17M |
-| 1214 FITQ 1.0 `t3` (all-40L standalone) | `fitq eval` 52.3K A8 (BF16 KV) | 0.0134 / 0.0107 | 96.57% / 99.95% | 0.0096% (`3 / 31,235`) | 2.554 (`+0.16%`) | — |
-| 1214 17 MXFP4 + 23 FITQ 3.0 (live server check) | Live vLLM `sonde-llm kl` (FP8 KV) | 0.0226 | 94.72% | — | — | 3.17M |
-| 1017 17 MXFP4 + 23 FITQ 3.0 (prior checkpoint) | Live vLLM 102.4K (FP8 KV) | 0.0321 | 93.30% | — | — | 3.47M |
-| 1017 24 MXFP4 + 16 A4NX (earlier release) | Live vLLM 102.4K (FP8 KV) | 0.0299 | 93.67% | — | — | 2.53M |
+| Checkpoint | Harness / KV | Forward KL | Top-1 | Code KL / Top-1 | GPU KV pool |
+| --- | --- | ---: | ---: | ---: | ---: |
+| **Served (`10-split` + Wave 1)** | **Live vLLM `sonde-llm kl` (FP8 KV)** | **0.0239** | **94.96%** | **0.0151 / 97.28%** | **4.66M** |
+| Optional `-ablit` (`NEAR-AI r=1 wo_b`) | Live vLLM `sonde-llm kl` (FP8 KV) | 0.0287 | 94.36% | 0.0131 / 97.28% | 5.01M |
+| 1214 `17 MXFP4 + 23 FITQ` (earlier 1214 mix) | Live vLLM `sonde-llm kl` (FP8 KV) | 0.0226 | 94.72% | 0.0118 / 96.73% | 3.17M |
+| 1017 `17 MXFP4 + 23 FITQ` (prior checkpoint) | Live vLLM 102.4K (FP8 KV) | 0.0321 | 93.30% | — | 3.47M |
+| 1017 `24 MXFP4 + 16 A4NX` (earlier release) | Live vLLM 102.4K (FP8 KV) | 0.0299 | 93.67% | — | 2.53M |
+| *Weight-only ref:* `10-split` (`10 MXFP4 + 30 FITQ`) | `fitq eval` 52.3K A8 (BF16 KV) | `0.0097` | `97.05%` | `0.0026 / 98.95%` | 4.66M |
+| *Weight-only ref:* all-40L `t3` standalone | `fitq eval` 52.3K A8 (BF16 KV) | `0.0134` | `96.57%` | `0.0037 / 98.80%` | — |
 
-*Note: `fitq eval` measures weight + A8 activation quantization in PyTorch BF16 KV and is not directly comparable to the historical `1017` live-vLLM FP8-KV rows (which also include FP8 MLA KV cache and cross-engine kernel differences; see the live vLLM `0.0226` row above for an end-to-end reference).*
-
-- **Why `10-split` (`L00–03, L09, L24–26, L28–29`):** keeps Forward KL under `0.010` (`0.00974`, `code` **0.00264** / **98.95%** Top-1, `stem` **0.00318**, `agentic` **0.00617**) with **0 / 31,237** high-confidence flips (beating naive `10-front` `L00–09` at `0.01020` KL on every domain), while expanding GPU KV by **+44.8%** (`3.17M → 4.59M`) and lifting every single decode cell (`floor@c16` **+9.2%** to `692.6 tok/s`, `ceiling@c1` **+14.0%** to `341.9 tok/s`, `ceiling@c16` **1,157.2 tok/s**).
-- **Live vLLM end-to-end check (`sonde-llm kl`, 8 frozen prompts, 1,648 tokens, top-20):** **0.0226 nats** mean KL / **94.72%** Top-1 (`code` **0.0118** / **96.73%**) against official `1214` (includes cross-engine vLLM `a4nx` + $H_8$ pre-rotate + FP8 MLA KV + pos-1 prompt boundary differences).
+- **Why `10-split` (`L00–03, L09, L24–26, L28–29`):** live-vLLM `sonde-llm kl` stays within `0.0013` nats of `17 MXFP4` (`0.0239` vs `0.0226`, with slightly higher Top-1 `94.96%` vs `94.72%`, and **0 / 31,237** high-confidence flips in weight-only `fitq eval`), while expanding GPU KV by **+47%** (`3.17M → 4.66M`, or `5.01M` with `dsv41_ablit_r7`) and lifting `floor@c16` to **701.8** and `ceiling@c16` to **1,177.5 tok/s**.
 
 - **Terminal-Bench 4.1** (2026-12-16 UTC, served `1214` `10-split` + Fused SM80 `H_8`, `sha256:d64421d4`; [Summary][tb41])
   - **51.5%** (`34 / 66` full-suite lower bound with 3 GPU tasks skipped; **54.0%** / `34 / 63` on the 63 CPU tasks, `0` errors; **55.7%** / `34 / 61` excluding 2 `AgentTimeoutError`s) vs DeepSeek's `61.1%` official reference (and up from `39.2%` on `1017`)

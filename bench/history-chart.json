@@ -108,26 +108,26 @@
       "source": "2026-12-15-dsv41-1214/qualify.json",
       "label": "1214 FITQ",
       "sha256": "sha256:d6abfeb71bc9dac63949b3dc34d5d59567e64be90f3538a9b7a1fa2c2fb29e4e",
-      "kl_method": "fitq eval 52.3K A8 (BF16 KV)",
-      "kl_nats": 0.0079
+      "kl_method": "sonde-llm kl (live vLLM FP8 KV, 1,648 tok)",
+      "kl_nats": 0.0226
     },
     {
       "source": "2026-12-15-dsv41-1214-10split/qualify.json",
       "label": "1214 10-split",
       "sha256": "sha256:7b372b5c1f06cc7237a5c265cc123f031f502c41610a0abe046fba32a0c68560",
-      "kl_nats": 0.0097
+      "kl_nats": 0.0239
     },
     {
       "source": "2026-12-15-dsv41-1214-10split-fused/qualify.json",
       "label": "Fused H8",
       "sha256": "sha256:0211480e87f5cb6fae1eeb506bb66c76178306ea259a0da18392fad5e8f5d7e9",
-      "kl_nats": 0.0097
+      "kl_nats": 0.0239
     },
     {
       "source": "2026-12-17-dsv41-1214-wave1/qualify.json",
       "label": "Wave 1",
       "sha256": "sha256:3de15414c2324ab846adc9bbfbe185edd06da5cd7ce2fa622b98bd2d25acb0ef",
-      "kl_nats": 0.0097
+      "kl_nats": 0.0239
     }
   ],
   "allow_mixed_models": true
