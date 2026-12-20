@@ -1,0 +1,46 @@
+{
+  "date_utc": "2026-12-20",
+  "api_max_tokens": 786432,
+  "wide_decode_context": 786432,
+  "wide_max_reqs": 16,
+  "kv_pool_tokens": 4842918,
+  "vram_min_free_mib": {
+    "gpu0": 1137
+  },
+  "steps": [
+    {
+      "step": "tokenized",
+      "prompt_tokens": 749024
+    },
+    {
+      "step": "cold_750k",
+      "prompt_tokens": 749028,
+      "completion_tokens": 256,
+      "ttft_s": 139.378,
+      "prefill_tok_s": 5374.1,
+      "decode_tok_s": 174.0,
+      "wall_s": 140.843,
+      "frames": 79
+    },
+    {
+      "step": "c16_wide_750k",
+      "wall_s": 7.53,
+      "agg_tok_s_wall": 543.9,
+      "long_750k": {
+        "prompt_tokens": 749032,
+        "completion_tokens": 256,
+        "ttft_s": 2.744,
+        "prefill_tok_s": 272970.0,
+        "decode_tok_s": 55.3,
+        "wall_s": 7.357,
+        "frames": 96
+      },
+      "short_decode_median": 51.4
+    },
+    {
+      "step": "over_768k_reject",
+      "status": 400,
+      "body": "{\"error\":{\"message\":\"This model's maximum context length is 786432 tokens. However, your prompt contains 817653 input tokens, which exceeds this limit even without any output tokens. Please reduce the"
+    }
+  ]
+}

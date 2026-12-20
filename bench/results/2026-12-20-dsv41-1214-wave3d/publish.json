@@ -1,0 +1,10 @@
+{
+  "schema": "sonde-llm/publish/v1",
+  "image_id": "sha256:c80425e01451b807d6440fd1d033c737144168f7522a7d682cf8371ffef729f9",
+  "tags": [
+    "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:2026-12-20-wave3d",
+    "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx:latest"
+  ],
+  "repo_digest": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:c80425e01451b807d6440fd1d033c737144168f7522a7d682cf8371ffef729f9",
+  "pushed": true
+}

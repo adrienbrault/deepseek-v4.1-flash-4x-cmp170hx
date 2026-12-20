@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-15T11:30:00Z",
-  "served_as_of": "2026-12-15",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8302d53c02f991efc5c23ddc05f4dc20348110a23b8e4b36995a053b2429e69b",
+  "promoted_utc": "2026-12-20T09:08:00Z",
+  "served_as_of": "2026-12-20",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:c80425e01451b807d6440fd1d033c737144168f7522a7d682cf8371ffef729f9",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -41,7 +41,8 @@
       "size_gib": 8,
       "bytes_per_128_token_block": 233472,
       "tokens": 4709376
-    }
+    },
+    "gpu_tokens": 4834386
   },
   "served_names": [
     "deepseek-v4.1-flash-1214",
@@ -208,7 +209,17 @@
     "DSV41_RING_DMA_FIX_SWITCH": "/run/dsv41-avcal/ring-dma-fix",
     "DSV41_RING_DMA_FIX": "4:drafter",
     "VLLM_DSV41_REPETITION_DETECTION": "2,32,16",
-    "DSV41_PREP_GRAPH": "1"
+    "DSV41_PREP_GRAPH": "1",
+    "DSV41_API_MAX_TOKENS": "786432",
+    "DSV41_CTX_BUCKET_WIDE_LEN": "786432",
+    "DSV41_CTX_BUCKET_WIDE_MAX_REQS": "16",
+    "VLLM_DSV41_FAST_DET_ALIGN": "1",
+    "VLLM_DSV41_MOE_PREFILL_SPLIT": "1",
+    "VLLM_DSV41_OFFLOAD_VISION_EMBED": "1",
+    "VLLM_DSV41_EXPANDABLE_AFTER_KV": "1",
+    "VLLM_DSV41_INT8_PREFILL_DMA": "1",
+    "DSV41_TARGET_ARGMAX_DIRECT": "1",
+    "DSV41_TARGET_ARGMAX_MIN_REQS": "1"
   },
   "command": [
     "/model-view",
@@ -242,7 +253,7 @@
     "--kv-cache-dtype",
     "fp8_ds_mla",
     "--attention-config",
-    "{\"indexer_kv_dtype\":\"fp8\",\"indexer_tp_shard_min_rows\":65536,\"sparse_mla_shard_q\":false,\"indexer_logits_dtype\":\"float32\",\"indexer_sparse_logits\":false}",
+    "{\"indexer_kv_dtype\":\"fp8\",\"indexer_tp_shard_min_rows\":1024,\"sparse_mla_shard_q\":false,\"indexer_logits_dtype\":\"float32\",\"indexer_sparse_logits\":false}",
     "--engram-config",
     "{\"cpu_offload\":false,\"dp_shared_memory\":false}",
     "--speculative-config",
@@ -693,7 +704,7 @@
     "dual": false,
     "skip": true
   },
-  "api_session_limit_tokens": 524288,
+  "api_session_limit_tokens": 786432,
   "base_only": {
     "gpu_memory_utilization": "0.965"
   }

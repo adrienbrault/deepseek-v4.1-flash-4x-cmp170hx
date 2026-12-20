@@ -1,5 +1,5 @@
 {
-  "title": "DeepSeek V4.1 Flash \u00b7 4 \u00d7 CMP 170HX",
+  "title": "DeepSeek V4.1 Flash · 4 × CMP 170HX",
   "ttft_concurrency": 8,
   "aggregate_concurrency": 8,
   "releases": [
@@ -8,7 +8,7 @@
       "label": "r7f",
       "legacy": true,
       "sha256": "sha256:73925637ac96b4865fd9665efb939adf51fdf97a28eff0dc94df68f5a76d7ed1",
-      "floor_method": "Cached code \u00b7 64K prefix + 8K append",
+      "floor_method": "Cached code · 64K prefix + 8K append",
       "prefill_method": "Cold 8K/60K prefill (Gen2, 175 W)"
     },
     {
@@ -128,6 +128,18 @@
       "label": "Wave 1",
       "sha256": "sha256:3de15414c2324ab846adc9bbfbe185edd06da5cd7ce2fa622b98bd2d25acb0ef",
       "kl_nats": 0.0239
+    },
+    {
+      "source": "2026-12-20-dsv41-1214-wave2/qualify.json",
+      "label": "Wave 2",
+      "sha256": "sha256:9c407328ef393290b8ea037b0fc14d6d81cbe4131508a0b22cbb0949279ff546",
+      "kl_nats": 0.024
+    },
+    {
+      "source": "2026-12-20-dsv41-1214-wave3d/qualify.json",
+      "label": "Wave 3d",
+      "sha256": "sha256:9efddaa87112012ed41e7e192cad056145f4178cbe03c28a349fb01999c61a96",
+      "kl_nats": 0.0226
     }
   ],
   "allow_mixed_models": true
