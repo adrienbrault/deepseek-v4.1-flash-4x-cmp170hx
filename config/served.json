@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-20T09:08:00Z",
+  "promoted_utc": "2026-12-20T22:44:00Z",
   "served_as_of": "2026-12-20",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:c80425e01451b807d6440fd1d033c737144168f7522a7d682cf8371ffef729f9",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:daa40464d530c3f2f69d715c332e06cc9ce04cc01d21b03521f3e1084974ad0d",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -42,7 +42,7 @@
       "bytes_per_128_token_block": 233472,
       "tokens": 4709376
     },
-    "gpu_tokens": 4834386
+    "gpu_tokens": 4837270
   },
   "served_names": [
     "deepseek-v4.1-flash-1214",
@@ -219,7 +219,16 @@
     "VLLM_DSV41_EXPANDABLE_AFTER_KV": "1",
     "VLLM_DSV41_INT8_PREFILL_DMA": "1",
     "DSV41_TARGET_ARGMAX_DIRECT": "1",
-    "DSV41_TARGET_ARGMAX_MIN_REQS": "1"
+    "DSV41_TARGET_ARGMAX_MIN_REQS": "1",
+    "VLLM_DSV41_PREFILL_SPARSE_V2": "1",
+    "VLLM_DSV41_MXFP8_PREFILL_DEQUANT": "1",
+    "VLLM_DSV41_MXFP8_PREFILL_DEQUANT_QKVA": "0",
+    "DSV41_TARGET_SAMPLED_RADIX": "1",
+    "VLLM_DSV41_DENSE_MXFP8_M48_NB": "1",
+    "VLLM_DSV41_SPARSE_DECODE_FAST": "1",
+    "VLLM_DSV41_EMBED_DEDUP": "1",
+    "VLLM_DSV41_INT8_PREFILL_PREBAR": "1",
+    "VLLM_DSV41_MOE_SPLIT_ALIGN_CUDA": "1"
   },
   "command": [
     "/model-view",

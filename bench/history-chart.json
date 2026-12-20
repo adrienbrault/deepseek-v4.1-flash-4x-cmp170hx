@@ -1,5 +1,5 @@
 {
-  "title": "DeepSeek V4.1 Flash · 4 × CMP 170HX",
+  "title": "DeepSeek V4.1 Flash \u00b7 4 \u00d7 CMP 170HX",
   "ttft_concurrency": 8,
   "aggregate_concurrency": 8,
   "releases": [
@@ -8,7 +8,7 @@
       "label": "r7f",
       "legacy": true,
       "sha256": "sha256:73925637ac96b4865fd9665efb939adf51fdf97a28eff0dc94df68f5a76d7ed1",
-      "floor_method": "Cached code · 64K prefix + 8K append",
+      "floor_method": "Cached code \u00b7 64K prefix + 8K append",
       "prefill_method": "Cold 8K/60K prefill (Gen2, 175 W)"
     },
     {
@@ -60,7 +60,8 @@
       "sha256": "sha256:ba56a8d1bc4d605de7bba80f11ebd26efd1c003dcd63e376bedad86805066a5f",
       "floor_method": "Fresh writing and reasoning prompts",
       "prefill_method": "Cached append ramp (qualify)",
-      "kl_nats": 0.0299
+      "kl_nats": 0.0299,
+      "kl_band": 0.001
     },
     {
       "source": "2026-12-10-indexer-12/qualify.json",
@@ -109,7 +110,8 @@
       "label": "1214 FITQ",
       "sha256": "sha256:d6abfeb71bc9dac63949b3dc34d5d59567e64be90f3538a9b7a1fa2c2fb29e4e",
       "kl_method": "sonde-llm kl (live vLLM FP8 KV, 1,648 tok)",
-      "kl_nats": 0.0226
+      "kl_nats": 0.0226,
+      "kl_band": 0.0015
     },
     {
       "source": "2026-12-15-dsv41-1214-10split/qualify.json",
@@ -140,7 +142,15 @@
       "label": "Wave 3d",
       "sha256": "sha256:9efddaa87112012ed41e7e192cad056145f4178cbe03c28a349fb01999c61a96",
       "kl_nats": 0.0226
+    },
+    {
+      "source": "2026-12-20-dsv41-1214-wave5f/qualify.json",
+      "label": "Wave 5f",
+      "sha256": "sha256:8f932b73cfe9f378d1fc49fe224859de649ce9686d08b73ba0961a89facdfa7d",
+      "kl_nats": 0.0238
     }
   ],
-  "allow_mixed_models": true
+  "allow_mixed_models": true,
+  "floor_noise_pct": 2.5,
+  "prefill_noise_pct": 3.0
 }
