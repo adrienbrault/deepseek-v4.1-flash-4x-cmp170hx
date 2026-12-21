@@ -1,22 +1,22 @@
-boot-audit: opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/boot-audit.json
-PASS [preflight/vision-served] N01 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: vision served=true, expected=true
-PASS [preflight/image-history-cap] N02 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: image cap=999; must exceed min_images=64
-PASS [preflight/prefix-caching] N04 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: Explicit prefix caching required
-PASS [preflight/cached-token-usage] N03 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: cached_tokens must reach the client
-PASS [preflight/tool-call-parser] N08 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: --tool-call-parser=deepseek_v41; expected=deepseek_v41
-PASS [preflight/reasoning-parser] N07 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: --reasoning-parser=deepseek_v41; expected=deepseek_v41
-PASS [preflight/auto-tools] N08 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: Automatic tool selection must be enabled
-PASS [preflight/day0-kv-dtype] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: --kv-cache-dtype=fp8_ds_mla (8 bits or fewer)
-PASS [preflight/day0-async-scheduling] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: --async-scheduling=true
-PASS [preflight/day0-chunked-prefill] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: chunked prefill left to the engine default (on)
-PASS [preflight/day0-allreduce] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: accepted by the profile: vLLM's own custom all-reduce refuses more than two PCIe GPUs; TP4 all-reduce runs on the true-ring kernel, gated per boot by the release's ring gate. (without it WARN: --disable-custom-all-reduce with tensor parallel 4 over PCIe: all-reduce falls back to NCCL)
-PASS [preflight/day0-cuda-graphs] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
-PASS [preflight/day0-compile-cache] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: cache root /root/.cache/vllm is in mount /srv/dsv41-r18/runtime/eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07/cache:/root/.cache, keyed by the image digest eee9a99e0f74
-PASS [preflight/day0-triton-cache] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: TRITON_CACHE_DIR unset; default /root/.triton is inside mount /srv/dsv41-r18/runtime/eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07/triton:/root/.triton
-PASS [preflight/day0-reasoning-history] N17 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: --reasoning-parser deepseek_v41; profile reasoning_history=all
-PASS [preflight/context-margin] N09 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: client window 507904 + margin 16384 <= server 1048576
-PASS [preflight/agent-capacity] N11 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: configured slots=16; need=16
-PASS [preflight/serving-port] N10 opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/launcher.json:1: listener 18001; expected port 18001
+boot-audit: boot-audit.json
+PASS [preflight/vision-served] N01 launcher.json:1: vision served=true, expected=true
+PASS [preflight/image-history-cap] N02 launcher.json:1: image cap=999; must exceed min_images=64
+PASS [preflight/prefix-caching] N04 launcher.json:1: Explicit prefix caching required
+PASS [preflight/cached-token-usage] N03 launcher.json:1: cached_tokens must reach the client
+PASS [preflight/tool-call-parser] N08 launcher.json:1: --tool-call-parser=deepseek_v41; expected=deepseek_v41
+PASS [preflight/reasoning-parser] N07 launcher.json:1: --reasoning-parser=deepseek_v41; expected=deepseek_v41
+PASS [preflight/auto-tools] N08 launcher.json:1: Automatic tool selection must be enabled
+PASS [preflight/day0-kv-dtype] N17 launcher.json:1: --kv-cache-dtype=fp8_ds_mla (8 bits or fewer)
+PASS [preflight/day0-async-scheduling] N17 launcher.json:1: --async-scheduling=true
+PASS [preflight/day0-chunked-prefill] N17 launcher.json:1: chunked prefill left to the engine default (on)
+PASS [preflight/day0-allreduce] N17 launcher.json:1: accepted by the profile: vLLM's own custom all-reduce refuses more than two PCIe GPUs; TP4 all-reduce runs on the true-ring kernel, gated per boot by the release's ring gate. (without it WARN: --disable-custom-all-reduce with tensor parallel 4 over PCIe: all-reduce falls back to NCCL)
+PASS [preflight/day0-cuda-graphs] N17 launcher.json:1: no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs
+PASS [preflight/day0-compile-cache] N17 launcher.json:1: cache root /root/.cache/vllm is in mount /srv/dsv41-r18/runtime/eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07/cache:/root/.cache, keyed by the image digest eee9a99e0f74
+PASS [preflight/day0-triton-cache] N17 launcher.json:1: TRITON_CACHE_DIR unset; default /root/.triton is inside mount /srv/dsv41-r18/runtime/eee9a99e0f7441d20585435d99edef8a38b239bc2b84c276cc0e9d6ace710f07/triton:/root/.triton
+PASS [preflight/day0-reasoning-history] N17 launcher.json:1: --reasoning-parser deepseek_v41; profile reasoning_history=all
+PASS [preflight/context-margin] N09 launcher.json:1: client window 507904 + margin 16384 <= server 1048576
+PASS [preflight/agent-capacity] N11 launcher.json:1: configured slots=16; need=16
+PASS [preflight/serving-port] N10 launcher.json:1: listener 18001; expected port 18001
 PASS [discovery/models] N10 runtime: model deepseek-v4.1-flash-1017 listed; max_model_len Some(524288)
      {"model":"deepseek-v4.1-flash-1017","max_model_len":524288,"models_listed":4,"mode":"profile"}
 PASS [live/raw-paris] N12 runtime: Known answer and nondegenerate decode
@@ -180,6 +180,6 @@ PASS [bench/determinism] N12 runtime: two greedy runs gave identical output toke
      {"determinism":{"digest":"token_ids:sha256:9df8c1d81c4f082c2ccab292f297a43169edcdbbd26048d8998ef5d1907a0972","evidence":"token_ids","repeat_identical":true,"reference":null,"matches_reference":null,"advisory":"Greedy decode on this server does not repeat, even one request alone on the idle server: on 2026-12-05 three identical temperature-0 requests split at characters 119-704 on near-tie words. The source is not located (DSpark adaptive verify, prefix-cache hit against cold prefill, or the A4NX/MXFP4 hybrid kernels); its investigation is deferred."},"runs":[{"t_submit":965.646,"wall_s":1.13,"
 by category: correctness 1 pass
 PASS: 1 pass, 0 fail, 0 warn, 0 skip (973.892s)
-gate: opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/gate.json
-receipt: opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/qualify.json
-report: file:///Volumes/Developer/smaft/kubernetes-home/opera/dsv41/release/results/2026-12-13-thin-eee9a99e-4drafter/report.html
+gate: gate.json
+receipt: qualify.json
+report: report.html

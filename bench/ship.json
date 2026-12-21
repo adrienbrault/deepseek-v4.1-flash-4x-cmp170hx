@@ -1,0 +1,7 @@
+{
+  "history_spec": "bench/history-chart.json",
+  "readme": "README.md",
+  "chart_out": "docs/img",
+  "results_dir": "bench/results",
+  "theme": "dark"
+}

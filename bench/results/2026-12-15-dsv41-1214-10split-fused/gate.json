@@ -1921,7 +1921,7 @@
         "prefix_hit_rate": 0.9922480620155039,
         "kv_usage": 0.0010610642474402354,
         "requests_counted": 2.0,
-        "metrics_url": "http://10.76.4.217:8001/metrics",
+        "metrics_url": "http://127.0.0.1:8001/metrics",
         "metrics_model": "deepseek-v4.1-flash-1214"
       }
     },

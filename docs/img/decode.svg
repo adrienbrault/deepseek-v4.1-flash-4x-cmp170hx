@@ -1,4 +1,4 @@
-<svg data-sonde-llm-build="487361b-dirty" data-sonde-llm-receipt="sha256:c72f3e556106ba6b3518b8b511fe3115ede8e25f17b6ad370cdd9cdeebdb092e" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="800" role="img" viewBox="0 0 625 625" width="800" xmlns="http://www.w3.org/2000/svg">
+<svg data-sonde-llm-build="493a8ec-dirty" data-sonde-llm-receipt="sha256:c72f3e556106ba6b3518b8b511fe3115ede8e25f17b6ad370cdd9cdeebdb092e" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="800" role="img" viewBox="0 0 625 625" width="800" xmlns="http://www.w3.org/2000/svg">
 <title>Decode throughput: deepseek-v4.1-flash-4x-cmp170hx</title>
 <rect fill="#141b26" height="624" rx="10" ry="10" stroke="#40516a" stroke-opacity="0.4" width="624" x="0.5" y="0.5"/>
 <text fill="#f0f3f6" font-size="16" font-weight="600" x="24" y="34">Decode throughput</text>
