@@ -1,0 +1,251 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reference_label": "1214-official-mxfp4-ref",
+  "candidate_model": "deepseek-v4.1-flash-1214",
+  "candidate_label": "wave6b-1214",
+  "candidate_image_digest": "sha256:9bd006dc7eca29a9a8320447212bf6e428563a13afc8f90923f5f33816be3cd7",
+  "reference_producer": {
+    "engine": "fitq-arch-layer-stream",
+    "engine_version": "1.0.5",
+    "execution": "prompt_logprobs",
+    "checkpoint": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.34.0",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1648,
+  "uncovered": 0,
+  "mean_kl": 0.024021352275992044,
+  "p95_kl": 0.10055667300899003,
+  "max_kl": 2.1569338577329344,
+  "top1_agreement": 0.9478155339805825,
+  "top5_agreement": 0.8998786407766877,
+  "mean_abs_delta_logprob": 0.12130097343738762,
+  "delta_positions": 1648,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 551,
+      "mean_kl": 0.0136729575759604,
+      "top1_agreement": 0.9782214156079855
+    },
+    {
+      "category": "math",
+      "positions": 380,
+      "mean_kl": 0.021542078701631134,
+      "top1_agreement": 0.9394736842105263
+    },
+    {
+      "category": "prose",
+      "positions": 303,
+      "mean_kl": 0.048588295357173114,
+      "top1_agreement": 0.8910891089108911
+    },
+    {
+      "category": "structured",
+      "positions": 414,
+      "mean_kl": 0.022089723494293174,
+      "top1_agreement": 0.9565217391304348
+    }
+  ],
+  "worst": [
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 4,
+      "kl": 2.1569338577329344,
+      "token": " kept",
+      "context": " lighthouse keeper had",
+      "reference_top": [
+        {
+          "token": " climbed",
+          "prob": 0.758
+        },
+        {
+          "token": " a",
+          "prob": 0.115
+        },
+        {
+          "token": " recorded",
+          "prob": 0.047
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " a",
+          "prob": 0.56
+        },
+        {
+          "token": " to",
+          "prob": 0.142
+        },
+        {
+          "token": " climbed",
+          "prob": 0.032
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 1,
+      "kl": 1.5030294241477158,
+      "token": " dat",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "\n\n",
+          "prob": 0.267
+        },
+        {
+          "token": ".\n\n",
+          "prob": 0.185
+        },
+        {
+          "token": ".",
+          "prob": 0.124
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": ".",
+          "prob": 0.192
+        },
+        {
+          "token": "...",
+          "prob": 0.169
+        },
+        {
+          "token": "to",
+          "prob": 0.149
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 1,
+      "kl": 0.8682526512798562,
+      "token": " lighthouse",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "\n",
+          "prob": 0.283
+        },
+        {
+          "token": "The",
+          "prob": 0.14
+        },
+        {
+          "token": " The",
+          "prob": 0.115
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "\n\n",
+          "prob": 0.3
+        },
+        {
+          "token": "The",
+          "prob": 0.265
+        },
+        {
+          "token": "\n\n\n",
+          "prob": 0.052
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 3,
+      "kl": 0.7583806766934544,
+      "token": " had",
+      "context": " lighthouse keeper",
+      "reference_top": [
+        {
+          "token": " carefully",
+          "prob": 0.421
+        },
+        {
+          "token": " lives",
+          "prob": 0.073
+        },
+        {
+          "token": " maintains",
+          "prob": 0.067
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "'s",
+          "prob": 0.117
+        },
+        {
+          "token": " was",
+          "prob": 0.103
+        },
+        {
+          "token": " is",
+          "prob": 0.08
+        }
+      ]
+    },
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 3,
+      "kl": 0.725028364699704,
+      "token": "col",
+      "context": " std::",
+      "reference_top": [
+        {
+          "token": "col",
+          "prob": 0.351
+        },
+        {
+          "token": "...",
+          "prob": 0.104
+        },
+        {
+          "token": "<\uff5cend\u2581of\u2581sentence\uff5c>",
+          "prob": 0.078
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "...",
+          "prob": 0.228
+        },
+        {
+          "token": "...\n",
+          "prob": 0.084
+        },
+        {
+          "token": "us",
+          "prob": 0.065
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "model deepseek-ai/DeepSeek-V4.1-Flash-1214 vs deepseek-v4.1-flash-1214",
+    "engine or execution path differs: reference fitq-arch-layer-stream 1.0.5 via prompt_logprobs, candidate vllm 0.34.0 via prompt_logprobs: this KL mixes engine and quantization differences unless a same-harness control is given (the reference's checkpoint run the candidate's way, compared against this reference; `kl table` reads both reports)",
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

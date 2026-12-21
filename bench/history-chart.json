@@ -148,6 +148,24 @@
       "label": "Wave 5f",
       "sha256": "sha256:8f932b73cfe9f378d1fc49fe224859de649ce9686d08b73ba0961a89facdfa7d",
       "kl_nats": 0.0238
+    },
+    {
+      "source": "2026-12-21-dsv41-1214-wave6b/qualify.json",
+      "label": "Wave 6B",
+      "sha256": "sha256:ef98d35d18120698ea2d5452e4733da263d4b6ae52551ed6c28f505f63e58754",
+      "kl_nats": 0.024
+    },
+    {
+      "source": "2026-12-21-dsv41-1214-wave7b/qualify.json",
+      "label": "Wave 7B",
+      "sha256": "sha256:c7ca705863f02c3d2bd84a439725086aeb330cba3bbd16b6c9a76bec12ab16b3",
+      "kl_nats": 0.024
+    },
+    {
+      "source": "2026-12-21-dsv41-1214-wave8d/qualify.json",
+      "label": "Wave 8D",
+      "sha256": "sha256:c72f3e556106ba6b3518b8b511fe3115ede8e25f17b6ad370cdd9cdeebdb092e",
+      "kl_nats": 0.0248
     }
   ],
   "allow_mixed_models": true,

@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-20T22:44:00Z",
-  "served_as_of": "2026-12-20",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:daa40464d530c3f2f69d715c332e06cc9ce04cc01d21b03521f3e1084974ad0d",
+  "promoted_utc": "2026-12-21T09:19:00Z",
+  "served_as_of": "2026-12-21",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:817127f1402368d9990757a3e72dac9cd2e9b8f76404dd54a03bae6c02654faf",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -42,7 +42,7 @@
       "bytes_per_128_token_block": 233472,
       "tokens": 4709376
     },
-    "gpu_tokens": 4837270
+    "gpu_tokens": 4841717
   },
   "served_names": [
     "deepseek-v4.1-flash-1214",
@@ -228,7 +228,24 @@
     "VLLM_DSV41_SPARSE_DECODE_FAST": "1",
     "VLLM_DSV41_EMBED_DEDUP": "1",
     "VLLM_DSV41_INT8_PREFILL_PREBAR": "1",
-    "VLLM_DSV41_MOE_SPLIT_ALIGN_CUDA": "1"
+    "VLLM_DSV41_MOE_SPLIT_ALIGN_CUDA": "1",
+    "VLLM_DSV41_RETAIN_COMPRESSED_KV": "1",
+    "VLLM_DSV41_ENGRAM_FP8_AG": "1",
+    "VLLM_DSV41_PREFILL_TOPK_CUDA": "1",
+    "VLLM_DSV41_TRUE_RING_INT8": "1",
+    "VLLM_DSV41_ENGRAM_STAGGER": "0",
+    "VLLM_DSV41_ENGRAM_STAGGER_DECODE": "1",
+    "DSV41_EG_WARM_SCALES": "0",
+    "VLLM_DSV41_MQA_KREUSE": "1",
+    "VLLM_DSV41_MQA_KREUSE_HOIST": "1",
+    "VLLM_DSV41_MOE_PREFILL_SPLIT_SKIP384": "1",
+    "VLLM_DSV41_MXFP4_V2_R4": "1",
+    "VLLM_DSV41_INDEXER_SHARD_CANDIDATE_WRITE": "1",
+    "VLLM_DSV41_INDEXER_SHARD_WEIGHTS": "227,199,199,194",
+    "VLLM_DSV41_SPARSE_DECODE_V2": "0",
+    "VLLM_DSV41_SPARSE_DECODE_V3": "1",
+    "VLLM_DSV41_SPARSE_DEQUANT_UNIQUE": "0",
+    "VLLM_DSV41_PREFILL_CAND_COMPACT": "1"
   },
   "command": [
     "/model-view",
