@@ -1,61 +1,48 @@
-# Serve the December 2 front+tail model
+# Serve the 1214 10-split Wave 10A model
 
 ## Host prerequisites
 
-- Use Linux x86-64, Docker with the NVIDIA Container Toolkit, and four memory-unlocked CMP 170HX cards. The launcher supports three 80 GiB cards plus one 64 GiB card, or four 80 GiB cards. The published measurements used the mixed-capacity host.
-- Enable the CMP mailbox unlock and BAR1 peer access. Check all six GPU pairs for read/write P2P with `nvidia-smi topo -p2p r` and `nvidia-smi topo -p2p w`. The reference host used four Gen3 ×16 links, its tested per-card 170tune settings, and a 225 W power limit per card. [Hardware details](../README.md#hardware) · [cmpunlocker](https://github.com/amoghmunikote/cmpunlocker) · [170tune](https://github.com/cachenetics/170tune).
-- Use local NVMe for model storage. Allow at least 700 GB of free space on one filesystem for the selected downloads and assembled view, plus space for the Docker image. The two official Engram shards account for 203 GB. Install Python 3.10+ and `huggingface_hub` in your Python environment.
+- Use Linux x86-64, Docker with the NVIDIA Container Toolkit, and four memory-unlocked CMP 170HX cards (`3 × 80 GiB` + `1 × 64 GiB`, or `4 × 80 GiB`). Published measurements used the mixed-capacity host (`304 GiB` total HBM2e).
+- Enable the CMP mailbox unlock and BAR1 peer access. Verify read/write P2P across all six GPU pairs with `nvidia-smi topo -p2p r` and `nvidia-smi topo -p2p w` (required for the true-ring all-reduce and Wave 10A BAR1 P2P IPC AllGather). The reference host runs four Gen3 ×16 links, tested per-card `170tune` settings, and a `225 W` power limit per card. [Hardware details](../README.md#hardware) · [cmpunlocker](https://github.com/amoghmunikote/cmpunlocker) · [170tune](https://github.com/cachenetics/170tune).
+- Use local NVMe for model storage and Engram reads. Allow at least `700 GB` free on one filesystem for downloads and assembled weights (the two official Engram shards account for `203 GB`), plus space for the Docker image and optional `74 GiB` NVMe L3 KV tier. Install Python 3.10+ and `huggingface_hub`.
 
-## 1. Prepare the model
+## 1. Pull the qualified Wave 10A image
 
-From the repository root, choose a storage directory on your model drive. The script downloads into its `official` and `a4nx` subdirectories, reuses completed downloads there and refuses to overwrite an existing `front-tail` view. It verifies SHA-256 for all 88 output shards, both original Engram shards and the tokenizer before publishing the view.
-
-```sh
-python3 -m pip install huggingface_hub
-scripts/prepare-model.sh /data/deepseek
-```
-
-The two inputs are the pinned official DeepSeek checkpoint and Matt Belli’s A4NX pack. Sixteen official shard files mix discarded expert weights with required tensors. The script fetches only the headers and retained byte ranges from those files. It downloads the other 32 official files and exactly 16 A4NX expert shards. The model metadata comes from this checkout. All 72 reconstructed headers and their tensor mappings were checked against the served view. The 16 packed shard hashes were checked against the pinned model repository. Keep the two original Engram shards and the official index available to the running server. [Model configuration and shard hashes](../config/front-tail-model) · [Checkpoint revisions and licences](../THIRD_PARTY.md).
-
-## 2. Set host paths
+The published Linux amd64 GHCR image contains the complete Wave 10A runtime (vLLM 0.34.0 + SM80 Wave 1–10A kernels, CuTe DSL `4.8.0`, BAR1 P2P IPC AllGather V2, FITQ 1.0 SyAv r2 kernels, and `dsv41_ablit_r7` LoRA plugins):
 
 ```sh
-cp scripts/host.env.example scripts/host.env
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8
 ```
 
-Set `MODEL_ROOT` to the assembled `front-tail` directory, `OFFICIAL_ROOT` to its sibling `official` directory, and `CACHE_ROOT` to a writable directory. Leave `SERVE_IMAGE` blank to use the published Linux amd64 image. Docker pulls it on first launch. To download it ahead of time, run `docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:8558471587ebd29211a245cb224b07e656a44ac726c4c11767cfa806c52c5df8`.
+## 2. Download the 1214 10-split model inputs
 
-The default exposes the base model. Set `ADAPTER_ROOT` only if you have the rank-one `wo_b` adapter and want the four published aliases. The optional adapter is external to this distribution. The default `HOST_RAM_CAP_GIB=52` bounds memory and swap for NVMe-backed Engram. Set it to `0` for an unbounded container on a larger host. Engram still reads from the official files, with host memory available for the page cache. The 8 GiB host-RAM KV tier lives in the container's 12 GiB `/dev/shm` and counts against that cap, so a fresh container holds about 15 GB of anonymous memory plus 9.3 GB of shared memory before page cache.
+The current served `10-split` checkpoint combines two MIT-licensed Hugging Face repositories:
 
-## 3. Check and start serving
+1. **Official `1214` checkpoint:** [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/8108c1f477ea07125394e8be834696f6f9b13cfe) — supplies non-routed weights (attention, shared experts, lm_head, DSpark drafter), the two `203 GB` Engram shards, and official MXFP4 routed experts for the 10 sensitive layers (`L00–L03`, `L09`, `L24–L26`, `L28–L29`).
+2. **FITQ 1.0 3.0 bpw routed experts:** [AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw/tree/b916952d26e625aa1e4d5b640fd4f80d0937148b) (`model.fitq` SHA-256 `29d25450320eec702b5e39d417ff70cceb3676acf827a3e984d9eb8d7b288dc4`) — supplies FITQ 1.0 SyAv 3.0 bpw (`t3`, `rot_in=1024`) routed experts for the remaining 30 layers (`L04–L08`, `L10–L23`, `L27`, `L30–L39`). See that model card for SHA-256 verification and `fitq` export instructions.
+3. **Optional `-ablit` rank-1 LoRA:** [NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1](https://huggingface.co/NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1/tree/9947707210a139c610e923229c65fadac5a1698f) (`0.83 MB`, MIT) if you want the per-request `deepseek-v4.1-flash-1214-ablit` and `-ablit-fast` aliases alongside the unmodified base model.
 
-```sh
-scripts/serve.sh --check
-scripts/serve.sh --run
-```
+[Checkpoint revisions and licences](../THIRD_PARTY.md) · [Exported Wave 10A launch plan](../config/served.json).
 
-The launcher orders GPUs by PCI bus, selects the 64 GiB card’s serial when present, and binds workers to the corresponding NUMA nodes on multi-node hosts. Four equal cards use normal rotated A4NX sharding and stock Marlin. A single NUMA node needs no binding flag. The server runs in the foreground on loopback port 8001 by default. From another terminal, use `curl -fsS http://127.0.0.1:8001/health` and `curl -fsS http://127.0.0.1:8001/v1/models`. Each request can use 524,288 tokens across prompt and output. Use `scripts/serve.sh --print` to inspect the measured reference profile on any machine.
+## 3. Configure and launch
 
-The container runs as root with host networking, `CAP_SYS_NICE` and an unlimited memlock limit, and the API binds to `127.0.0.1`. The launch settings assume a single-tenant host.
+[config/served.json](../config/served.json) exports the complete Wave 10A environment (`216` env vars), container options (`52 GiB` memory cap, `12 GiB` `/dev/shm` for the `8 GiB` host-RAM KV tier, host networking, `CAP_SYS_NICE`, unlimited memlock), and vLLM CLI flags (`786,432`-token API budget via `DSV41_API_MAX_TOKENS=786432`, `16` concurrent slots, `fp8_ds_mla` KV cache).
 
-The December 10 release passed the base-only launcher’s input and command checks on the four-card host. Its qualification used the serving stack’s launcher with the adapter mounted. The December 5 image passed a GPU screen using this base-only launch on three 80 GiB cards and one 64 GiB card. With an empty runtime cache and existing assembled weights it served its first requests after about eight minutes. It reached 352.8 / 488.4 wall tok/s at Spec-Bench c4/c8, 772.8 aggregate decode tok/s on cached code at c8, 5,524 input tok/s on a cold 64K prompt, and 274.3 server decode tok/s at 300K. The KV pool held 2,235,359 tokens at `--gpu-memory-utilization 0.965`. All four short greedy outputs matched the daily, and the 64-token output at 300K matched the frozen reference. The rebuilt bounded indexer runtime modules are byte-identical to the daily's. [Full measurement and validation scope](../bench/results/2026-12-05-sixteen-sessions/NOTES.md).
+- Mount the assembled `10-split` view at `/model-view`, the official `1214` directory (containing the Engram shards) at `/official`, and (optionally) the `NEAR-AI` adapter at `/lora/deepseek-v4.1-flash-1214-ablit`.
+- Bind each TP worker to its local NUMA node (`--numa-bind-nodes ...`), pin `CUDA_DEVICE_ORDER=PCI_BUS_ID`, and set `VLLM_EXL3_MOE_TP_SMALL_CARD` to the `nvidia-smi` serial of your `64 GiB` card (or unset it and set `VLLM_MXFP4_MOE_CAPMAP=0` on four equal `80 GiB` cards).
+- Check health on loopback after boot with `curl -fsS http://127.0.0.1:8001/health` and `curl -fsS http://127.0.0.1:8001/v1/models`.
 
-The image build's Linux CPU checks verified all 34 installed file digests, eight base and nine adapter plugin registrations, and the three SM80 A4NX widths. The December 2 comparison of stock vLLM libraries and SM80 instruction bytes with the daily covers the previous image; the rebuilt bounded indexer extension in this image comes from its own compilation of the same patched sources and flags.
+## Scope of the checked-in `Dockerfile` and legacy `1017` helper scripts
 
-## Optional source build
+Be explicit about what the checked-in build/assembly scripts target today:
 
-The root Dockerfile builds the SM80 native libraries from the digest-pinned public vLLM 0.34.0 image. Build from the repository root, then set `SERVE_IMAGE=deepseek-cmp170hx:local` in `scripts/host.env`. [Dockerfile](../Dockerfile).
+- **`Dockerfile` and `scripts/publish-image.sh`** reproduce the **December 2–11 `vLLM 0.34.0` + SM80 base image** (`1017` A4NX + bounded 48-row indexer + serving profile). Subsequent Wave 1–10A kernels (`FITQ 1.0` r2, `Deepinfer-SM80`, `CuTe DSL` sparse MLA + overlapped mHC, BAR1 P2P IPC AllGather V2, etc.) were layered as thin release images directly onto that qualified base and published to GHCR by digest (`sha256:7a7cd324…`).
+- **`scripts/prepare-model.sh` (`assemble_front_tail.py`) and `scripts/serve.py` (`config/front-tail-model/shards.json`)** still target the earlier December 2 `1017` `24 MXFP4 + 16 A4NX` shard inventory; for the current `1214` `10-split` Wave 10A stack, pull the digest-pinned Wave 10A GHCR image above and use the settings exported in [config/served.json](../config/served.json).
+
+For the historical December 2–11 source-build instructions:
 
 ```sh
 docker build --platform linux/amd64 --build-arg MAX_JOBS=2 -t deepseek-cmp170hx:local .
 ```
 
-A change confined to the serving profile (the overlay files and configuration that `config/served.json` mounts from the recipe) needs only the last stage. `PROFILE_BASE` names a published image of this recipe by digest. The build then installs the profile on that image on a CPU and skips the native builds. `scripts/publish-image.sh` passes `PROFILE_BASE` through from the environment.
-
-```sh
-docker build --platform linux/amd64 --build-arg PROFILE_BASE=ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:b3b6d52126f0801d6a526dab8450d8f86025dba1a846c4bd96a1d49cb50a8b76 -t deepseek-cmp170hx:local .
-```
-
-## Publish an image
-
-Run `scripts/publish-image.sh --build-only` to build the committed root Dockerfile for Linux amd64, verify the installed profile and both plugin configurations with GPUs hidden, and create the local date-and-revision and `latest` tags. Run `scripts/publish-image.sh` to also publish both tags to GHCR and print their common registry digest. Use `DOCKER_HOST=ssh://user@builder` to build on a remote Docker daemon. Authenticate to GHCR on the client machine. The SSH build uses an anonymous registry configuration, and the push uses the client’s Docker credential store.
+`PROFILE_BASE` can still be passed to `docker build` to rebuild only the final profile stage on CPU against a published digest. [Dockerfile](../Dockerfile) · [Patch series](../docs/PATCHES.md).

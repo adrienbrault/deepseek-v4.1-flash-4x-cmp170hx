@@ -1,8 +1,27 @@
 # Ordered patch series
 
+## Thin-layered Waves 1–10A on 1214 `10-split` (2026-12-12 – 2026-12-23)
+
+Starting December 12, promoted optimizations were baked as thin release layers onto the qualified vLLM 0.34.0 SM80 image (base series `0001–0037` below) and published to GHCR by digest. The current served image is `ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8` (`:2026-12-23-wave10a`).
+
+| Wave | Date (UTC) | Key baked changes | Qualifying receipt |
+| --- | --- | --- | --- |
+| **Wave 10A** | 2026-12-23 | 100% bit-exact BAR1 P2P IPC AllGather V2 (`VLLM_DSV41_P2P_ALLGATHER=1`, `<=256 KiB`: rotated 1-peer coalesced 128B PCIe TLPs for `<=4 KiB` + 8-CTA cut-through unidirectional ring for `>4 KiB`, `2.03 MiB` IPC VRAM, `0` KV lost). | [2026-12-23 Wave 10A](../bench/results/2026-12-23-dsv41-1214-wave10a/qualify.json) |
+| **Wave 9C** | 2026-12-23 | SM80 CuTe DSL sparse MLA decode (`VLLM_DSV41_CUTE_SPARSE_MLA=1`, `v4_records`, fused `inv_rope`), overlapped CuTe DSL mHC (`VLLM_DSV41_CUTE_MHC=1`, `mhc_stream` in FULL graphs `M<=48`), cross-chunk Engram lookahead (`VLLM_DSV41_ENGRAM_LOOKAHEAD=2`), 4×-sharded TC Markov (`VLLM_DSV41_MARKOV_SHARD_FUSED=1`), fused dense MXFP8 SwiGLU (`M<=32`), and `DECODER_REPLAY_LORA_SAFE=0`. | [2026-12-23 Wave 9C](../bench/results/2026-12-23-dsv41-1214-wave9c/qualify.json) |
+| **Wave 8D** | 2026-12-21 | Zero-spill sparse MLA decode v3 (partial + single-pass), Engram `row_store_v2` parallel `pread_all` + L14 decode deferral, register-direct `mxfp4-v2-r4` (`PAIRED_GU KS=1`), zero-KV-loss straggler capmap, hoisted MQA K-reuse, MXFP4 prefill skip-384, and L20 SM-weighted TP4 sharding (`227,199,199,194`). | [2026-12-21 Wave 8D](../bench/results/2026-12-21-dsv41-1214-wave8d/qualify.json) |
+| **Wave 7B** | 2026-12-21 | Cut-through `kTrueRing` INT8 Block-16 all-reduce (`M=20..48`, `VLLM_DSV41_TRUE_RING_INT8=1`) and zero-sync SM80 radix prefill top-k. | [2026-12-21 Wave 7B](../bench/results/2026-12-21-dsv41-1214-wave7b/qualify.json) |
+| **Wave 6B** | 2026-12-21 | 1M compact `u64` candidate reader, hoisted predecode, `VLLM_DSV41_RETAIN_COMPRESSED_KV=1` (`38 -> 4` gathers), and packed `u8[264]` Engram FP8 AllGather (`VLLM_DSV41_ENGRAM_FP8_AG=1`). | [2026-12-21 Wave 6B](../bench/results/2026-12-21-dsv41-1214-wave6b/qualify.json) |
+| **Wave 5f** | 2026-12-20 | SM80 sparse prefill v2 (`BK=32 ns=3 exp2`), exact-FP32 MXFP8 prefill dequant, zero-sync 2-stage BF16-radix sampled top-p, zero-spill FITQ `K=128` prefill, CUDA C++ split-list Marlin prefill (`_dsv41_split_align.so`), embed dedup, dense MXFP8 `M=48 ksplit_nobarrier`, and static multi-CTA `topk_u64`. | [2026-12-20 Wave 5f](../bench/results/2026-12-20-dsv41-1214-wave5f/qualify.json) |
+| **Wave 3d** | 2026-12-20 | `768K` API window (`DSV41_API_MAX_TOKENS=786432`, `DSV41_CTX_BUCKET_WIDE_LEN=786432`), one-pass CUDA K-gather, deterministic Split-K Ozaki-3 `hc_prenorm_gemm`, 1-AllGather static-buffer Engram WKV, and zero-sync Triton greedy direct. | [2026-12-20 Wave 3d](../bench/results/2026-12-20-dsv41-1214-wave3d/qualify.json) |
+| **Wave 2** | 2026-12-20 | `c16` wide FULL decode graphs, fused `fitq-shared-prep` (`rot1024+H128+INT8`), INT8 prefill Copy-Engine DMA (`VLLM_DSV41_INT8_PREFILL_AR=1`), `indexer_tp_shard_min_rows=1024`, balanced 126-SM capmap, and KV NaN scrub. | [2026-12-20 Wave 2](../bench/results/2026-12-20-dsv41-1214-wave2/qualify.json) |
+| **Wave 1 & 1214 10-split** | 2026-12-15 – 17 | Transition from `1017` A4NX to `1214` `10-split` (`10 MXFP4 + 30 FITQ 1.0 SyAv 3.0 bpw`), fused `H_8` pre-rotate, `HalfVulpes/Deepinfer-SM80` integration (`det_align_v2`, `moe_prefill_split`), CPU vision offload (`VLLM_DSV41_OFFLOAD_VISION_EMBED=1`), and `VLLM_DSV41_EXPANDABLE_AFTER_KV=1`. | [2026-12-17 Wave 1](../bench/results/2026-12-17-dsv41-1214-wave1/qualify.json) |
+| **1017 FITQ & Wave 10b** | 2026-12-11 – 13 | 4-way block-split indexer, `c1` Markov drafter, `4:drafter` ring-DMA pacing unlocked by uniform-decode prep graphs, register-direct MXFP4 decode, and repetition detection (`2,32,16`). | [2026-12-13 Wave 10b](../bench/results/2026-12-13-wave10b/qualify.json) |
+
+## Base patch series (through 2026-12-10)
+
 Apply each component group in its listed order to its stated base. `patches/series` is the package index and `patches/manifest.json` records targets and SHA256 digests. The groups have different source roots and are not one stream to apply blindly with `git am`. Optional features present in base patches are enabled only by the served configuration. Format-patch assistant trailers have been removed from mail metadata; copyright and licence text and diff bodies are retained.
 
-The current runtime adds eleven ordered patches after the native parent. The tokenizer backport and the 48-row indexer build into the child image. The selector, admission, long-decode, KV-spec, sixteen-session, verification, mHC and indexer row-shard patches are mounted as hash-pinned modules from the serving plan.
+The December 10 base runtime added eleven ordered patches after the native parent. The tokenizer backport and the 48-row indexer build into the child image. The selector, admission, long-decode, KV-spec, sixteen-session, verification, mHC and indexer row-shard patches are mounted as hash-pinned modules from the serving plan.
 
 | Patch | Purpose | Base and licence |
 | --- | --- | --- |

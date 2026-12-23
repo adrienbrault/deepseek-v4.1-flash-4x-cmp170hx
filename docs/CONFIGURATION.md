@@ -1,50 +1,46 @@
 # Served configuration
 
-Full launch settings of the served release. [scripts/serve.sh](../scripts/serve.sh) and [scripts/serve.py](../scripts/serve.py) apply them, and [config/served.json](../config/served.json) records the serving plan. The [README](../README.md) summarizes them.
+Full launch settings of the served Wave 10A release (`2026-12-23`). [config/served.json](../config/served.json) records the exported serving plan (`216` environment variables, command flags, and hardware pins). The [README](../README.md) summarizes the headlines.
 
 ## Image and model view
 
-The public launcher defaults to the GHCR image `ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:036040aa46f6fbb1e69b9ff11244e80ddb629c3854412f0a60e551e42b0ed4eb` and the front-and-tail model view with 24 MXFP4 and 16 A4NX layers. The image installs the serving profile as one layer on the December 5 published image, which builds on `vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484`. [Launcher](../scripts/serve.py) · [Model configuration](../config/front-tail-model/quantization_config.json) · [Dockerfile](../Dockerfile)
+The served release runs the pinned GHCR image `ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8` (`:2026-12-23-wave10a` / `:latest`), layered on `vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd087eb4f6d261736967cc5cde974bd22ff4df50365f8fa419b6b4c484` with our SM80 Wave 1–10A patch and kernel stack.
 
-## Optional rank-1 LoRA
+The model view is the **`10-split`** hybrid of `deepseek-ai/DeepSeek-V4.1-Flash-1214`:
+- **10 official MXFP4 routed expert layers:** front cascade `L00–L03` plus core sensitivity peaks `L09`, `L24–L26`, `L28–L29`
+- **30 FITQ 1.0 SyAv 3.0 bpw routed expert layers (`t3`, `rot_in=1024`):** `L04–L08`, `L10–L23`, `L27`, `L30–L39` from [AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw)
+- **Official precision retained** for attention, shared experts, lm_head, DSpark drafter, and the 203 GB NVMe Engram tables (`238.4 GiB` total model + buffers across 4 GPUs)
 
-Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model per request. The adapter is not distributed with this recipe. The README's numbers were measured with the adapter mounted and requests on the base model name. With it, the launcher keeps `gpu_memory_utilization=0.97`, and the qualify boot held 2,537,373 GPU KV slots.
+## Optional rank-1 LoRA (`-ablit`)
+
+The image includes `dsv41_ablit_r7` + `dsv41_fly_names` for serving the public MIT-licensed [NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1](https://huggingface.co/NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1) rank-1 `wo_b` adapter (`0.83 MB`, `L2–L32`) side-by-side with the unmodified base model (`DSV41_ABLIT_R7=1`, `DSV41_DENSE_LORA=1`, `DECODER_REPLAY_LORA_SAFE=0`). The README's Wave 10A numbers were measured with this adapter mounted alongside base (`4,823,209` GPU KV tokens at `gpu_memory_utilization=0.97`): requests on `deepseek-v4.1-flash-1214` (and `-fast`) run the untouched base model, while `-ablit` and `-ablit-fast` opt into the adapter per request.
 
 ## Settings
 
 | Item | Setting |
 | --- | --- |
-| Parallelism | <ul><li>TP4 / PP1</li><li>Strict per-rank NUMA CPU and memory binding (<code>0 1 2 3</code> in PCI order on the measured host)</li></ul> |
-| Request and cache | <ul><li>Enforced <code>524,288</code>-token API budget for input plus requested output (<code>1,048,576</code> engine ceiling), <code>16</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer</li><li><code>gpu_memory_utilization=0.965</code> without the adapter, <code>0.97</code> with it (<code>2,537,373</code> GPU KV slots)</li><li>Native host-RAM KV offload, <code>8 GiB</code> (<code>4,709,376</code> tokens, one copy per block), in a <code>12 GiB</code> <code>/dev/shm</code></li></ul> |
-| Scheduling | <ul><li>Async scheduling</li><li>Prefix caching and fair prefill</li><li><code>2,048</code>-token batch budget</li></ul> |
-| Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens</li><li>Adaptive host verification width from step costs measured on this box, at most <code>48</code> decode rows per step (draft length at most <code>3</code> from 7 requests and <code>2</code> from 13)</li></ul> |
-| Routed experts | <ul><li>24 official MXFP4 layers on unpadded stock Marlin</li><li>16 A4NX layers (<code>2.5d3.0</code> on <code>10–21</code>, <code>23</code>; <code>3.0</code> on <code>22</code>, <code>27</code>, <code>36</code>) on INT8 tensor-core kernels (<code>t1c4</code> at <code>384</code>/<code>640</code>, <code>t2c4</code> at <code>512</code>)</li></ul> |
-| GPU execution | <ul><li>Full decode CUDA graphs for <code>1–16</code> requests up to <code>48</code> tokens (drafter up to <code>80</code>), 32 wide FULL graphs for one to eight sessions above <code>262,144</code> tokens, and piecewise mixed graphs (<code>64</code>, <code>128</code>, <code>256</code>, <code>512</code>, <code>1024</code>)</li><li>Per-SKU sparse attention tables (<code>108</code> and <code>126</code> SMs), fused mHC post and pre kernel up to <code>64</code> tokens, bounded indexer top-k up to <code>48</code> rows, and decode indexer rows split across the four ranks from <code>24</code> rows</li><li>PCIe Gen3 true-ring all-reduce and mode-3 GPU rank voting</li></ul> |
-| Engram and API | <ul><li>NVMe-backed Engram row reads inside a <code>52 GiB</code> container RAM cap (swap disabled)</li><li>OpenAI-compatible API with DeepSeek reasoning and tool parsers, and a tokenizer that preserves literal delimiter spellings in message text</li><li>Serves the untouched base model by default. Mounting the rank-1 LoRA via <code>ADAPTER_ROOT</code> adds the per-request <code>-abliterated</code> model and the <code>-fast</code> aliases (negligible VRAM).</li></ul> |
+| Parallelism | <ul><li>TP4 / PP1</li><li>Strict per-rank NUMA CPU and memory binding (one TP worker per EPYC die)</li></ul> |
+| Request and cache | <ul><li>Enforced <code>786,432</code>-token API budget (<code>DSV41_API_MAX_TOKENS=786432</code>, <code>1,048,576</code> engine ceiling), <code>16</code> sequence slots</li><li><code>fp8_ds_mla</code> KV cache (128-token blocks), FP8 sparse indexer (<code>VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=512</code>)</li><li><code>gpu_memory_utilization=0.97</code> (<strong>4,823,209</strong> GPU KV tokens on <code>3 × 80 + 1 × 64 GiB</code>)</li><li>Three-tier KV cache: <code>4.82M</code> GPU HBM2e + <code>4,709,376</code> tokens in an <code>8 GiB</code> host-RAM L2 tier (<code>max_tp_shards=1</code>, single copy across TP4) + <code>~43.5M</code> tokens in a <code>74 GiB</code> persistent NVMe L3 tier</li></ul> |
+| Scheduling | <ul><li>Async scheduling, prefix caching, fair prefill (<code>VLLM_DSV41_PREFILL_SHARE=half</code>)</li><li><code>2,048</code>-token batch budget (<code>--max-num-batched-tokens 2048</code>)</li></ul> |
+| Speculative decode | <ul><li>DSpark drafting up to <code>5</code> tokens, 4×-sharded TC Markov (<code>VLLM_DSV41_MARKOV_SHARD_FUSED=1</code>, <code>DSV41_C1_MARKOV=greedy</code>)</li><li>Adaptive verification width from measured step costs, max <code>48</code> decode rows per step (draft length capped at <code>3</code> from 7 requests and <code>2</code> from 13)</li></ul> |
+| Routed experts | <ul><li>10 official MXFP4 layers: register-direct decode (<code>VLLM_DSV41_MXFP4_V2=1</code>, <code>VLLM_DSV41_MXFP4_V2_R4=1</code>, zero spills) + SM-aware split-list Marlin prefill on unpadded capmap widths (<code>384</code>/<code>512</code>/<code>640</code>)</li><li>30 FITQ 1.0 SyAv 3.0 bpw layers: zero-spill r2 (<code>Codebook=5</code>, <code>K=128</code> prefill) with fused shared activation prep on a straggler-aware capmap</li></ul> |
+| Attention & dense compute | <ul><li>SM80 CuTe DSL sparse MLA decode (<code>VLLM_DSV41_CUTE_SPARSE_MLA=1</code>, <code>v4_records</code>, fused <code>inv_rope</code>), SM80 sparse prefill v2, hoisted MQA K-reuse, CUDA one-pass K-gather, and retained compressed KV (<code>VLLM_DSV41_RETAIN_COMPRESSED_KV=1</code>, <code>38 -> 4</code> gathers)</li><li>Overlapped CuTe DSL mHC (<code>VLLM_DSV41_CUTE_MHC=1</code>, <code>mhc_stream</code> inside FULL graphs <code>M<=48</code>) and Split-K Ozaki-3 <code>hc_prenorm_gemm</code></li><li>Fused dense MXFP8 SwiGLU (<code>VLLM_DSV41_DENSE_MXFP8_SWIGLU=1</code>, <code>M<=32</code>), <code>M=48 ksplit_nobarrier</code> (<code>VLLM_DSV41_DENSE_MXFP8_M48_NB=1</code>), and exact-FP32 MXFP8 prefill dequant (<code>VLLM_DSV41_MXFP8_PREFILL_DEQUANT=1</code>)</li></ul> |
+| Collectives & indexer | <ul><li>PCIe Gen3 true-ring all-reduce (<code>DSV41_TRUE_RING=1</code>, <code>DSV41_RING_DMA_FIX=4:drafter</code>, cut-through Block-16 INT8 at <code>M=20..48</code> via <code>VLLM_DSV41_TRUE_RING_INT8=1</code>) and INT8 prefill Copy-Engine DMA (<code>VLLM_DSV41_INT8_PREFILL_AR=1</code>)</li><li>Bit-exact BAR1 P2P IPC AllGather V2 (<code>VLLM_DSV41_P2P_ALLGATHER=1</code>, <code><=256 KiB</code>, 128B coalesced PCIe TLPs + multi-CTA cut-through ring, <code>2.03 MiB</code> IPC)</li><li>4-way block-split indexer (<code>DSV41_BLOCK_SPLIT_INDEXER=1</code>), SM-weighted L20 <code>candidate_write</code> (<code>227,199,199,194</code>), packed L20 AllGather (<code>VLLM_DSV41_INDEXER_PACKED_AG=1</code>), bounded top-k up to <code>48</code> rows, and SM80 radix prefill top-k</li><li>Mode-3 GPU rank voting (<code>DSV41_RANK_CHECK=3</code>, every <code>500</code> steps) and KV NaN scrub</li></ul> |
+| CUDA graphs & sampling | <ul><li><code>c1–c16</code> wide FULL decode graphs covering the full <code>786,432</code>-token window (<code>DSV41_CTX_BUCKET_WIDE_MAX_REQS=16</code>, <code>DSV41_CTX_BUCKET_WIDE_LEN=786432</code>), uniform-decode prep graphs, and piecewise mixed graphs</li><li>Zero-sync Triton greedy direct and 2-stage BF16-radix sampled top-p; repetition detection (<code>2,32,16</code>)</li></ul> |
+| Engram, vision & API | <ul><li>NVMe-backed Engram <code>row_store_v2</code> parallel <code>pread_all</code> with cross-chunk lookahead (<code>VLLM_DSV41_ENGRAM_LOOKAHEAD=2</code>), decode L14 deferral (<code>VLLM_DSV41_ENGRAM_STAGGER_DECODE=1</code>), and 1-AllGather FP8 WKV (<code>VLLM_DSV41_ENGRAM_FP8_AG=1</code>) inside a <code>52 GiB</code> container RAM cap</li><li>On-demand CPU vision offload (<code>VLLM_DSV41_OFFLOAD_VISION_EMBED=1</code>, up to 999 images)</li><li>OpenAI-compatible API with DeepSeek reasoning (<code>drop_thinking=false</code>) and tool parsers</li></ul> |
 
-## How the configuration fits and scales
+## Key scaling mechanisms
 
-- **Front-and-tail MXFP4 placement**
-  - Early layers (`0–9`) and sensitive late layers (`24–26`, `28–35`, `37–39`) stay in official MXFP4 while 16 middle layers use A4NX INT8-TC (`2.5d3.0` on `10–21`, `23`; `3.0` on `22`, `27`, `36`), preventing early residual-stream drift from amplifying through downstream routers.
-  - Cuts KL by `6.1%` versus placing A4NX on layers `0–8` at the same 24-layer MXFP4 budget.
-- **Unpadded asymmetric TP4 capmap (`384`/`512`/`640`)**
-  - DeepSeek-V4.1-Flash’s `2,304` intermediate columns divide into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 on both MXFP4 and A4NX layers.
-  - Removes Marlin’s `11.1%` uniform-TP4 padding waste (`576 → 640`), holds the `64 GiB` card at `53.08 GiB` model load against `68.5 GiB` on the `80 GiB` cards, and balances all four ranks within `0.50 ms` per decode step.
-- **Full decode plus piecewise mixed CUDA graphs**
-  - Full decode graphs cover `1–16` requests up to `48` tokens, and the drafter's own decode graphs up to `80` tokens; piecewise graphs capture the 40-layer non-attention body at `64`, `128`, `256`, `512` and `1024` tokens. A solo prefill between piecewise sizes uses eager execution.
-  - Thirty-two additional FULL graphs per rank cover one through eight decode sessions at up to 48 rows when context exceeds 262,144 tokens. The memory profile reserves 17 MiB per such graph plus 256 MiB, so the 64 GiB card keeps over 1 GiB free during long prefills (`1,053 MiB` lowest during a 267K cold prefill on the December 10 qualify boot, with the adapter). [Gate report][gate-txt]
-  - Cuts concurrent Spec-Bench verify steps by `8.6%` at c4 and `9.5%` at c8 on the same weights.
-- **Adaptive verification with measured step costs**
-  - Each decode step picks a draft length of `1`, `2`, `3` or `5` from the measured acceptance and a table of step costs measured on this box at 1 to 16 decode requests ([policy](../config/adaptive-verify.json)). No step verifies more than 48 decode rows, so every step stays inside the captured graphs and tuned sparse tables.
-  - The fused mHC post and pre kernel covers steps of up to 64 tokens and the bounded indexer top-k steps of up to 48 rows. On the served daily, 48-row steps took `7.3%` less time than with the 32-token and 24-row limits. [December 5 notes][notes-1205]
-- **Decode indexer split across the four cards**
-  - From 12 decode rows, each rank scores and selects the top-512 KV positions for a quarter of the rows, and an all-gather gives every rank the same lists ([patch 0037](../patches/vllm/0037-indexer-decode-row-shard.patch)). Steps below 12 rows, which include every single-session step, run the replicated indexer as before.
-- **Host-RAM KV tier with one copy per block**
-  - vLLM's native offload keeps blocks evicted from the GPU prefix cache in an 8 GiB `/dev/shm` region inside the 52 GiB container cap, and loads them back on a prefix hit.
-  - With `max_tp_shards=1` declared on the three single-head V4.1 KV specs (patch 0032), one `233,472`-byte slot per 128-token block serves all four ranks, so 8 GiB holds `4,709,376` tokens. Without it the tier stored four copies and held about `1.19M` tokens, fewer than the GPU pool.
-- **PCIe Gen3 true-ring, NVMe Engram and rank voting**
-  - Custom true-ring all-reduce handles cross-die PCIe Gen3 transfers; NVMe streams the `203 GB` Engram tables inside a `52 GiB` container RAM cap.
-  - Mode-3 GPU majority voting checks sampling agreement across all four TP ranks (`0` corrections at 20,731 steps on the December 10 qualify boot).
+- **10-split MXFP4 + FITQ 1.0 SyAv placement**
+  - Retaining official MXFP4 on the 10 most sensitive layers (`L00–L03`, `L09`, `L24–L26`, `L28–L29`) and running FITQ 1.0 SyAv 3.0 bpw on the other 30 keeps live-vLLM KL at `0.0249` (`0.0097` weight-only, `0 / 31,237` high-confidence flips) while cutting model footprint to `238.4 GiB` and expanding the GPU KV pool to `4,823,209` tokens (`6.13×` the `768K` window).
+- **Unpadded straggler-aware TP4 capmap (`384`/`512`/`640`)**
+  - DeepSeek-V4.1-Flash's `2,304` intermediate columns split into 18 blocks of 128 (`5+5+5+3` or `5+5+4+4`), giving every rank an exact multiple of 128 with zero padding waste and balancing the `64 GiB` (108 SM) card against the three `80 GiB` cards (`108`/`126`/`108` SMs).
+- **BAR1 P2P IPC collectives over PCIe Gen3**
+  - Custom PCIe Gen3 true-ring all-reduce (with cut-through INT8 Block-16 at `M=20..48` and `4:drafter` ring-DMA pacing) plus Wave 10A's bit-exact BAR1 P2P IPC AllGather V2 (`<=256 KiB`) eliminate PyNCCL ring latency across the four non-NVLink cards.
+- **Full `768K` `c1–c16` wide CUDA graphs & CuTe DSL overlap**
+  - Wide FULL decode graphs cover all 16 concurrent slots up to `786,432` tokens; CuTe DSL sparse MLA decode (`v4_records`) and overlapped CuTe DSL mHC (`mhc_stream`) cut decode step latency without extra VRAM or KV loss (`1,165 MiB` minimum free VRAM on the `64 GiB` card during `752K` deep prefill; [Gate report][gate-txt]).
+- **Three-tier prefix KV cache**
+  - Single-copy host-RAM L2 (`8 GiB` `/dev/shm` → `4.71M` tokens via `max_tp_shards=1`) plus persistent NVMe L3 (`74 GiB` → `~43.5M` tokens) restore evicted prefixes without recomputing cold prefill.
 
 ## Host and OS tuning
 
@@ -52,5 +48,4 @@ Set `ADAPTER_ROOT` to enable `--enable-lora` and select the `-abliterated` model
 - **BIOS:** UEFI-only (CSM off), Above 4G Decoding on (64 GiB BAR1 per card), Determinism Slider set to Performance, cTDP `170 W`.
 - **Placement:** strict per-rank NUMA CPU and memory binding (one TP worker per EPYC die) and PCIe Gen3 boot walk.
 
-[gate-txt]: ../bench/results/2026-12-10-indexer-12/gate.txt
-[notes-1205]: ../bench/results/2026-12-05-sixteen-sessions/NOTES.md
+[gate-txt]: ../bench/results/2026-12-23-dsv41-1214-wave10a/gate.json

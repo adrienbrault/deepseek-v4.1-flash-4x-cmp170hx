@@ -1,3 +1,5 @@
+# Base vLLM 0.34.0 + SM80 recipe Dockerfile (December 2–11 base stack; Waves 1–10A are published as thin
+# release layers on GHCR, see docs/REPRODUCING.md and docs/PATCHES.md).
 # PROFILE_BASE selects the image the serving profile is installed on: the full build below (default), or a
 # published image of this recipe by digest, which rebuilds only the profile stage (a thin layer, CPU only).
 ARG PROFILE_BASE=full

@@ -129,12 +129,11 @@ End-to-end live-server **`sonde-llm kl`** against official `deepseek-ai/DeepSeek
 Requires x86-64 Linux, Docker with the NVIDIA Container Toolkit, four memory-unlocked CMP 170HX cards (`3 × 80 GiB` + `1 × 64 GiB`, or `4 × 80 GiB`) with the CMP mailbox unlock and BAR1 peer access, 64 GB host RAM, and at least 700 GB free on local NVMe. The launcher serves the base model on loopback port 8001 from the pinned GHCR image.
 
 ```sh
-python3 -m pip install huggingface_hub
-scripts/prepare-model.sh /data/deepseek        # official MXFP4 + FITQ 3.0 bpw shards, SHA-256 verified
-cp scripts/host.env.example scripts/host.env   # set MODEL_ROOT, OFFICIAL_ROOT, CACHE_ROOT
 docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8
-scripts/serve.sh --check
-scripts/serve.sh --run                          # listens on 127.0.0.1:8001
+# Download official 1214 weights + FITQ 1.0 3.0 bpw pack (see docs/REPRODUCING.md):
+hf download deepseek-ai/DeepSeek-V4.1-Flash-1214 --revision 8108c1f477ea07125394e8be834696f6f9b13cfe
+hf download AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw --revision b916952d26e625aa1e4d5b640fd4f80d0937148b
+# Launch with the exported Wave 10A flags and environment in config/served.json
 ```
 
 ### Optional `-ablit` LoRA

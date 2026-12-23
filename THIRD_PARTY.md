@@ -1,6 +1,22 @@
 # Third-party attribution and pins
 
-## December 2 model and native code
+## Current 1214 10-split Wave 10A stack (2026-12-23)
+
+The served image (`ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8`) layers Waves 1–10A on top of the pinned vLLM 0.34.0 / SM80 base stack documented below.
+
+| Input | Revision and role | Licence |
+|---|---|---|
+| [DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/8108c1f477ea07125394e8be834696f6f9b13cfe) | Official checkpoint (`8108c1f4` served and quantization source): non-routed weights, Engram tables, DSpark drafter, and 10 high-sensitivity MXFP4 routed expert layers (`L00–L03`, `L09`, `L24–L26`, `L28–L29`). | [DeepSeek MIT](licenses/DeepSeek-MIT.txt) |
+| [FITQ 1.0 SyAv 3.0 bpw pack](https://huggingface.co/AdrienBrault/DeepSeek-V4.1-Flash-1214-FITQ-3.0bpw/tree/b916952d26e625aa1e4d5b640fd4f80d0937148b) | Routed experts (`t3`, `rot_in=1024`, `model.fitq` SHA-256 `29d25450320eec702b5e39d417ff70cceb3676acf827a3e984d9eb8d7b288dc4`) for the remaining 30 layers (`L04–L08`, `L10–L23`, `L27`, `L30–L39`). | MIT |
+| [Morrowmake FITQ](https://github.com/Morrowmake/fitq/tree/6d336d2) | `fitq v1.0.5` quantizer, SyAv 3.0 bpw format, and SM80 FITQ kernel lineage (extended locally with zero-spill r2 `Codebook=5` and `K=128` prefill builds). | [Apache-2.0](licenses/Apache-2.0.txt) |
+| [HalfVulpes Deepinfer-SM80](https://github.com/HalfVulpes/Deepinfer-SM80) | SM80 kernel and dispatch lineage integrated from Wave 1 onward (`det_align_v2`, `moe_prefill_split`, and SM80 sparse MLA / CuTe DSL sparse MLA ancestry). | [Apache-2.0](licenses/Apache-2.0.txt) |
+| [NEAR-AI cyber-abliterated LoRA v1](https://huggingface.co/NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1/tree/9947707210a139c610e923229c65fadac5a1698f) | Optional external rank-1 `wo_b` adapter (`L2–L32`, `0.83 MB`) mounted at runtime for the opt-in `-ablit` and `-ablit-fast` aliases; not redistributed here. | MIT |
+| [NVIDIA CUTLASS / CuTe DSL](https://github.com/NVIDIA/cutlass) | `nvidia-cutlass-dsl 4.8.0` compiler and runtime used by the Wave 9C–10A SM80 CuTe DSL sparse MLA decode (`v4_records`, fused `inv_rope`) and overlapped CuTe DSL mHC (`mhc_stream`) kernels. | BSD-3-Clause |
+| Container runtime (`vllm 0.34.0`, `torch 2.14.0`, `flashinfer 0.7.3`, `triton 3.8.0`, `exllamav3 1.6.1.post1`, `vllm-exl3`) | Base engine (`vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd…`, commit `62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`) and patched extensions retained from the sections below. | Apache-2.0 (`vllm`, `flashinfer`), BSD-3-Clause (`torch`), MIT (`triton`, `exllamav3`), **AGPL-3.0-only** (`vllm-exl3`) |
+
+Original Wave 1–10A kernels and orchestration added in this stack (BAR1 P2P IPC AllGather V2 `<=256 KiB`, overlapped CuTe DSL mHC, 4×-sharded TC Markov, Engram `row_store_v2` parallel `pread_all` + `lookahead=2` + L14 decode deferral, fused dense MXFP8 SwiGLU `M<=32` and `M=48 ksplit_nobarrier`, register-direct `mxfp4_decode_v2` r4, straggler-aware capmap, hoisted MQA K-reuse, SM80 sparse prefill v2, exact-FP32 MXFP8 prefill dequant, CUDA K-gather, Split-K Ozaki-3 `hc_prenorm_gemm`, cut-through INT8 Block-16 ring AR `M=20..48`, SM80 radix prefill top-k, zero-sync Triton greedy and BF16-radix sampled top-p, retained compressed KV, packed L20 AllGather, `768K` `c1–c16` wide FULL decode graphs, and KV NaN scrub) are MIT where standalone and retain Apache-2.0 where modifying vLLM source files.
+
+## December 2 model and native code (1017 front-and-tail base)
 
 | Input | Revision and role | Licence |
 |---|---|---|
