@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-23T12:23:29Z",
+  "promoted_utc": "2026-12-23T14:04:04Z",
   "served_as_of": "2026-12-23",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:67dfa799ab4b0c25932184deb5e1f69f87de282982c31cff15db7ef5dd097f96",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -262,7 +262,9 @@
     "VLLM_DSV41_MARKOV_SHARD_FUSED": "1",
     "VLLM_DSV41_CUTE_SPARSE_MLA": "1",
     "VLLM_DSV41_DECODER_REPLAY_LORA_SAFE": "0",
-    "VLLM_DSV41_CUTE_MHC": "1"
+    "VLLM_DSV41_CUTE_MHC": "1",
+    "VLLM_DSV41_P2P_ALLGATHER": "1",
+    "VLLM_DSV41_P2P_ALLGATHER_MAX_BYTES": "262144"
   },
   "command": [
     "/model-view",

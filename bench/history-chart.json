@@ -172,6 +172,12 @@
       "label": "Wave 9C",
       "sha256": "sha256:ca3cd7159f26280be6aed8bfe3b63bef549972239cd5c3217e4871e8e0e4a773",
       "kl_nats": 0.025
+    },
+    {
+      "source": "2026-12-23-dsv41-1214-wave10a/qualify.json",
+      "label": "Wave 10A",
+      "sha256": "sha256:1ee00f007c761e2559acd45b5f851a96223d2aa82166f0220376f6cf6fc9e3f9",
+      "kl_nats": 0.0249
     }
   ],
   "allow_mixed_models": true,
