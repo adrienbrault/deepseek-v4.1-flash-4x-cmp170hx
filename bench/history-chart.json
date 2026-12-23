@@ -1,5 +1,5 @@
 {
-  "title": "DeepSeek V4.1 Flash \u00b7 4 \u00d7 CMP 170HX",
+  "title": "DeepSeek V4.1 Flash · 4 × CMP 170HX",
   "ttft_concurrency": 8,
   "aggregate_concurrency": 8,
   "releases": [
@@ -8,7 +8,7 @@
       "label": "r7f",
       "legacy": true,
       "sha256": "sha256:73925637ac96b4865fd9665efb939adf51fdf97a28eff0dc94df68f5a76d7ed1",
-      "floor_method": "Cached code \u00b7 64K prefix + 8K append",
+      "floor_method": "Cached code · 64K prefix + 8K append",
       "prefill_method": "Cold 8K/60K prefill (Gen2, 175 W)"
     },
     {
@@ -166,6 +166,12 @@
       "label": "Wave 8D",
       "sha256": "sha256:c72f3e556106ba6b3518b8b511fe3115ede8e25f17b6ad370cdd9cdeebdb092e",
       "kl_nats": 0.0248
+    },
+    {
+      "source": "2026-12-23-dsv41-1214-wave9c/qualify.json",
+      "label": "Wave 9C",
+      "sha256": "sha256:ca3cd7159f26280be6aed8bfe3b63bef549972239cd5c3217e4871e8e0e4a773",
+      "kl_nats": 0.025
     }
   ],
   "allow_mixed_models": true,
