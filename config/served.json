@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-23T14:04:04Z",
-  "served_as_of": "2026-12-23",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8",
+  "promoted_utc": "2026-12-24T06:43:21Z",
+  "served_as_of": "2026-12-24",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:1104601a5f3567c095e85064085c285afe1c887fcdea4623528553b0a36ad9ec",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -42,7 +42,7 @@
       "bytes_per_128_token_block": 233472,
       "tokens": 4709376
     },
-    "gpu_tokens": 4823209
+    "gpu_tokens": 4824651
   },
   "served_names": [
     "deepseek-v4.1-flash-1214",
@@ -256,7 +256,7 @@
     "VLLM_DSV41_ENGRAM_SHARD_GATE": "1",
     "VLLM_DSV41_INDEXER_FUSED_SCAN": "1",
     "VLLM_DSV41_DENSE_MXFP8_SWIGLU": "1",
-    "VLLM_DSV41_TRUE_RING_INT8_MIN_ROWS": "20",
+    "VLLM_DSV41_TRUE_RING_INT8_MIN_ROWS": "16",
     "VLLM_DSV41_ENGRAM_LOOKAHEAD": "2",
     "VLLM_DSV41_FAST_GATE_TOPK": "0",
     "VLLM_DSV41_MARKOV_SHARD_FUSED": "1",
@@ -264,7 +264,13 @@
     "VLLM_DSV41_DECODER_REPLAY_LORA_SAFE": "0",
     "VLLM_DSV41_CUTE_MHC": "1",
     "VLLM_DSV41_P2P_ALLGATHER": "1",
-    "VLLM_DSV41_P2P_ALLGATHER_MAX_BYTES": "262144"
+    "VLLM_DSV41_P2P_ALLGATHER_MAX_BYTES": "262144",
+    "VLLM_EXL3_FITQ_PGU_SPLITK": "2",
+    "VLLM_EXL3_FITQ_FUSE_ROUTE": "1",
+    "VLLM_DSV41_DENSE_MXFP8_MSPLIT": "1",
+    "VLLM_DSV41_WO_A_CUDA": "1",
+    "VLLM_DSV41_MXFP4_V2_W16": "1",
+    "VLLM_DSV41_TRUE_RING_INT8_MAX_ROWS": "256"
   },
   "command": [
     "/model-view",

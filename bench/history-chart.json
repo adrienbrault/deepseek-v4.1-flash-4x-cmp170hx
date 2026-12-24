@@ -178,6 +178,12 @@
       "label": "Wave 10A",
       "sha256": "sha256:1ee00f007c761e2559acd45b5f851a96223d2aa82166f0220376f6cf6fc9e3f9",
       "kl_nats": 0.0249
+    },
+    {
+      "source": "2026-12-24-dsv41-1214-wave16/qualify.json",
+      "label": "Wave 16",
+      "sha256": "sha256:a92d6da8089c623a86a0f0d275fb0e6aa26a314c2a39c9618796a0e01ea4376d",
+      "kl_nats": 0.0244
     }
   ],
   "allow_mixed_models": true,

@@ -1,8 +1,8 @@
 # Third-party attribution and pins
 
-## Current 1214 10-split Wave 10A stack (2026-12-23)
+## Current 1214 10-split Wave 16 stack (2026-12-24)
 
-The served image (`ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7a7cd324fec9590c24da5adf8d17f84dbc856df46d6cf9ca7d1db00cd27d6aa8`) layers Waves 1–10A on top of the pinned vLLM 0.34.0 / SM80 base stack documented below.
+The served image (`ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:1104601a5f3567c095e85064085c285afe1c887fcdea4623528553b0a36ad9ec`) layers Waves 1–16 on top of the pinned vLLM 0.34.0 / SM80 base stack documented below.
 
 | Input | Revision and role | Licence |
 |---|---|---|
@@ -11,10 +11,10 @@ The served image (`ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:7
 | [Morrowmake FITQ](https://github.com/Morrowmake/fitq/tree/6d336d2) | `fitq v1.0.5` quantizer, SyAv 3.0 bpw format, and SM80 FITQ kernel lineage (extended locally with zero-spill r2 `Codebook=5` and `K=128` prefill builds). | [Apache-2.0](licenses/Apache-2.0.txt) |
 | [HalfVulpes Deepinfer-SM80](https://github.com/HalfVulpes/Deepinfer-SM80) | SM80 kernel and dispatch lineage integrated from Wave 1 onward (`det_align_v2`, `moe_prefill_split`, and SM80 sparse MLA / CuTe DSL sparse MLA ancestry). | [Apache-2.0](licenses/Apache-2.0.txt) |
 | [NEAR-AI cyber-abliterated LoRA v1](https://huggingface.co/NEAR-AI/DeepSeek-V4.1-Flash-1214-cyber-abliterated-lora-v1/tree/9947707210a139c610e923229c65fadac5a1698f) | Optional external rank-1 `wo_b` adapter (`L2–L32`, `0.83 MB`) mounted at runtime for the opt-in `-ablit` and `-ablit-fast` aliases; not redistributed here. | MIT |
-| [NVIDIA CUTLASS / CuTe DSL](https://github.com/NVIDIA/cutlass) | `nvidia-cutlass-dsl 4.8.0` compiler and runtime used by the Wave 9C–10A SM80 CuTe DSL sparse MLA decode (`v4_records`, fused `inv_rope`) and overlapped CuTe DSL mHC (`mhc_stream`) kernels. | BSD-3-Clause |
+| [NVIDIA CUTLASS / CuTe DSL](https://github.com/NVIDIA/cutlass) | `nvidia-cutlass-dsl 4.8.0` compiler and runtime used by the Wave 9C–16 SM80 CuTe DSL sparse MLA decode (`v4_records`, `L2::128B` + `prefetch.global.L2`, fused `inv_rope`) and overlapped CuTe DSL mHC (`mhc_stream`) kernels. | BSD-3-Clause |
 | Container runtime (`vllm 0.34.0`, `torch 2.14.0`, `flashinfer 0.7.3`, `triton 3.8.0`, `exllamav3 1.6.1.post1`, `vllm-exl3`) | Base engine (`vllm/vllm-openai:v0.34.0@sha256:cf5b2fdd…`, commit `62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`) and patched extensions retained from the sections below. | Apache-2.0 (`vllm`, `flashinfer`), BSD-3-Clause (`torch`), MIT (`triton`, `exllamav3`), **AGPL-3.0-only** (`vllm-exl3`) |
 
-Original Wave 1–10A kernels and orchestration added in this stack (BAR1 P2P IPC AllGather V2 `<=256 KiB`, overlapped CuTe DSL mHC, 4×-sharded TC Markov, Engram `row_store_v2` parallel `pread_all` + `lookahead=2` + L14 decode deferral, fused dense MXFP8 SwiGLU `M<=32` and `M=48 ksplit_nobarrier`, register-direct `mxfp4_decode_v2` r4, straggler-aware capmap, hoisted MQA K-reuse, SM80 sparse prefill v2, exact-FP32 MXFP8 prefill dequant, CUDA K-gather, Split-K Ozaki-3 `hc_prenorm_gemm`, cut-through INT8 Block-16 ring AR `M=20..48`, SM80 radix prefill top-k, zero-sync Triton greedy and BF16-radix sampled top-p, retained compressed KV, packed L20 AllGather, `768K` `c1–c16` wide FULL decode graphs, and KV NaN scrub) are MIT where standalone and retain Apache-2.0 where modifying vLLM source files.
+Original Wave 1–16 kernels and orchestration added in this stack (1-launch SM80 CUDA `wo_a` BF16 grouped GEMM, MXFP4 W13 `PAIRED_GU KS=4` for `I=640/384`, FITQ `PairedGU Split-K=2` + fused `route_and_shared_rot1024` + 4-warp `combine_route`, CuTe `sparse_mla` `L2::128B` + `prefetch.global.L2`, BAR1 P2P IPC AllGather V2 `<=256 KiB`, overlapped CuTe DSL mHC, 4×-sharded TC Markov, Engram `row_store_v2` parallel `pread_all` + `lookahead=2` + L14 decode deferral, fused dense MXFP8 SwiGLU `M<=48` `bar5` M-split and `M=48` `wo_b`/`qkv_a`, straggler-aware capmap, hoisted MQA K-reuse, SM80 sparse prefill v2, exact-FP32 MXFP8 prefill dequant, CUDA K-gather, Split-K Ozaki-3 `hc_prenorm_gemm`, cut-through INT8 Block-16 ring AR V5a `M=16..256`, SM80 radix prefill top-k v2, zero-sync Triton greedy and BF16-radix sampled top-p, retained compressed KV, packed L20 AllGather, `768K` `c1–c16` wide FULL decode graphs, and KV NaN scrub) are MIT where standalone and retain Apache-2.0 where modifying vLLM source files.
 
 ## December 2 model and native code (1017 front-and-tail base)
 

@@ -1,0 +1,251 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reference_label": "1214-official-mxfp4-ref",
+  "candidate_model": "deepseek-v4.1-flash-1214",
+  "candidate_label": "1214-10split-wave16",
+  "candidate_image_digest": "sha256:1104601a5f3567c095e85064085c285afe1c887fcdea4623528553b0a36ad9ec",
+  "reference_producer": {
+    "engine": "fitq-arch-layer-stream",
+    "engine_version": "1.0.5",
+    "execution": "prompt_logprobs",
+    "checkpoint": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.34.0",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:334bf9ebe0c374ad19789e1167e01401deaf2681a1d50b29df594709c645e9d2",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 1648,
+  "uncovered": 0,
+  "mean_kl": 0.024415210948581192,
+  "p95_kl": 0.0965263917603044,
+  "max_kl": 2.264302501745058,
+  "top1_agreement": 0.9472087378640777,
+  "top5_agreement": 0.900364077669892,
+  "mean_abs_delta_logprob": 0.12195249501869282,
+  "delta_positions": 1648,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 551,
+      "mean_kl": 0.01395652736100577,
+      "top1_agreement": 0.969147005444646
+    },
+    {
+      "category": "math",
+      "positions": 380,
+      "mean_kl": 0.02221092793550639,
+      "top1_agreement": 0.9394736842105263
+    },
+    {
+      "category": "prose",
+      "positions": 303,
+      "mean_kl": 0.03820765460299417,
+      "top1_agreement": 0.9042904290429042
+    },
+    {
+      "category": "structured",
+      "positions": 414,
+      "mean_kl": 0.030263645186347915,
+      "top1_agreement": 0.9565217391304348
+    }
+  ],
+  "worst": [
+    {
+      "item": "structured-json",
+      "category": "structured",
+      "position": 1,
+      "kl": 2.264302501745058,
+      "token": " ",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "{\n",
+          "prob": 0.691
+        },
+        {
+          "token": "}\n",
+          "prob": 0.122
+        },
+        {
+          "token": "\"\n",
+          "prob": 0.119
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "\"\n",
+          "prob": 0.507
+        },
+        {
+          "token": "\"",
+          "prob": 0.395
+        },
+        {
+          "token": "}\n",
+          "prob": 0.06
+        }
+      ]
+    },
+    {
+      "item": "code-rust",
+      "category": "code",
+      "position": 1,
+      "kl": 1.0905374096411093,
+      "token": " std",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "use",
+          "prob": 0.398
+        },
+        {
+          "token": ".",
+          "prob": 0.167
+        },
+        {
+          "token": " =",
+          "prob": 0.103
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " =",
+          "prob": 0.325
+        },
+        {
+          "token": "use",
+          "prob": 0.325
+        },
+        {
+          "token": " ",
+          "prob": 0.136
+        }
+      ]
+    },
+    {
+      "item": "code-python",
+      "category": "code",
+      "position": 1,
+      "kl": 0.9137260301984007,
+      "token": " dat",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "\n\n",
+          "prob": 0.267
+        },
+        {
+          "token": ".\n\n",
+          "prob": 0.185
+        },
+        {
+          "token": ".",
+          "prob": 0.124
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "?",
+          "prob": 0.194
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.171
+        },
+        {
+          "token": "from",
+          "prob": 0.151
+        }
+      ]
+    },
+    {
+      "item": "prose-story",
+      "category": "prose",
+      "position": 3,
+      "kl": 0.9104536970211201,
+      "token": " had",
+      "context": " lighthouse keeper",
+      "reference_top": [
+        {
+          "token": " carefully",
+          "prob": 0.421
+        },
+        {
+          "token": " lives",
+          "prob": 0.073
+        },
+        {
+          "token": " maintains",
+          "prob": 0.067
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " climbed",
+          "prob": 0.285
+        },
+        {
+          "token": "'s",
+          "prob": 0.119
+        },
+        {
+          "token": " found",
+          "prob": 0.056
+        }
+      ]
+    },
+    {
+      "item": "math-rates",
+      "category": "math",
+      "position": 1,
+      "kl": 0.7522447910341101,
+      "token": ":",
+      "context": "",
+      "reference_top": [
+        {
+          "token": "Problem",
+          "prob": 0.283
+        },
+        {
+          "token": "\n\n",
+          "prob": 0.216
+        },
+        {
+          "token": "...\n\n",
+          "prob": 0.174
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "...",
+          "prob": 0.25
+        },
+        {
+          "token": "Problem",
+          "prob": 0.22
+        },
+        {
+          "token": "...\n\n",
+          "prob": 0.172
+        }
+      ]
+    }
+  ],
+  "thresholds": {},
+  "notes": [
+    "model deepseek-ai/DeepSeek-V4.1-Flash-1214 vs deepseek-v4.1-flash-1214",
+    "engine or execution path differs: reference fitq-arch-layer-stream 1.0.5 via prompt_logprobs, candidate vllm 0.34.0 via prompt_logprobs: this KL mixes engine and quantization differences unless a same-harness control is given (the reference's checkpoint run the candidate's way, compared against this reference; `kl table` reads both reports)",
+    "no --max-kl or --min-top1: measured, not judged"
+  ]
+}

@@ -1,0 +1,2009 @@
+{
+  "schema": "sonde-llm/gate/v1",
+  "tool": {
+    "name": "sonde-llm",
+    "version": "0.1.0"
+  },
+  "command": "gate",
+  "status": "PASS",
+  "strict": true,
+  "counts": {
+    "pass": 87,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0
+  },
+  "by_category": [
+    {
+      "category": "agent",
+      "pass": 62,
+      "fail": 0,
+      "warn": 0,
+      "skip": 0
+    },
+    {
+      "category": "correctness",
+      "pass": 7,
+      "fail": 0,
+      "warn": 0,
+      "skip": 0
+    },
+    {
+      "category": "interactivity",
+      "pass": 5,
+      "fail": 0,
+      "warn": 0,
+      "skip": 0
+    },
+    {
+      "category": "hardware",
+      "pass": 3,
+      "fail": 0,
+      "warn": 0,
+      "skip": 0
+    },
+    {
+      "category": "operations",
+      "pass": 10,
+      "fail": 0,
+      "warn": 0,
+      "skip": 0
+    }
+  ],
+  "elapsed_s": 675.136,
+  "model": "deepseek-v4.1-flash-1214",
+  "findings": [
+    {
+      "layer": "preflight",
+      "id": "vision-served",
+      "need": "N01",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "vision served=true, expected=true",
+      "fix": "Remove --language-model-only to serve the checkpoint's vision; a deliberate text-only recipe sets profile vision:false and text_only_reason."
+    },
+    {
+      "layer": "preflight",
+      "id": "image-history-cap",
+      "need": "N02",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "image cap=999; must exceed min_images=64",
+      "fix": "Set --limit-mm-per-prompt '{\"image\":65}' or higher; without the flag, state the verified engine/processor limit as profile unflagged_image_limit."
+    },
+    {
+      "layer": "preflight",
+      "id": "prefix-caching",
+      "need": "N04",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "Explicit prefix caching required",
+      "fix": "Pass --enable-prefix-caching and remove --no-enable-prefix-caching."
+    },
+    {
+      "layer": "preflight",
+      "id": "cached-token-usage",
+      "need": "N03",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "cached_tokens must reach the client",
+      "fix": "Pass --enable-prompt-tokens-details."
+    },
+    {
+      "layer": "preflight",
+      "id": "tool-call-parser",
+      "need": "N08",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "--tool-call-parser=deepseek_v41; expected=deepseek_v41",
+      "fix": "Declare the template-matching --tool-call-parser."
+    },
+    {
+      "layer": "preflight",
+      "id": "reasoning-parser",
+      "need": "N07",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "--reasoning-parser=deepseek_v41; expected=deepseek_v41",
+      "fix": "Declare the template-matching --reasoning-parser."
+    },
+    {
+      "layer": "preflight",
+      "id": "auto-tools",
+      "need": "N08",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "Automatic tool selection must be enabled",
+      "fix": "Pass --enable-auto-tool-choice."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-kv-dtype",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "--kv-cache-dtype=fp8_ds_mla (8 bits or fewer)",
+      "fix": "Pass --kv-cache-dtype fp8 (or a narrower type the model supports)."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-async-scheduling",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "--async-scheduling=true",
+      "fix": "Pass --async-scheduling: explicit, a conflicting option fails the boot instead of silently slowing it."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-chunked-prefill",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "chunked prefill left to the engine default (on)",
+      "fix": "Remove --no-enable-chunked-prefill (vLLM chunks prefills by default)."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-allreduce",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "accepted by the profile: vLLM's own custom all-reduce refuses more than two PCIe GPUs; TP4 all-reduce runs on the true-ring kernel, gated per boot by the release's ring gate. (without it WARN: --disable-custom-all-reduce with tensor parallel 4 over PCIe: all-reduce falls back to NCCL)",
+      "fix": "Remove --disable-custom-all-reduce; where its kernel cannot run on these GPUs, state why in day0_accept."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-cuda-graphs",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "no --enforce-eager, cudagraph_mode NONE or capture cap: the engine sizes its capture list from --max-num-seqs",
+      "fix": "Remove --enforce-eager and cudagraph_mode NONE; drop the capture cap, or raise it to --max-num-seqs x (1 + num_speculative_tokens)."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-compile-cache",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "cache root /root/.cache/vllm is in mount /srv/dsv41-r18/runtime/1104601a5f3567c095e85064085c285afe1c887fcdea4623528553b0a36ad9ec/cache:/root/.cache, keyed by the image digest 1104601a5f35",
+      "fix": "Bind-mount the cache root from a host directory named after the image digest, e.g. -v \"$CACHE_ROOT/vllm-${IMAGE_DIGEST#sha256:}\":/root/.cache."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-triton-cache",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "TRITON_CACHE_DIR unset; default /root/.triton is inside mount /srv/dsv41-r18/runtime/1104601a5f3567c095e85064085c285afe1c887fcdea4623528553b0a36ad9ec/triton:/root/.triton",
+      "fix": "Pass -e TRITON_CACHE_DIR=/root/.cache/triton (a directory inside the mounted cache)."
+    },
+    {
+      "layer": "preflight",
+      "id": "day0-reasoning-history",
+      "need": "N17",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "--reasoning-parser deepseek_v41; profile reasoning_history=all",
+      "fix": "Declare the template's reasoning_history in the profile so check's reasoning-history row (N13) enforces it."
+    },
+    {
+      "layer": "preflight",
+      "id": "context-margin",
+      "need": "N09",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "client window 770048 + margin 16384 <= server 1048576",
+      "fix": "Lower the client contextWindow or raise the qualified max model length; keep the prompt-estimate margin."
+    },
+    {
+      "layer": "preflight",
+      "id": "agent-capacity",
+      "need": "N11",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "configured slots=16; need=16",
+      "fix": "Set enough slots for the recipe's concurrent agents and qualify with check --replay."
+    },
+    {
+      "layer": "preflight",
+      "id": "serving-port",
+      "need": "N10",
+      "status": "PASS",
+      "location": "scripts/serve.sh:1",
+      "detail": "listener 18001; expected port 18001",
+      "fix": "Align the listener with the profile's server_port."
+    },
+    {
+      "layer": "discovery",
+      "id": "models",
+      "need": "N10",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "model deepseek-v4.1-flash-1214 listed; max_model_len Some(786432)",
+      "fix": "Check --base-url and --model against the listener's /v1/models.",
+      "metrics": {
+        "model": "deepseek-v4.1-flash-1214",
+        "max_model_len": 786432,
+        "models_listed": 4,
+        "mode": "profile"
+      }
+    },
+    {
+      "layer": "live",
+      "id": "raw-paris",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 0.0,
+        "wall_s": 0.161,
+        "ttft_s": 0.161,
+        "prompt_tokens": 5,
+        "gen_tokens": 3,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "raw-apollo",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 0.163,
+        "wall_s": 0.416,
+        "ttft_s": 0.416,
+        "prompt_tokens": 8,
+        "gen_tokens": 45,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "raw-fib",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode (body cut by max_tokens; judged on a retry that stops at the next top-level statement)",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 0.911,
+        "wall_s": 0.35,
+        "ttft_s": 0.35,
+        "prompt_tokens": 13,
+        "gen_tokens": 81,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "chat-mult",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 1.279,
+        "wall_s": 0.253,
+        "ttft_s": 0.253,
+        "prompt_tokens": 43,
+        "gen_tokens": 17,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "chat-canberra",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 1.532,
+        "wall_s": 0.245,
+        "ttft_s": 0.245,
+        "prompt_tokens": 39,
+        "gen_tokens": 20,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "chat-reverse",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Known answer and nondegenerate decode",
+      "fix": "Repair decode correctness before serving; speed alone does not qualify a kernel.",
+      "metrics": {
+        "t_submit": 1.777,
+        "wall_s": 0.344,
+        "ttft_s": 0.344,
+        "prompt_tokens": 48,
+        "gen_tokens": 57,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "stop-sequence",
+      "need": "N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "finished on stop right before STOP_HERE: \" brown fox \"",
+      "fix": "Truncate the output at the first stop-sequence match, including when a speculative decoder accepted the match and the tokens after it in one step: an agent harness that ends a turn on a marker acts on whatever leaks past it.",
+      "metrics": {
+        "t_submit": 2.122,
+        "wall_s": 0.205,
+        "ttft_s": 0.205,
+        "prompt_tokens": 108,
+        "gen_tokens": 5,
+        "cached_tokens": 0,
+        "decode_tok_s": 94117.647,
+        "frames": 3,
+        "finish": "stop",
+        "cancelled": false,
+        "text": " brown fox "
+      }
+    },
+    {
+      "layer": "live",
+      "id": "image-read",
+      "need": "N01",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Generated red PNG must be read correctly",
+      "fix": "Enable and qualify vision; expose images in the client.",
+      "metrics": {
+        "t_submit": 2.327,
+        "wall_s": 0.617,
+        "ttft_s": 0.617,
+        "prompt_tokens": 224,
+        "gen_tokens": 26,
+        "cached_tokens": 0,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "image-history",
+      "need": "N02",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole conversation with 65 distinct screenshots (min_images 64 + 1) accepted and read (TTFT 1.07 s)",
+      "fix": "Raise the per-prompt image cap above min_images (e.g. --limit-mm-per-prompt) and qualify again.",
+      "metrics": {
+        "t_submit": 2.947,
+        "wall_s": 1.175,
+        "ttft_s": 1.074,
+        "prompt_tokens": 13106,
+        "gen_tokens": 25,
+        "cached_tokens": 13056,
+        "decode_tok_s": 236.256,
+        "frames": 12,
+        "finish": "stop",
+        "cancelled": false,
+        "images": 65
+      }
+    },
+    {
+      "layer": "live",
+      "id": "image-ingest",
+      "need": "N02",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "16 x 1280x800 screenshots: cold 4.86 s TTFT (304 ms/img), warm 0.32 s TTFT (20 ms/img, 10496 cached)",
+      "fix": "Check multimodal preprocessing / frontend CPU overhead (e.g. Rust vs Python frontend) and image cap.",
+      "metrics": {
+        "images": 16,
+        "width": 1280,
+        "height": 800,
+        "prompt_tokens": 10585,
+        "cached_tokens": 10496,
+        "cold_ttft_s": 4.864,
+        "cold_wall_s": 4.956,
+        "warm_ttft_s": 0.315,
+        "warm_wall_s": 0.421,
+        "cold_ms_per_image": 304.0,
+        "warm_ms_per_image": 19.7
+      }
+    },
+    {
+      "layer": "live",
+      "id": "prefix-cache",
+      "need": "N03,N04",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Warm TTFT < 0.7 x cold; cached_tokens >= 0.9 x prompt_tokens; both produced output; warm output differs from cold on text: first divergence at char 92 (lengths 160 vs 174): cold \"N\" vs warm \"C\", text from char 92: cold \"d 190.\\\" Nothing else.⏎Re\" vs warm \"d 190.\\\" Copy exactly. No\"; prompt 15442 tokens (61 cache pages)",
+      "fix": "Enable prefix reuse and prompt-token details; investigate warm/cold drift or rerun a noisy timing gate.",
+      "metrics": {
+        "cold": {
+          "t_submit": 9.611,
+          "wall_s": 2.375,
+          "ttft_s": 2.253,
+          "prompt_tokens": 15442,
+          "gen_tokens": 52,
+          "cached_tokens": 0,
+          "decode_tok_s": 420.344,
+          "frames": 13,
+          "finish": "stop",
+          "cancelled": false
+        },
+        "warm": {
+          "t_submit": 11.986,
+          "wall_s": 0.48,
+          "ttft_s": 0.314,
+          "prompt_tokens": 15442,
+          "gen_tokens": 55,
+          "cached_tokens": 15360,
+          "decode_tok_s": 323.684,
+          "frames": 17,
+          "finish": "stop",
+          "cancelled": false
+        },
+        "warm_vs_cold": {
+          "name": "prefix-cache",
+          "result": "diverged",
+          "evidence": "text",
+          "units": 160,
+          "divergence": {
+            "index": 92,
+            "base": "N",
+            "cand": "C",
+            "base_len": 160,
+            "cand_len": 174,
+            "text": {
+              "char_index": 92,
+              "base": "d 190.\" Nothing else.⏎Re",
+              "cand": "d 190.\" Copy exactly. No"
+            }
+          }
+        },
+        "prompt_pages": 61
+      }
+    },
+    {
+      "layer": "live",
+      "id": "prefix-append",
+      "need": "N04",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "appended TTFT < 0.7 x cold; cached_tokens >= 0.9 x the prefix; appended turn TTFT 0.325 s against cold 2.379 s (0.137 x); cached 16128 of 16142 prefix tokens; 12 appended tokens",
+      "fix": "Keep prefix caching on for a growing agent history: a short new turn over a cached prefix must read it back and reach its first token faster than the cold prefill.",
+      "metrics": {
+        "cold": {
+          "t_submit": 12.467,
+          "wall_s": 2.379,
+          "ttft_s": 2.379,
+          "prompt_tokens": 16142,
+          "gen_tokens": 1,
+          "cached_tokens": 0,
+          "decode_tok_s": null,
+          "frames": 3,
+          "finish": "length",
+          "cancelled": false
+        },
+        "append": {
+          "t_submit": 14.846,
+          "wall_s": 0.326,
+          "ttft_s": 0.325,
+          "prompt_tokens": 16154,
+          "gen_tokens": 1,
+          "cached_tokens": 16128,
+          "decode_tok_s": null,
+          "frames": 3,
+          "finish": "length",
+          "cancelled": false
+        },
+        "prefix_tokens": 16142,
+        "appended_tokens": 12,
+        "cache_append_ttft_ratio": 0.7,
+        "ttft_ratio": 0.13681169689687162
+      }
+    },
+    {
+      "layer": "live",
+      "id": "effort-and-reasoning",
+      "need": "N05,N07",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Every declared effort changes chat prompt_token_ids (return_token_ids) (aliases rendering alike: [[\"high\", \"xhigh\"]])",
+      "fix": "Forward every client effort into the template and enable the matching reasoning parser.",
+      "metrics": {
+        "efforts": {
+          "low": {
+            "t_submit": 15.172,
+            "wall_s": 0.356,
+            "ttft_s": 0.178,
+            "prompt_tokens": 46,
+            "gen_tokens": 67,
+            "cached_tokens": 0,
+            "decode_tok_s": 370.859,
+            "frames": 18,
+            "finish": "stop",
+            "cancelled": false
+          },
+          "high": {
+            "t_submit": 15.529,
+            "wall_s": 0.335,
+            "ttft_s": 0.157,
+            "prompt_tokens": 46,
+            "gen_tokens": 68,
+            "cached_tokens": 0,
+            "decode_tok_s": 377.064,
+            "frames": 18,
+            "finish": "stop",
+            "cancelled": false
+          },
+          "xhigh": {
+            "t_submit": 15.865,
+            "wall_s": 0.333,
+            "ttft_s": 0.16,
+            "prompt_tokens": 46,
+            "gen_tokens": 68,
+            "cached_tokens": 0,
+            "decode_tok_s": 387.772,
+            "frames": 18,
+            "finish": "stop",
+            "cancelled": false
+          },
+          "max": {
+            "t_submit": 16.198,
+            "wall_s": 0.374,
+            "ttft_s": 0.178,
+            "prompt_tokens": 46,
+            "gen_tokens": 68,
+            "cached_tokens": 0,
+            "decode_tok_s": 340.889,
+            "frames": 20,
+            "finish": "stop",
+            "cancelled": false
+          }
+        },
+        "tokenize_errors": []
+      }
+    },
+    {
+      "layer": "live",
+      "id": "tools-json",
+      "need": "N08",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Structured read_file arguments, id and tool_calls finish required",
+      "fix": "Use the checkpoint template's tool parser and enable automatic tool choice.",
+      "metrics": {
+        "t_submit": 16.573,
+        "wall_s": 0.45,
+        "ttft_s": 0.45,
+        "prompt_tokens": 306,
+        "gen_tokens": 69,
+        "cached_tokens": 256,
+        "decode_tok_s": null,
+        "frames": 0,
+        "finish": "tool_calls",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "tools-stream",
+      "need": "N08",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Structured read_file arguments, id and tool_calls finish required",
+      "fix": "Use the checkpoint template's tool parser and enable automatic tool choice.",
+      "metrics": {
+        "t_submit": 17.023,
+        "wall_s": 0.367,
+        "ttft_s": 0.205,
+        "prompt_tokens": 306,
+        "gen_tokens": 69,
+        "cached_tokens": 256,
+        "decode_tok_s": 417.656,
+        "frames": 15,
+        "finish": "tool_calls",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "tools-literal-tags",
+      "need": "N08",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "write_file content kept byte for byte: \"a </think> b <tool_call> c\"",
+      "fix": "Use a tool parser that reads the call's structure rather than scanning for delimiter strings, and a reasoning parser that ends thinking on the delimiter token, not on the same characters inside an argument.",
+      "metrics": {
+        "t_submit": 17.391,
+        "wall_s": 1.277,
+        "ttft_s": 0.816,
+        "prompt_tokens": 339,
+        "gen_tokens": 154,
+        "cached_tokens": 256,
+        "decode_tok_s": 332.53,
+        "frames": 36,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "content_argument": "a </think> b <tool_call> c",
+        "tag_in_answer": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "reasoning-history",
+      "need": "N13",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "reasoning_history=all, client field=reasoning_content, request=stream\ntool loop (expected to render): reasoning_content=renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +125\nplain earlier turn (expected to render): reasoning_content=renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +125\ntool loop before new user (expected to render): reasoning_content=renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched); reasoning=count growth +125\ncanary token check: tokenizer parity proven",
+      "fix": "Send prior reasoning back as reasoning_content on assistant turns and make sure the server/frontend/proxy keeps that field where the template requires it.",
+      "metrics": {
+        "tool loop": "renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched)",
+        "plain earlier turn": "renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched)",
+        "tool loop before new user": "renders (+125 tokens, canary-dependent prompt IDs, canary tokens matched)",
+        "evidence": "prompt_token_ids"
+      }
+    },
+    {
+      "layer": "live",
+      "id": "stream-usage",
+      "need": "N03",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "SSE usage block and first token required",
+      "fix": "Accept stream_options.include_usage and return usage before [DONE].",
+      "metrics": {
+        "t_submit": 22.804,
+        "wall_s": 0.207,
+        "ttft_s": 0.159,
+        "prompt_tokens": 43,
+        "gen_tokens": 17,
+        "cached_tokens": 0,
+        "decode_tok_s": 338.229,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "long-visible-answer",
+      "need": "N06,N07",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Visible substantive answer after reasoning; no chained repetition at temperature 0.6",
+      "fix": "Allocate output beyond reasoning; correct budget/parser handling; inspect length-only stops.",
+      "metrics": {
+        "t_submit": 23.011,
+        "wall_s": 3.44,
+        "ttft_s": 0.215,
+        "prompt_tokens": 59,
+        "gen_tokens": 842,
+        "cached_tokens": 0,
+        "decode_tok_s": 260.769,
+        "frames": 257,
+        "finish": "stop",
+        "cancelled": false
+      }
+    },
+    {
+      "layer": "live",
+      "id": "messages-thinking",
+      "need": "N18",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "answer \"391\", thinking block present, reasoning tags in text: false",
+      "fix": "Serve the Messages route with the reasoning and tool parsers of the chat route, and report prefix-cache hits as usage.cache_read_input_tokens.",
+      "metrics": {
+        "blocks": [
+          "thinking",
+          "text"
+        ],
+        "stop_reason": "end_turn",
+        "input_tokens": 43,
+        "output_tokens": 16,
+        "cache_read_input_tokens": 0,
+        "message_stop": true
+      }
+    },
+    {
+      "layer": "live",
+      "id": "messages-tool-use",
+      "need": "N18",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "tool_use read_file input {\"path\": \"README.md\"} (stop_reason Some(\"tool_use\"))",
+      "fix": "Serve the Messages route with the reasoning and tool parsers of the chat route, and report prefix-cache hits as usage.cache_read_input_tokens.",
+      "metrics": {
+        "blocks": [
+          "thinking",
+          "tool_use"
+        ],
+        "stop_reason": "tool_use",
+        "input_tokens": 45,
+        "output_tokens": 102,
+        "cache_read_input_tokens": 256,
+        "message_stop": true
+      }
+    },
+    {
+      "layer": "live",
+      "id": "messages-cache-read",
+      "need": "N18",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "resend of a 3523-token cacheable system prompt: cache_read_input_tokens 3456 (first send 0)",
+      "fix": "Serve the Messages route with the reasoning and tool parsers of the chat route, and report prefix-cache hits as usage.cache_read_input_tokens.",
+      "metrics": {
+        "blocks": [
+          "thinking",
+          "text"
+        ],
+        "stop_reason": "end_turn",
+        "input_tokens": 67,
+        "output_tokens": 16,
+        "cache_read_input_tokens": 3456,
+        "message_stop": true
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent15.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.784,
+        "ttft_s": 0.334,
+        "prompt_tokens": 603,
+        "gen_tokens": 26,
+        "cached_tokens": 0,
+        "decode_tok_s": 10.203,
+        "frames": 12,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent15.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent7.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.817,
+        "ttft_s": 0.956,
+        "prompt_tokens": 610,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 9.672,
+        "frames": 10,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent7.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent12.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.871,
+        "ttft_s": 0.956,
+        "prompt_tokens": 613,
+        "gen_tokens": 22,
+        "cached_tokens": 0,
+        "decode_tok_s": 10.963,
+        "frames": 12,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent12.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent1.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.873,
+        "ttft_s": 1.36,
+        "prompt_tokens": 613,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 11.891,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent1.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent3.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.9,
+        "ttft_s": 1.82,
+        "prompt_tokens": 595,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 16.661,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent3.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent5.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.932,
+        "ttft_s": 0.954,
+        "prompt_tokens": 616,
+        "gen_tokens": 26,
+        "cached_tokens": 0,
+        "decode_tok_s": 12.639,
+        "frames": 14,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent5.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent13.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.934,
+        "ttft_s": 2.179,
+        "prompt_tokens": 607,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 23.846,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent13.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent10.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.958,
+        "ttft_s": 2.599,
+        "prompt_tokens": 607,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 50.114,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent10.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent9.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.958,
+        "ttft_s": 1.36,
+        "prompt_tokens": 611,
+        "gen_tokens": 26,
+        "cached_tokens": 0,
+        "decode_tok_s": 15.641,
+        "frames": 14,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent9.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent8.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.958,
+        "ttft_s": 2.599,
+        "prompt_tokens": 615,
+        "gen_tokens": 19,
+        "cached_tokens": 0,
+        "decode_tok_s": 50.109,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent8.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent11.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 2.983,
+        "ttft_s": 1.36,
+        "prompt_tokens": 609,
+        "gen_tokens": 26,
+        "cached_tokens": 0,
+        "decode_tok_s": 15.406,
+        "frames": 15,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent11.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent14.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.46,
+        "wall_s": 2.985,
+        "ttft_s": 2.76,
+        "prompt_tokens": 611,
+        "gen_tokens": 22,
+        "cached_tokens": 0,
+        "decode_tok_s": 93.694,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent14.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent4.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 3.002,
+        "ttft_s": 1.82,
+        "prompt_tokens": 607,
+        "gen_tokens": 27,
+        "cached_tokens": 0,
+        "decode_tok_s": 21.996,
+        "frames": 14,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent4.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent2.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 3.022,
+        "ttft_s": 2.19,
+        "prompt_tokens": 605,
+        "gen_tokens": 27,
+        "cached_tokens": 0,
+        "decode_tok_s": 31.262,
+        "frames": 14,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent2.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent6.turn0",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 3.022,
+        "ttft_s": 2.599,
+        "prompt_tokens": 612,
+        "gen_tokens": 25,
+        "cached_tokens": 0,
+        "decode_tok_s": 56.722,
+        "frames": 13,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent6.turn0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool0",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 0 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 28.459,
+        "wall_s": 3.079,
+        "ttft_s": 2.179,
+        "prompt_tokens": 1993,
+        "gen_tokens": 59,
+        "cached_tokens": 0,
+        "decode_tok_s": 64.468,
+        "frames": 14,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool0",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool1",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 1 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 31.539,
+        "wall_s": 0.783,
+        "ttft_s": 0.493,
+        "prompt_tokens": 2409,
+        "gen_tokens": 92,
+        "cached_tokens": 2048,
+        "decode_tok_s": 313.363,
+        "frames": 24,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool2",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 2 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 32.322,
+        "wall_s": 0.502,
+        "ttft_s": 0.342,
+        "prompt_tokens": 2852,
+        "gen_tokens": 60,
+        "cached_tokens": 2432,
+        "decode_tok_s": 369.478,
+        "frames": 14,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool2",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool3",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 3 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 32.825,
+        "wall_s": 0.493,
+        "ttft_s": 0.422,
+        "prompt_tokens": 3266,
+        "gen_tokens": 55,
+        "cached_tokens": 2816,
+        "decode_tok_s": 752.056,
+        "frames": 13,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool3",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool4",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 4 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 33.318,
+        "wall_s": 0.494,
+        "ttft_s": 0.348,
+        "prompt_tokens": 3682,
+        "gen_tokens": 55,
+        "cached_tokens": 3200,
+        "decode_tok_s": 369.505,
+        "frames": 13,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool4",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent0.tool5",
+      "need": "N02,N08,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Whole history includes 5 screenshots; structured tool call",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 33.813,
+        "wall_s": 0.467,
+        "ttft_s": 0.347,
+        "prompt_tokens": 4091,
+        "gen_tokens": 48,
+        "cached_tokens": 3712,
+        "decode_tok_s": 391.739,
+        "frames": 10,
+        "finish": "tool_calls",
+        "cancelled": false,
+        "turn": "agent0.tool5",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent9.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 0.811,
+        "ttft_s": 0.28,
+        "prompt_tokens": 655,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 20.751,
+        "frames": 6,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent9.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent3.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.632,
+        "ttft_s": 0.472,
+        "prompt_tokens": 632,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 9.481,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent3.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent5.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.634,
+        "ttft_s": 0.472,
+        "prompt_tokens": 660,
+        "gen_tokens": 10,
+        "cached_tokens": 640,
+        "decode_tok_s": 7.743,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent5.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent12.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.85,
+        "ttft_s": 0.812,
+        "prompt_tokens": 653,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.598,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent12.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent7.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.85,
+        "ttft_s": 0.812,
+        "prompt_tokens": 647,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.597,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent7.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent1.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.85,
+        "ttft_s": 0.812,
+        "prompt_tokens": 650,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.598,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent1.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent13.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.85,
+        "ttft_s": 0.812,
+        "prompt_tokens": 644,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.597,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent13.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent8.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.852,
+        "ttft_s": 0.812,
+        "prompt_tokens": 652,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.58,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent8.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent6.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.854,
+        "ttft_s": 0.812,
+        "prompt_tokens": 655,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.557,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent6.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent2.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 1.854,
+        "ttft_s": 0.812,
+        "prompt_tokens": 650,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 10.557,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent2.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent14.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 2.078,
+        "ttft_s": 1.117,
+        "prompt_tokens": 651,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 11.455,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent14.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent4.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 2.08,
+        "ttft_s": 1.118,
+        "prompt_tokens": 652,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 11.431,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent4.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent11.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 2.08,
+        "ttft_s": 1.118,
+        "prompt_tokens": 653,
+        "gen_tokens": 10,
+        "cached_tokens": 512,
+        "decode_tok_s": 9.352,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent11.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent10.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 2.08,
+        "ttft_s": 1.118,
+        "prompt_tokens": 644,
+        "gen_tokens": 12,
+        "cached_tokens": 512,
+        "decode_tok_s": 11.431,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent10.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent15.turn1",
+      "need": "N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Concurrent growing second-agent conversation",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 2.081,
+        "ttft_s": 1.117,
+        "prompt_tokens": 647,
+        "gen_tokens": 10,
+        "cached_tokens": 512,
+        "decode_tok_s": 9.336,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "agent15.turn1",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "deep-context",
+      "need": "N09,N11,N12",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Prompt must reach 102400 actual tokens; tokenizer count=Some(103353); visible known answer required",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 35.634,
+        "wall_s": 12.636,
+        "ttft_s": 12.577,
+        "prompt_tokens": 103615,
+        "gen_tokens": 36,
+        "cached_tokens": 4096,
+        "decode_tok_s": 592.868,
+        "frames": 11,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "deep-context",
+        "cache": "cached"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "agent-overlap",
+      "need": "N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Requests from distinct agents must overlap in wall time",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving."
+    },
+    {
+      "layer": "replay",
+      "id": "midstream-cancel",
+      "need": "N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Close the response after its first generated delta, before finish",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 48.271,
+        "wall_s": 0.16,
+        "ttft_s": 0.16,
+        "prompt_tokens": null,
+        "gen_tokens": null,
+        "cached_tokens": null,
+        "decode_tok_s": null,
+        "frames": 2,
+        "finish": null,
+        "cancelled": true,
+        "turn": "midstream-cancel",
+        "cache": "unknown"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "after-cancel",
+      "need": "N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "Server must complete a new turn after disconnect",
+      "fix": "Inspect the failed chat turn, history cap, parser, or context budget before serving.",
+      "metrics": {
+        "t_submit": 48.431,
+        "wall_s": 0.226,
+        "ttft_s": 0.179,
+        "prompt_tokens": 43,
+        "gen_tokens": 17,
+        "cached_tokens": 0,
+        "decode_tok_s": 339.976,
+        "frames": 7,
+        "finish": "stop",
+        "cancelled": false,
+        "turn": "after-cancel",
+        "cache": "cold"
+      }
+    },
+    {
+      "layer": "replay",
+      "id": "session-metrics",
+      "need": "N04,N11",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "21 turn(s) reused the prefix cache; follow-up cache classes: 7 full, 14 partial, 0 miss, 0 unreported of 21; client-side rates: decode excludes time to first token, aggregate is generated tokens over the session's wall time",
+      "fix": "Keep prefix caching on for growing agent histories.",
+      "metrics": {
+        "requests": 38,
+        "aggregate_tok_s": 46.39200641722434,
+        "ttft_median_s": 0.9555427914999992,
+        "ttft_p90_s": 2.5988201669999995,
+        "decode_clean_median": 369.49168867221886,
+        "decode_mixed_median": 11.431193192293126,
+        "cached_turns": 21,
+        "uncached_turns": 17,
+        "unknown_cache_turns": 0,
+        "followup_turns": 21,
+        "full_turns": 7,
+        "partial_turns": 14,
+        "miss_turns": 0,
+        "unreported_turns": 0,
+        "turns": [
+          {
+            "turn": "agent0.tool1",
+            "class": "full",
+            "cached_tokens": 2048,
+            "prompt_tokens": 2409,
+            "previous_prompt_tokens": 1993
+          },
+          {
+            "turn": "agent0.tool2",
+            "class": "full",
+            "cached_tokens": 2432,
+            "prompt_tokens": 2852,
+            "previous_prompt_tokens": 2409
+          },
+          {
+            "turn": "agent0.tool3",
+            "class": "full",
+            "cached_tokens": 2816,
+            "prompt_tokens": 3266,
+            "previous_prompt_tokens": 2852
+          },
+          {
+            "turn": "agent0.tool4",
+            "class": "full",
+            "cached_tokens": 3200,
+            "prompt_tokens": 3682,
+            "previous_prompt_tokens": 3266
+          },
+          {
+            "turn": "agent0.tool5",
+            "class": "full",
+            "cached_tokens": 3712,
+            "prompt_tokens": 4091,
+            "previous_prompt_tokens": 3682
+          },
+          {
+            "turn": "agent9.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 655,
+            "previous_prompt_tokens": 611
+          },
+          {
+            "turn": "agent3.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 632,
+            "previous_prompt_tokens": 595
+          },
+          {
+            "turn": "agent5.turn1",
+            "class": "full",
+            "cached_tokens": 640,
+            "prompt_tokens": 660,
+            "previous_prompt_tokens": 616
+          },
+          {
+            "turn": "agent12.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 653,
+            "previous_prompt_tokens": 613
+          },
+          {
+            "turn": "agent7.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 647,
+            "previous_prompt_tokens": 610
+          },
+          {
+            "turn": "agent1.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 650,
+            "previous_prompt_tokens": 613
+          },
+          {
+            "turn": "agent13.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 644,
+            "previous_prompt_tokens": 607
+          },
+          {
+            "turn": "agent8.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 652,
+            "previous_prompt_tokens": 615
+          },
+          {
+            "turn": "agent6.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 655,
+            "previous_prompt_tokens": 612
+          },
+          {
+            "turn": "agent2.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 650,
+            "previous_prompt_tokens": 605
+          },
+          {
+            "turn": "agent14.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 651,
+            "previous_prompt_tokens": 611
+          },
+          {
+            "turn": "agent4.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 652,
+            "previous_prompt_tokens": 607
+          },
+          {
+            "turn": "agent11.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 653,
+            "previous_prompt_tokens": 609
+          },
+          {
+            "turn": "agent10.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 644,
+            "previous_prompt_tokens": 607
+          },
+          {
+            "turn": "agent15.turn1",
+            "class": "partial",
+            "cached_tokens": 512,
+            "prompt_tokens": 647,
+            "previous_prompt_tokens": 603
+          },
+          {
+            "turn": "deep-context",
+            "class": "full",
+            "cached_tokens": 4096,
+            "prompt_tokens": 103615,
+            "previous_prompt_tokens": 4091
+          }
+        ]
+      }
+    },
+    {
+      "layer": "cliff",
+      "id": "mixed-prefill",
+      "need": "N15",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "15 decode stream(s) during a 32574-token cold prefill (7.4s): gap p99 294 ms (max 2000), longest 455 ms (stall at 10s)",
+      "fix": "Enable chunked prefill (or lower its chunk size / token budget per step) so a long prompt cannot freeze active decode streams.",
+      "metrics": {
+        "decode_streams": 15,
+        "prefill_target_tokens": 32768,
+        "prefill_prompt_tokens": 32574,
+        "prefill_s": 7.4,
+        "prefill_tok_s": 4398.6,
+        "gap_p50_before_ms": 24.7,
+        "gap_p99_during_ms": 294.1,
+        "gap_max_during_ms": 454.7,
+        "streams_frozen_at_close": 0,
+        "itl_p99_max_ms": 2000.0,
+        "stall_s": 10.0,
+        "prompt_sizing": "/tokenize"
+      }
+    },
+    {
+      "layer": "cliff",
+      "id": "prefill-contention",
+      "need": "N15",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "one decode stream beside a 61954-token cold prefill (13.8s): 7.4 steps/s during it vs 83.9 before (0.09x; floor 0.045)",
+      "fix": "Schedule a long prefill fairly beside running decodes (a smaller chunked-prefill budget per step, or the engine's fair or interleaved prefill), or declare the recipe's accepted floor in cliff.prefill_contention_min.",
+      "metrics": {
+        "prefill_target_tokens": 61440,
+        "prefill_prompt_tokens": 61954,
+        "prefill_s": 13.8,
+        "prefill_tok_s": 4480.2,
+        "unit": "steps/s",
+        "decode_before": 83.9,
+        "decode_during": 7.4,
+        "ratio": 0.088,
+        "floor": 0.045,
+        "advisory_floor": null,
+        "decode_stream": {
+          "t_submit": 64.235,
+          "wall_s": 16.131,
+          "ttft_s": 0.3,
+          "prompt_tokens": null,
+          "gen_tokens": null,
+          "cached_tokens": null,
+          "decode_tok_s": null,
+          "frames": 271,
+          "finish": null,
+          "cancelled": true
+        },
+        "prompt_sizing": "/tokenize"
+      }
+    },
+    {
+      "layer": "cliff",
+      "id": "telemetry",
+      "need": "N16,N04",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "preemptions during the run: 0; warm-turn prefix hit rate 0.981; KV usage after 0.1 %",
+      "fix": "Size KV for the recipe's concurrency (no preemption), keep prefix caching on, and export Prometheus metrics at telemetry.metrics_url.",
+      "metrics": {
+        "preemptions": 0.0,
+        "prefix_hit_rate": 0.9805539186800236,
+        "kv_usage": 0.0008967716221601751,
+        "requests_counted": 2.0,
+        "metrics_url": "http://127.0.0.1:18101/metrics",
+        "metrics_model": "deepseek-v4.1-flash-1214"
+      }
+    },
+    {
+      "layer": "cliff",
+      "id": "gpu-health",
+      "need": "N16",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "VRAM free >= 8 MiB on every GPU during the deep prefill and after the run, same GPUs after, no uncorrected ECC errors, no Xids, lowest VRAM free over 113 sample(s) during the deep prefill: GPU 0 1269 MiB, GPU 1 1975 MiB, GPU 2 1839 MiB, GPU 3 5381 MiB",
+      "fix": "Free VRAM headroom (lower gpu-memory-utilization), replace or reseat a board reporting ECC errors, and investigate Xid events before trusting results.",
+      "metrics": {
+        "gpus": [
+          {
+            "index": 0,
+            "name": "NVIDIA CMP 170HX",
+            "total_mib": 65536,
+            "free_mib": 1453,
+            "ecc_uncorrected": 0
+          },
+          {
+            "index": 1,
+            "name": "NVIDIA CMP 170HX",
+            "total_mib": 81920,
+            "free_mib": 2157,
+            "ecc_uncorrected": 0
+          },
+          {
+            "index": 2,
+            "name": "NVIDIA CMP 170HX",
+            "total_mib": 81920,
+            "free_mib": 2021,
+            "ecc_uncorrected": 0
+          },
+          {
+            "index": 3,
+            "name": "NVIDIA CMP 170HX",
+            "total_mib": 81920,
+            "free_mib": 5563,
+            "ecc_uncorrected": 0
+          }
+        ],
+        "xid": [],
+        "vram_sampled": {
+          "samples": 113,
+          "min_free_mib": {
+            "0": 1269,
+            "1": 1975,
+            "2": 1839,
+            "3": 5381
+          },
+          "errors": 0,
+          "last_error": null
+        }
+      }
+    },
+    {
+      "layer": "cliff",
+      "id": "host-memory",
+      "need": "N16",
+      "status": "PASS",
+      "location": "runtime",
+      "detail": "host RAM available 30318 MiB before, 29595 MiB after; swap used 697 MiB before, 695 MiB after",
+      "fix": "Leave host RAM headroom: lower the engine's host-memory tiers or pinned buffers, or the container's memory limit, so the host never swaps under load.",
+      "metrics": {
+        "available_mib_before": 30318,
+        "available_mib_after": 29595,
+        "swap_used_mib_before": 697,
+        "swap_used_mib_after": 695,
+        "swap_grew_mib": 0,
+        "swap_warn_mib": 64,
+        "min_host_available_mib": null
+      }
+    }
+  ]
+}
