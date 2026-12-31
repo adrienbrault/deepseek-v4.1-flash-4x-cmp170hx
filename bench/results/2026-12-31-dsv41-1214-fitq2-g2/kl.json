@@ -1,0 +1,401 @@
+{
+  "schema": "sonde-llm/kl-compare/v1",
+  "need": "N12",
+  "status": "PASS",
+  "reference_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+  "reference_label": "1214-official-mxfp4-ref-sampled-v2",
+  "candidate_model": "deepseek-v4.1-flash-1214",
+  "reference_record_sha256": "sha256:ad40f7357bc07080fceb0b0fa6f0c0e2d3c0ff92cd134272b2d504a68137fcff",
+  "candidate_image_digest": "sha256:feb9b77cc237ff7a4c172cb69e5dc1f9c75fcb529323a14091bff434a5972474",
+  "reference_producer": {
+    "engine": "fitq-arch-layer-stream",
+    "engine_version": "2.0",
+    "execution": "prompt_logprobs",
+    "checkpoint": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  "candidate_producer": {
+    "engine": "vllm",
+    "engine_version": "0.34.0",
+    "execution": "prompt_logprobs"
+  },
+  "corpus_sha256": "sha256:601477bd430ee457291857200bff225509ed4d25f538ff6c6f8fa02371dbf8b6",
+  "methods": [
+    "prompt_logprobs",
+    "prompt_logprobs"
+  ],
+  "top_logprobs": 20,
+  "matched_by": "token_id",
+  "positions": 3752,
+  "uncovered": 0,
+  "mean_kl": 0.009368676471014236,
+  "p95_kl": 0.03573294011170088,
+  "max_kl": 3.139143819590231,
+  "mean_tv": 0.0239231959906794,
+  "mean_tv_upper": 0.0254409925134646,
+  "cvar10_tv": 0.1305363089359641,
+  "cvar10_tv_upper": 0.1396111347849095,
+  "cvar1_tv": 0.3060110619090609,
+  "cvar1_tv_upper": 0.30855137876179517,
+  "answer_nats": 6.91615887529164,
+  "mean_retained_mass": 0.998483592156272,
+  "mean_tv_tail_bound": 0.0015177965227851989,
+  "top1_agreement": 0.9712153518123667,
+  "top5_agreement": 0.9289978678038557,
+  "high_conf_positions": 2546,
+  "high_conf_flips": 2,
+  "high_conf_flip_rate": 0.0007855459544383347,
+  "margin_conf_positions": 3117,
+  "margin_conf_flips": 4,
+  "margin_conf_flip_rate": 0.0012832852101379532,
+  "scored_items": 14,
+  "greedy_preserved_items": 3,
+  "confidence_assessed_items": 14,
+  "confidence_preserved_items": 12,
+  "bootstrap_se": {
+    "items": 14,
+    "resamples": 200,
+    "mean_kl": 0.0030249323679460045,
+    "mean_tv": 0.004239901428164484,
+    "cvar10_tv": 0.01859840659364977,
+    "cvar1_tv": 0.08335963406792768
+  },
+  "reference_ppl": 1.4395135146572566,
+  "candidate_ppl": 1.4330497425554816,
+  "delta_ppl_pct": -0.4490247598206169,
+  "mean_abs_delta_logprob": 0.046390748632906514,
+  "delta_positions": 3752,
+  "categories": [
+    {
+      "category": "code",
+      "positions": 512,
+      "mean_kl": 0.0013198885820380098,
+      "top1_agreement": 0.994140625,
+      "mean_tv": 0.004967661954274199,
+      "cvar10_tv": 0.047672723048578065,
+      "cvar1_tv": 0.13563304621760977,
+      "high_conf_positions": 475,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 490,
+      "margin_conf_flips": 0
+    },
+    {
+      "category": "code-long",
+      "positions": 512,
+      "mean_kl": 0.0032858451724860965,
+      "top1_agreement": 0.978515625,
+      "mean_tv": 0.013476579580883118,
+      "cvar10_tv": 0.08277668784890742,
+      "cvar1_tv": 0.18134702300262254,
+      "high_conf_positions": 387,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 449,
+      "margin_conf_flips": 0
+    },
+    {
+      "category": "code-think",
+      "positions": 768,
+      "mean_kl": 0.010593740748723194,
+      "top1_agreement": 0.96875,
+      "mean_tv": 0.03515614490538118,
+      "cvar10_tv": 0.1346293541848955,
+      "cvar1_tv": 0.22392340581282857,
+      "high_conf_positions": 381,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 559,
+      "margin_conf_flips": 1
+    },
+    {
+      "category": "math-think",
+      "positions": 768,
+      "mean_kl": 0.009927109380218955,
+      "top1_agreement": 0.9505208333333334,
+      "mean_tv": 0.034899626088832666,
+      "cvar10_tv": 0.1238782695644565,
+      "cvar1_tv": 0.2105906588490902,
+      "high_conf_positions": 346,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 535,
+      "margin_conf_flips": 0
+    },
+    {
+      "category": "prose",
+      "positions": 512,
+      "mean_kl": 0.03162135880558095,
+      "top1_agreement": 0.9453125,
+      "mean_tv": 0.046485643613983094,
+      "cvar10_tv": 0.24318101590943836,
+      "cvar1_tv": 0.5574359039847139,
+      "high_conf_positions": 313,
+      "high_conf_flips": 2,
+      "margin_conf_positions": 418,
+      "margin_conf_flips": 3
+    },
+    {
+      "category": "structured",
+      "positions": 323,
+      "mean_kl": 0.0014557052339110432,
+      "top1_agreement": 0.9938080495356038,
+      "mean_tv": 0.004315053717331801,
+      "cvar10_tv": 0.04148749755388302,
+      "cvar1_tv": 0.129837487527249,
+      "high_conf_positions": 305,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 317,
+      "margin_conf_flips": 0
+    },
+    {
+      "category": "tools",
+      "positions": 357,
+      "mean_kl": 0.001044249408657826,
+      "top1_agreement": 0.9943977591036415,
+      "mean_tv": 0.003695057945139453,
+      "cvar10_tv": 0.03643487926860269,
+      "cvar1_tv": 0.111528273632826,
+      "high_conf_positions": 339,
+      "high_conf_flips": 0,
+      "margin_conf_positions": 349,
+      "margin_conf_flips": 0
+    }
+  ],
+  "length_buckets": [
+    {
+      "bucket": "<128 tok",
+      "positions": 67,
+      "mean_kl": 0.0011999318252555805,
+      "top1_agreement": 1.0
+    },
+    {
+      "bucket": ">=128 tok",
+      "positions": 3685,
+      "mean_kl": 0.009517199100937124,
+      "top1_agreement": 0.9706919945725916
+    }
+  ],
+  "position_buckets": [
+    {
+      "bucket": "pos 1..5",
+      "positions": 70,
+      "mean_kl": 0.011191858476065557,
+      "max_kl": 0.3610202091693233,
+      "top1_agreement": 0.9428571428571428
+    },
+    {
+      "bucket": "pos 6..15",
+      "positions": 140,
+      "mean_kl": 0.006210267166416719,
+      "max_kl": 0.10305704946247225,
+      "top1_agreement": 0.9642857142857143
+    },
+    {
+      "bucket": "pos 16..50",
+      "positions": 490,
+      "mean_kl": 0.007283575801206311,
+      "max_kl": 0.2858590329928533,
+      "top1_agreement": 0.9816326530612245
+    },
+    {
+      "bucket": "pos 51+",
+      "positions": 3052,
+      "mean_kl": 0.009806505399748188,
+      "max_kl": 3.139143819590231,
+      "top1_agreement": 0.9705111402359109
+    }
+  ],
+  "hesitation": {
+    "positions": 196,
+    "mean_kl": 0.012369179357307098,
+    "ref_mass": 0.05298458426238148,
+    "cand_mass": 0.052142223684129296,
+    "delta_mass": -0.0008423605782521826,
+    "mass_ratio": 0.984101779980366
+  },
+  "worst": [
+    {
+      "item": "prose-0",
+      "category": "prose",
+      "position": 79,
+      "kl": 3.139143819590231,
+      "token": " p",
+      "context": ".\n- T+3m: Latency alert fired;",
+      "reference_top": [
+        {
+          "token": " on",
+          "prob": 0.911
+        },
+        {
+          "token": " p",
+          "prob": 0.089
+        },
+        {
+          "token": " incident",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " p",
+          "prob": 0.977
+        },
+        {
+          "token": " on",
+          "prob": 0.023
+        },
+        {
+          "token": " initial",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "prose-0",
+      "category": "prose",
+      "position": 52,
+      "kl": 0.9577761269226387,
+      "token": "+",
+      "context": " loss or security exposure identified.\n\n**Timeline**\n- T",
+      "reference_top": [
+        {
+          "token": "0",
+          "prob": 0.574
+        },
+        {
+          "token": "+",
+          "prob": 0.426
+        },
+        {
+          "token": "-",
+          "prob": 0.0
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": "+",
+          "prob": 0.94
+        },
+        {
+          "token": "0",
+          "prob": 0.06
+        },
+        {
+          "token": "-",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "prose-0",
+      "category": "prose",
+      "position": 158,
+      "kl": 0.6683865189974054,
+      "token": " TLS",
+      "context": " returned to baseline; incident resolved.\n\n**Root Cause**\nA",
+      "reference_top": [
+        {
+          "token": " mis",
+          "prob": 0.953
+        },
+        {
+          "token": " TLS",
+          "prob": 0.04
+        },
+        {
+          "token": " session",
+          "prob": 0.005
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " TLS",
+          "prob": 0.537
+        },
+        {
+          "token": " mis",
+          "prob": 0.418
+        },
+        {
+          "token": " session",
+          "prob": 0.034
+        }
+      ]
+    },
+    {
+      "item": "prose-0",
+      "category": "prose",
+      "position": 95,
+      "kl": 0.6023294288344841,
+      "token": " Incident",
+      "context": " handshake rate spiking.\n- T+8m:",
+      "reference_top": [
+        {
+          "token": " Incident",
+          "prob": 0.794
+        },
+        {
+          "token": " On",
+          "prob": 0.204
+        },
+        {
+          "token": " Root",
+          "prob": 0.002
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " On",
+          "prob": 0.731
+        },
+        {
+          "token": " Incident",
+          "prob": 0.269
+        },
+        {
+          "token": " Root",
+          "prob": 0.0
+        }
+      ]
+    },
+    {
+      "item": "prose-0",
+      "category": "prose",
+      "position": 250,
+      "kl": 0.5412362574671146,
+      "token": " an",
+      "context": " rollback.\n- Alert on full-handshake rate anomalies as",
+      "reference_top": [
+        {
+          "token": " an",
+          "prob": 0.744
+        },
+        {
+          "token": " a",
+          "prob": 0.239
+        },
+        {
+          "token": " leading",
+          "prob": 0.017
+        }
+      ],
+      "candidate_top": [
+        {
+          "token": " an",
+          "prob": 0.975
+        },
+        {
+          "token": " leading",
+          "prob": 0.014
+        },
+        {
+          "token": " a",
+          "prob": 0.011
+        }
+      ]
+    }
+  ],
+  "thresholds": {
+    "max_kl": 0.05
+  },
+  "notes": [
+    "model deepseek-ai/DeepSeek-V4.1-Flash-1214 vs deepseek-v4.1-flash-1214",
+    "engine or execution path differs: reference fitq-arch-layer-stream 2.0 via prompt_logprobs, candidate vllm 0.34.0 via prompt_logprobs: this KL mixes engine and quantization differences unless a same-harness control is given (the reference's checkpoint run the candidate's way, compared against this reference; `kl table` reads both reports)"
+  ]
+}

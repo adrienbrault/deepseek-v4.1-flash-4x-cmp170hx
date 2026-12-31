@@ -1,9 +1,9 @@
 {
   "schema": "deepseek-serving-export/1",
   "definition": "front-tail-24-c16-idxshard-512k-api",
-  "promoted_utc": "2026-12-31T15:05:57Z",
+  "promoted_utc": "2026-12-31T18:35:28Z",
   "served_as_of": "2026-12-31",
-  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:95efca347166d6ab966c751595e22109fbe91627e5f8c4ca4207ba4e4b798a11",
+  "image": "ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:feb9b77cc237ff7a4c172cb69e5dc1f9c75fcb529323a14091bff434a5972474",
   "engine": {
     "version": "0.34.0",
     "repository": "https://github.com/vllm-project/vllm",
@@ -248,7 +248,7 @@
     "VLLM_DSV41_PREFILL_CAND_COMPACT": "1",
     "VLLM_DSV41_ADAPTIVE_VERIFY_FORCE_FILE": "/run/dsv41-avcal/force",
     "VLLM_DSV41_ADAPTIVE_VERIFY_COSTS_DIR": "/var/lib/dsv41-avcal",
-    "VLLM_DSV41_AVCAL_PROFILE_KEY": "887d9cc479c7b88302e1c0d2ab7ec612302b86613e4b97d0d2866baada6faa12",
+    "VLLM_DSV41_AVCAL_PROFILE_KEY": "b7e3ccd1e64fcb0cf00ab17a1423d94e843076c4253937cae168d0ec28b2f54d",
     "A4NX_SHARED_ROT1024": "1",
     "VLLM_DSV41_DEQUANT_K_ONE_PASS": "1",
     "VLLM_DSV41_MHC_OZAKI3": "1",
@@ -360,7 +360,11 @@
     "DSV41_MHC_F5": "1",
     "DSV41_MHC_F5_CTAS": "20",
     "DSV41_EG_DRAFT_PF": "1",
-    "DSV41_EG_DRAFT_PF_L14": "auto"
+    "DSV41_EG_DRAFT_PF_L14": "auto",
+    "VLLM_DSV41_LOOP_BREAKER": "1",
+    "VLLM_DSV41_LOOP_BREAKER_MIN_COUNT": "4",
+    "VLLM_DSV41_LOOP_BREAKER_PENALTY": "10.0",
+    "VLLM_DSV41_LOOP_BREAKER_MAX_INTERVENTIONS": "16"
   },
   "command": [
     "/model-view",
