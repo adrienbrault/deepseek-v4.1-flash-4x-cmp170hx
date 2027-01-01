@@ -1,84 +1,82 @@
-<svg data-sonde-llm-build="f9e19d6-dirty" data-sonde-llm-receipt="sha256:2d6c36e309f91b5b3b9097611c02b98622c3e8d1b255266beabee7c80465ab54" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="800" role="img" viewBox="0 0 625 625" width="800" xmlns="http://www.w3.org/2000/svg">
+<svg data-sonde-llm-build="f9e19d6-dirty" data-sonde-llm-receipt="sha256:83db63a87eaf586c2134ff9fc07b5541274ca998bdbe70ce434b5fa92c477673" font-family="system-ui, -apple-system, &apos;Segoe UI&apos;, &apos;DejaVu Sans&apos;, sans-serif" height="800" role="img" viewBox="0 0 625 625" width="800" xmlns="http://www.w3.org/2000/svg">
 <title>Prefill &amp; decode by context depth: deepseek-v4.1-flash-4x-cmp170hx</title>
 <rect fill="#141b26" height="624" rx="10" ry="10" stroke="#40516a" stroke-opacity="0.4" width="624" x="0.5" y="0.5"/>
 <text fill="#f0f3f6" font-size="16" font-weight="600" x="24" y="34">Prefill &amp; decode by context depth</text>
 <text fill="#b3bfcc" font-size="12.5" x="24" y="54">Appended prefill (top) and one-stream decode (bottom), tok/s</text>
-<text fill="#b3bfcc" font-size="11" x="24" y="609">deepseek-v4.1-flash-4x-cmp170hx · deepseek-v4.1-flash-1214 · qualify mode · measured 2026-12-31</text>
+<text fill="#b3bfcc" font-size="11" x="24" y="609">deepseek-v4.1-flash-4x-cmp170hx · deepseek-v4.1-flash-1214 · qualify mode · measured 2027-01-01</text>
 <text fill="#3d9bff" font-size="11" font-weight="600" x="72" y="86">Prefill · tok/s · band ±3%</text>
 <line stroke="#2b3542" stroke-opacity="0.22" stroke-width="1" x1="72" x2="577" y1="307.5" y2="307.5"/>
 <text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="311.5">0K</text>
-<line stroke="#2b3542" stroke-opacity="0.08" stroke-width="1" x1="72" x2="577" y1="237" y2="237"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="241">5K</text>
-<line stroke="#2b3542" stroke-opacity="0.08" stroke-width="1" x1="72" x2="577" y1="166.5" y2="166.5"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="170.5">10K</text>
+<line stroke="#2b3542" stroke-opacity="0.08" stroke-width="1" x1="72" x2="577" y1="201.8" y2="201.8"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="205.8">10K</text>
 <line stroke="#2b3542" stroke-opacity="0.08" stroke-width="1" x1="72" x2="577" y1="96" y2="96"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="100">15K</text>
+<text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="100">20K</text>
 <line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="72" x2="72" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="138.1" x2="138.1" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="204.9" x2="204.9" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="271.8" x2="271.8" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="338.7" x2="338.7" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="405.7" x2="405.7" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="472.8" x2="472.8" y1="96" y2="307.5"/>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="539.8" x2="539.8" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="138.3" x2="138.3" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="205.1" x2="205.1" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="272.1" x2="272.1" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="339" x2="339" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="406" x2="406" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="472.9" x2="472.9" y1="96" y2="307.5"/>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="539.9" x2="539.9" y1="96" y2="307.5"/>
 <line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="577" x2="577" y1="96" y2="307.5"/>
-<path d="M72,214.8 L138.1,217.2 L204.9,203.6 L271.8,173.5 L338.7,154.8 L405.7,145.8 L472.8,137.2 L539.8,143.1 L577,156.5 L577,165.3 L539.8,152.6 L472.8,147.1 L405.7,155.2 L338.7,163.7 L271.8,181.3 L204.9,209.7 L138.1,222.4 L72,220.2 z" fill="#3d9bff" fill-opacity="0.24"/>
-<path d="M72,214.8 L138.1,217.2 L204.9,203.6 L271.8,173.5 L338.7,154.8 L405.7,145.8 L472.8,137.2 L539.8,143.1 L577,156.5" fill="none" stroke="#3d9bff" stroke-opacity="0.48" stroke-width="0.8"/>
-<path d="M72,220.2 L138.1,222.4 L204.9,209.7 L271.8,181.3 L338.7,163.7 L405.7,155.2 L472.8,147.1 L539.8,152.6 L577,165.3" fill="none" stroke="#3d9bff" stroke-opacity="0.48" stroke-width="0.8"/>
-<path d="M72,217.5 L138.1,219.8 L204.9,206.7 L271.8,177.4 L338.7,159.2 L405.7,150.5 L472.8,142.1 L539.8,147.8 L577,160.9" fill="none" stroke="#3d9bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M72,248.3 L138.3,244 L205.1,219 L272.1,200.2 L339,179.2 L406,176.7 L472.9,172.4 L539.9,179.1 L577,191.7 L577,198.4 L539.9,186.6 L472.9,180.3 L406,184.3 L339,186.7 L272.1,206.5 L205.1,224.1 L138.3,247.7 L72,251.8 z" fill="#3d9bff" fill-opacity="0.24"/>
+<path d="M72,248.3 L138.3,244 L205.1,219 L272.1,200.2 L339,179.2 L406,176.7 L472.9,172.4 L539.9,179.1 L577,191.7" fill="none" stroke="#3d9bff" stroke-opacity="0.48" stroke-width="0.8"/>
+<path d="M72,251.8 L138.3,247.7 L205.1,224.1 L272.1,206.5 L339,186.7 L406,184.3 L472.9,180.3 L539.9,186.6 L577,198.4" fill="none" stroke="#3d9bff" stroke-opacity="0.48" stroke-width="0.8"/>
+<path d="M72,250 L138.3,245.8 L205.1,221.5 L272.1,203.4 L339,183 L406,180.5 L472.9,176.4 L539.9,182.9 L577,195.1" fill="none" stroke="#3d9bff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
 <g>
-<title>Cold prefill · 4K: 6,382.2 tok/s input · TTFT p50 0.65 s</title>
-<circle cx="72" cy="217.5" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="72" y="206.8">6.4K</text>
-<circle cx="72" cy="217.5" fill="#000000" fill-opacity="0" r="12"/>
+<title>Cold prefill · 4K: 5,434.9 tok/s input · TTFT p50 0.76 s</title>
+<circle cx="72" cy="250" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="72" y="240.3">5.4K</text>
+<circle cx="72" cy="250" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 8K: 6,221.0 tok/s input · TTFT p50 0.67 s</title>
-<circle cx="138.1" cy="219.8" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="138.1" y="209.2">6.2K</text>
-<circle cx="138.1" cy="219.8" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 8K: 5,832.0 tok/s input · TTFT p50 0.71 s</title>
+<circle cx="138.3" cy="245.8" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="138.3" y="236">5.8K</text>
+<circle cx="138.3" cy="245.8" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 16K: 7,152.3 tok/s input · TTFT p50 1.15 s</title>
-<circle cx="204.9" cy="206.7" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="204.9" y="195.6">7.2K</text>
-<circle cx="204.9" cy="206.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 16K: 8,127.7 tok/s input · TTFT p50 1.02 s</title>
+<circle cx="205.1" cy="221.5" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="205.1" y="211">8.1K</text>
+<circle cx="205.1" cy="221.5" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 32K: 9,230.2 tok/s input · TTFT p50 1.78 s</title>
-<circle cx="271.8" cy="177.4" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="271.8" y="165.5">9.2K</text>
-<circle cx="271.8" cy="177.4" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 32K: 9,848.1 tok/s input · TTFT p50 1.67 s</title>
+<circle cx="272.1" cy="203.4" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="272.1" y="192.2">9.8K</text>
+<circle cx="272.1" cy="203.4" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 64K: 10,515.2 tok/s input · TTFT p50 3.12 s</title>
-<circle cx="338.7" cy="159.2" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="338.7" y="146.8">10.5K</text>
-<circle cx="338.7" cy="159.2" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 64K: 11,776.9 tok/s input · TTFT p50 2.80 s</title>
+<circle cx="339" cy="183" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="339" y="171.2">11.8K</text>
+<circle cx="339" cy="183" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 128K: 11,132.5 tok/s input · TTFT p50 5.88 s</title>
-<circle cx="405.7" cy="150.5" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="405.7" y="137.8">11.1K</text>
-<circle cx="405.7" cy="150.5" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 128K: 12,010.5 tok/s input · TTFT p50 5.46 s</title>
+<circle cx="406" cy="180.5" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="406" y="168.7">12.0K</text>
+<circle cx="406" cy="180.5" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 256K: 11,727.0 tok/s input · TTFT p50 11.2 s</title>
-<circle cx="472.8" cy="142.1" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="472.8" y="129.2">11.7K</text>
-<circle cx="472.8" cy="142.1" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 256K: 12,401.3 tok/s input · TTFT p50 10.6 s</title>
+<circle cx="472.9" cy="176.4" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="472.9" y="164.4">12.4K</text>
+<circle cx="472.9" cy="176.4" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 512K: 11,322.8 tok/s input · TTFT p50 23.1 s</title>
-<circle cx="539.8" cy="147.8" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="539.8" y="135.1">11.3K</text>
-<circle cx="539.8" cy="147.8" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 512K: 11,784.0 tok/s input · TTFT p50 22.3 s</title>
+<circle cx="539.9" cy="182.9" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="539.9" y="171.1">11.8K</text>
+<circle cx="539.9" cy="182.9" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 752K: 10,394.9 tok/s input · TTFT p50 23.6 s</title>
-<circle cx="577" cy="160.9" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="577" y="180.3">10.4K</text>
-<circle cx="577" cy="160.9" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 752K: 10,633.5 tok/s input · TTFT p50 23.1 s</title>
+<circle cx="577" cy="195.1" fill="#3d9bff" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="577" y="213.4">10.6K</text>
+<circle cx="577" cy="195.1" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <text fill="#ff7a2f" font-size="11" font-weight="600" x="72" y="335.5">Decode · tok/s · band ±2.5%</text>
 <line stroke="#2b3542" stroke-opacity="0.22" stroke-width="1" x1="72" x2="577" y1="557" y2="557"/>
@@ -91,79 +89,79 @@
 <text fill="#b3bfcc" font-size="11" text-anchor="end" x="62" y="349.5">300</text>
 <line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="72" x2="72" y1="345.5" y2="557"/>
 <text fill="#b3bfcc" font-size="11" text-anchor="middle" x="72" y="575">4K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="138.1" x2="138.1" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="138.1" y="575">8K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="204.9" x2="204.9" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="204.9" y="575">16K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="271.8" x2="271.8" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="271.8" y="575">32K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="338.7" x2="338.7" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="338.7" y="575">64K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="405.7" x2="405.7" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="405.7" y="575">128K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="472.8" x2="472.8" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="472.8" y="575">256K</text>
-<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="539.8" x2="539.8" y1="345.5" y2="557"/>
-<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="539.8" y="575">512K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="138.3" x2="138.3" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="138.3" y="575">8K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="205.1" x2="205.1" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="205.1" y="575">16K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="272.1" x2="272.1" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="272.1" y="575">32K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="339" x2="339" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="339" y="575">64K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="406" x2="406" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="406" y="575">128K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="472.9" x2="472.9" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="472.9" y="575">256K</text>
+<line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="539.9" x2="539.9" y1="345.5" y2="557"/>
+<text fill="#b3bfcc" font-size="11" text-anchor="middle" x="539.9" y="575">512K</text>
 <line stroke="#2b3542" stroke-opacity="0.06" stroke-width="1" x1="577" x2="577" y1="345.5" y2="557"/>
 <text fill="#b3bfcc" font-size="11" text-anchor="middle" x="577" y="575">752K</text>
-<path d="M72,396 L138.1,409.1 L204.9,415.3 L271.8,413.3 L338.7,422.2 L405.7,418.3 L472.8,423.1 L539.8,433.7 L577,426.5 L577,432.9 L539.8,439.7 L472.8,429.6 L405.7,425 L338.7,428.8 L271.8,420.3 L204.9,422.2 L138.1,416.3 L72,403.9 z" fill="#ff7a2f" fill-opacity="0.24"/>
-<path d="M72,396 L138.1,409.1 L204.9,415.3 L271.8,413.3 L338.7,422.2 L405.7,418.3 L472.8,423.1 L539.8,433.7 L577,426.5" fill="none" stroke="#ff7a2f" stroke-opacity="0.48" stroke-width="0.8"/>
-<path d="M72,403.9 L138.1,416.3 L204.9,422.2 L271.8,420.3 L338.7,428.8 L405.7,425 L472.8,429.6 L539.8,439.7 L577,432.9" fill="none" stroke="#ff7a2f" stroke-opacity="0.48" stroke-width="0.8"/>
-<path d="M72,399.9 L138.1,412.7 L204.9,418.7 L271.8,416.8 L338.7,425.5 L405.7,421.7 L472.8,426.4 L539.8,436.7 L577,429.7" fill="none" stroke="#ff7a2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M72,418.5 L138.3,403.7 L205.1,428.2 L272.1,409.5 L339,429.4 L406,428.2 L472.9,425.7 L539.9,410.6 L577,433.2 L577,439.2 L539.9,417.7 L472.9,432.1 L406,434.5 L339,435.6 L272.1,416.7 L205.1,434.5 L138.3,411.1 L72,425.3 z" fill="#ff7a2f" fill-opacity="0.24"/>
+<path d="M72,418.5 L138.3,403.7 L205.1,428.2 L272.1,409.5 L339,429.4 L406,428.2 L472.9,425.7 L539.9,410.6 L577,433.2" fill="none" stroke="#ff7a2f" stroke-opacity="0.48" stroke-width="0.8"/>
+<path d="M72,425.3 L138.3,411.1 L205.1,434.5 L272.1,416.7 L339,435.6 L406,434.5 L472.9,432.1 L539.9,417.7 L577,439.2" fill="none" stroke="#ff7a2f" stroke-opacity="0.48" stroke-width="0.8"/>
+<path d="M72,421.9 L138.3,407.4 L205.1,431.4 L272.1,413.1 L339,432.5 L406,431.3 L472.9,428.9 L539.9,414.1 L577,436.2" fill="none" stroke="#ff7a2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
 <g>
-<title>Cold prefill · 4K: 222.8 tok/s decode · step 12.1 ms</title>
-<circle cx="72" cy="399.9" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="72" y="388">222.8</text>
-<circle cx="72" cy="399.9" fill="#000000" fill-opacity="0" r="12"/>
+<title>Cold prefill · 4K: 191.6 tok/s decode · step 11.8 ms</title>
+<circle cx="72" cy="421.9" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="start" x="72" y="410.5">191.6</text>
+<circle cx="72" cy="421.9" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 8K: 204.7 tok/s decode · step 12.1 ms</title>
-<circle cx="138.1" cy="412.7" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="138.1" y="401.1">204.7</text>
-<circle cx="138.1" cy="412.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 8K: 212.2 tok/s decode · step 12.1 ms</title>
+<circle cx="138.3" cy="407.4" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="138.3" y="395.7">212.2</text>
+<circle cx="138.3" cy="407.4" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 16K: 196.1 tok/s decode · step 12.3 ms</title>
-<circle cx="204.9" cy="418.7" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="204.9" y="407.3">196.1</text>
-<circle cx="204.9" cy="418.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 16K: 178.2 tok/s decode · step 12.1 ms</title>
+<circle cx="205.1" cy="431.4" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="205.1" y="420.2">178.2</text>
+<circle cx="205.1" cy="431.4" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 32K: 198.9 tok/s decode · step 12.2 ms</title>
-<circle cx="271.8" cy="416.8" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="271.8" y="405.3">198.9</text>
-<circle cx="271.8" cy="416.8" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 32K: 204.2 tok/s decode · step 12.2 ms</title>
+<circle cx="272.1" cy="413.1" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="272.1" y="401.5">204.2</text>
+<circle cx="272.1" cy="413.1" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 64K: 186.6 tok/s decode · step 12.3 ms</title>
-<circle cx="338.7" cy="425.5" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="338.7" y="414.2">186.6</text>
-<circle cx="338.7" cy="425.5" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 64K: 176.6 tok/s decode · step 12.2 ms</title>
+<circle cx="339" cy="432.5" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="339" y="421.4">176.6</text>
+<circle cx="339" cy="432.5" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 128K: 192.0 tok/s decode · step 12.4 ms</title>
-<circle cx="405.7" cy="421.7" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="405.7" y="410.3">192.0</text>
-<circle cx="405.7" cy="421.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 128K: 178.2 tok/s decode · step 12.2 ms</title>
+<circle cx="406" cy="431.3" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="406" y="420.2">178.2</text>
+<circle cx="406" cy="431.3" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 256K: 185.3 tok/s decode · step 12.7 ms</title>
-<circle cx="472.8" cy="426.4" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="472.8" y="415.1">185.3</text>
-<circle cx="472.8" cy="426.4" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 256K: 181.7 tok/s decode · step 12.1 ms</title>
+<circle cx="472.9" cy="428.9" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="472.9" y="417.7">181.7</text>
+<circle cx="472.9" cy="428.9" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 512K: 170.6 tok/s decode · step 12.2 ms</title>
-<circle cx="539.8" cy="436.7" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="539.8" y="425.7">170.6</text>
-<circle cx="539.8" cy="436.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 512K: 202.6 tok/s decode · step 12.0 ms</title>
+<circle cx="539.9" cy="414.1" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="middle" x="539.9" y="402.6">202.6</text>
+<circle cx="539.9" cy="414.1" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <g>
-<title>Append prefill · 752K: 180.6 tok/s decode · step 12.3 ms</title>
-<circle cx="577" cy="429.7" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
-<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="577" y="447.9">180.6</text>
-<circle cx="577" cy="429.7" fill="#000000" fill-opacity="0" r="12"/>
+<title>Append prefill · 752K: 171.3 tok/s decode · step 12.2 ms</title>
+<circle cx="577" cy="436.2" fill="#ff7a2f" r="4" stroke="#141b26" stroke-width="2"/>
+<text fill="#f0f3f6" font-size="11.5" paint-order="stroke" stroke="#141b26" stroke-linejoin="round" stroke-width="3" text-anchor="end" x="577" y="425.2">171.3</text>
+<circle cx="577" cy="436.2" fill="#000000" fill-opacity="0" r="12"/>
 </g>
 <text fill="#b3bfcc" font-size="11" text-anchor="middle" x="324.5" y="595">Context depth (tokens)</text>
 </svg>

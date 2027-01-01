@@ -246,6 +246,12 @@
       "label": "FITQ2 G2",
       "sha256": "sha256:2d6c36e309f91b5b3b9097611c02b98622c3e8d1b255266beabee7c80465ab54",
       "kl_nats": 0.0094
+    },
+    {
+      "source": "2027-01-01-dsv41-1214-fitq2-f6/qualify.json",
+      "label": "FITQ2 F6",
+      "sha256": "sha256:83db63a87eaf586c2134ff9fc07b5541274ca998bdbe70ce434b5fa92c477673",
+      "kl_nats": 0.0094
     }
   ],
   "allow_mixed_models": true,
