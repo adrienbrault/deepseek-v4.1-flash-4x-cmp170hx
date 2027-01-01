@@ -17,21 +17,21 @@ Serving configuration, vLLM image overlay, launch scripts, and benchmarks for De
   - Paired with the checkpoint’s own DSpark drafter
 - **Engine** ([Dockerfile](Dockerfile) · [Patch series](docs/PATCHES.md))
   - [vllm/vllm-openai:v0.34.0](https://hub.docker.com/r/vllm/vllm-openai/tags?name=v0.34.0) (`TP=4`) extended with our pinned GHCR overlay:
-    - Custom SM80 kernels: zero-spill FITQ 2.0 decode/prefill, CuTe sparse MLA and in-place mHC, `M=4096` V4 boundary overlap, asymmetric L2 `wo_a`, hoisted-K balanced indexer, and Coupled Stateless Gumbel-Max top-p (`T_d_scale=0.70`)
-    - PCIe Gen3 collectives and IO: INT8 true-ring all-reduce V6, BAR1 P2P & Zero-SM CE-DMA all-gather, RAM-pinned L1 Engram scales, 3-tier KV control plane, and varlen `c1–c16` FULL graphs to `786,432` tokens
+    - Custom SM80 kernels: zero-spill FITQ 2.0 decode/prefill with Prefill MoE-TETRIS (16-bin SMEM tile packer), CuTe sparse MLA and SM80 mHC F5 (`CTAS=40`), `M=4096` V4 boundary overlap, asymmetric L2 `wo_a`, hoisted-K balanced indexer, and Coupled Stateless Gumbel-Max top-p (`T_d_scale=0.70`)
+    - PCIe Gen3 collectives and IO: INT8 true-ring all-reduce V6, BAR1 P2P & Zero-SM CE-DMA all-gather, RAM-pinned L1 Engram scales with overlapped draft prefetch, 3-tier KV control plane, and varlen `c1–c16` FULL graphs to `786,432` tokens
   - [Launcher](scripts/serve.sh): NUMA-bound TP workers inside a 52 GiB container cap
 - **Window and KV pool** ([Boot audit][boot-audit] · [Gate report][gate-txt])
   - **786,432** tokens per request (`768K`, input plus output)
   - **16** concurrent slots (`c1–c16` wide FULL decode graphs across the full window)
-  - **5,231,868** GPU FP8 MLA KV tokens (`6.65×` window, `4.99×` 1M) plus **4.71M** host-RAM L2 and **~43.5M** NVMe L3 KV tiers
+  - **5,253,550** GPU FP8 MLA KV tokens (`6.68×` window, `5.01×` 1M) plus **4.91M** host-RAM L2 and **~43.5M** NVMe L3 KV tiers
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
-  - DSpark speculative decoding (up to 5 drafts, calibrated verification width, exact-distribution Coupled Stateless Gumbel-Max sampling at `T_d_scale=0.70`)
-  - Prefix caching with host-RAM and NVMe KV tiers, fair prefill
-  - On-demand CPU-offloaded vision, reasoning and tool calls with `<think>` budget/loop guardrails, plus optional `-ablit` rank-1 LoRA
+  - DSpark speculative decoding (up to 5 drafts, calibrated verification width, Coupled Stateless Gumbel-Max sampling at `T_d_scale=0.70`, and DraftBridge v2)
+  - Prefix caching with host-RAM and NVMe KV tiers, 1:1 fair prefill with short-waiter reserve
+  - On-demand CPU-offloaded vision, reasoning and tool calls with `<think>` budget guardrails and post-`</think>` dynamic 1-step loop-breaker, plus optional `-ablit` rank-1 LoRA
 
 ## Numbers
 
-Measured on 2026-12-31 UTC at `225 W`/card (`T=1.0, top_p=0.95`, thinking off on fresh prompts and thinking on for deep 128K) on FITQ 2.0 `3.25 bpw` F4 (`M=4096`, `sha256:f3e31e43`, optional rank-1 `-ablit` LoRA mounted alongside unmodified base). [Qualify receipt][qualify-json] · [Gate report][gate-txt] · [768K check][ctx768k] · [Notes][notes]
+Measured on 2027-01-01 UTC at `225 W`/card (`T=1.0, top_p=0.95`, thinking off on fresh prompts and thinking on for deep 128K) on FITQ 2.0 `3.25 bpw` F6 (`M=4096`, `sha256:707efb11`, optional rank-1 `-ablit` LoRA mounted alongside unmodified base). [Qualify receipt][qualify-json] · [Gate report][gate-txt] · [768K check][ctx768k] · [Notes][notes]
 
 Benchmarks bracket coding-agent throughput between a **floor** (uncached writing and reasoning prompts with mixed prefill and decode) and a **ceiling** (`65K` cached-code prompts, where speculative acceptance peaks).
 
@@ -92,7 +92,7 @@ End-to-end live-server `sonde-llm kl` against official `deepseek-ai/DeepSeek-V4.
 
 ![Teacher-forced KL divergence of served FITQ 2.0 3.25 bpw G1 against official DeepSeek-V4.1-Flash-1214 on chat-templated sampled/v2: 0.0093 nats mean KL, 97.15% top-1 agreement, 2/2,546 high-confidence flips, 0.0239 mean TV](docs/img/kl.png?v=0835475d)
 
-| Measurement (served `FITQ 2.0 3.25 bpw` 40L + F4) | Forward KL | Top-1 | Code KL / Top-1 | HC flips (`p ≥ 0.90`) |
+| Measurement (served `FITQ 2.0 3.25 bpw` 40L + F6) | Forward KL | Top-1 | Code KL / Top-1 | HC flips (`p ≥ 0.90`) |
 | --- | ---: | ---: | ---: | ---: |
 | **Live TP=4 vLLM (`sampled/v2`, 3,752 chat tokens, FP8 KV)** | **0.0094** | **97.12%** | **0.0013 / 99.41%** | **2 / 2,546** |
 | Weight-only (`fitq eval`, 90.1K fixed A8 tokens, BF16 KV) | `0.0090` | `97.30%` | `0.0026 / 98.92%` | `5 / 58,768` |
@@ -110,14 +110,14 @@ Raw-corpus totals include a `0.37–0.61` nat `pos 1..5` startup spike shared by
 
 </details>
 
-- **Live serving fidelity (`FITQ 2.0 3.25 bpw` + F4):** `sampled/v2` live TP=4 vLLM (`0.0094` nats, `97.12%` top-1, `0.0010` tools, `0.0013` code, `2 / 2,546` HC flips) matches weight-only `fitq eval` (`0.0090`) and stays bit-identical to G1 on greedy determinism.
+- **Live serving fidelity (`FITQ 2.0 3.25 bpw` + F6):** `sampled/v2` live TP=4 vLLM (`0.0094` nats, `97.12%` top-1, `0.0010` tools, `0.0013` code, `2 / 2,546` HC flips) matches weight-only `fitq eval` (`0.0090`) and stays bit-identical to G1 on greedy determinism.
 - **Terminal-Bench:** 4.1 (`1214`) scored **54.0%** (`34 / 63` CPU; [Summary][tb41]) vs `61.1%` official; 4.0 scored **44.4%** vs `42.3%` ([Summary][tb4]).
 
 ### Serving checks and probes
 
-- **Long context and vision** ([Gate report][gate-txt] · [768K check][ctx768k]): **805.3 tok/s** across 16 streams with one at 394K; `128K`/`256K`/`512K` prefill hits **`11.68k`/`12.27k`/`11.71k tok/s`** (`0 / 24,702` rank votes); `0.26 s` warm TTFT on 16 screenshots.
+- **Long context and vision** ([Gate report][gate-txt] · [768K check][ctx768k]): **836.7 tok/s** across 16 streams with long-context load; `128K`/`256K`/`512K` prefill hits **`12.01k`/`12.40k`/`11.78k tok/s`** (`0 / 22,174` rank votes); `0.26 s` warm TTFT on 16 screenshots.
 - **Host-RAM KV tier** ([KV notes][kv-notes] · [Evidence][evidence]): **1.51 s** to restore 300K from host RAM (`60–78 s` cold); 12× 250K at `c8` hit **100%** cache on turns 2–3.
-- **Verification gate** ([Gate report][gate-txt]): **88 / 88** strict checks passed (`0` fail/warn/Xids/ECC; `c8` decode numerics `WITHIN_FLOOR` at `0.00340` KL, `97.61%` top-1).
+- **Verification gate** ([Gate report][gate-txt]): **89 / 89** strict checks passed (incl. `tools-repetitive-write`; `0` fail/warn/Xids/ECC; `c8` decode numerics `WITHIN_FLOOR` at `0.00252` KL, `98.43%` top-1).
 
 ## Quick start
 
@@ -138,17 +138,16 @@ For rebuilding from source or mounting the optional MIT-licensed rank-1 `-ablit`
 
 Recent milestones, newest first ([Dockerfile](Dockerfile) · [patches](docs/PATCHES.md) · [switches](docs/CONFIGURATION.md) · [full history](docs/HISTORY.md)):
 
-- **FITQ 2.0 3.25 bpw F6 (`sha256:707efb11`, 2027-01-01)** ([Qualify][qualify-json] · [KL][kl-v2-json] · [Image](bench/results/2027-01-01-dsv41-1214-fitq2-f6/publish.json)): Prefill MoE-TETRIS 16-bin `(is_small, code_id)` SMEM tile packer + `MHC_F5_CTAS=40` + `DraftBridge v2` on Wave G2 (`5.25M` KV, `c1 245.5 +9.1%`, `c8 682.0 +2.2%`, `prefill 16K–752K` 7/7 sweep `+2.3..+13.6%`, `89/89` PASS)
-- **FITQ 2.0 3.25 bpw F4 (`sha256:f3e31e43`, 2026-12-31)** ([Qualify](bench/results/2026-12-31-dsv41-1214-fitq2-f4/qualify.json) · [KL](bench/results/2026-12-31-dsv41-1214-fitq2-f4/kl.json) · [Image](bench/results/2026-12-31-dsv41-1214-fitq2-f4/publish.json)): RAM-pinned L1 Engram scales (`732 MiB/rank`), Zero-SM CE-DMA all-gather (`2.24–2.47×` vs PyNCCL), hoisted-K balanced indexer, and `PREFILL_OVERLAP_V4` boundary sub-pipelining (`+11.7–15.1%` 128K–512K prefill up to `12.27k`, `1,513.6` cached c16, `5.23M` KV)
-- **FITQ 2.0 3.25 bpw G1 (`sha256:0c54aad7`, 2026-12-30)** ([Qualify](bench/results/2026-12-30-dsv41-1214-fitq2-g1/qualify.json)): server-side `<think>` reserve and soft-loop `</think>` pivot (`0 B` VRAM, `0.000 ms` overhead)
-- **FITQ 2.0 3.25 bpw F3 & AB1 (`2026-12-29–30`)** ([F3](bench/results/2026-12-30-dsv41-1214-fitq2-f3/qualify.json) · [AB1](bench/results/2026-12-29-dsv41-1214-fitq2-ab1/qualify.json)): `M=4096` V3 overlap, `wo_a` A3a, shared workspace, 3-tier KV control plane, and `3.58×` 512K–752K decode
-- **Earlier waves (2026-10-19 – 2026-12-29):** Coupled Gumbel-Max (`CG1`), FITQ 2.0 Waves 6–10, Wave 16, and archive in [docs/HISTORY.md](docs/HISTORY.md) and [bench/results](bench/results)
+- **FITQ 2.0 3.25 bpw F6 (`sha256:707efb11`, 2027-01-01)** ([Qualify][qualify-json] · [KL][kl-v2-json] · [Image](bench/results/2027-01-01-dsv41-1214-fitq2-f6/publish.json)): Prefill MoE-TETRIS 16-bin SMEM tile packer, `MHC_F5_CTAS=40`, and `DraftBridge v2` on Wave G2 (`5.25M` KV, `c1 245.5 +9.1%`, `c8 682.0 +2.2%`, `prefill 16K–752K` `+2.3..+13.6%`, `89/89` PASS)
+- **FITQ 2.0 3.25 bpw G2 & F5 (`2026-12-31`)** ([G2](bench/results/2026-12-31-dsv41-1214-fitq2-g2/qualify.json) · [F5](bench/results/2026-12-31-dsv41-1214-fitq2-f5/qualify.json)): post-`</think>` 1-step loop-breaker for tool JSON, 1:1 fair prefill with short-waiter reserve, SM80 mHC F5, and overlapped draft Engram prefetch
+- **FITQ 2.0 3.25 bpw F4 & G1 (`2026-12-30–31`)** ([F4](bench/results/2026-12-31-dsv41-1214-fitq2-f4/qualify.json) · [G1](bench/results/2026-12-30-dsv41-1214-fitq2-g1/qualify.json)): RAM-pinned L1 Engram scales, Zero-SM CE-DMA all-gather, hoisted-K indexer, `PREFILL_OVERLAP_V4`, and `<think>` budget guardrails
+- **Earlier waves (`2026-10-19 – 2026-12-30`):** F3, AB1, Coupled Gumbel-Max (`CG1`), FITQ 2.0 Waves 6–10, and archive in [docs/HISTORY.md](docs/HISTORY.md) and [bench/results](bench/results)
 
 ## Progression across served configurations
 
-![DeepSeek serving history from November 16 to December 30, with decode at 1, 4, 8 and 16 streams, time to first token, prefill, GPU KV capacity and KL](docs/img/release-history.svg?v=481217fc)
+![DeepSeek serving history from November 16 to January 1, with decode at 1, 4, 8 and 16 streams, time to first token, prefill, GPU KV capacity and KL](docs/img/release-history.svg?v=481217fc)
 
-Hollow points are legacy cached-code summaries; solid points (Dec 7–30) are fresh-prompt qualifications (`T=1.0, top_p=0.95` from Dec 27 onward). [Wide PNG](docs/img/release-history-wide.png?v=895d5ce5) · [Wide SVG](docs/img/release-history-wide.svg?v=e4c1dce6) · [Chart inputs](bench/history-chart.json) · [Serving history](docs/HISTORY.md)
+Hollow points are legacy cached-code summaries; solid points (Dec 7 – Jan 1) are fresh-prompt qualifications (`T=1.0, top_p=0.95` from Dec 27 onward). [Wide PNG](docs/img/release-history-wide.png?v=895d5ce5) · [Wide SVG](docs/img/release-history-wide.svg?v=e4c1dce6) · [Chart inputs](bench/history-chart.json) · [Serving history](docs/HISTORY.md)
 
 <!-- sonde-llm:progression:start variant=base -->
 
@@ -203,7 +202,7 @@ A workload-changed row, or the summary of the earlier releases when it names one
 
 ## Method, caveats and repository map
 
-- **Method:** `## Numbers` comes from one 2026-12-31 UTC `sonde-llm` qualify run (`T=1.0, top_p=0.95`) on `sha256:f3e31e43`, feeding the card, charts, and progression row ([Notes][notes] · [Benchmark archive](bench/results))
+- **Method:** `## Numbers` comes from one 2027-01-01 UTC `sonde-llm` qualify run (`T=1.0, top_p=0.95`) on `sha256:707efb11`, feeding the card, charts, and progression row ([Notes][notes] · [Benchmark archive](bench/results))
 - **Prefill ramp and fresh prompts:** from 8K onward each ramp step appends to the cached prefix of the step before; fresh-prompt cells use a new prefix per request
 - **Run-to-run variation:** greedy decode does not repeat bit-for-bit across runs (`±2.1–2.6%` c4/c8 step spread); daily qualifications mount the optional `-ablit` adapter alongside the base model ([Reproducing](docs/REPRODUCING.md))
 - **Repository map**
