@@ -8,7 +8,7 @@
 
 ## 1. Pull the qualified FITQ 2.0 F6 image
 
-The published Linux amd64 GHCR image contains the complete FITQ 2.0 Option A F6 runtime (`M=4096` stack with Prefill MoE-TETRIS 16-bin SMEM tile packing, `MHC_F5_CTAS=40`, `DraftBridge v2`, post-`</think>` dynamic 1-step loop-breaker, 1:1 fair prefill, RAM-pinned L1 Engram scales, Zero-SM CE-DMA all-gather, and `5,254,572` GPU KV):
+The published Linux amd64 GHCR image contains the complete FITQ 2.0 Option A F6 runtime (`M=4096` stack with Prefill MoE-TETRIS 16-bin SMEM tile packing, `MHC_F5_CTAS=40`, `DraftBridge v2`, 1:1 fair prefill, RAM-pinned L1 Engram scales, Zero-SM CE-DMA all-gather, and `5,254,572` GPU KV):
 
 ```sh
 docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:707efb1118b2905358259577081bedee1abf70b562439d0e03a343e83e2c40e8
