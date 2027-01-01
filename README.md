@@ -27,7 +27,7 @@ Serving configuration, vLLM image overlay, launch scripts, and benchmarks for De
 - **Enabled features** ([All switches](docs/CONFIGURATION.md))
   - DSpark speculative decoding (up to 5 drafts, calibrated verification width, Coupled Stateless Gumbel-Max sampling at `T_d_scale=0.70`, and prompt-seeded draft bridge)
   - Prefix caching with host-RAM and NVMe KV tiers, 1:1 fair prefill with short-waiter reserve
-  - On-demand CPU-offloaded vision, reasoning and tool calls with `<think>` budget guardrails and post-`</think>` dynamic 1-step loop-breaker, plus optional `-ablit` rank-1 LoRA
+  - On-demand CPU-offloaded vision, reasoning and tool calls with `<think>` budget guardrails, plus optional `-ablit` rank-1 LoRA
 
 ## Numbers
 
