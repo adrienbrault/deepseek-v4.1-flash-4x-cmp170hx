@@ -225,7 +225,7 @@
     },
     {
       "source": "2026-12-30-dsv41-1214-fitq2-g1/qualify.json",
-      "label": "1214-fitq2-g1",
+      "label": "FITQ2 G1",
       "sha256": "sha256:0ab32b0336dc462a0c9354fb03d3ab8084fbf8031ad128a127d8deff1d71d0f0",
       "kl_nats": 0.0093
     },

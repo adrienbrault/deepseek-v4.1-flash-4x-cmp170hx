@@ -1,17 +1,17 @@
-# Serve the 1214 FITQ 2.0 `3.25 bpw` Option A G1 model
+# Serve the 1214 FITQ 2.0 `3.25 bpw` Option A F6 model
 
 ## Host prerequisites
 
 - Use Linux x86-64, Docker with the NVIDIA Container Toolkit, and four memory-unlocked CMP 170HX cards (`3 × 80 GiB` + `1 × 64 GiB`, or `4 × 80 GiB`). Published measurements used the mixed-capacity host (`304 GiB` total HBM2e).
 - Enable the CMP mailbox unlock and BAR1 peer access. Verify read/write P2P across all six GPU pairs with `nvidia-smi topo -p2p r` and `nvidia-smi topo -p2p w` (required for the true-ring all-reduce and BAR1 P2P IPC AllGather). The reference host runs four Gen3 ×16 links, tested per-card `170tune` settings, and a `225 W` power limit per card. [Hardware details](../README.md#hardware) · [cmpunlocker](https://github.com/amoghmunikote/cmpunlocker) · [170tune](https://github.com/cachenetics/170tune).
-- Use local NVMe for model storage and Engram reads. Allow at least `700 GB` free on one filesystem for downloads and assembled weights (the two official Engram shards account for `203 GB`), plus space for the Docker image and optional `74 GiB` NVMe L3 KV tier. Install Python 3.10+ and `huggingface_hub`.
+- Use local NVMe for model storage and Engram reads. Allow at least `760 GB` free on one filesystem for downloads and assembled weights (excluding the standalone `int8row` Engram shards `model-00064*`/`model-00065*` from the FITQ2 repo; the two official MXFP8 Engram shards account for `203 GB`), plus space for the Docker image and optional `74 GiB` NVMe L3 KV tier. Install Python 3.10+ and `huggingface_hub`.
 
-## 1. Pull the qualified FITQ 2.0 G1 image
+## 1. Pull the qualified FITQ 2.0 F6 image
 
-The published Linux amd64 GHCR image contains the complete FITQ 2.0 Option A G1 runtime (F3 `M=4096` stack plus clean-room server-side `<think>` budget-reserve and soft-loop `</think>` guardrails with `5.23M` GPU KV and `0.000 ms` normal-step overhead):
+The published Linux amd64 GHCR image contains the complete FITQ 2.0 Option A F6 runtime (`M=4096` stack with Prefill MoE-TETRIS 16-bin SMEM tile packing, `MHC_F5_CTAS=40`, `DraftBridge v2`, post-`</think>` dynamic 1-step loop-breaker, 1:1 fair prefill, RAM-pinned L1 Engram scales, Zero-SM CE-DMA all-gather, and `5,254,572` GPU KV):
 
 ```sh
-docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:0c54aad7a6bc6eea47212b81931e782004bb6b7336b1aacfee4d96340fe859f3
+docker pull ghcr.io/adrienbrault/deepseek-v4.1-flash-4x-cmp170hx@sha256:707efb1118b2905358259577081bedee1abf70b562439d0e03a343e83e2c40e8
 ```
 
 ## 2. Download the 1214 FITQ 2.0 model inputs

@@ -1,0 +1,149 @@
+{
+  "schema": "sonde-llm/numerics-verdict/v1",
+  "verdict": "WITHIN_FLOOR",
+  "bounds": {
+    "max_mean_kl": 0.004845385221455532,
+    "min_top1_pct": 97.37662337662337,
+    "min_median_fork": 18.5,
+    "source": "empirical_floor"
+  },
+  "floor_pairs": [
+    {
+      "ref": "deepseek-v4.1-flash-4x-cmp170hx",
+      "cand": "deepseek-v4.1-flash-4x-cmp170hx",
+      "positions": 308,
+      "mean_kl": 0.0032302568143036878,
+      "p95_kl": 0.015630829890430912,
+      "max_kl": 0.04218127829610248,
+      "top1": 0.9837662337662337,
+      "top1_pct": 98.37662337662337,
+      "mean_abs_dlogprob": 0.026299316962792533,
+      "identical_streams": 0,
+      "streams": 8,
+      "median_fork": 37.0,
+      "effective_fork": 37.0,
+      "forks": [
+        29,
+        3,
+        51,
+        93,
+        34,
+        7,
+        40,
+        43
+      ],
+      "prefill_pos0": {
+        "positions": 8,
+        "mean_kl": 0.0012416830769701804,
+        "p95_kl": 0.008123604777093313,
+        "max_kl": 0.008123604777093313,
+        "top1": 1.0,
+        "top1_pct": 100.0,
+        "top1_matches": 8,
+        "mean_abs_dlogprob": 0.009755887323990464
+      },
+      "decode_pos1_plus": {
+        "positions": 300,
+        "mean_kl": 0.0032832854472992475,
+        "p95_kl": 0.015630829890430912,
+        "max_kl": 0.04218127829610248,
+        "top1": 0.9833333333333333,
+        "top1_pct": 98.33333333333333,
+        "top1_matches": 295,
+        "mean_abs_dlogprob": 0.02674047508649392
+      }
+    }
+  ],
+  "candidate_pairs": [
+    {
+      "ref": "deepseek-v4.1-flash-4x-cmp170hx",
+      "cand": "deepseek-v4.1-flash-4x-cmp170hx",
+      "positions": 572,
+      "mean_kl": 0.002514889575530503,
+      "p95_kl": 0.011094184065875957,
+      "max_kl": 0.05886938000962609,
+      "top1": 0.9842657342657343,
+      "top1_pct": 98.42657342657343,
+      "mean_abs_dlogprob": 0.022543238660834013,
+      "identical_streams": 1,
+      "streams": 8,
+      "median_fork": 57.5,
+      "effective_fork": 57.5,
+      "forks": [
+        51,
+        43,
+        114,
+        null,
+        64,
+        96,
+        36,
+        33
+      ],
+      "prefill_pos0": {
+        "positions": 8,
+        "mean_kl": 0.00024781587819121986,
+        "p95_kl": 0.0019825270255294258,
+        "max_kl": 0.0019825270255294258,
+        "top1": 1.0,
+        "top1_pct": 100.0,
+        "top1_matches": 8,
+        "mean_abs_dlogprob": 0.0007267121691256762
+      },
+      "decode_pos1_plus": {
+        "positions": 564,
+        "mean_kl": 0.002547046649251628,
+        "p95_kl": 0.01119543491830958,
+        "max_kl": 0.05886938000962609,
+        "top1": 0.9840425531914894,
+        "top1_pct": 98.40425531914893,
+        "top1_matches": 555,
+        "mean_abs_dlogprob": 0.022852692937312145
+      }
+    },
+    {
+      "ref": "deepseek-v4.1-flash-4x-cmp170hx",
+      "cand": "deepseek-v4.1-flash-4x-cmp170hx",
+      "positions": 294,
+      "mean_kl": 0.0031824731388889207,
+      "p95_kl": 0.01530358994959811,
+      "max_kl": 0.04942031066301934,
+      "top1": 0.9829931972789115,
+      "top1_pct": 98.29931972789116,
+      "mean_abs_dlogprob": 0.02605411276935281,
+      "identical_streams": 0,
+      "streams": 8,
+      "median_fork": 33.5,
+      "effective_fork": 33.5,
+      "forks": [
+        29,
+        3,
+        51,
+        93,
+        34,
+        7,
+        36,
+        33
+      ],
+      "prefill_pos0": {
+        "positions": 8,
+        "mean_kl": 0.0017078637243622384,
+        "p95_kl": 0.008884838627960382,
+        "max_kl": 0.008884838627960382,
+        "top1": 1.0,
+        "top1_pct": 100.0,
+        "top1_matches": 8,
+        "mean_abs_dlogprob": 0.01048259949311614
+      },
+      "decode_pos1_plus": {
+        "positions": 286,
+        "mean_kl": 0.003223720954679877,
+        "p95_kl": 0.01548017184674898,
+        "max_kl": 0.04942031066301934,
+        "top1": 0.9825174825174825,
+        "top1_pct": 98.25174825174825,
+        "top1_matches": 281,
+        "mean_abs_dlogprob": 0.02648967957428251
+      }
+    }
+  ]
+}
